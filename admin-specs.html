@@ -8278,7 +8278,14 @@ body{background:#f8fafc!important}
 .btn-ico{font-size:14px!important}
 </style>
 
-</head>
+<script>
+window.sddR2Upload=async function(file){
+ const bmp=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
+ const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Không nén được ảnh')),'image/webp',.8));
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)});
+ const r=await fetch('/api/admin/r2-images',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});const d=await r.json();if(!r.ok||!d.secure_url)throw Error(d.error||'Upload thất bại');return d;
+};
+</script></head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
 
@@ -8865,7 +8872,7 @@ body{background:#f8fafc!important}
 <div class="used-field wide"><label>Phụ kiện đi kèm</label><input id="usedAccessories" class="used-input" list="usedAccessorySuggestions" placeholder="Chọn hoặc nhập phụ kiện"><datalist id="usedAccessorySuggestions"><option>Máy trần</option><option>Máy + sạc</option><option>Máy + sạc + ốp</option><option>Fullbox</option><option>Fullbox + phụ kiện</option></datalist></div>
 <div class="used-field wide"><label>Ghi chú tình trạng</label><textarea id="usedNote" class="used-textarea" placeholder="Mô tả rõ vết xước/cấn móp nếu có..."></textarea></div>
 <div class="used-image-upload" id="usedImageUploadBox"><label>Ảnh thực tế *</label><br><label class="used-upload-btn" for="usedImagesInput">＋ Chọn ảnh từ điện thoại / máy tính</label><input id="usedImagesInput" type="file" accept="image/*" multiple><div class="used-upload-note"><strong>Bắt buộc ít nhất 1 ảnh thực tế</strong> để đăng máy lên website. Tối đa 8 ảnh; ảnh đầu là ảnh đại diện.</div>
-<div id="usedCloudinaryStatus" class="used-cloudinary-status">Kho ảnh Cloudinary: đang kiểm tra...</div><div id="usedImagePreview" class="used-image-preview"></div></div>
+<div id="usedCloudinaryStatus" class="used-cloudinary-status">Kho ảnh Cloudflare R2: đang kiểm tra...</div><div id="usedImagePreview" class="used-image-preview"></div></div>
 </div><div class="used-form-actions"><button id="saveUsedProduct" class="primary" type="button">Lưu máy cũ</button><button id="resetUsedForm" class="secondary" type="button">Nhập máy mới</button><span id="usedAdminStatus"></span></div></div>
 <div class="used-admin-listbox"><div class="used-list-head"><div><h2>Máy đã nhập</h2><p class="used-admin-help" style="margin:3px 0 0">Máy đã bán vẫn giữ lịch sử nhưng tự ẩn khỏi website.</p></div><div class="used-list-tools"><input id="usedListSearch" class="used-list-search" placeholder="Tìm tên máy, IMEI..."><select id="usedListFilter"><option value="available" selected>Còn hàng</option><option value="sold">Đã bán</option><option value="all">Tất cả</option></select></div></div><div id="usedProductsList"></div></div>
 </div></section>
@@ -11611,18 +11618,7 @@ async function persistSeoSettings(){
 async function uploadSeoShareBanner(file){
   if(!file?.type?.startsWith("image/")) throw new Error("File đã chọn không phải ảnh.");
   seoShareImageStatus.textContent="Đang upload ảnh...";
-  const sigRes=await fetch("/api/admin/cloudinary-signature",{cache:"no-store",credentials:"same-origin"});
-  const sig=await sigRes.json();
-  if(!sigRes.ok||!sig.ok) throw new Error(sig.error||"Cloudinary chưa cấu hình.");
-  const fd=new FormData();
-  fd.append("file",file);
-  fd.append("api_key",sig.apiKey);
-  fd.append("timestamp",String(sig.timestamp));
-  fd.append("folder",sig.folder);
-  fd.append("signature",sig.signature);
-  const r=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(sig.cloudName)}/image/upload`,{method:"POST",body:fd});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok||!d.secure_url) throw new Error(d?.error?.message||"Upload ảnh thất bại.");
+  const d=await window.sddR2Upload(file);
   seoShareImage.value=d.secure_url;
   seoShareImagePreview.src=d.secure_url;
   seoShareImageStatus.textContent="✓ Đã upload. Bấm “Lưu thay đổi SEO” để áp dụng.";
@@ -12327,20 +12323,20 @@ document.addEventListener("DOMContentLoaded",function(){
   }
 
   async function getCloudinarySignature(){
-    const r=await fetch('/api/admin/cloudinary-signature?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+    const r=await fetch('/api/admin/r2-images?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'});
     const d=await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(d.error||`Lỗi ${r.status}`);
-    if(!d.configured) throw new Error(d.error||'Cloudinary chưa cấu hình.');
+    if(!d.configured) throw new Error(d.error||'R2 chưa cấu hình.');
     return d;
   }
   async function checkCloudinary(){
     if(!els.cloudStatus)return;
     try{
       const d=await getCloudinarySignature();
-      els.cloudStatus.textContent=`Kho ảnh Cloudinary: đã kết nối • ${d.cloudName}`;
+      els.cloudStatus.textContent=`Kho ảnh Cloudflare R2: đã kết nối • ${d.cloudName}`;
       els.cloudStatus.className='used-cloudinary-status ok';
     }catch(e){
-      els.cloudStatus.textContent='Kho ảnh Cloudinary: chưa cấu hình';
+      els.cloudStatus.textContent='Kho ảnh Cloudflare R2: chưa cấu hình';
       els.cloudStatus.className='used-cloudinary-status bad';
     }
   }
@@ -12370,40 +12366,27 @@ document.addEventListener("DOMContentLoaded",function(){
     return blob;
   }
   async function uploadCloudinary(blob,fileName,signatureData){
-    const fd=new FormData();
-    const safeFileBase=(String(fileName||'may-cu')
-      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d')
-      .replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'may-cu');
-    fd.append('file',blob,safeFileBase+'.jpg');
-    fd.append('api_key',signatureData.apiKey);
-    fd.append('timestamp',String(signatureData.timestamp));
-    fd.append('folder',signatureData.folder);
-    fd.append('signature',signatureData.signature);
-
-    const url=`https://api.cloudinary.com/v1_1/${encodeURIComponent(signatureData.cloudName)}/image/upload`;
-    const r=await fetch(url,{method:'POST',body:fd});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok || !d.secure_url) throw new Error(d?.error?.message||'Upload Cloudinary thất bại.');
+    const d=await window.sddR2Upload(blob);
     return {url:d.secure_url,publicId:d.public_id||'',width:d.width||0,height:d.height||0,bytes:d.bytes||0};
   }
 
   els.imagesInput?.addEventListener('change',async()=>{
     const files=[...(els.imagesInput.files||[])].slice(0,Math.max(0,8-assets.length));
     if(!files.length)return;
-    setStatus(`Đang upload 0/${files.length} ảnh lên Cloudinary...`,'#667085');
+    setStatus(`Đang upload 0/${files.length} ảnh lên R2...`,'#667085');
     try{
       const sig=await getCloudinarySignature();
       let done=0;
       for(const f of files){
-        const blob=await compressToBlob(f);
+        const blob=f;
         const asset=await uploadCloudinary(blob,f.name,sig);
         assets.push(asset);done++;
         renderImages();
-        setStatus(`Đang upload ${done}/${files.length} ảnh lên Cloudinary...`,'#667085');
+        setStatus(`Đang upload ${done}/${files.length} ảnh lên R2...`,'#667085');
       }
       els.uploadBox?.classList.remove('has-error');
-      setStatus(`✓ Đã upload ${done} ảnh lên Cloudinary.`,'#15803d');
-      toast(`Đã upload ${done} ảnh thực tế lên Cloudinary.`,'success');
+      setStatus(`✓ Đã upload ${done} ảnh lên R2.`,'#15803d');
+      toast(`Đã upload ${done} ảnh thực tế lên R2.`,'success');
       checkCloudinary();
     }catch(e){
       fail(els.imagesInput,e?.message||'Không upload được ảnh.');
@@ -12617,7 +12600,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const wasSheet=editingSource==='sheet';
     if(!x.name)return fail(els.name,'Vui lòng nhập tên máy.');
     if(!wasSheet && !x.price)return fail(els.price,'Vui lòng nhập giá bán.');
-    if(!x.images.length)return fail(els.imagesInput,'Bạn chưa có ảnh thực tế. Hãy upload ít nhất 1 ảnh lên Cloudinary.');
+    if(!x.images.length)return fail(els.imagesInput,'Bạn chưa có ảnh thực tế. Hãy upload ít nhất 1 ảnh lên R2.');
     els.save.disabled=true;els.save.textContent='Đang lưu...';setStatus(wasSheet?'Đang gắn ảnh với máy Google Sheet theo IMEI...':'Đang lưu thông tin vào Redis...','#667085');
     try{
       await apiSave(x);
@@ -12660,10 +12643,10 @@ document.addEventListener("DOMContentLoaded",function(){
     if(act==='edit')return x.source==='sheet'?openImageModal(x):edit(x);
     if(act==='toggle'){if(x.source==='sheet'){toast('Trạng thái lấy từ Google Sheet. Hãy đổi cột TRẠNG THÁI trên Sheet Android rồi bấm Đồng bộ Sheet.','error');return}try{await apiSave({...x,status:x.status==='sold'?'available':'sold'});toast('Đã cập nhật trạng thái.','success')}catch(er){toast(er.message,'error')}return}
     if(act==='delete'){
-      if(!confirm(`Xóa "${x.name}" khỏi danh sách máy cũ?\nẢnh Cloudinary của máy này cũng sẽ được xóa.`))return;
+      if(!confirm(`Xóa "${x.name}" khỏi danh sách máy cũ?\nẢnh đã lưu sẽ được giữ lại để tránh mất dữ liệu.`))return;
       try{
         const r=await fetch('/api/admin/used-products?id='+encodeURIComponent(x.id),{method:'DELETE',credentials:'same-origin'}),d=await r.json();
-        if(!r.ok)throw new Error(d.error||`Lỗi ${r.status}`);rows=d.items||[];render();if(editingId===x.id)reset();toast('Đã xóa máy và dọn ảnh Cloudinary.','success')
+        if(!r.ok)throw new Error(d.error||`Lỗi ${r.status}`);rows=d.items||[];render();if(editingId===x.id)reset();toast('Đã xóa máy.','success')
       }catch(er){toast(er.message,'error')}
     }
   });
@@ -13379,9 +13362,9 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     if(!data.length){els.list.innerHTML='<div class="acc-empty">Chưa có phụ kiện phù hợp.</div>';return}
     els.list.innerHTML=data.map(x=>`<article class="acc-item ${x.visible===false?'is-hidden':''}" data-id="${esc(x.id)}">${x.image?`<img class="acc-item-img" src="${esc(x.image)}" alt="">`:'<div class="acc-item-img"></div>'}<div class="acc-item-main"><strong>${esc(x.name)}</strong><div class="acc-item-meta"><span class="acc-pill">${esc(x.category||'Khác')}</span><span>${x.stock>0?'Tồn '+x.stock:'Hết hàng'}</span><span>${x.visible===false?'Đang ẩn':'Đang hiển thị'}</span>${x.source==='sheet'?'<span>Google Sheet · Chỉ đọc</span>':''}${x.featured?'<span>Nổi bật</span>':''}</div><div class="acc-price">${money(x.price)}${x.oldPrice?` <del style="color:#98a2b3;font-size:11px;font-weight:700">${money(x.oldPrice)}</del>`:''}</div></div><div class="acc-item-actions">${x.source==='sheet'?'<button type="button" data-act="sheet-image">📷 Thêm / sửa ảnh</button>':`<button type="button" data-act="edit">Sửa</button><button type="button" data-act="toggle">${x.visible===false?'Hiện':'Ẩn'}</button><button type="button" class="acc-danger" data-act="delete">Xóa</button>`}</div></article>`).join('')
   }
-  async function getSignature(){const r=await fetch('/api/admin/cloudinary-signature?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'}),d=await r.json().catch(()=>({}));if(!r.ok||!d.configured)throw new Error(d.error||'Cloudinary chưa cấu hình');return d}
+  async function getSignature(){const r=await fetch('/api/admin/r2-images?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'}),d=await r.json().catch(()=>({}));if(!r.ok||!d.configured)throw new Error(d.error||'R2 chưa cấu hình');return d}
   async function compress(file){const bmp=await createImageBitmap(file),max=1400,s=Math.min(1,max/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*s),h=Math.round(bmp.height*s),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);bmp.close?.();return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('Không nén được ảnh')),'image/jpeg',.86))}
-  els.upload.addEventListener('click',async()=>{const f=els.file.files?.[0];if(!f)return setStatus('Chọn ảnh trước','#b42318');els.upload.disabled=true;setStatus('Đang upload ảnh...');try{const [sig,blob]=await Promise.all([getSignature(),compress(f)]),fd=new FormData();fd.append('file',blob,'phu-kien.jpg');fd.append('api_key',sig.apiKey);fd.append('timestamp',String(sig.timestamp));fd.append('folder',sig.folder);fd.append('signature',sig.signature);const r=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(sig.cloudName)}/image/upload`,{method:'POST',body:fd}),d=await r.json();if(!r.ok||!d.secure_url)throw new Error(d?.error?.message||'Upload thất bại');els.image.value=d.secure_url;preview();setStatus('✓ Đã upload ảnh','#15803d')}catch(e){setStatus(e.message||'Không upload được ảnh','#b42318')}finally{els.upload.disabled=false}});
+  els.upload.addEventListener('click',async()=>{const f=els.file.files?.[0];if(!f)return setStatus('Chọn ảnh trước','#b42318');els.upload.disabled=true;setStatus('Đang upload ảnh...');try{const d=await window.sddR2Upload(f);els.image.value=d.secure_url;preview();setStatus('✓ Đã upload ảnh','#15803d')}catch(e){setStatus(e.message||'Không upload được ảnh','#b42318')}finally{els.upload.disabled=false}});
   els.image.addEventListener('input',preview);
   els.save.addEventListener('click',async()=>{const x=form();if(!x.name)return setStatus('Vui lòng nhập tên phụ kiện','#b42318');if(!x.price)return setStatus('Vui lòng nhập giá bán','#b42318');const i=rows.findIndex(r=>r.id===x.id);if(i>=0)rows[i]=x;else rows.unshift(x);await persist();render();reset()});
   els.reset.addEventListener('click',reset);els.reload.addEventListener('click',()=>load());els.search.addEventListener('input',render);els.filter.addEventListener('change',render);els.catFilter.addEventListener('change',render);
@@ -13389,7 +13372,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   async function openSheetImage(x){
     const overlay=document.createElement('div');overlay.className='acc-image-modal-backdrop';overlay.innerHTML=`<div class="acc-image-modal"><div class="acc-image-modal-head"><strong>Ảnh phụ kiện: ${esc(x.name)}</strong><button type="button" data-close>✕</button></div><div class="acc-image-modal-preview">${x.image?`<img src="${esc(x.image)}" alt="">`:'<span>Chưa có ảnh</span>'}</div><label>Chọn ảnh từ máy</label><input type="file" accept="image/*" data-file><button type="button" class="acc-primary" data-upload>Upload ảnh</button><label>Hoặc nhập URL ảnh HTTPS</label><input type="url" data-url value="${esc(x.image||'')}" placeholder="https://..."><div class="acc-image-modal-actions"><button type="button" class="acc-secondary" data-remove>Xóa ảnh</button><button type="button" class="acc-primary" data-save>Lưu ảnh</button></div><small data-message></small></div>`;
     document.body.appendChild(overlay);const $=q=>overlay.querySelector(q),msg=$('[data-message]');const close=()=>overlay.remove();$('[data-close]').onclick=close;overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
-    $('[data-upload]').onclick=async()=>{const f=$('[data-file]').files?.[0];if(!f){msg.textContent='Hãy chọn ảnh';return}const btn=$('[data-upload]');btn.disabled=true;msg.textContent='Đang tải ảnh...';try{const [sig,blob]=await Promise.all([getSignature(),compress(f)]),fd=new FormData();fd.append('file',blob,'phu-kien.jpg');fd.append('api_key',sig.apiKey);fd.append('timestamp',String(sig.timestamp));fd.append('folder',sig.folder);fd.append('signature',sig.signature);const r=await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(sig.cloudName)}/image/upload`,{method:'POST',body:fd}),d=await r.json();if(!r.ok||!d.secure_url)throw Error(d?.error?.message||'Upload thất bại');$('[data-url]').value=d.secure_url;$('.acc-image-modal-preview').innerHTML=`<img src="${esc(d.secure_url)}" alt="">`;msg.textContent='✓ Upload thành công, đang tự lưu ảnh...';await saveImage(d.secure_url)}catch(e){msg.textContent=e.message}finally{btn.disabled=false}};
+    $('[data-upload]').onclick=async()=>{const f=$('[data-file]').files?.[0];if(!f){msg.textContent='Hãy chọn ảnh';return}const btn=$('[data-upload]');btn.disabled=true;msg.textContent='Đang tải ảnh...';try{const d=await window.sddR2Upload(f);$('[data-url]').value=d.secure_url;$('.acc-image-modal-preview').innerHTML=`<img src="${esc(d.secure_url)}" alt="">`;msg.textContent='✓ Upload thành công, đang tự lưu ảnh...';await saveImage(d.secure_url)}catch(e){msg.textContent=e.message}finally{btn.disabled=false}};
     async function saveImage(image){msg.textContent='Đang lưu...';try{const r=await fetch('/api/admin/accessory-images',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:x.id,image})}),d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'Không lưu được');x.image=image;if(image)sheetImages[x.id]=image;else delete sheetImages[x.id];render();setStatus('✓ Ảnh phụ kiện đã lưu và đồng bộ','#15803d');close()}catch(e){msg.textContent=e.message}}
     $('[data-save]').onclick=()=>saveImage($('[data-url]').value.trim());$('[data-remove]').onclick=()=>saveImage('');
   }
