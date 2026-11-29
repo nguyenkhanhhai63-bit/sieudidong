@@ -2883,8 +2883,8 @@ body:not(.authenticated):not(.auth-pending) .wrap{
   45%{transform:scale(1.012);border-color:#ff5c00;background:#fff8f3}
 }
 
-.used-image-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.used-preview-item{position:relative;aspect-ratio:1;border:1px solid #e4e7ec;border-radius:10px;overflow:hidden;background:#f8fafc;cursor:pointer}.used-preview-item.primary{border-color:#ff5a00;box-shadow:0 0 0 2px rgba(255,90,0,.12)}
-.used-preview-item img{width:100%;height:100%;object-fit:cover}.used-preview-item small{position:absolute;left:5px;bottom:5px;background:rgba(17,24,39,.78);color:#fff;border-radius:6px;padding:3px 5px;font-size:9px}.used-preview-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;border:0;border-radius:50%;background:rgba(17,24,39,.78);color:#fff;font-weight:700}
+.used-image-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.used-preview-item{position:relative;aspect-ratio:1;border:1px solid #e4e7ec;border-radius:10px;overflow:hidden;background:#f8fafc;cursor:pointer}.used-preview-item.is-cover{border-color:#ff5a00;box-shadow:0 0 0 2px rgba(255,90,0,.12)}
+.used-preview-item{width:100%;min-width:0;height:auto;padding:0;box-sizing:border-box}.used-preview-item img{display:block;width:100%;height:100%;object-fit:cover}.used-preview-item img[hidden]{display:none}.used-preview-error{position:absolute;inset:28px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#b42318;overflow-wrap:anywhere}.used-preview-item small{position:absolute;left:5px;bottom:5px;background:rgba(17,24,39,.78);color:#fff;border-radius:6px;padding:3px 5px;font-size:9px}.used-preview-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;border:0;border-radius:50%;background:rgba(17,24,39,.78);color:#fff;font-weight:700}
 .used-form-actions{display:flex;gap:9px;align-items:center;margin-top:16px;flex-wrap:wrap}#usedAdminStatus{font-size:12px;font-weight:700}
 .used-list-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.used-list-tools select{height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px}
 .used-item-card{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f3;align-items:center}.used-item-photo{width:92px;height:92px;border-radius:11px;object-fit:cover;border:1px solid #e4e7ec}
@@ -12345,8 +12345,23 @@ document.addEventListener("DOMContentLoaded",function(){
     if(!els.imagePreview)return;els.imagePreview.innerHTML='';
     assets.forEach((asset,i)=>{
       const src=imageUrl(asset);if(!src)return;
-      const d=document.createElement('div');d.className='used-preview-item'+(i===0?' primary':'');
-      d.innerHTML=`<img src="${src}" alt=""><small>${i===0?'Ảnh đại diện':'Ảnh '+(i+1)}</small><button class="used-preview-remove" type="button" data-rm="${i}">×</button>`;
+      const d=document.createElement('div');d.className='used-preview-item'+(i===0?' is-cover':'');
+      d.innerHTML=`<small>${i===0?'Ảnh đại diện':'Ảnh '+(i+1)}</small><button class="used-preview-remove" type="button" data-rm="${i}">×</button>`;
+      const img=document.createElement('img');
+      img.alt='Ảnh sản phẩm';
+      img.referrerPolicy='no-referrer';
+      img.addEventListener('error',()=>{
+        img.hidden=true;
+        const link=document.createElement('a');
+        link.className='used-preview-error';
+        link.textContent='Không tải được ảnh • Mở link';
+        if(/^https?:\/\//i.test(src)){link.href=src;link.target='_blank';link.rel='noopener noreferrer';}
+        link.addEventListener('click',e=>e.stopPropagation());
+        d.prepend(link);
+        console.warn('Không tải được ảnh máy cũ:',src);
+      },{once:true});
+      d.prepend(img);
+      img.src=src;
       d.addEventListener('click',e=>{if(e.target.closest('[data-rm]'))return;if(i>0){const [pick]=assets.splice(i,1);assets.unshift(pick);renderImages()}});
       els.imagePreview.appendChild(d);
     });
@@ -12451,7 +12466,7 @@ document.addEventListener("DOMContentLoaded",function(){
       const bits=[x.memory,x.color,x.imei?('IMEI: '+x.imei):'',x.status==='sold'?'Đã bán':'Còn hàng'].filter(Boolean);
       imageModalMeta.innerHTML=bits.map(v=>`<span>${esc(v)}</span>`).join('');
     }
-    if(imageModalPhoto){const src=currentImages()[0]||'';imageModalPhoto.style.backgroundImage=src?`url("${String(src).replace(/"/g,'&quot;')}")`:'';}
+    if(imageModalPhoto){const src=currentImages()[0]||'';imageModalPhoto.style.backgroundImage='';imageModalPhoto.replaceChildren();if(src){const img=document.createElement('img');img.referrerPolicy='no-referrer';img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:inherit';img.src=src;imageModalPhoto.appendChild(img);}}
     const title=$('usedImageModalTitle');if(title)title.textContent=(hasImages?'Cập nhật ảnh':'Thêm ảnh')+' • '+(x.name||'Máy cũ');
     imageModalSave.textContent=hasImages?'Lưu cập nhật':'Lưu ảnh';
     imageModalMount.appendChild(els.uploadBox);
@@ -12563,7 +12578,7 @@ document.addEventListener("DOMContentLoaded",function(){
       const imgs=Array.isArray(x.imageAssets)&&x.imageAssets.length?x.imageAssets.map(imageUrl):(x.images||[]);
       const badge=x.source==='sheet'?'<span class="used-sheet-badge">Google Sheet</span>':'';
       let actions=`<button type="button" data-act="print-label">🏷️ In tem</button><button type="button" data-act="print-warranty">🧾 In bảo hành A4</button><button type="button" data-act="edit">${x.source==='sheet'?(imgs.length?'Cập nhật ảnh':'Thêm ảnh'):'Ảnh / ghi chú'}</button><button type="button" data-act="toggle">${x.source==='sheet'?'Đổi trạng thái ở Sheet':(x.status==='sold'?'Bán lại':'Đã bán')}</button>${x.source==='sheet'?'':'<button type="button" class="danger" data-act="delete">Xóa</button>'}`;
-      return `<div class="used-item-card" data-id="${esc(x.id)}">${imgs?.[0]?`<img class="used-item-photo" src="${imgs[0]}" alt="">`:'<div class="used-item-photo"></div>'}<div class="used-item-main"><strong>${esc(x.name)}</strong><div class="used-item-meta">${x.memory?`<span>${esc(x.memory)}</span>`:''}${x.color?`<span>${esc(x.color)}</span>`:''}${x.rom?`<span>${esc(x.rom)}</span>`:''}${x.condition?`<span>Ngoại hình: ${esc(x.condition)}</span>`:''}${x.battery?`<span>Pin: ${esc(x.battery)}</span>`:''}${x.imei?`<span>IMEI: ${esc(x.imei)}</span>`:''}<span>${imgs.length} ảnh</span></div><div class="used-item-price">${money(x.price)}</div><span class="used-item-state ${x.status==='sold'?'sold':''}">${x.status==='sold'?'Đã bán':'Còn hàng'}</span>${badge}</div><div class="used-item-actions">${actions}</div></div>`;
+      return `<div class="used-item-card" data-id="${esc(x.id)}">${imgs?.[0]?`<img class="used-item-photo" referrerpolicy="no-referrer" src="${esc(imgs[0])}" alt="">`:'<div class="used-item-photo"></div>'}<div class="used-item-main"><strong>${esc(x.name)}</strong><div class="used-item-meta">${x.memory?`<span>${esc(x.memory)}</span>`:''}${x.color?`<span>${esc(x.color)}</span>`:''}${x.rom?`<span>${esc(x.rom)}</span>`:''}${x.condition?`<span>Ngoại hình: ${esc(x.condition)}</span>`:''}${x.battery?`<span>Pin: ${esc(x.battery)}</span>`:''}${x.imei?`<span>IMEI: ${esc(x.imei)}</span>`:''}<span>${imgs.length} ảnh</span></div><div class="used-item-price">${money(x.price)}</div><span class="used-item-state ${x.status==='sold'?'sold':''}">${x.status==='sold'?'Đã bán':'Còn hàng'}</span>${badge}</div><div class="used-item-actions">${actions}</div></div>`;
     }).join('');
   }
 
