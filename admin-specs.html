@@ -8280,10 +8280,28 @@ body{background:#f8fafc!important}
 
 <script>
 window.sddR2Upload=async function(file){
- const bmp=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
- const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Không nén được ảnh')),'image/webp',.8));
- const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob)});
- const r=await fetch('/api/admin/r2-images',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});const d=await r.json();if(!r.ok||!d.secure_url)throw Error(d.error||'Upload thất bại');return d;
+ if(!file || !file.size || file.size>30*1024*1024) throw Error('Chọn ảnh hợp lệ tối đa 30 MB.');
+ let source, objectUrl;
+ try {
+  try { if(typeof createImageBitmap==='function') source=await createImageBitmap(file); } catch(e) {}
+  if(!source){objectUrl=URL.createObjectURL(file);source=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Không đọc được ảnh. Với HEIC/HEIF, hãy chọn ảnh JPEG hoặc bật Camera > Định dạng > Tương thích nhất trên iPhone.'));img.src=objectUrl;});}
+  const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
+  if(!w||!h)throw Error('Ảnh không hợp lệ.');
+  const c=document.createElement('canvas'),ctx=c.getContext('2d');
+  let blob;
+  for(const max of [1600,1200,900,640]){
+   const scale=Math.min(1,max/Math.max(w,h));c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(source,0,0,c.width,c.height);
+   for(const q of [.82,.65,.48]){
+    blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',q));
+    if(blob&&blob.type==='image/jpeg'&&blob.size>12&&blob.size<=500000)break;
+   }
+   if(blob&&blob.type==='image/jpeg'&&blob.size>12&&blob.size<=500000)break;
+  }
+  if(!blob||blob.type!=='image/jpeg'||blob.size<=12||blob.size>500000)throw Error('Không nén được ảnh dưới 500 KB.');
+  const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('Không đọc được ảnh đã nén'));r.readAsDataURL(blob)});
+  const r=await fetch('/api/admin/r2-images',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});const d=await r.json();if(!r.ok||!d.secure_url)throw Error(d.error||'Upload thất bại');return d;
+ } finally {source?.close?.();if(objectUrl)URL.revokeObjectURL(objectUrl);}
 };
 </script></head>
 <body class="auth-pending">
@@ -12388,7 +12406,7 @@ document.addEventListener("DOMContentLoaded",function(){
   els.imagesInput?.addEventListener('change',async()=>{
     const files=[...(els.imagesInput.files||[])].slice(0,Math.max(0,8-assets.length));
     if(!files.length)return;
-    setStatus(`Đang upload 0/${files.length} ảnh lên R2...`,'#667085');
+    setStatus(`Đang nén và tải 0/${files.length} ảnh lên R2...`,'#667085');
     try{
       const sig=await getCloudinarySignature();
       let done=0;
@@ -12397,7 +12415,7 @@ document.addEventListener("DOMContentLoaded",function(){
         const asset=await uploadCloudinary(blob,f.name,sig);
         assets.push(asset);done++;
         renderImages();
-        setStatus(`Đang upload ${done}/${files.length} ảnh lên R2...`,'#667085');
+        setStatus(`Đang nén và tải ${done}/${files.length} ảnh lên R2...`,'#667085');
       }
       els.uploadBox?.classList.remove('has-error');
       setStatus(`✓ Đã upload ${done} ảnh lên R2.`,'#15803d');
