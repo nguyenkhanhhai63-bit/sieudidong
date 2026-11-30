@@ -3993,7 +3993,7 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
   // V481: câu ngắn kiểu "bao nhiêu shop?", "còn không?" phải giữ đúng
   // model khách vừa hỏi ở các tin ngay trước đó.
   const recentUserContext=(Array.isArray(history)?history:[])
-    .filter(x=>String(x?.text||"").trim())
+    .filter(x=>x?.role==="user" && String(x?.text||"").trim())
     .slice(-8)
     .map(x=>String(x.text||"").trim())
     .join(" ");
@@ -4042,6 +4042,8 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
       if(/dưới|duoi|không quá|khong qua/i.test(question)&&minPrice<=target) score+=7;
     }
 
+    const currentIds=currentQ.split(" ").filter(t=>/\d/.test(t)&&/[a-z]/.test(t)&&!/^\d+(gb|tb|mah|hz|w)$/.test(t));
+    if(currentIds.length && currentIds.every(t=>normalized.split(" ").includes(t))) score+=120;
     if(inStock) score+=1;
 
     // Khi câu hỏi chung, dùng thứ tự phổ biến hiện tại làm tie-break.
