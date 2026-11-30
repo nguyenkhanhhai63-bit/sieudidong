@@ -1130,6 +1130,7 @@ function flattenProducts(raw){
         sourceType,
         usedItemId:p.usedItemId || "",
         images:Array.isArray(v.images)&&v.images.length?v.images:(Array.isArray(p.images)?p.images:[]),
+        referenceImages:p.referenceImages || [],
         usedData:v.usedData || p.usedData || null
       });
     });
@@ -1157,6 +1158,7 @@ function groupItems(items){
         sourceType:item.sourceType || "",
         usedItemId:item.usedItemId || "",
         images:item.images || [],
+        referenceImages:item.referenceImages || [],
         usedData:item.usedData || null,
         items:[]
       });
@@ -1184,21 +1186,32 @@ function groupItems(items){
   return groups.sort((a,b)=>a.name.localeCompare(b.name,"vi"));
 }
 
+// V970: retry alternate images before showing a placeholder.
+function sddImageUrls(...values){
+  return [...new Set(values.flat(Infinity).map(v=>String(v?.url||v||"").trim()).filter(v=>/^https?:\/\//i.test(v)||/^\/(?!\/)/.test(v)))];
+}
+function sddImageAttr(v){return String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function sddRetryProductImage(img){
+  const urls=JSON.parse(img.dataset.alternates||"[]");
+  if(urls.length){img.dataset.alternates=JSON.stringify(urls.slice(1));img.src=urls[0];return;}
+  img.outerHTML='<div class="image-placeholder">Chưa có ảnh</div>';
+}
 function imageHTML(group){
-  if(!group.image){
-    return `<div class="image-placeholder">Chưa có ảnh</div>`;
-  }
+  const urls=sddImageUrls(group.image,group.images,group.items?.map(v=>[v.image,v.images]),(!sddImageUrls(group.image,group.images).length?group.referenceImages:[]));
+  if(!urls.length)return '<div class="image-placeholder">Chưa có ảnh</div>';
+  const reference=group.sourceType==="used" && !sddImageUrls(group.image,group.images).length;
+  return `<img class="product-image" src="${sddImageAttr(urls[0])}" alt="${sddImageAttr(group.name)}" loading="lazy" referrerpolicy="no-referrer" data-alternates="${sddImageAttr(JSON.stringify(urls.slice(1)))}" onerror="sddRetryProductImage(this)">${reference?'<small style="display:block;text-align:center;color:#666">Ảnh minh họa</small>':''}`;
+}
 
-  return `
-    <img
-      class="product-image"
-      src="${group.image}"
-      alt="${group.name}"
-      loading="lazy"
-      referrerpolicy="no-referrer"
-      onerror="this.style.display='none';this.parentElement.innerHTML='<div class=&quot;image-placeholder&quot;>Chưa có ảnh</div>'"
-    >
-  `;
+function sddUsedImageReferences(products,used){
+  const key=v=>String(v||"").normalize("NFKC").toLowerCase().replace(/\s*\([^)]*\)\s*$/g,"").replace(/\s+/g," ").trim();
+  const index=new Map();
+  for(const v of flattenProducts(products)){
+    if(v.sourceType==="used"||sddIsAccessory(v))continue;
+    const k=key(v.baseName), urls=sddImageUrls(v.image,v.images);
+    if(k&&urls.length)index.set(k,sddImageUrls(index.get(k),urls));
+  }
+  return used.map(p=>({...p,referenceImages:index.get(key(p.name))||[]}));
 }
 
 function variantLabel(v){
@@ -2854,10 +2867,11 @@ function usedPublicToProducts(items){
   return (Array.isArray(items)?items:[]).map(x=>{
     const attrs=[{name:"Dung lượng",value:x.memory||""},{name:"Màu",value:x.color||""},{name:"ROM",value:x.rom||""},{name:"Tình trạng",value:x.condition||""},{name:"Pin",value:x.battery||""}].filter(v=>v.value);
     const usedData={condition:x.condition||"",rom:x.rom||"",battery:x.battery||"",warranty:x.warranty||"",accessories:x.accessories||"",note:x.note||"",status:x.status||"available"};
-    const image=Array.isArray(x.images)&&x.images[0]?x.images[0]:"";
+    const images=sddImageUrls(x.images);
+    const image=images[0]||"";
     return {id:`used-${x.id}`,code:`USED-${x.id}`,name:x.name||"Máy cũ",brand:canonicalBrand(x.brand)||detectBrand(x.name||""),categoryName:"Máy cũ",rootCategoryName:"Máy cũ",
-      sourceType:"used",usedItemId:x.id,basePrice:Number(x.price||0),image,images:x.images||[],attributes:attrs,usedData,
-      variants:[{id:`used-${x.id}`,code:`USED-${x.id}`,name:x.name||"Máy cũ",price:Number(x.price||0),onHand:x.status==="sold"?0:1,image,images:x.images||[],attributes:attrs,usedData}]};
+      sourceType:"used",usedItemId:x.id,basePrice:Number(x.price||0),image,images,attributes:attrs,usedData,
+      variants:[{id:`used-${x.id}`,code:`USED-${x.id}`,name:x.name||"Máy cũ",price:Number(x.price||0),onHand:x.status==="sold"?0:1,image,images,attributes:attrs,usedData}]};
   });
 }
 async function loadUsedPublicProducts(){
@@ -2887,7 +2901,7 @@ async function load(){
     // và hàm chi tiết có scrollTo(0,0), vì vậy khách đang đọc phía dưới bị nhảy lên đầu.
     const detailWasOpen=!!(currentProductSlug() && inlineProductDetail && !inlineProductDetail.hidden);
 
-    PRODUCTS=[...data.products,...usedProducts];
+    PRODUCTS=[...data.products,...sddUsedImageReferences(data.products,usedProducts)];
     saveProductCache(PRODUCTS);
 
     // V954: Rehydrate compare selections after the live product list arrives.
@@ -3002,7 +3016,7 @@ function __sddRefreshMissingSearch(query){
       const d=await r.json();
       if(!Array.isArray(d.products)||!d.products.length)return;
       const used=PRODUCTS.filter(p=>p?.sourceType==='used');
-      PRODUCTS=[...d.products,...used];
+      PRODUCTS=[...d.products,...sddUsedImageReferences(d.products,used)];
       saveProductCache(PRODUCTS);
       renderMainCategoryMenu();renderCategoryFilters();render();renderSearchSuggestions();
     }catch(e){console.warn('Search catalog refresh:',e)}
