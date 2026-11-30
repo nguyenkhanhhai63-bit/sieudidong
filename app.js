@@ -277,8 +277,8 @@ function updateSeoForProduct(group,variant){
 
 
 let PRODUCTS = [];
-const PRODUCT_CACHE_KEY = "sieudidong-products-v25-live-kiot-name";
-const PRODUCT_CACHE_MAX_AGE = 24 * 60 * 60 * 1000;
+const PRODUCT_CACHE_KEY = "sieudidong-products-v26-mobile";
+const PRODUCT_CACHE_MAX_AGE = 30 * 60 * 1000;
 
 function saveProductCache(products){
   try{
@@ -1192,7 +1192,8 @@ function sddImageUrls(...values){
 }
 function sddImageAttr(v){return String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function sddRetryProductImage(img){
-  const urls=JSON.parse(img.dataset.alternates||"[]");
+  let urls=[];
+  try{urls=JSON.parse(img.dataset.alternates||"[]");}catch(_){}
   if(urls.length){img.dataset.alternates=JSON.stringify(urls.slice(1));img.src=urls[0];return;}
   img.outerHTML='<div class="image-placeholder">Chưa có ảnh</div>';
 }
@@ -1200,7 +1201,7 @@ function imageHTML(group){
   const urls=sddImageUrls(group.image,group.images,group.items?.map(v=>[v.image,v.images]),(!sddImageUrls(group.image,group.images).length?group.referenceImages:[]));
   if(!urls.length)return '<div class="image-placeholder">Chưa có ảnh</div>';
   const reference=group.sourceType==="used" && !sddImageUrls(group.image,group.images).length;
-  return `<img class="product-image" src="${sddImageAttr(urls[0])}" alt="${sddImageAttr(group.name)}" loading="lazy" referrerpolicy="no-referrer" data-alternates="${sddImageAttr(JSON.stringify(urls.slice(1)))}" onerror="sddRetryProductImage(this)">${reference?'<small style="display:block;text-align:center;color:#666">Ảnh minh họa</small>':''}`;
+  return `<img class="product-image" src="${sddImageAttr(urls[0])}" alt="${sddImageAttr(group.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-alternates="${sddImageAttr(JSON.stringify(urls.slice(1)))}" onerror="sddRetryProductImage(this)">${reference?'<small style="display:block;text-align:center;color:#666">Ảnh minh họa</small>':''}`;
 }
 
 function sddUsedImageReferences(products,used){
@@ -3737,7 +3738,7 @@ function aiChatSplitReply(text=""){
     if(!x) return;
     // Với câu quá dài, ưu tiên tách ở dấu ; hoặc dấu : nếu đó là hai ý độc lập.
     if(x.length>180){
-      const parts=x.split(/(?<=[;:])\s+/).map(v=>v.trim()).filter(Boolean);
+      const parts=x.replace(/([;:])\s+/g,"$1\n").split("\n").map(v=>v.trim()).filter(Boolean);
       if(parts.length>1){ parts.forEach(push); return; }
     }
     out.push(x);
@@ -3750,7 +3751,7 @@ function aiChatSplitReply(text=""){
       continue;
     }
     const sentences=line
-      .split(/(?<=[.!?…])\s+(?=[A-ZÀ-Ỹ0-9Đ])/u)
+      .replace(/([.!?…])\s+(?=[A-ZÀ-Ỹ0-9Đ])/gu,"$1\n").split("\n")
       .map(x=>x.trim())
       .filter(Boolean);
     if(sentences.length>1) sentences.forEach(push);

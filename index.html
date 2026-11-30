@@ -60,7 +60,7 @@
   </script>
 
 
-  <link rel="stylesheet" href="/styles.css?v=922">
+  <link rel="stylesheet" href="/styles.css?v=975-mobile">
 
 
 
@@ -748,10 +748,10 @@ body.sdd-home-all-mode #sddHomeAllProducts .sdd-all-grid[data-home-cat="/phu-kie
  if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
  document.body.classList.add('sdd-home-all-mode');
  const jobs=[...document.querySelectorAll('[data-home-cat]')];
- const HOME_CACHE_PREFIX='sdd-home-grid-v963:';
+ const HOME_CACHE_PREFIX='sdd-home-grid-v975:';
  function restoreGrid(host,path){
    try{const cached=JSON.parse(localStorage.getItem(HOME_CACHE_PREFIX+path)||'null');
-     if(!cached?.html||Date.now()-cached.time>24*3600000)return false;
+     if(!cached?.html||Date.now()-cached.time>30*60000)return false;
      host.innerHTML=cached.html;
      return true;
    }catch(_){return false;}
@@ -1887,7 +1887,7 @@ body.sdd-home-all-mode #sddHomeAllProducts .sdd-all-section.sdd-v975-brand-empty
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=970"></script>
+<script src="/app.js?v=975-mobile"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){
