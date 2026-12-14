@@ -9,12 +9,46 @@ function barcode128(value){
  let x=10,rects='';for(const symbol of symbols){const p=C128_PATTERNS[symbol];for(let i=0;i<p.length;i++){let w=Number(p[i]);if(i%2===0)rects+=`<rect x="${x}" y="0" width="${w}" height="38"/>`;x+=w;}}
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x+10} 38" preserveAspectRatio="none" role="img" aria-label="Mã vạch Code 128 của IMEI ${value}"><g fill="#111">${rects}</g></svg>`;
 }
-function editRow(i){editingIndex=i;render();const field=document.querySelector(`input[data-field="imei"][data-index="${i}"]`);if(field){field.focus();field.select();}}
+function editRow(i){editingIndex=i;page=Math.floor(i/2);render();const field=document.querySelector(`input[data-field="imei"][data-index="${i}"]`);if(field){field.focus();field.select();}}
 function editInputs(i,r){return `<tr class="editing"><td>${i+1}</td><td><input data-index="${i}" data-field="name" value="${esc(r.name)}"></td><td><input data-index="${i}" data-field="detail" value="${esc(r.detail)}"></td><td><input data-index="${i}" data-field="imei" inputmode="numeric" value="${esc(r.imei)}" placeholder="IMEI (có thể để trống)"></td><td><input data-index="${i}" data-field="price" inputmode="numeric" value="${esc(String(r.price))}"></td><td><button data-save="${i}">Lưu</button> <button class="secondary" data-cancel="${i}">Hủy</button></td></tr>`;}
 function labelHTML(r){return `<div class="print-tag"><div class="pt-name">${esc(r.name)}</div><div class="pt-detail">${esc(r.detail)}</div>${r.imei?`<div class="pt-bar">${barcode128(r.imei)}</div><div class="pt-imei">${esc(r.imei)}</div>`:''}<div class="pt-price">${fmt(r.price)}</div></div>`}
 function scalePreviews(){document.querySelectorAll('.label-slot').forEach(slot=>{const inner=slot.querySelector('.label-scale');if(!inner)return;const natural=inner.offsetWidth;const scale=slot.clientWidth/(natural||132.283);inner.style.transform=`scale(${scale})`;inner.style.setProperty('--last-scale',String(scale));});}
 window.addEventListener('resize',scalePreviews);
-function render(){$('count').textContent=rows.length;$('rows').innerHTML=rows.map((r,i)=>i===editingIndex?editInputs(i,r):`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.detail)}</td><td>${esc(r.imei)}</td><td>${fmt(r.price)}</td><td><button class="secondary" data-edit="${i}">Sửa</button> <button class="secondary" data-duplicate="${i}" title="Sao chép tem, để trống IMEI">Nhân bản</button> <button class="danger" data-remove="${i}">Xóa</button></td></tr>`).join('');$('preview').innerHTML=rows.map((r,i)=>`<div class="label-slot"><div class="tag-number">Tem ${i+1}</div><div class="label-scale">${labelHTML(r)}</div></div>`).join('')||'<span class="note">Chưa có tem</span>';requestAnimationFrame(scalePreviews)}function add(r){if(r.imei && !/^\d{15}$/.test(r.imei)){alert('Nếu nhập IMEI, vui lòng nhập đủ 15 chữ số hoặc để trống');return}if(!r.name||!Number.isFinite(r.price)||r.price<=0){alert('Nhập tên máy và giá bán hợp lệ');return}rows.push(r);save()}$('add').onclick=()=>{let price=Number($('price').value.replace(/[^0-9]/g,''));add({name:$('name').value.trim(),detail:[$('version').value.trim(),$('accessory').value.trim()].filter(Boolean).join(' - '),imei:$('imei').value.trim(),price});$('imei').value=''};$('clear').onclick=()=>{if(confirm('Xóa tất cả tem đang chọn?')){rows=[];save()}};$('rows').onclick=e=>{const duplicate=e.target.closest('[data-duplicate]');if(duplicate){const i=Number(duplicate.dataset.duplicate);const original=rows[i];if(!original)return;rows.splice(i+1,0,{...original,imei:''});save();editRow(i+1);return}const edit=e.target.closest('[data-edit]');if(edit){editRow(Number(edit.dataset.edit));return}
+let page=0;
+function render(){$('count').textContent=rows.length;$('rows').innerHTML=rows.map((r,i)=>i===editingIndex?editInputs(i,r):`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.detail)}</td><td>${esc(r.imei)||'—'}</td><td>${fmt(r.price)}</td><td><button class="secondary" data-edit="${i}">Sửa</button> <button class="secondary" data-duplicate="${i}" title="Sao chép tem, để trống IMEI">Nhân bản</button> <button class="danger" data-remove="${i}">Xóa</button></td></tr>`).join('');showPair();}
+function preparePrint(){$('printSheet').innerHTML=rows.map(labelHTML).join('')}
+window.addEventListener('beforeprint',preparePrint);
+function reveal(){
+ const el=$('rows').children[page*2];
+ if(el)el.scrollIntoView({block:'nearest'});
+}
+function showPair(){
+ const n=rows.length,pairs=Math.ceil(n/2);
+ page=Math.max(0,Math.min(page,pairs-1));
+ $('meta').textContent=pairs+' hàng · '+rows.filter(x=>x.imei).length+' tem có IMEI';
+ $('range').textContent=n?'Hàng '+(page+1)+' / '+pairs:'Chưa có tem';
+ $('empty').hidden=n>0;
+ $('printText').textContent=n?'In '+n+' tem':'In tem';
+ $('prev').disabled=page===0;$('next').disabled=page+1>=pairs;
+ for(const id of ['printDirect','clear','csv','export'])$(id).disabled=!n;
+ $('preview').innerHTML=[page*2,page*2+1].map(i=>rows[i]?'<div><small>Tem '+(i+1)+'</small><div class="label-slot"><div class="label-scale">'+labelHTML(rows[i])+'</div></div></div>':'<div><small>Tem '+(i+1)+'</small><div class="label-slot blank">Trống</div></div>').join('');
+ [...$('rows').children].forEach((tr,i)=>tr.classList.toggle('shown',Math.floor(i/2)===page));
+ requestAnimationFrame(scalePreviews)
+}
+$('prev').onclick=()=>{page--;showPair();reveal()};
+$('next').onclick=()=>{page++;showPair();reveal()};
+$('rows').addEventListener('click',e=>{
+ const tr=e.target.closest('tr');if(!tr||e.target.closest('button,input'))return;
+ page=Math.floor(tr.sectionRowIndex/2);showPair()
+});
+new ResizeObserver(scalePreviews).observe($('preview'));
+$('price').addEventListener('input',e=>{
+ const el=e.target,v=el.value.replace(/\D/g,''),tail=el.value.slice(el.selectionStart).replace(/\D/g,'').length;
+ el.value=v?Number(v).toLocaleString('vi-VN'):'';
+ let pos=el.value.length,k=0;while(pos&&k<tail)if(/\d/.test(el.value[--pos]))k++;
+ el.setSelectionRange(pos,pos)
+});
+function add(r){if(r.imei && !/^\d{15}$/.test(r.imei)){alert('Nếu nhập IMEI, vui lòng nhập đủ 15 chữ số hoặc để trống');return}if(!r.name||!Number.isFinite(r.price)||r.price<=0){alert('Nhập tên máy và giá bán hợp lệ');return}rows.push(r);page=Math.floor((rows.length-1)/2);save();reveal();return true}$('add').onclick=()=>{let price=Number($('price').value.replace(/[^0-9]/g,''));if(add({name:$('name').value.trim(),detail:[$('version').value.trim(),$('accessory').value.trim()].filter(Boolean).join(' - '),imei:$('imei').value.trim(),price}))$('imei').value=''};$('clear').onclick=()=>{if(confirm('Xóa tất cả tem đang chọn?')){rows=[];editingIndex=-1;save()}};$('rows').onclick=e=>{const duplicate=e.target.closest('[data-duplicate]');if(duplicate){const i=Number(duplicate.dataset.duplicate);const original=rows[i];if(!original)return;rows.splice(i+1,0,{...original,imei:''});save();editRow(i+1);return}const edit=e.target.closest('[data-edit]');if(edit){editRow(Number(edit.dataset.edit));return}
 const cancel=e.target.closest('[data-cancel]');if(cancel){editingIndex=-1;render();return}
 const saveButton=e.target.closest('[data-save]');if(saveButton){const i=Number(saveButton.dataset.save);if(!rows[i])return;const read=f=>document.querySelector(`input[data-index="${i}"][data-field="${f}"]`)?.value.trim()||'';const imei=read('imei'),name=read('name'),detail=read('detail'),price=Number(read('price').replace(/[^0-9]/g,''));if(imei&&!/^\d{15}$/.test(imei)){alert('IMEI phải đủ 15 số hoặc để trống');return}if(!name||!Number.isFinite(price)||price<=0){alert('Nhập tên máy và giá bán hợp lệ');return}rows[i]={name,detail,imei,price};editingIndex=-1;save();return}
 const b=e.target.closest('[data-remove]');if(b){const i=Number(b.dataset.remove);rows.splice(i,1);if(editingIndex===i)editingIndex=-1;else if(editingIndex>i)editingIndex--;save()}};
@@ -149,7 +183,7 @@ $('kiotAdd').addEventListener('click',async()=>{
 
 $('printDirect').addEventListener('click',()=>{
 if(!rows.length){alert('Chưa có tem để in');return}
-$('printSheet').innerHTML=rows.map(labelHTML).join('');
+preparePrint();
 window.print();
 });
 render()})();

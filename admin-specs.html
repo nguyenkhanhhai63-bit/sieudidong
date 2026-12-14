@@ -9762,7 +9762,7 @@ body.used-image-modal-open{overflow:hidden}
 
 <section id="invoicePrintCard" class="panel" data-panel="invoicePrint" style="display:none;padding:0;background:transparent;border:0"><iframe id="invoicePrintFrame" title="In hóa đơn bảo hành" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:calc(100dvh - 126px);border:0;border-radius:14px;background:transparent;display:block" referrerpolicy="same-origin"></iframe></section>
 <section id="labelPrintCard" class="panel" data-panel="labelPrint" style="display:none; padding:0; background:transparent; border:0">
-  <iframe id="labelPrintFrame" title="In tem điện thoại" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:1350px;border:0;border-radius:14px;background:#f3f6fb" referrerpolicy="same-origin"></iframe>
+  <iframe id="labelPrintFrame" title="In tem điện thoại" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:calc(100dvh - 126px);border:0;border-radius:14px;background:transparent;display:block" referrerpolicy="same-origin"></iframe>
 </section>
 </main>
 
@@ -11796,7 +11796,7 @@ adminTabs.addEventListener("click",e=>{
   const labelPanel=document.getElementById("labelPrintCard");
   const labelFrame=document.getElementById("labelPrintFrame");
   if(labelPanel){labelPanel.classList.toggle("active",showLabelPrint);labelPanel.style.display=showLabelPrint?"block":"none";}
-  if(showLabelPrint&&labelFrame&&!labelFrame.getAttribute("src"))labelFrame.setAttribute("src","/in-tem.html");
+  if(showLabelPrint&&labelFrame&&!labelFrame.getAttribute("src"))labelFrame.setAttribute("src","/in-tem.html?v=14");
   const invoicePanel=document.getElementById("invoicePrintCard"),invoiceFrame=document.getElementById("invoicePrintFrame");
   if(invoicePanel){invoicePanel.classList.toggle("active",showInvoicePrint);invoicePanel.style.display=showInvoicePrint?"block":"none";}
   if(showInvoicePrint&&invoiceFrame&&!invoiceFrame.getAttribute("src"))invoiceFrame.setAttribute("src","/in-hoa-don-bao-hanh.html?v=13");
