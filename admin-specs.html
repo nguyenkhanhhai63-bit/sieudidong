@@ -8644,6 +8644,157 @@ body:has(#stockEditor[open]){overflow:hidden!important}
 }
 
 </style>
+<style>
+@layer sddAdmin{
+@media screen {
+body.authenticated{--line:#dfe6ee;--ink:#142b46;background:#f2f5fa!important}
+body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e34 75%)!important;border:none!important;color:white;scrollbar-color:#4c607d transparent}
+#adminSidebar :is(.sidebar-brand,.sidebar-bottom,.sidebar-shortcuts,.admin-tabs){background:none!important;border:none!important;box-shadow:none!important}
+#adminSidebar .sidebar-brand strong{color:#fff!important;font-size:18px!important}
+#adminSidebar .sidebar-brand span,#adminSidebar .sidebar-section-title{color:#a8bdd6!important}
+#adminSidebar .sidebar-section-title:after{background:#ffffff26!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut,.sidebar-logout){color:#dee8f6!important;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:10px!important;min-height:44px!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut,.sidebar-logout)>span{color:inherit!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut,.sidebar-logout):hover{background:#ffffff13!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut).active{background:#ff721d!important;color:#151f33!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut).active:after{display:none!important}
+#adminSidebar :is(.shortcut-icon,.nav-icon,.sidebar-logout-icon){background:transparent!important;box-shadow:none!important;border:none!important;color:inherit!important}
+#adminSidebar :is(.shortcut-icon,.nav-icon) svg{stroke:currentColor!important;width:19px!important;height:19px!important}
+#adminSidebar .sidebar-shortcut b:not(#aiKnowledgeBadge){display:none!important}
+#adminSidebar #sidebarBrandToggle{background:#ffffff12!important;border-color:#ffffff30!important;box-shadow:none!important}
+#adminSidebar #sidebarBrandToggle:before{color:white!important}
+#adminSidebar .sidebar-section-title{margin:13px 8px 6px!important}
+#adminSidebar .sidebar-shortcuts,#adminSidebar #sidebarNavMount{margin-bottom:0!important}
+#adminGlobalSearch,.admin-quick-search{cursor:pointer!important}
+#opsMobile{display:none!important}
+#opsMenu{position:fixed;inset:0;margin:auto;width:min(490px,94vw);max-height:89dvh;overflow:auto;background:white;color:#132941;border:0;border-radius:19px;box-shadow:0 20px 90px #10223b42;padding:19px}
+#opsMenu::backdrop{background:#101f386b;backdrop-filter:blur(3px)}
+.ops-dialog-head,.ops-footer,.ops-bar,#opsPins,#opsCharts,#opsCharts>div{display:flex;align-items:center;gap:10px}
+.ops-dialog-head,.ops-footer,#opsCharts{justify-content:space-between}
+.ops-dialog-head{font-size:19px;margin-bottom:14px}
+.ops-footer{color:#596b82;font-size:12px;border-top:1px solid #e4e9f1;padding:14px 0 0}
+#opsMenu button,#analyticsCard .ops-bar button,#opsCharts button,#analyticsCard #opsPrivacy{display:inline-flex!important;align-items:center!important;justify-content:center;gap:9px;background:white!important;border:1px solid var(--line)!important;color:var(--ink)!important;font:600 13px Arial,sans-serif!important;border-radius:10px!important;min-height:40px!important;height:auto!important;padding:8px 13px!important;box-shadow:none!important}
+#opsMenu #opsClose{padding:0 11px!important;font-size:22px!important;min-height:34px!important}
+#opsQuery{width:100%!important;height:45px!important;border:1px solid #bac9db!important;border-radius:10px!important;padding:0 12px!important;background:#f8fafc!important;font-size:16px!important}
+#opsOptions{max-height:48dvh;overflow:auto;margin:12px 0;color:#516379;font-size:14px}
+#opsOptions button{display:flex!important;justify-content:flex-start!important;width:100%!important;border:0!important;margin-bottom:3px}
+#opsOptions [aria-pressed=true]{background:#eaf1fb!important}
+#opsOptions [aria-pressed=true]:after{content:'✓';margin-left:auto;color:#067858}
+#opsMenu button:disabled{opacity:.45}
+#opsMenu #opsSave[hidden]{display:none!important}
+#opsMenu #opsSave{color:white!important;background:#cf4904!important;white-space:nowrap}
+#opsOptions button:is(:focus-visible,:hover):enabled,#analyticsCard .ops-bar button:hover,#analyticsCard #opsPrivacy:hover{background:#fff2e7!important;color:#aa4209!important}
+#opsMenu :focus-visible{outline:2px solid #2371bf!important;outline-offset:-2px}
+.ops-bar{margin:3px 0 20px;justify-content:space-between}
+#opsPins{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+#analyticsCard .ops-bar #opsPins button{justify-content:flex-start!important;padding:10px 14px!important;font-size:14px!important;min-height:52px!important;border-radius:13px!important}
+#opsPins button svg{color:#d3540c;flex:none}
+#opsPins button:after{content:'›';margin-left:auto;color:#7489a1;font-size:20px}
+#analyticsCard .ops-bar #opsEdit{background:transparent!important;border:1px dashed #b7c6d6!important;min-height:50px!important}
+#analyticsCard .analytics-periodbar{margin-bottom:12px!important}
+#analyticsCard .report-caption{display:grid;gap:3px}
+#opsUpdated{font:500 12px Arial,sans-serif;letter-spacing:0;color:#60728a}
+#analyticsCard .metric-grid-main .metric{border-radius:14px!important;gap:4px!important;min-height:115px!important;padding:14px 16px!important}
+#analyticsCard .metric-grid-main .metric:first-child{background:linear-gradient(115deg,#132a46,#274e7c)!important}
+#analyticsCard .metric-grid-main .metric:nth-child(3) .metric-icon{background:#deFAee!important;color:#087855!important}
+#analyticsCard .metric-grid-main .metric:nth-child(3) strong{color:#08755c!important}
+#analyticsCard .metric-grid-main .metric .metric-trend{font-size:11px!important}
+#opsCharts{margin:20px 0 12px}
+#opsCharts strong{font-size:17px;letter-spacing:-.3px;color:var(--ink)}
+#opsCharts>div{background:#e3eaf3;border-radius:10px;padding:4px;gap:1px}
+#opsCharts button,#analyticsCard #opsPrivacy{font-size:12px!important;min-height:31px!important;padding:6px 11px!important;border-radius:7px!important}
+#opsCharts button{border:0!important;background:transparent!important;color:#526681!important}
+#opsCharts button[aria-pressed=true]{background:white!important;color:#172d49!important;box-shadow:0 1px 4px #172a4519!important}
+#analyticsCard[data-view=main] .traffic-insights-row>:is(.traffic-hour-box,.device-box),#analyticsCard[data-view=detail] .traffic-insights-row>:is(.traffic-line-card,.traffic-source-box){display:none!important}
+#analyticsCard[data-view=detail] .traffic-insights-row>.traffic-hour-box{order:-1!important}
+#analyticsCard .traffic-insights-row>.abox{border-radius:16px!important}
+#analyticsCard .traffic-chart-head{gap:12px!important}
+#opsPeak{font-size:12px;color:#546780;margin-right:auto;white-space:nowrap}
+#analyticsCard .traffic-chart-head select{margin-left:auto!important}
+#analyticsCard .traffic-source-row{display:grid!important;grid-template-columns:75px 1fr 100px!important;align-items:center!important}
+#analyticsCard .traffic-source-list{padding:14px 18px!important}
+#analyticsCard .traffic-source-track{height:9px!important;background:#edf1f7!important}
+#analyticsCard .traffic-source-row span,#analyticsCard .traffic-source-row b{font-size:13px!important}
+#analyticsCard .v803-warranty-table td,#analyticsCard .ai-history-question,#analyticsCard .ai-history-answer{font-size:12.5px!important;line-height:1.5!important}
+#analyticsCard .ai-history-row{padding:12px!important}
+#analyticsCard .warranty-analytics-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:6px!important;flex-wrap:wrap!important}
+#analyticsCard #opsPrivacy{white-space:nowrap!important}
+#warrantyRecentList.masked tbody td:is(:nth-child(2),:nth-child(3)){font-size:0!important;color:transparent!important;user-select:none!important}
+#analyticsCard #warrantyRecentList.masked tbody td:is(:nth-child(2),:nth-child(3)){font-size:0!important}
+#warrantyRecentList.masked tbody td:is(:nth-child(2),:nth-child(3)):after{content:'••••••';color:#586e86;font-size:14px}
+@media(min-width:1051px){
+#analyticsCard:is([data-view=main],[data-view=detail]) .traffic-insights-row{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)!important}
+}
+@media(min-width:1850px){
+#analyticsCard .metric-grid-main .metric{min-height:130px!important}
+#analyticsCard:not([data-view=all]) .traffic-insights-row>.abox{min-height:330px!important}
+#analyticsCard[data-view=main] #trafficChart,#analyticsCard[data-view=main] .traffic-line-svg{height:260px!important;max-height:none!important}
+#analyticsCard[data-view=main] .traffic-source-list{height:260px!important;max-height:none!important}
+}
+@media(max-width:1250px){
+#analyticsCard .ops-bar #opsPins button{padding:9px!important;font-size:13px!important}
+#opsPins button:after,#opsEdit span{display:none}
+}
+@media(max-width:900px){
+#opsMobile{display:grid!important;place-items:center;border:1px solid #dae2ed!important;background:white!important;border-radius:10px!important;width:38px!important;height:38px!important;color:#253c57!important;flex:none;margin-left:auto}
+}
+@media(max-width:760px){
+#opsPins{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ops-bar{align-items:stretch;margin:0 0 15px;gap:6px}
+#analyticsCard .ops-bar #opsEdit{padding:4px!important;min-width:34px!important}
+#analyticsCard .ops-bar #opsPins button{padding:8px 5px!important;min-height:44px!important;gap:5px;font-size:12px!important;overflow-wrap:anywhere;text-align:left}
+#opsPins svg{width:16px}
+#analyticsCard .metric-grid-main .metric{padding:11px!important;min-height:108px!important}
+#opsCharts{display:block;margin:16px 0 10px}
+#opsCharts strong,#opsPeak{display:none}
+#opsCharts button{flex:auto;padding:7px 4px!important;font-size:11.5px!important}
+#analyticsCard .traffic-source-row{grid-template-columns:65px 1fr 82px!important}
+#analyticsCard .traffic-source-row span,#analyticsCard .traffic-source-row b{font-size:11px!important}
+#analyticsCard .traffic-source-list{padding:10px!important}
+#analyticsCard .warranty-analytics-head p{display:none!important}
+}
+}
+}
+@layer sddAdmin {
+@media screen {
+#adminSidebar #sidebarNavMount{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#adminSidebar .sidebar-shortcuts,#adminSidebar #sidebarNavMount{padding:0!important}
+#analyticsCard .ai-history-box,#analyticsCard .warranty-analytics-box{container-type:inline-size;min-width:0!important}
+#analyticsCard .ai-history-box{container-name:chat}
+#analyticsCard .warranty-analytics-box{container-name:lookups}
+#analyticsCard .v803-warranty-table th{font-size:10.5px!important;white-space:normal!important;line-height:1.35}
+#analyticsCard .v803-warranty-table :is(th,td){padding:10px 8px!important}
+#analyticsCard .v803-warranty-table td{font-weight:500!important}
+#analyticsCard .v803-warranty-table{min-width:0!important}
+#analyticsCard .v803-warranty-table-wrap{overflow:auto!important}
+@container chat (max-width:540px){
+#analyticsCard .ai-history-row{display:grid!important;grid-template-columns:auto 1fr!important;gap:4px 10px!important}
+#analyticsCard .ai-history-qa{grid-column:1/-1!important}
+}
+@container lookups (max-width:680px){
+#analyticsCard .v803-warranty-table,#analyticsCard .v803-warranty-table tbody{display:block!important;width:100%!important}
+#analyticsCard .v803-warranty-table thead{display:none!important}
+#analyticsCard .v803-warranty-table tr{display:grid!important;grid-template-columns:1fr auto!important;gap:5px 8px!important;padding:12px 15px!important;border-bottom:1px solid #e7ecf2}
+#analyticsCard .v803-warranty-table td{padding:0!important;white-space:normal!important;border:0!important;min-width:0!important;overflow-wrap:anywhere}
+#analyticsCard .v803-warranty-table td:nth-child(1){grid-area:2/1;font-size:11px!important;color:#62748b!important}
+#analyticsCard .v803-warranty-table td:nth-child(2){grid-area:1/1;font-weight:700!important}
+#analyticsCard .v803-warranty-table td:nth-child(3){grid-area:2/2;text-align:right}
+#analyticsCard .v803-warranty-table td:nth-child(4){grid-area:1/2;text-align:right}
+#analyticsCard .v803-warranty-table td:nth-child(5){grid-area:3/1}
+#analyticsCard .v803-warranty-table td:nth-child(6){grid-area:3/2;text-align:right}
+#analyticsCard .v803-warranty-table td:nth-child(6) .v803-date:before{content:'Mua '}
+#analyticsCard .v803-warranty-table tr:not(:has(.found)) td:nth-child(n+5){display:none!important}
+}
+@media(max-width:380px){
+#analyticsCard .metric-grid-main .metric{padding:9px!important}
+#analyticsCard .metric-grid-main em{font-size:10px!important}
+#analyticsCard .metric-grid-main .metric .metric-trend{font-size:10px!important}
+#analyticsCard .report-caption{font-size:15px}
+}
+}
+}
+
+</style>
 </head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
@@ -8736,7 +8887,7 @@ body:has(#stockEditor[open]){overflow:hidden!important}
   <div class="admin-topbar-right">
     <div class="admin-quick-search">
       <span>⌕</span>
-      <input id="adminGlobalSearch" type="search" placeholder="Tìm nhanh...">
+      <input id="adminGlobalSearch" type="search" placeholder="Tìm chức năng…" aria-label="Tìm chức năng" readonly>
       <kbd>Ctrl K</kbd>
     </div>
     <a class="topbar-site-link" href="/" target="_blank" rel="noopener">Xem website</a>
@@ -8747,6 +8898,12 @@ body:has(#stockEditor[open]){overflow:hidden!important}
     <button id="logoutBtn" class="topbar-logout hidden" type="button">Đăng xuất</button>
   </div>
 </header>
+<dialog id="opsMenu" aria-labelledby="opsTitle">
+<div class="ops-dialog-head"><strong id="opsTitle">Tìm chức năng</strong><button id="opsClose" type="button" aria-label="Đóng">×</button></div>
+<input type="search" id="opsQuery" autocomplete="off" placeholder="Tìm máy cũ, in tem, bảo hành…" aria-label="Tìm chức năng quản trị">
+<div id="opsOptions"></div>
+<div class="ops-footer"><span id="opsHint" role="status"></span><button type="button" id="opsSave">Lưu lối tắt</button></div>
+</dialog>
 <main class="wrap">
   <div id="adminBootLoading" hidden></div>
   <section id="authLoading" class="auth-loading" aria-live="polite" aria-busy="true">
@@ -8854,8 +9011,9 @@ body:has(#stockEditor[open]){overflow:hidden!important}
         <span class="live-chip"><i></i> Dữ liệu trực tiếp</span>
       </div>
     </div>
+    <div class="ops-bar"><div id="opsPins"></div><button type="button" id="opsEdit" title="Tùy chỉnh lối tắt" aria-label="Tùy chỉnh lối tắt">Tùy chỉnh</button></div>
     <div class="analytics-periodbar">
-      <div class="report-caption"><strong>Hoạt động website</strong><span id="analyticsPeriodCaption">Hôm nay</span></div>
+      <div class="report-caption"><strong>Hoạt động website</strong><small id="opsUpdated" role="status"></small><span id="analyticsPeriodCaption">Hôm nay</span></div>
       <button id="refreshAnalytics" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Làm mới</button>
       <div class="period-tabs" id="analyticsPeriodTabs">
         <button type="button" class="period-tab active" data-period="today">Hôm nay</button>
@@ -8881,10 +9039,11 @@ body:has(#stockEditor[open]){overflow:hidden!important}
           <div class="metric metric-total"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg></span><small>Tổng lượt truy cập</small><strong id="mViews30">0</strong><em id="mTotalViews">Từ khi bật thống kê</em></div>
         </div>
         <!-- v514: hàng thứ 2 gồm 4 thống kê truy cập -->
+        <div id="opsCharts"><strong>Phân tích truy cập</strong><div role="group" aria-label="Chọn biểu đồ"><button type="button" data-charts="main">Xu hướng &amp; nguồn</button><button type="button" data-charts="detail">Thiết bị &amp; giờ</button><button type="button" data-charts="all">Tất cả</button></div></div>
         <div class="traffic-insights-row traffic-insights-row-top traffic-insights-row-four">
           <div class="abox traffic-line-card traffic-box-prominent">
             <div class="traffic-chart-head">
-              <h2 id="trafficChartTitle">Lượt truy cập</h2>
+              <h2 id="trafficChartTitle">Lượt truy cập</h2><span id="opsPeak"></span>
               <select id="trafficChartRange" aria-label="Khoảng thời gian biểu đồ lượt truy cập">
                 <option value="days7" selected>7 ngày qua</option>
                 <option value="days30">30 ngày qua</option>
@@ -8930,8 +9089,8 @@ body:has(#stockEditor[open]){overflow:hidden!important}
           <div class="abox compare-pairs-box"><div class="compare-pairs-head"><h2>Cặp máy được so sánh nhiều</h2><p>Nhìn nhanh máy nào thường được khách đặt lên bàn cân với nhau.</p></div><div id="comparePairRanks" class="compare-pair-list"></div></div>
           <div class="abox warranty-analytics-box">
             <div class="warranty-analytics-head">
-              <div><h2>Khách tra cứu bảo hành gần đây</h2><p>Ghi nhận tự động khi khách nhập số điện thoại và bấm Tra cứu. Số điện thoại được hiển thị đầy đủ trong trang quản trị.</p></div>
-              <div id="warrantyLookupSummary" class="device-analytics-note"></div>
+              <div><h2>Tra cứu bảo hành gần đây</h2><p>Nhật ký tra cứu trên website</p></div>
+              <button type="button" id="opsPrivacy" aria-pressed="false">Ẩn thông tin khách</button><div id="warrantyLookupSummary" class="device-analytics-note"></div>
             </div>
             <div id="warrantyRecentList"></div>
           </div>
@@ -10329,6 +10488,8 @@ function renderTrafficForPeriod(d,period){
   else if(selected==="year") { rows=monthly.filter(x=>String(x.month||"").startsWith(today.slice(0,4))).slice(-12); isYear=true; }
   else rows=history.slice(-7);
 
+  const peak=document.getElementById("opsPeak");
+  peak.textContent="";
   if(title) title.textContent="Lượt truy cập";
   chart.innerHTML="";
   if(!rows.length){
@@ -10340,7 +10501,7 @@ function renderTrafficForPeriod(d,period){
   const rawMax=Math.max(1,...values);
   // Trục Y làm tròn đẹp theo 1K/100/10 tùy dữ liệu.
   const magnitude=Math.pow(10,Math.max(0,String(Math.floor(rawMax)).length-1));
-  const step=Math.max(1,Math.ceil(rawMax/(3*magnitude))*magnitude);
+  const step=Math.max(1,Math.ceil(rawMax/(3*magnitude)*5)*magnitude/5);
   const yMax=Math.max(step*3,Math.ceil(rawMax/step)*step);
 
   const W=630,H=235, left=62,right=32,top=18,bottom=37;
@@ -10354,6 +10515,10 @@ function renderTrafficForPeriod(d,period){
     if(isYear) return raw.slice(5)+"/"+raw.slice(2,4);
     const parts=raw.split("-"); return parts.length===3 ? `${parts[2]}/${parts[1]}` : raw;
   };
+  if(rawMax>0&&values.some(v=>v>0)){
+    const at=values.indexOf(rawMax);
+    peak.textContent="Cao nhất "+fmt(rawMax)+" · "+labelFor(rows[at]);
+  }
   const fmtAxis=v=>v>=1000?((v/1000)%1===0?(v/1000).toFixed(0):(v/1000).toFixed(1))+"K":String(Math.round(v));
 
   let grid="";
@@ -10957,6 +11122,7 @@ function renderDeviceDonut(dev={}){
 
 async function loadAnalytics(){
   const loading=document.getElementById("analyticsLoading"), content=document.getElementById("analyticsContent");
+  document.getElementById("opsUpdated").textContent="";
   loading.textContent="Đang tải thống kê..."; loading.classList.remove("hidden"); content.classList.add("hidden");
   try{
     const controller=new AbortController();
@@ -11003,6 +11169,7 @@ async function loadAnalytics(){
       note.textContent="Chưa có dữ liệu truy cập. Hệ thống sẽ bắt đầu ghi nhận từ khi bản thống kê được deploy và có khách truy cập website.";
       content.appendChild(note);
     }
+    document.getElementById("opsUpdated").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Ho_Chi_Minh"});
     analyticsLoaded=true;
     loading.classList.add("hidden");
     content.classList.remove("hidden");
@@ -12523,22 +12690,6 @@ adminTabs?.addEventListener("click",e=>{
   syncAdminShell(btn.dataset.tab);
   document.body.classList.remove("mobile-sidebar-open");
 });
-
-adminGlobalSearch?.addEventListener("input",()=>{
-  const active=adminTabs?.querySelector(".admin-tab.active")?.dataset.tab;
-  if(active==="specs" && search){
-    search.value=adminGlobalSearch.value;
-    search.dispatchEvent(new Event("input",{bubbles:true}));
-  }
-});
-
-document.addEventListener("keydown",e=>{
-  if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k"){
-    e.preventDefault();
-    adminGlobalSearch?.focus();
-  }
-});
-
 
 syncAdminShell("analytics");
 
@@ -15796,6 +15947,141 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
 /* Preserve hidden routing buttons used by existing admin navigation */
 #adminSidebar .admin-tab.routing-tab{display:none!important}
 </style>
+<script>
+(()=>{
+ const id=x=>document.getElementById(x);
+ const glyph={
+  used:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 18h4',
+  labelPrint:'M3 3h9l9 9-9 9-9-9zM8 8h.1',
+  invoicePrint:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1',
+  specs:'M9 15l6-6M13 6l2-2a4 4 0 016 6l-3 3a4 4 0 01-5 1M11 18l-2 2a4 4 0 01-6-6l3-3a4 4 0 015-1',
+  analytics:'M4 20V9m8 11V4m8 16v-7',installment:'M5 19L19 5M9 7a2 2 0 11-4 0 2 2 0 014 0M19 17a2 2 0 11-4 0 2 2 0 014 0',
+  services:'M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-6 2v4',
+  ai:'M11 3l2 6 6 2-6 2-2 7-2-7-6-2 6-2zM19 2v5m-2-2h5',
+  seo:'M16 10a6 6 0 11-12 0 6 6 0 0112 0m-2 5 6 6',
+  orderVisibility:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 11-6 0 3 3 0 016 0',
+  accessories:'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+  sddPriceAdminMenuOpen:'M3 4h18v16H3zM3 10h18M9 10v10M3 15h18',
+  sddConfigTableOpen:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',
+  sddAiDiagnosticsOpen:'M4 3h16v18H4zM2 12h6l2-4 4 8 2-4h6',
+  footer:'M3 4h18v16H3zM3 14h18M10 14v6',
+  sliders:'M4 7h16M4 17h16M8 4v6m8 4v6',
+  find:'M17 10a7 7 0 11-14 0 7 7 0 0114 0m-2 5 6 6'
+ };
+ const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+(glyph[k]||glyph.services)+'"/></svg>';
+ const registry=new Map();
+ const labels={invoicePrint:'In bảo hành',labelPrint:'In tem',used:'Máy cũ',sddPriceAdminMenuOpen:'Bảng giá',specs:'Link thông số'};
+ const defaults=['used','labelPrint','invoicePrint','specs'];
+ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sdd.ops.'+k))??d}catch{return d}};
+ const save=(k,v)=>{try{localStorage.setItem('sdd.ops.'+k,JSON.stringify(v));return true}catch{return false}};
+ const menu=id('opsMenu'),query=id('opsQuery'),results=id('opsOptions');
+ let pins=[],draft=[],editing=false;
+ function button(k,label){
+   const b=document.createElement('button');b.type='button';b.innerHTML=icon(k);
+   const text=document.createElement('span');text.textContent=label;b.append(text);return b;
+ }
+ function launch(k){
+   if(!document.body.classList.contains('authenticated'))return;
+   if(menu.open)menu.close();
+   registry.get(k)?.el.click();
+   window.scrollTo({top:0,behavior:'instant'});
+ }
+ function drawPins(){
+   id('opsPins').replaceChildren(...pins.map(k=>{
+     const b=button(k,labels[k]||registry.get(k).name);b.onclick=()=>launch(k);return b;
+   }));
+ }
+ const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');
+ function drawOptions(){
+   const q=fold(query.value);
+   results.replaceChildren();
+   for(const [k,v] of registry){
+     if((editing&&k==='analytics')||!fold(v.name+' '+(labels[k]||'')).includes(q))continue;
+     const b=button(k,v.name);
+     if(editing){
+       const active=draft.includes(k);
+       b.setAttribute('aria-pressed',String(active));
+       b.disabled=!active&&draft.length>=4;
+       b.onclick=()=>{
+         const pos=results.scrollTop;
+         draft=active?draft.filter(x=>x!==k):[...draft,k];
+         drawOptions();results.scrollTop=pos;
+         [...results.children].find(x=>x.textContent===v.name)?.focus({preventScroll:true});
+       };
+     }else b.onclick=()=>launch(k);
+     results.append(b);
+   }
+   if(!results.childElementCount)results.textContent='Không tìm thấy chức năng.';
+   id('opsHint').textContent=editing?'Đã chọn '+draft.length+'/4 · Bấm lại để bỏ ghim':'↑ ↓ để chọn · Enter để mở · Esc để đóng';
+   id('opsSave').disabled=!draft.length;
+ }
+ function openMenu(edit=false){
+   if(!document.body.classList.contains('authenticated')||document.querySelector('dialog[open]'))return;
+   editing=edit;draft=[...pins];query.value='';
+   id('opsTitle').textContent=editing?'Chọn lối tắt':'Tìm chức năng';
+   id('opsSave').hidden=!editing;
+   drawOptions();menu.showModal();results.scrollTop=0;query.focus();
+ }
+ id('opsEdit').innerHTML=icon('sliders')+'<span>Tùy chỉnh</span>';
+ id('opsEdit').onclick=()=>openMenu(true);
+ id('opsSave').onclick=()=>{
+   pins=[...draft];drawPins();menu.close();
+   if(!save('pins',pins))showToast('Trình duyệt chỉ giữ lối tắt trong phiên này','error');
+ };
+ id('opsClose').onclick=()=>menu.close();
+ query.oninput=()=>{drawOptions();results.scrollTop=0};
+ menu.addEventListener('keydown',e=>{
+   const buttons=[...results.querySelectorAll('button:not(:disabled)')];
+   if(e.key==='Enter'&&e.target===query){e.preventDefault();buttons[0]?.click()}
+   if(['ArrowUp','ArrowDown'].includes(e.key)){
+     e.preventDefault();const i=buttons.indexOf(e.target);
+     if(e.key==='ArrowUp'&&i===0)query.focus();
+     else buttons[i<0?0:Math.min(buttons.length-1,i+(e.key==='ArrowDown'?1:-1))]?.focus();
+   }
+ });
+ const search=id('adminGlobalSearch'),box=search.closest('.admin-quick-search');
+ box.querySelector('span').innerHTML=icon('find');
+ box.onclick=()=>openMenu();
+ search.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openMenu()};
+ document.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&document.body.classList.contains('authenticated')){
+     e.preventDefault();openMenu();
+   }
+ });
+ const mobile=button('find','');mobile.id='opsMobile';mobile.setAttribute('aria-label','Tìm chức năng');mobile.onclick=()=>openMenu();
+ document.querySelector('.admin-topbar').append(mobile);
+ const chartButtons=[...document.querySelectorAll('#opsCharts button')];
+ function charts(mode){
+   if(!['all','main','detail'].includes(mode))mode='main';
+   id('analyticsCard').dataset.view=mode;
+   chartButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.charts===mode)));
+ }
+ chartButtons.forEach(b=>b.onclick=()=>{charts(b.dataset.charts);save('charts',b.dataset.charts)});
+ charts(load('charts','main'));
+ function privacy(state){
+   id('opsPrivacy').setAttribute('aria-pressed',String(state));
+   id('opsPrivacy').textContent=state?'Hiện tên & SĐT':'Ẩn tên & SĐT';
+   id('warrantyRecentList').classList.toggle('masked',state);
+ }
+ privacy(load('masked',false));
+ id('opsPrivacy').onclick=()=>{const state=id('opsPrivacy').getAttribute('aria-pressed')!=='true';privacy(state);save('masked',state)};
+ function setup(){
+   document.querySelectorAll('#adminSidebar .admin-tab:not(.routing-tab),#adminSidebar .sidebar-shortcut').forEach(el=>{
+     const k=el.dataset.tab||el.dataset.goTab||el.id;
+     const name=el.querySelector('span:nth-child(2)')?.textContent.trim();
+     if(!k||!name)return;
+     registry.set(k,{name,el});
+     const i=el.querySelector('.nav-icon,.shortcut-icon');if(i)i.innerHTML=icon(k);
+   });
+   const saved=load('pins',defaults);
+   pins=[...new Set(Array.isArray(saved)?saved:defaults)].filter(k=>registry.has(k)).slice(0,4);
+   if(!pins.length)pins=defaults.filter(k=>registry.has(k));
+   drawPins();
+ }
+ document.addEventListener('DOMContentLoaded',setup,{once:true});
+})();
+
+</script>
 </body>
 </html>
 
