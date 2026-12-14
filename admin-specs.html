@@ -8429,6 +8429,221 @@ body.authenticated:not(.sidebar-collapsed){--sidebar-w:286px!important}
 }
 </style>
 
+<style>@layer sddAdmin {
+@media screen {
+#adminCard{container:source / inline-size;background:none!important;box-shadow:none!important;border:0!important;padding:0!important;--cols:minmax(190px,1fr) 108px minmax(230px,1.65fr) 88px 286px}
+#specFilterGroup{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 16px}
+#adminCard .spec-filter{--tone:#294c79;display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-width:0!important;padding:20px 22px!important;height:auto!important;border:1px solid var(--line)!important;background:white!important;box-shadow:none!important;border-radius:14px!important;font:600 15px Arial,sans-serif!important;color:var(--ink)!important}
+#adminCard .spec-filter[data-filter=linked]{--tone:#07815e}
+#adminCard .spec-filter[data-filter=missing]{--tone:#c34d05}
+#adminCard .spec-filter strong{font-size:30px!important;line-height:1.1;color:var(--tone)}
+#adminCard .spec-filter.active{background:var(--tone)!important;border-color:var(--tone)!important;color:white!important}
+#adminCard .spec-filter.active strong{color:white}
+#adminCard .spec-filter:hover{border-color:var(--tone)!important}
+#adminCard .source-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+#adminCard .source-search{position:relative;flex:1;min-width:200px;margin:0!important}
+.source-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#64748b}
+#adminCard :is(#search,#sourceBrand,#syncAllSpecs){height:43px!important;border-radius:10px!important;border:1px solid #d8e0ec!important;background:white!important;font:500 14px Arial,sans-serif!important;color:var(--ink)!important;padding:0 14px!important;box-shadow:none!important}
+#adminCard #search{padding-left:42px!important;width:100%!important;max-width:none!important;margin:0!important}
+#adminCard #sourceBrand{width:160px!important}
+#adminCard #syncAllSpecs{background:#db5009!important;color:white!important;border:none!important;font-weight:600!important;width:auto!important}
+#adminCard #stats{font-size:13px!important;color:var(--muted)!important;margin:0 6px!important}
+#adminCard #syncAllSpecsStatus:not(:empty){display:block!important;margin:8px 0 16px!important}
+#adminCard #rows{background:white!important;border-radius:14px!important;border:1px solid var(--line)!important;box-shadow:none!important;display:block!important;overflow:hidden!important;padding:0!important;margin:0!important}
+#adminCard :is(.spec-table-head,.spec-table-row){display:grid!important;grid-template-columns:var(--cols)!important;align-items:center!important;width:100%!important;gap:12px!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0!important;margin:0!important;padding:12px 16px!important;box-sizing:border-box!important}
+#adminCard .spec-table-head{background:#eaf0f7!important;font:700 11.5px Arial,sans-serif!important;letter-spacing:.35px!important;text-transform:uppercase;color:#465974!important}
+#adminCard .spec-table-row{background:white!important;min-height:75px!important;border-top:1px solid #e8edf3!important}
+#adminCard .spec-table-row:hover{background:#f9fbff!important}
+#adminCard .spec-table-row.source-changed{background:#fff9f2!important;box-shadow:inset 3px 0 #f68021!important}
+#adminCard .spec-table-row>*{min-width:0!important;grid-area:auto!important;order:0!important;margin:0!important}
+#adminCard .spec-product{display:flex!important;align-items:center!important;gap:10px!important}
+#adminCard .spec-product strong{display:block!important;font:700 14px/1.35 Arial,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere;color:var(--ink)!important}
+#adminCard :is(.spec-index,.spec-product small,.spec-updated,.spec-updated small){font:400 12px/1.4 Arial,sans-serif!important;color:var(--muted)!important}
+#adminCard .spec-product small{display:block!important}
+#adminCard .spec-badge{font-size:12px!important;padding:6px 9px!important;white-space:nowrap!important}
+#adminCard .spec-badge.linked{background:#e4f8ef!important;color:#087451!important}
+#adminCard .spec-badge.missing{background:#fff0dc!important;color:#9e4900!important}
+#adminCard .spec-linkbox{position:relative!important;display:block!important;width:100%!important}
+#adminCard .url{height:40px!important;border:1px solid #dae2ed!important;border-radius:9px!important;width:100%!important;padding:0 38px 0 11px!important;font:400 13px Arial,sans-serif!important;color:#304460!important;background:#fbfcfe!important}
+#adminCard .spec-open{position:absolute!important;right:4px!important;top:4px!important;transform:none!important;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;font-size:17px!important;box-shadow:none!important}
+#adminCard .spec-actions{display:grid!important;grid-template-columns:51px 96px 81px 37px!important;gap:7px!important;width:100%!important}
+#adminCard .spec-actions button{display:flex!important;align-items:center!important;justify-content:center!important;padding:0 3px!important;width:100%!important;min-width:0!important;min-height:37px!important;height:auto!important;white-space:normal!important;font:600 12.5px Arial,sans-serif!important;box-shadow:none!important;border-radius:8px!important}
+#adminCard .btn-ico{display:none!important}
+#adminCard .spec-save{background:#d94c05!important;color:white!important}
+#adminCard button:disabled{opacity:.4!important;cursor:default!important}
+#adminCard button:not(:disabled):hover{filter:brightness(.95)}
+#adminCard :focus-visible{outline:2px solid #3674d6!important;outline-offset:1px!important}
+@container source (max-width:1010px){
+#adminCard .spec-table-head{display:none!important}
+#adminCard .spec-table-row{grid-template-columns:1fr 286px!important;gap:10px 15px!important}
+#adminCard .spec-table-row .spec-status{justify-self:end}
+#adminCard .spec-table-row .spec-updated{grid-area:3/1/4/3!important;display:flex!important;gap:6px;align-items:center}
+.spec-updated:before{content:"Cập nhật";color:#687993}
+#adminCard .spec-filter{padding:16px!important}
+}
+@container source (max-width:680px){
+#adminCard #specFilterGroup{gap:6px!important;margin-bottom:12px}
+#adminCard .spec-filter{padding:12px 2px!important;flex-direction:column!important;white-space:normal!important;font-size:12px!important;border-radius:10px!important}
+#adminCard .spec-filter strong{font-size:24px!important}
+#adminCard .source-tools{display:grid;grid-template-columns:1fr 1.2fr;gap:8px}
+#adminCard .source-search{grid-column:1/-1}
+#adminCard #stats{grid-area:3/1/4/3}
+#adminCard :is(#sourceBrand,#syncAllSpecs){width:100%!important;min-width:0!important;font-size:13px!important;padding:0 4px!important}
+#adminCard #rows{border:none!important;background:transparent!important;overflow:visible!important}
+#adminCard .spec-table-row{grid-template-columns:minmax(0,1fr) auto!important;padding:14px 10px!important;gap:12px 4px!important;border:1px solid var(--line)!important;border-radius:13px!important;margin-bottom:10px!important}
+#adminCard .spec-index{display:none!important}
+#adminCard .spec-table-row .spec-linkbox{grid-area:2/1/3/3!important}
+#adminCard .spec-table-row .spec-actions{grid-area:3/1/4/3!important;grid-template-columns:1fr 1.65fr 1.35fr 38px!important;gap:5px!important}
+#adminCard .spec-table-row .spec-updated{grid-area:4/1/5/3!important}
+#adminCard .spec-actions button{min-height:41px!important;font-size:12px!important}
+#adminCard .spec-badge{font-size:11px!important}
+#adminCard :is(.url,#search){font-size:16px!important}
+}
+}
+}
+@layer sddAdmin {
+@media screen {
+#adminCard .spec-open{display:flex!important;justify-content:center!important;align-items:center!important;color:#3d628b!important}
+@container source (max-width:1010px){#adminCard .spec-updated{flex-direction:row!important}}
+@container source (max-width:1010px){
+#adminCard .spec-updated:has(span:empty):before,#adminCard .spec-updated.no-date:before,#adminCard .spec-updated.no-date span{display:none!important}
+#adminCard .spec-updated small{margin:0!important}
+#adminCard .spec-updated{justify-content:flex-start!important}
+}
+@container source (max-width:350px){
+#adminCard .spec-filter{font-size:11px!important}
+#adminCard #specFilterGroup{gap:4px!important}
+}
+}
+}
+</style>
+<style>
+@layer sddAdmin {
+@media screen {
+#usedProductsCard{container:inventory / inline-size;--edge:1px solid #e1e7ef;--navy:#182c48;--grey:#576982;--accent:#d74b06;--stock-grid:minmax(0,1.5fr) minmax(0,1fr) minmax(135px,.8fr) 286px;color:var(--navy)!important;background:none!important;padding:0!important;border:none!important;box-shadow:none!important}
+#usedProductsCard .used-admin-shell{display:block!important}
+.stock-head,.stock-head>div,.stock-tools,.stock-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stock-head{justify-content:space-between;margin:4px 0 16px}
+.stock-head h2{font-size:19px!important;margin:0!important}
+#usedProductsCard #usedSheetStatus{margin:0!important;font-size:12px!important}
+#usedProductsCard :is(.stock-head button,.stock-tools input,.stock-tools select,.stock-actions button,.used-empty button,button[id=stockClose]){display:inline-flex!important;align-items:center;justify-content:center;gap:5px;padding:0 13px!important;border-radius:9px!important;border:var(--edge)!important;box-shadow:none!important;font:600 13px Arial,sans-serif!important;color:var(--navy)!important;background:white!important;height:41px!important;white-space:nowrap;min-width:0!important}
+#usedProductsCard #stockNew{background:var(--accent)!important;color:white!important;border-color:var(--accent)!important}
+.stock-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+#usedProductsCard .stock-counts button{--hue:#294c79;display:flex!important;align-items:center;justify-content:space-between;gap:6px;background:white!important;color:var(--navy)!important;border:var(--edge)!important;box-shadow:none!important;border-radius:14px!important;padding:17px 20px!important;font:600 14px Arial,sans-serif!important;height:auto!important}
+#usedProductsCard [data-stock=available]{--hue:#06775d!important}
+#usedProductsCard [data-stock=sold]{--hue:#52617a!important}
+#usedProductsCard [data-stock=missing]{--hue:#bb5008!important}
+.stock-counts strong{font-size:29px;color:var(--hue)}
+#usedProductsCard .stock-counts [aria-pressed=true]{background:var(--hue)!important;color:white!important;border-color:var(--hue)!important}
+.stock-counts [aria-pressed=true] strong{color:white}
+#usedProductsCard .used-admin-listbox{border:var(--edge)!important;box-shadow:none!important;border-radius:14px!important;padding:0!important;overflow:hidden!important}
+.stock-tools{padding:15px 18px}
+.stock-tools label{flex:1;min-width:190px;position:relative}
+.stock-tools svg{position:absolute;left:13px;top:11px;color:var(--grey)}
+#usedProductsCard .stock-tools :is(input,select){width:auto!important;font-weight:500!important;font-size:14px!important}
+#usedProductsCard .stock-tools input{width:100%!important;max-width:none!important;padding-left:40px!important}
+#stockResult{font-size:13px;color:var(--grey);white-space:nowrap}
+#usedProductsCard #usedProductsList{padding:0!important;overflow:visible!important;max-height:none!important;scrollbar-gutter:auto!important}
+.stock-columns,.stock-row{display:grid;grid-template-columns:var(--stock-grid);gap:16px;align-items:center;padding:13px 18px;border-top:var(--edge)}
+.stock-columns{background:#edf2f8;text-transform:uppercase;letter-spacing:.6px;color:#52647c;font:700 11px Arial,sans-serif}
+.stock-row{background:white;font-size:13px;line-height:1.45;color:var(--grey);overflow-wrap:anywhere}
+.stock-row:hover{background:#fafcff}
+.stock-device{display:grid;grid-template-columns:70px minmax(0,1fr);gap:13px;align-items:center}
+#usedProductsCard .stock-photo{display:grid!important;place-items:center;position:relative;padding:0!important;background:#f1f5fa!important;border:var(--edge)!important;height:70px!important;width:70px!important;border-radius:11px!important;color:#75859d!important;overflow:hidden;box-shadow:none!important}
+.stock-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stock-photo small{position:absolute;bottom:3px;right:3px;color:white;background:#11233bcc;padding:1px 5px;border-radius:5px;font-size:10px}
+.stock-device strong,.stock-price strong{display:block;color:var(--navy);font-size:15px;line-height:1.35;margin-bottom:3px}
+.stock-device small:not(.stock-photo small),.stock-detail small{display:block;font-size:12px;color:var(--grey);margin-top:3px}
+.stock-price strong{font-size:16px;font-variant-numeric:tabular-nums}
+.stock-price span{display:inline-flex;gap:5px;align-items:center;padding:3px 9px;border-radius:20px;background:#e4f8ef;color:#076647;font-size:12px;font-weight:600}
+.stock-price span:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.stock-price span.sold{background:#edf1f6;color:#52647c}
+.stock-actions{display:grid;grid-template-columns:1fr 1.23fr;gap:6px}
+.stock-actions>div{display:flex;gap:4px}
+#usedProductsCard .stock-actions button{font-size:12px!important;height:35px!important;padding:0 4px!important;flex:1}
+#usedProductsCard .stock-actions [data-act=print-label]{background:#fff2e8!important;color:#b74002!important;border-color:#ffdabe!important}
+#usedProductsCard .stock-actions [data-act=delete]{color:#ba273e!important;flex:none}
+#usedProductsCard .stock-actions .needs-photo{color:#b74002!important;border-style:dashed!important}
+#usedProductsCard :is(.stock-controls,.stock-counts,.stock-actions) button:hover{border-color:#fc9c64!important;filter:brightness(.97)}
+#usedProductsCard :focus-visible{outline:2px solid #3981ed!important;outline-offset:1px}
+#stockConnections[hidden],#stockEditor:not([open]){display:none!important}
+#usedProductsCard .used-source-grid{grid-template-columns:1fr!important}
+#usedProductsCard .used-sheet-config-row{flex-wrap:wrap}
+#usedKiotIphoneList{max-height:290px;overflow:auto}
+#stockEditor{position:fixed!important;inset:0!important;margin:auto!important;width:min(690px,95vw)!important;max-height:92dvh!important;padding:0!important;overflow:auto;border:none!important;border-radius:16px!important;box-shadow:0 24px 85px #14263d33}
+#stockEditor::backdrop{background:#10233885}
+body:has(#stockEditor[open]){overflow:hidden!important}
+#usedProductsCard #stockClose{position:absolute;top:12px;right:14px;width:34px!important;height:34px!important;font-size:22px!important;z-index:2}
+#stockEditor .used-admin-form{position:static!important;padding:20px!important;border:none!important;box-shadow:none!important}
+#stockEditor .used-field label,#stockEditor .used-admin-help{font-size:12px!important}
+#stockEditor .used-field :is(input,select,textarea){font-size:14px!important}
+#stockEditor .used-form-actions{background:white;position:sticky;bottom:0;padding-bottom:10px}
+@container inventory (min-width:1380px){
+.stock-row,.stock-columns{grid-template-columns:1.4fr .92fr .76fr 456px}
+.stock-actions{grid-template-columns:88px 116px 100px 134px}
+#usedProductsCard .stock-actions button{height:38px!important}
+}
+@container inventory (max-width:920px){
+.stock-columns{display:none}
+.stock-row{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px}
+.stock-price{grid-area:1/2;text-align:right}
+.stock-detail{grid-area:2/1/3/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stock-detail small{margin:0}
+.stock-actions{grid-column:1/-1;grid-template-columns:1fr 1.1fr 1fr 1.3fr}
+.stock-counts{gap:8px}
+#usedProductsCard .stock-counts button{padding:13px!important}
+#usedProductsCard .stock-actions button{height:39px!important}
+}
+@container inventory (max-width:610px){
+.stock-head{margin-top:0}
+.stock-head h2{display:none}
+.stock-head .stock-controls{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:7px}
+#usedProductsCard .stock-head button{padding:0 4px!important;font-size:12px!important;white-space:normal}
+#stockNew{grid-column:1/-1}
+.stock-counts{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+#usedProductsCard .stock-counts button{padding:11px!important;font-size:13px!important}
+.stock-counts strong{font-size:22px}
+.stock-tools{display:grid;grid-template-columns:1fr 1.2fr;gap:7px;padding:0 0 10px}
+.stock-tools label,#stockResult{grid-column:1/-1}
+#usedProductsCard .stock-tools select{padding:0 5px!important;font-size:13px!important}
+#usedProductsCard .stock-tools input{font-size:16px!important}
+#usedProductsCard .used-admin-listbox{border:none!important;overflow:visible!important;background:transparent!important}
+.stock-row{grid-template-columns:1fr;padding:13px;gap:10px;border:var(--edge);border-radius:14px;margin-bottom:10px}
+.stock-price{grid-area:auto;display:flex;justify-content:space-between;align-items:center}
+.stock-price strong{margin:0}
+.stock-actions{grid-template-columns:1fr 1.3fr}
+.stock-device{grid-template-columns:62px 1fr;gap:10px}
+#usedProductsCard .stock-photo{width:62px!important;height:62px!important}
+#usedProductsCard .used-sheet-config-row{display:grid!important;grid-template-columns:1fr!important}
+#usedProductsCard .used-sheet-config-head{flex-wrap:wrap}
+#usedProductsCard .used-sheet-config{min-width:0!important}
+}
+@media(max-width:650px){
+#stockEditor .used-form-grid{grid-template-columns:minmax(0,1fr)!important}
+#stockEditor .used-form-grid>*{grid-column:1!important;min-width:0}
+#stockEditor .used-field :is(input,select,textarea){font-size:16px!important}
+#stockEditor .used-admin-form{padding:16px!important}
+#stockEditor .used-form-actions{flex-wrap:wrap}
+}
+}
+}
+@layer sddAdmin {
+@media screen {
+#usedProductsCard #stockNew{font-size:14px!important}
+#usedProductsCard .stock-tools label{margin:0!important}
+#usedProductsCard .stock-actions [data-act=delete]{font-size:11px!important}
+#usedProductsCard .stock-actions>div button{font-size:11px!important}
+@container inventory (max-width:610px){
+#usedProductsCard .stock-controls button{width:100%!important}
+#usedProductsCard .stock-head{gap:9px!important;margin-bottom:10px!important}
+#usedProductsCard .stock-actions>div{flex-wrap:wrap}
+#usedProductsCard .stock-actions>div button{white-space:normal!important}
+#usedProductsCard .stock-actions>div button:first-child{flex:1 1 55px}
+}
+}
+}
+
+</style>
 </head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
@@ -8612,40 +8827,19 @@ body.authenticated:not(.sidebar-collapsed){--sidebar-w:286px!important}
 
   
   <section id="adminCard" class="card panel specs-panel" data-panel="specs" style="display:none">
-    <div class="specs-hero">
-      <div class="specs-hero-copy">
-        <span class="specs-eyebrow">NGUỒN DỮ LIỆU SẢN PHẨM</span>
-        <h1>Link thông số sản phẩm</h1>
-        <p>Quản lý link nguồn thông số kỹ thuật cho từng model. Khách hàng không nhìn thấy trang này.</p>
-      </div>
-      <div class="specs-search-wrap">
-        <span class="specs-search-icon">⌕</span>
-        <input id="search" class="search specs-search" type="search" placeholder="Tìm model hoặc tên máy...">
-      </div>
+    <div id="specFilterGroup" aria-label="Lọc theo trạng thái">
+      <button class="spec-filter active" data-filter="all" type="button" aria-pressed="true"><span>Tất cả mẫu máy</span><strong id="specTotalCount">0</strong></button>
+      <button class="spec-filter" data-filter="linked" type="button" aria-pressed="false"><span>Đã có link</span><strong id="specLinkedCount">0</strong></button>
+      <button class="spec-filter" data-filter="missing" type="button" aria-pressed="false"><span>Chưa có link</span><strong id="specMissingCount">0</strong></button>
     </div>
-
-    <div class="specs-summary">
-      <div class="specs-summary-card"><span>Tổng model</span><strong id="specTotalCount">0</strong><small>Đang quản lý</small></div>
-      <div class="specs-summary-card is-linked"><span>Đã có link</span><strong id="specLinkedCount">0</strong><small>Sẵn sàng đọc thông số</small></div>
-      <div class="specs-summary-card is-missing"><span>Chưa có link</span><strong id="specMissingCount">0</strong><small>Cần bổ sung nguồn</small></div>
+    <div class="source-tools">
+      <label class="source-search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="search" type="search" aria-label="Tìm tên máy hoặc link nguồn" placeholder="Tìm tên máy hoặc link nguồn…"></label>
+      <select id="sourceBrand" aria-label="Lọc theo hãng"><option value="">Tất cả hãng</option></select>
+      <span id="stats" role="status"></span>
+      <button type="button" id="syncAllSpecs" class="spec-sync-all">↻ Đồng bộ tất cả</button>
     </div>
-
-    <div class="specs-toolbar">
-      <div class="specs-filter-group" id="specFilterGroup">
-        <button type="button" class="spec-filter active" data-filter="all">Tất cả</button>
-        <button type="button" class="spec-filter" data-filter="linked">Đã có link</button>
-        <button type="button" class="spec-filter" data-filter="missing">Chưa có link</button>
-      </div>
-      <div class="specs-bulk-sync">
-        <button type="button" id="syncAllSpecs" class="spec-sync-all">↻ Đồng bộ tất cả thông số</button>
-        <span id="syncAllSpecsStatus" class="spec-sync-status"></span>
-      </div>
-      <div id="stats" class="stats specs-stats"></div>
-    </div>
-
-    <div class="specs-table-head" aria-hidden="true">
-      <span>Sản phẩm</span><span>Link nguồn thông số</span><span>Thao tác</span>
-    </div>
+    <div id="syncAllSpecsStatus" class="spec-sync-status" role="status"></div>
     <div id="rows" class="rows specs-rows"></div>
   </section>
 
@@ -8981,7 +9175,14 @@ body.authenticated:not(.sidebar-collapsed){--sidebar-w:286px!important}
 </section>
 
 <section id="usedProductsCard" class="card panel used-products-panel" data-panel="used" style="display:none">
-<div class="head used-page-head"><div><h1>Danh sách máy cũ</h1><p>Máy cũ Android đồng bộ từ Google Sheet. iPhone sử dụng dữ liệu KiotViet và không còn dùng Google Sheet riêng.</p><div id="usedSheetStatus" class="used-sheet-status">Google Sheet Android: đang kiểm tra kết nối...</div></div><button id="reloadUsedProducts" class="secondary" type="button">Đồng bộ Android</button></div>
+<div class="stock-head">
+<div><h2>Kho máy cũ</h2><span id="usedSheetStatus" class="used-sheet-status">Đang kiểm tra Google Sheet…</span></div>
+<div class="stock-controls">
+<button id="reloadUsedProducts" type="button">↻ Đồng bộ Android</button>
+<button id="stockSources" type="button" aria-expanded="false" aria-controls="stockConnections">Nguồn &amp; iPhone ▾</button>
+<button id="stockNew" type="button">＋ Thêm máy cũ</button>
+</div></div>
+<div id="stockConnections" hidden>
 <div class="used-source-grid">
 <div class="used-sheet-config">
   <div class="used-sheet-config-head"><div><strong>Google Sheet máy cũ Android</strong><br><span>Có thể đổi sang Sheet khác bất cứ lúc nào. Hệ thống tự nhận Sheet ID và GID từ link.</span></div></div>
@@ -8998,7 +9199,10 @@ body.authenticated:not(.sidebar-collapsed){--sidebar-w:286px!important}
   <div id="usedKiotIphoneList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px"></div>
 </div>
 </div>
+</div>
 <div class="used-admin-shell">
+<dialog id="stockEditor" aria-labelledby="usedFormTitle">
+<button id="stockClose" type="button" aria-label="Đóng biểu mẫu">×</button>
 <div class="used-admin-form"><h2 id="usedFormTitle">Thêm máy cũ</h2><p class="used-admin-help">IMEI chỉ lưu nội bộ, không hiển thị cho khách.</p><div class="used-form-grid">
 <div class="used-field wide used-name-field"><label>Tên máy *</label><input id="usedName" class="used-input" autocomplete="off" placeholder="Gõ tên máy, ví dụ: Xiaomi 15 Pro"><div id="usedNameSuggest" class="used-name-suggest"></div><div class="used-smart-hint">Gõ tên máy → hệ thống tự gợi ý hãng và nhớ các máy đã nhập trước đó.</div></div>
 <div class="used-field"><label>Hãng</label><input id="usedBrand" class="used-input" list="usedBrandSuggestions" placeholder="Chọn hoặc nhập hãng"><datalist id="usedBrandSuggestions"><option>Xiaomi</option><option>Redmi</option><option>POCO</option><option>Samsung</option><option>OPPO</option><option>vivo</option><option>iQOO</option><option>OnePlus</option><option>HONOR</option><option>Realme</option><option>Tecno</option></datalist></div><div class="used-field"><label>Giá bán *</label><input id="usedPrice" class="used-input" inputmode="numeric" placeholder="12500000"></div>
@@ -9012,7 +9216,21 @@ body.authenticated:not(.sidebar-collapsed){--sidebar-w:286px!important}
 <div class="used-image-upload" id="usedImageUploadBox"><label>Ảnh thực tế *</label><br><label class="used-upload-btn" for="usedImagesInput">＋ Chọn ảnh từ điện thoại / máy tính</label><input id="usedImagesInput" type="file" accept="image/*" multiple><div class="used-upload-note"><strong>Bắt buộc ít nhất 1 ảnh thực tế</strong> để đăng máy lên website. Tối đa 8 ảnh; ảnh đầu là ảnh đại diện.</div>
 <div id="usedCloudinaryStatus" class="used-cloudinary-status">Kho ảnh Cloudflare R2: đang kiểm tra...</div><div id="usedImagePreview" class="used-image-preview"></div></div>
 </div><div class="used-form-actions"><button id="saveUsedProduct" class="primary" type="button">Lưu máy cũ</button><button id="resetUsedForm" class="secondary" type="button">Nhập máy mới</button><span id="usedAdminStatus"></span></div></div>
-<div class="used-admin-listbox"><div class="used-list-head"><div><h2>Máy đã nhập</h2><p class="used-admin-help" style="margin:3px 0 0">Máy đã bán vẫn giữ lịch sử nhưng tự ẩn khỏi website.</p></div><div class="used-list-tools"><input id="usedListSearch" class="used-list-search" placeholder="Tìm tên máy, IMEI..."><select id="usedListFilter"><option value="available" selected>Còn hàng</option><option value="sold">Đã bán</option><option value="all">Tất cả</option></select></div></div><div id="usedProductsList"></div></div>
+</dialog>
+<nav class="stock-counts" aria-label="Lọc danh sách máy cũ">
+<button data-stock="all" type="button">Tất cả máy<strong>–</strong></button>
+<button data-stock="available" type="button" aria-pressed="true">Còn hàng<strong>–</strong></button>
+<button data-stock="sold" type="button">Đã bán<strong>–</strong></button>
+<button data-stock="missing" type="button" title="Máy còn hàng chưa có ảnh">Thiếu ảnh<strong>–</strong></button>
+</nav>
+<div class="used-admin-listbox">
+<div class="stock-tools">
+<label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="usedListSearch" aria-label="Tìm máy" placeholder="Tên máy, IMEI, màu, bộ nhớ…"></label>
+<select id="stockBrand" aria-label="Lọc hãng"><option value="">Tất cả hãng</option></select>
+<select id="stockSort" aria-label="Sắp xếp"><option value="">Mặc định</option><option value="low">Giá thấp đến cao</option><option value="high">Giá cao đến thấp</option><option value="az">Tên máy A–Z</option></select>
+<span id="stockResult" role="status">Đang tải…</span>
+</div>
+<div id="usedProductsList"></div></div>
 </div></section>
 
 
@@ -9585,20 +9803,41 @@ function mapItem(model){
 }
 
 let specFilter="all";
-
+const sourceBrand=document.getElementById('sourceBrand');
+const sourceDrafts=new Map();
+const sourceKey=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/[^a-z0-9]/g,"");
+function sourceMaker(name){
+  const match=name.match(/^(apple|iphone|ipad|redmi|xiaomi|poco|vivo|iqoo|oppo|oneplus|honor|realme|huawei|samsung|google|nubia|zte|asus|meizu|motorola|lenovo|nothing|sony|infinix|tecno|nokia|tcl|black shark|red magic|redmagic|sharp)\b/i);
+  if(!match)return "Khác";
+  return /^(iphone|ipad)$/i.test(match[1])?"Apple":match[1].toUpperCase();
+}
+sourceBrand.addEventListener("change",render);
 function render(){
-  const q=search.value.trim().toLowerCase();
-  const allFiltered=products.filter(p=>p.toLowerCase().includes(q));
-  const list=allFiltered.filter(p=>{
-    const has=!!mapItem(p)?.url;
-    if(specFilter==="linked") return has;
-    if(specFilter==="missing") return !has;
-    return true;
-  });
-  rows.innerHTML="";
-
+  const brands=[...new Set(products.map(sourceMaker))].sort();
+  if(sourceBrand.dataset.options!==brands.join('|')){
+    const previous=sourceBrand.value;
+    sourceBrand.replaceChildren(new Option("Tất cả hãng",""),...brands.map(b=>new Option(b,b)));
+    if(brands.includes(previous))sourceBrand.value=previous;
+    sourceBrand.dataset.options=brands.join('|');
+  }
+  const q=sourceKey(search.value);
+  const matched=products.filter(p=>(!sourceBrand.value||sourceMaker(p)===sourceBrand.value)&&
+    (!q||sourceKey(p).includes(q)||sourceKey(mapItem(p)?.url).includes(q)));
+  const linkedCount=matched.filter(p=>mapItem(p)?.url).length;
+  const list=matched.filter(p=>specFilter==="all"||Boolean(mapItem(p)?.url)===(specFilter==="linked"));
+  document.getElementById("specTotalCount").textContent=matched.length;
+  document.getElementById("specLinkedCount").textContent=linkedCount;
+  document.getElementById("specMissingCount").textContent=matched.length-linkedCount;
+  stats.textContent=list.length+" / "+products.length+" mẫu máy";
+  document.querySelectorAll("#specFilterGroup .spec-filter").forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===specFilter)));
+  rows.replaceChildren();
   if(!list.length){
-    rows.innerHTML='<div class="empty">Không tìm thấy sản phẩm.</div>';
+    rows.innerHTML='<div class="empty">Không có mẫu máy phù hợp. <button type="button">Xóa bộ lọc</button></div>';
+    rows.querySelector("button").onclick=()=>{
+      search.value="";sourceBrand.value="";
+      document.getElementById("adminGlobalSearch").value="";
+      document.querySelector('#specFilterGroup [data-filter="all"]').click();
+    };
     return;
   }
 
@@ -9616,7 +9855,8 @@ function render(){
     const meta=document.createElement("div");
     meta.className="model spec-product";
     const variantCount=window.PRODUCT_MODEL_META?.get(model)?.variants?.size || 1;
-    meta.innerHTML=`<span class="spec-index">${index+1}</span><span class="spec-thumb" aria-hidden="true">▯</span><div class="spec-product-copy"><strong>${model}</strong><small>${variantCount} phiên bản</small></div>`;
+    meta.innerHTML=`<span class="spec-index">${index+1}</span><div class="spec-product-copy"><strong></strong><small>${variantCount} phiên bản</small></div>`;
+    meta.querySelector("strong").textContent=model;
 
     const status=document.createElement("div");
     status.className="spec-status";
@@ -9628,15 +9868,28 @@ function render(){
     input.className="url";
     input.type="url";
     input.placeholder="Dán link nguồn thông số kỹ thuật...";
-    input.value=saved?.url || "";
+    input.value=sourceDrafts.get(model) ?? saved?.url ?? "";
+    input.setAttribute("aria-label","Link nguồn "+model);
     const open=document.createElement("button");
-    open.type="button"; open.className="spec-open"; open.textContent="↗"; open.title="Mở link nguồn";
-    open.onclick=()=>{const u=input.value.trim();if(u)window.open(u,"_blank","noopener")};
+    open.type="button"; open.className="spec-open"; open.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H4v15h15v-6"/></svg>';open.title="Mở link nguồn";
+    const validSource=()=>{try{return ["https:","http:"].includes(new URL(input.value.trim()).protocol)}catch{return false}};
+    open.onclick=()=>{if(validSource())window.open(input.value.trim(),"_blank","noopener,noreferrer")};
+    const updateDraft=()=>{
+      const dirty=input.value!==(saved?.url||"");
+      if(dirty)sourceDrafts.set(model,input.value);else sourceDrafts.delete(model);
+      row.classList.toggle("source-changed",dirty);
+      input.setCustomValidity(validSource()?"":"Nhập link bắt đầu bằng https:// hoặc http://");
+      open.disabled=!validSource();
+      open.setAttribute("aria-label","Mở link nguồn "+model);
+      status.innerHTML=dirty?'<span class="spec-badge missing">Chưa lưu</span>':linked?'<span class="spec-badge linked">Đã có link</span>':'<span class="spec-badge missing">Chưa có link</span>';
+    };
+    input.addEventListener("input",updateDraft);updateDraft();
     linkBox.append(input,open);
 
     const updated=document.createElement("div");
     updated.className="spec-updated";
     const dt=saved?.updatedAt ? new Date(saved.updatedAt) : null;
+    if(!dt||isNaN(dt))updated.classList.add("no-date");
     updated.innerHTML=dt && !isNaN(dt) ? `<span>${dt.toLocaleDateString("vi-VN")}</span><small>${dt.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</small>` : '<span>—</span><small>Chưa cập nhật</small>';
 
     const actions=document.createElement("div");
@@ -9645,11 +9898,15 @@ function render(){
     const save=document.createElement("button");
     save.type="button"; save.className="spec-save"; save.innerHTML='<span class="btn-ico">▣</span>Lưu';
     save.onclick=async()=>{
+      if(!input.reportValidity())return;
+      const submitted=input.value;
       save.disabled=true; save.textContent="Đang lưu...";
       try{
         const r=await fetch("/api/admin/spec-links",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model,url:input.value})});
         const data=await r.json(); if(!r.ok) throw new Error(data.error||"Lỗi");
-        links[model]=data.item; render();
+        links[model]=data.item;
+        if(sourceDrafts.get(model)===submitted)sourceDrafts.delete(model);
+        render();showToast("Đã lưu link thông số");
       }catch(e){alert(e.message)}
       finally{save.disabled=false;save.innerHTML='<span class="btn-ico">▣</span>Lưu'}
     };
@@ -9657,6 +9914,7 @@ function render(){
     const browserSync=document.createElement("button");
     browserSync.type="button"; browserSync.className="secondary"; browserSync.innerHTML='<span class="btn-ico">↻</span>Lấy tự động';
     browserSync.onclick=async()=>{
+      if(sourceDrafts.has(model)){alert("Bạn cần lưu link trước khi lấy thông số.");return}
       browserSync.disabled=true; browserSync.textContent="Đang lấy...";
       try{
         const r=await fetch("/api/specs?refresh=1&name="+encodeURIComponent(model),{cache:"no-store"});
@@ -9676,23 +9934,20 @@ function render(){
       if(!confirm("Xóa link thông số của model này?"))return;
       const r=await fetch("/api/admin/spec-links",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({model})});
       const data=await r.json(); if(!r.ok){alert(data.error||"Lỗi");return}
-      delete links[model]; render();
+      delete links[model]; sourceDrafts.delete(model); render();
     };
 
+    input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.isComposing){event.preventDefault();save.click()}});
+    del.disabled=!linked;
+    del.title="Xóa link "+model;
+    del.setAttribute("aria-label",del.title);
+    del.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>';
     actions.append(save,browserSync,config,del);
     row.append(meta,status,linkBox,updated,actions);
     rows.appendChild(row);
   });
 
-  const linked=products.filter(p=>mapItem(p)?.url).length;
-  const missing=products.length-linked;
-  stats.textContent=`Đang hiển thị ${list.length}/${products.length} model`;
-  const totalEl=document.getElementById("specTotalCount");
-  const linkedEl=document.getElementById("specLinkedCount");
-  const missingEl=document.getElementById("specMissingCount");
-  if(totalEl) totalEl.textContent=products.length;
-  if(linkedEl) linkedEl.textContent=linked;
-  if(missingEl) missingEl.textContent=missing;
+
 }
 
 
@@ -12237,7 +12492,7 @@ const ADMIN_PAGE_META={
   services:["Dịch vụ","Quản lý bảng giá Unlock SIM, Unlock bootloader và Up ROM"],
   footer:["Quản lý Footer","Tùy chỉnh nội dung, icon và màu sắc footer website"],
   accessories:["Quản lý Phụ kiện","Danh sách phụ kiện riêng, giá bán và tồn kho"],
-  used:["Danh sách máy cũ","Dữ liệu máy, giá và trạng thái đồng bộ từ Google Sheet"],
+  used:["Danh sách máy cũ","Quản lý tồn kho, hình ảnh và in phiếu bảo hành"],
   labelPrint:["In tem điện thoại","Tạo và xuất tem 35 × 22 mm cho Label Expert"],
   invoicePrint:["In hóa đơn bảo hành","Chọn máy từ danh sách, lập phiếu và in A4"],
   orderVisibility:["Sản phẩm theo yêu cầu","Quản lý sản phẩm khách có thể đặt theo yêu cầu"],
@@ -12389,7 +12644,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const $=id=>document.getElementById(id);
   const els={
     name:$('usedName'),brand:$('usedBrand'),price:$('usedPrice'),memory:$('usedMemory'),color:$('usedColor'),rom:$('usedRom'),condition:$('usedCondition'),battery:$('usedBattery'),warranty:$('usedWarranty'),imei:$('usedImei'),status:$('usedStatus'),accessories:$('usedAccessories'),note:$('usedNote'),
-    imagesInput:$('usedImagesInput'),imagePreview:$('usedImagePreview'),list:$('usedProductsList'),filter:$('usedListFilter'),search:$('usedListSearch'),
+    imagesInput:$('usedImagesInput'),imagePreview:$('usedImagePreview'),list:$('usedProductsList'),search:$('usedListSearch'),
     statusText:$('usedAdminStatus'),formTitle:$('usedFormTitle'),save:$('saveUsedProduct'),reset:$('resetUsedForm'),reload:$('reloadUsedProducts'),uploadBox:$('usedImageUploadBox'),toast:$('usedAdminToast'),
     cloudStatus:$('usedCloudinaryStatus'),nameSuggest:$('usedNameSuggest'),sheetStatus:$('usedSheetStatus'),
     sheetUrl:$('usedSheetUrl'),sheetSave:$('saveUsedSheetUrl'),sheetReset:$('resetUsedSheetUrl'),sheetConfigMsg:$('usedSheetConfigMsg')
@@ -12427,7 +12682,7 @@ document.addEventListener("DOMContentLoaded",function(){
       const r=await fetch('/api/admin/used-sheet-settings?ts='+Date.now(),{cache:'no-store',credentials:'same-origin'});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(d.error||`Lỗi ${r.status}`);
-      els.sheetUrl.value=d.url||'';
+      activeSheet=d.url||'';els.sheetUrl.value=activeSheet;
       setSheetConfigMsg((d.custom?'Đang dùng link tùy chỉnh':'Đang dùng link mặc định')+' • GID '+String(d.gid||'0'),'#667085');
     }catch(e){setSheetConfigMsg(e.message||'Không tải được cấu hình Sheet.','#b42318')}
   }
@@ -12439,9 +12694,9 @@ document.addEventListener("DOMContentLoaded",function(){
       const r=await fetch('/api/admin/used-sheet-settings',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({url})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(d.error||`Lỗi ${r.status}`);
-      els.sheetUrl.value=d.url||url;
+      activeSheet=d.url||url;els.sheetUrl.value=activeSheet;
       setSheetConfigMsg('✓ Đã lưu link mới. Đang đồng bộ dữ liệu...','#15803d');
-      rows=[];await loadUsedProducts(true);
+      if(!await loadUsedProducts(true))throw new Error('Đã đổi nguồn nhưng chưa tải được danh sách. Hãy đồng bộ lại.');
       setSheetConfigMsg('✓ Link Sheet mới đã được lưu và đồng bộ thành công.','#15803d');
       toast('Đã cập nhật link Google Sheet máy cũ.','success');
     }catch(e){setSheetConfigMsg(e.message||'Không lưu được link Sheet.','#b42318');toast(e.message||'Không lưu được link Sheet.','error')}
@@ -12454,7 +12709,7 @@ document.addEventListener("DOMContentLoaded",function(){
       const r=await fetch('/api/admin/used-sheet-settings',{method:'DELETE',credentials:'same-origin'});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(d.error||`Lỗi ${r.status}`);
-      els.sheetUrl.value=d.url||'';rows=[];await loadUsedProducts(true);
+      activeSheet=d.url||'';els.sheetUrl.value=activeSheet;if(!await loadUsedProducts(true))throw new Error('Đã đổi nguồn nhưng chưa tải được danh sách. Hãy đồng bộ lại.');
       setSheetConfigMsg('✓ Đã khôi phục link Google Sheet mặc định.','#15803d');toast('Đã về link Sheet mặc định.','success');
     }catch(e){setSheetConfigMsg(e.message||'Không khôi phục được link Sheet.','#b42318');toast(e.message||'Không khôi phục được link Sheet.','error')}
     finally{els.sheetReset.disabled=false}
@@ -12526,6 +12781,9 @@ document.addEventListener("DOMContentLoaded",function(){
   els.imagesInput?.addEventListener('change',async()=>{
     const files=[...(els.imagesInput.files||[])].slice(0,Math.max(0,8-assets.length));
     if(!files.length)return;
+    els.imagesInput.disabled=true;
+    els.save.disabled=true;
+    imageModalSave.disabled=true;
     setStatus(`Đang nén và tải 0/${files.length} ảnh lên R2...`,'#667085');
     try{
       const sig=await getCloudinarySignature();
@@ -12544,7 +12802,7 @@ document.addEventListener("DOMContentLoaded",function(){
     }catch(e){
       fail(els.imagesInput,e?.message||'Không upload được ảnh.');
     }finally{
-      els.imagesInput.value='';
+      els.imagesInput.value='';els.imagesInput.disabled=false;els.save.disabled=false;imageModalSave.disabled=false;
     }
   });
 
@@ -12582,7 +12840,7 @@ document.addEventListener("DOMContentLoaded",function(){
     else uploadHome.parent.appendChild(els.uploadBox);
   }
   function closeImageModal(doReset=true){
-    if(!imageModal?.classList.contains('show'))return;
+    if(!imageModal?.classList.contains('show')||els.imagesInput.disabled||(doReset&&imageModalSave.disabled))return;
     imageModal.classList.remove('show');imageModal.setAttribute('aria-hidden','true');
     document.body.classList.remove('used-image-modal-open');
     restoreUploadBox();
@@ -12662,7 +12920,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(els.save)els.save.textContent=fromSheet?'Lưu ảnh / ghi chú':'Lưu thay đổi';
     setStatus(fromSheet?'Máy này đồng bộ từ Google Sheet. Bạn chỉ cần thêm ảnh, pin hoặc ghi chú; màu, ROM, giá và trạng thái lấy từ Google Sheet.':'','#667085');
     renderImages();
-    document.getElementById('usedProductsCard')?.scrollIntoView({behavior:'smooth',block:'start'});
+    openEditor();
     if(fromSheet) setTimeout(()=>highlightImageUpload(x),260);
   }
 
@@ -12707,19 +12965,85 @@ document.addEventListener("DOMContentLoaded",function(){
       ['ALL',...groups].map(g=>'<button type="button" class="price-brand-chip '+(currentBrand===g?'active':'')+'" data-brand="'+esc(g)+'">'+(g==='ALL'?'Tất cả':esc(g))+' <span class="price-brand-count">'+(g==='ALL'?total:counts[g])+'</span></button>').join('');
     brandFilter.querySelectorAll('.price-brand-chip').forEach(btn=>btn.addEventListener('click',()=>{currentBrand=btn.dataset.brand||'ALL';render()}));
   }
+  const editor=$('stockEditor'),brand=$('stockBrand'),sort=$('stockSort');
+  let stockMode='available',snapshot='',activeSheet='';
+  function sheetLink(){
+    try{
+      const u=new URL(activeSheet);
+      return u.origin==='https://docs.google.com' && u.pathname.startsWith('/spreadsheets/') ? u.href : '';
+    }catch{return ''}
+  }
+  function showSources(open){
+    $('stockConnections').hidden=!open;
+    $('stockSources').setAttribute('aria-expanded',String(open));
+    $('stockSources').textContent=open?'Thu gọn nguồn ▴':'Nguồn & iPhone ▾';
+  }
+  $('stockSources').onclick=()=>showSources($('stockConnections').hidden);
+  function formSnapshot(){
+    return JSON.stringify([...[...editor.querySelectorAll('input:not([type=file]),select,textarea')].map(el=>el.value),currentImages()]);
+  }
+  function openEditor(){
+    snapshot=formSnapshot();
+    editor.showModal();editor.scrollTop=0;els.name.focus();
+  }
+  function canDiscard(){return !els.save.disabled&&(snapshot===formSnapshot()||confirm('Bỏ các thay đổi chưa lưu?'))}
+  $('stockNew').onclick=()=>{reset();openEditor()};
+  $('stockClose').onclick=()=>{if(canDiscard())editor.close()};
+  editor.oncancel=e=>{if(!canDiscard())e.preventDefault()};
+  editor.onclose=()=>{reset();els.nameSuggest?.classList.remove('show')};
+  editor.querySelectorAll('.used-field').forEach(field=>{
+    const control=field.querySelector('input,textarea,select'),label=field.querySelector('label');
+    if(control&&label)label.htmlFor=control.id;
+  });
+  const chips=[...document.querySelectorAll('[data-stock]')];
+  chips.forEach(b=>b.onclick=()=>{stockMode=b.dataset.stock;render()});
+  brand.onchange=sort.onchange=render;
+  const stockKey=v=>norm(v).replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');
+  const maker=x=>String(x.brand||guessBrand(x.name)||'Khác').trim();
+  const photos=x=>(Array.isArray(x.imageAssets)&&x.imageAssets.length?x.imageAssets:(Array.isArray(x.images)?x.images:[])).map(imageUrl).filter(Boolean);
+  const printIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h2"/></svg>';
+  const photoIcon='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 3 2 4-5 5 6"/></svg>';
   function render(){
     if(!els.list)return;
-    const f=els.filter?.value||'all',q=norm(els.search?.value||'');
-    const data=rows.filter(x=>(f==='all'||x.status===f)&&(!q||norm([x.name,x.brand,x.memory,x.color,x.rom,x.imei].join(' ')).includes(q)));
-    if(!data.length){els.list.innerHTML='<div class="used-empty">Chưa có máy cũ trong nhóm này.</div>';return}
-    els.list.innerHTML=data.map(x=>{
-      const imgs=Array.isArray(x.imageAssets)&&x.imageAssets.length?x.imageAssets.map(imageUrl):(x.images||[]);
-      const badge=x.source==='sheet'?'<span class="used-sheet-badge">Google Sheet</span>':'';
-      let actions=`<button type="button" data-act="print-label">🏷️ In tem</button><button type="button" data-act="print-warranty">🧾 In bảo hành A4</button><button type="button" data-act="edit">${x.source==='sheet'?(imgs.length?'Cập nhật ảnh':'Thêm ảnh'):'Ảnh / ghi chú'}</button><button type="button" data-act="toggle">${x.source==='sheet'?'Đổi trạng thái ở Sheet':(x.status==='sold'?'Bán lại':'Đã bán')}</button>${x.source==='sheet'?'':'<button type="button" class="danger" data-act="delete">Xóa</button>'}`;
-      return `<div class="used-item-card" data-id="${esc(x.id)}">${imgs?.[0]?`<img class="used-item-photo" referrerpolicy="no-referrer" src="${esc(imgs[0])}" alt="">`:'<div class="used-item-photo"></div>'}<div class="used-item-main"><strong>${esc(x.name)}</strong><div class="used-item-meta">${x.memory?`<span>${esc(x.memory)}</span>`:''}${x.color?`<span>${esc(x.color)}</span>`:''}${x.rom?`<span>${esc(x.rom)}</span>`:''}${x.condition?`<span>Ngoại hình: ${esc(x.condition)}</span>`:''}${x.battery?`<span>Pin: ${esc(x.battery)}</span>`:''}${x.imei?`<span>IMEI: ${esc(x.imei)}</span>`:''}<span>${imgs.length} ảnh</span></div><div class="used-item-price">${money(x.price)}</div><span class="used-item-state ${x.status==='sold'?'sold':''}">${x.status==='sold'?'Đã bán':'Còn hàng'}</span>${badge}</div><div class="used-item-actions">${actions}</div></div>`;
+    const brands=new Map(rows.map(x=>[norm(maker(x)),maker(x)]));
+    const previous=brand.value;
+    brand.replaceChildren(new Option('Tất cả hãng',''),...[...brands].sort((a,b)=>a[0].localeCompare(b[0],'vi')).map(([k,v])=>new Option(v,k)));
+    if(brands.has(previous))brand.value=previous;
+    const q=stockKey(els.search.value);
+    const matched=rows.filter(x=>(!brand.value||norm(maker(x))===brand.value)&&(!q||stockKey([x.name,x.brand,x.memory,x.color,x.rom,x.imei].join(' ')).includes(q)));
+    const groups={all:matched,available:matched.filter(x=>x.status==='available'),sold:matched.filter(x=>x.status==='sold')};
+    groups.missing=groups.available.filter(x=>!photos(x).length);
+    chips.forEach(b=>{
+      b.querySelector('strong').textContent=groups[b.dataset.stock].length;
+      b.setAttribute('aria-pressed',String(b.dataset.stock===stockMode));
+    });
+    const data=groups[stockMode];
+    if(sort.value==='az')data.sort((a,b)=>String(a.name).localeCompare(b.name,'vi',{numeric:true}));
+    if(['low','high'].includes(sort.value))data.sort((a,b)=>(Number(a.price||0)-Number(b.price||0))*(sort.value==='low'?1:-1));
+    $('stockResult').textContent=data.length+' / '+rows.length+' máy';
+    if(!data.length){
+      els.list.innerHTML='<div class="used-empty">Không có máy phù hợp. <button type="button" data-act="clear">Xem tất cả</button></div>';return;
+    }
+    els.list.innerHTML='<div class="stock-columns" aria-hidden="true"><span>Máy &amp; phiên bản</span><span>Tình trạng</span><span>Giá bán</span><span>Thao tác</span></div>'+data.map(x=>{
+      const imgs=photos(x),sheet=x.source==='sheet',sold=x.status==='sold';
+      const title=esc(x.name),info=[x.memory,x.color,x.rom].filter(Boolean).map(esc).join(' · ');
+      const editLabel=sheet?(imgs.length?'Cập nhật ảnh':'Thêm ảnh'):'Chỉnh sửa';
+      return `<article class="stock-row" data-id="${esc(x.id)}">
+        <div class="stock-device"><button type="button" class="stock-photo" data-act="edit" aria-label="${editLabel} · ${title}">${photoIcon}${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy" referrerpolicy="no-referrer"><small>${imgs.length}</small>`:''}</button>
+        <div><strong>${title}</strong><span>${info}</span>${x.imei?`<small>IMEI ${esc(x.imei)}</small>`:''}</div></div>
+        <div class="stock-detail"><span>${esc(x.condition||'Chưa ghi ngoại hình')}</span><small>${x.battery?'Pin '+esc(x.battery)+' · ':''}${sheet?'Google Sheet':'Nhập tay'}</small></div>
+        <div class="stock-price"><strong>${money(x.price)}</strong><span class="${sold?'sold':''}">${sold?'Đã bán':'Còn hàng'}</span></div>
+        <div class="stock-actions">
+         <button type="button" data-act="print-label">${printIcon}In tem</button>
+         <button type="button" data-act="print-warranty">In bảo hành A4</button>
+         <button type="button" data-act="edit" class="${imgs.length?'':'needs-photo'}">${editLabel}</button>
+         ${sheet?'<button type="button" title="Đổi trạng thái trong Google Sheet rồi đồng bộ lại" data-act="sheet">Mở Sheet &#8599;&#65038;</button>':`<div><button type="button" data-act="toggle">${sold?'Bán lại':'Đánh dấu bán'}</button><button type="button" data-act="delete" aria-label="Xóa ${title}">Xóa</button></div>`}
+        </div></article>`;
     }).join('');
   }
-
+  els.list.addEventListener('error',e=>{
+    if(e.target.matches('.stock-photo img')){e.target.hidden=true;e.target.closest('button').title='Không tải được ảnh'}
+  },true);
   async function apiSave(item){
     const r=await fetch('/api/admin/used-products',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({item})});
     let d={};try{d=await r.json()}catch(_){d={error:'Máy chủ trả dữ liệu không hợp lệ'}}
@@ -12730,7 +13054,9 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   async function loadUsedProducts(force=false){
     if(rows.length&&!force){render();checkCloudinary();return}
-    setStatus('Đang tải danh sách máy cũ...','#667085');
+    if(els.reload.disabled)return false;
+    els.reload.disabled=true;els.sheetSave.disabled=els.sheetReset.disabled=true;els.reload.textContent='Đang tải…';
+    $('stockResult').textContent='Đang tải…';
     try{
       const r=await fetch('/api/admin/used-products?ts='+Date.now()+(force?'&force=1':''),{cache:'no-store',credentials:'same-origin'});
       const d=await r.json().catch(()=>({}));
@@ -12742,9 +13068,11 @@ document.addEventListener("DOMContentLoaded",function(){
         const sh=d.sheet||{};
         els.sheetStatus.textContent=sh.warning?('Google Sheet Android: '+sh.warning):('✓ Google Sheet Android: '+rows.filter(x=>x.source==='sheet').length+' máy');
         els.sheetStatus.className='used-sheet-status '+(sh.warning?'warn':'ok');
-        if(els.sheetUrl&&sh.url)els.sheetUrl.value=sh.url;
+        if(els.sheetUrl&&sh.url){activeSheet=sh.url;els.sheetUrl.value=activeSheet}
       }
-    }catch(e){setStatus(e.message||'Không tải được danh sách.','#b42318');toast(e.message||'Không tải được danh sách.','error')}
+    return true;
+    }catch(e){$('stockResult').textContent='Tải thất bại';els.sheetStatus.textContent='Không tải được dữ liệu mới';toast(e.message||'Không tải được danh sách.','error')}
+    finally{els.reload.disabled=els.sheetSave.disabled=els.sheetReset.disabled=false;els.reload.textContent='↻ Đồng bộ Android'}
   }
   window.loadUsedProducts=loadUsedProducts;
 
@@ -12757,23 +13085,29 @@ document.addEventListener("DOMContentLoaded",function(){
     els.save.disabled=true;els.save.textContent='Đang lưu...';setStatus(wasSheet?'Đang gắn ảnh với máy Google Sheet theo IMEI...':'Đang lưu thông tin vào Redis...','#667085');
     try{
       await apiSave(x);
-      reset();
+      editor.close();reset();
       setStatus(wasSheet?'✓ Đã cập nhật ảnh cho máy Google Sheet. Ảnh được ghép theo IMEI.':'✓ Đã lưu máy cũ. Redis chỉ lưu link ảnh.','#15803d');
       toast(wasSheet?'Đã cập nhật ảnh máy đồng bộ Google Sheet.':'Đã lưu máy cũ thành công.','success')
     }
     catch(e){const msg=e?.message||'Không lưu được máy cũ.';setStatus(msg,'#b42318');toast(msg,'error')}
     finally{els.save.disabled=false;if(!editingId)els.save.textContent='Lưu máy cũ'}
   });
-  els.reset?.addEventListener('click',reset);
+  els.reset?.addEventListener('click',()=>{if(canDiscard()){reset();snapshot=formSnapshot();els.name.focus()}});
   els.reload?.addEventListener('click',()=>loadUsedProducts(true));
   els.sheetSave?.addEventListener('click',saveSheetSettings);
   els.sheetReset?.addEventListener('click',resetSheetSettings);
-  els.filter?.addEventListener('change',render);
   els.search?.addEventListener('input',render);
 
   els.list?.addEventListener('click',async e=>{
     const act=e.target.closest('[data-act]')?.dataset.act;if(!act)return;
-    const card=e.target.closest('[data-id]'),x=rows.find(v=>String(v.id)===String(card?.dataset.id));if(!x)return;
+    const card=e.target.closest('[data-id]'),x=rows.find(v=>String(v.id)===String(card?.dataset.id));if(!x&&act!=='clear')return;
+    if(act==='clear'){stockMode='all';els.search.value='';brand.value='';sort.value='';render();return}
+    if(act==='sheet'){
+      const url=sheetLink();
+      if(url)window.open(url,'_blank','noopener,noreferrer');
+      else {showSources(true);els.sheetUrl.focus()}
+      return;
+    }
     if(act==='print-warranty'){
       try{
         const item={name:x.name||'',memory:x.memory||'',color:x.color||'',rom:x.rom||'',condition:x.condition||'',battery:x.battery||'',imei:x.imei||'',price:x.price||0,warranty:x.warranty||'6 tháng',accessories:x.accessories||'',note:x.note||'',source:x.source||''};
