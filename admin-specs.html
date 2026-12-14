@@ -8669,11 +8669,11 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #opsMobile{display:none!important}
 #opsMenu{position:fixed;inset:0;margin:auto;width:min(490px,94vw);max-height:89dvh;overflow:auto;background:white;color:#132941;border:0;border-radius:19px;box-shadow:0 20px 90px #10223b42;padding:19px}
 #opsMenu::backdrop{background:#101f386b;backdrop-filter:blur(3px)}
-.ops-dialog-head,.ops-footer,.ops-bar,#opsPins,#opsCharts,#opsCharts>div{display:flex;align-items:center;gap:10px}
+.ops-dialog-head,.ops-footer,.ops-bar,#opsPins,#opsCharts{display:flex;align-items:center;gap:10px}
 .ops-dialog-head,.ops-footer,#opsCharts{justify-content:space-between}
 .ops-dialog-head{font-size:19px;margin-bottom:14px}
 .ops-footer{color:#596b82;font-size:12px;border-top:1px solid #e4e9f1;padding:14px 0 0}
-#opsMenu button,#analyticsCard .ops-bar button,#opsCharts button,#analyticsCard #opsPrivacy{display:inline-flex!important;align-items:center!important;justify-content:center;gap:9px;background:white!important;border:1px solid var(--line)!important;color:var(--ink)!important;font:600 13px Arial,sans-serif!important;border-radius:10px!important;min-height:40px!important;height:auto!important;padding:8px 13px!important;box-shadow:none!important}
+#opsMenu button,#analyticsCard .ops-bar button,#analyticsCard #opsPrivacy{display:inline-flex!important;align-items:center!important;justify-content:center;gap:9px;background:white!important;border:1px solid var(--line)!important;color:var(--ink)!important;font:600 13px Arial,sans-serif!important;border-radius:10px!important;min-height:40px!important;height:auto!important;padding:8px 13px!important;box-shadow:none!important}
 #opsMenu #opsClose{padding:0 11px!important;font-size:22px!important;min-height:34px!important}
 #opsQuery{width:100%!important;height:45px!important;border:1px solid #bac9db!important;border-radius:10px!important;padding:0 12px!important;background:#f8fafc!important;font-size:16px!important}
 #opsOptions{max-height:48dvh;overflow:auto;margin:12px 0;color:#516379;font-size:14px}
@@ -8701,12 +8701,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #analyticsCard .metric-grid-main .metric .metric-trend{font-size:11px!important}
 #opsCharts{margin:20px 0 12px}
 #opsCharts strong{font-size:17px;letter-spacing:-.3px;color:var(--ink)}
-#opsCharts>div{background:#e3eaf3;border-radius:10px;padding:4px;gap:1px}
-#opsCharts button,#analyticsCard #opsPrivacy{font-size:12px!important;min-height:31px!important;padding:6px 11px!important;border-radius:7px!important}
-#opsCharts button{border:0!important;background:transparent!important;color:#526681!important}
-#opsCharts button[aria-pressed=true]{background:white!important;color:#172d49!important;box-shadow:0 1px 4px #172a4519!important}
-#analyticsCard[data-view=main] .traffic-insights-row>:is(.traffic-hour-box,.device-box),#analyticsCard[data-view=detail] .traffic-insights-row>:is(.traffic-line-card,.traffic-source-box){display:none!important}
-#analyticsCard[data-view=detail] .traffic-insights-row>.traffic-hour-box{order:-1!important}
+#analyticsCard #opsPrivacy{font-size:12px!important;min-height:31px!important;padding:6px 11px!important;border-radius:7px!important}
 #analyticsCard .traffic-insights-row>.abox{border-radius:16px!important}
 #analyticsCard .traffic-chart-head{gap:12px!important}
 #opsPeak{font-size:12px;color:#546780;margin-right:auto;white-space:nowrap}
@@ -8723,13 +8718,9 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #analyticsCard #warrantyRecentList.masked tbody td:is(:nth-child(2),:nth-child(3)){font-size:0!important}
 #warrantyRecentList.masked tbody td:is(:nth-child(2),:nth-child(3)):after{content:'••••••';color:#586e86;font-size:14px}
 @media(min-width:1051px){
-#analyticsCard:is([data-view=main],[data-view=detail]) .traffic-insights-row{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)!important}
 }
 @media(min-width:1850px){
 #analyticsCard .metric-grid-main .metric{min-height:130px!important}
-#analyticsCard:not([data-view=all]) .traffic-insights-row>.abox{min-height:330px!important}
-#analyticsCard[data-view=main] #trafficChart,#analyticsCard[data-view=main] .traffic-line-svg{height:260px!important;max-height:none!important}
-#analyticsCard[data-view=main] .traffic-source-list{height:260px!important;max-height:none!important}
 }
 @media(max-width:1250px){
 #analyticsCard .ops-bar #opsPins button{padding:9px!important;font-size:13px!important}
@@ -8746,8 +8737,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #opsPins svg{width:16px}
 #analyticsCard .metric-grid-main .metric{padding:11px!important;min-height:108px!important}
 #opsCharts{display:block;margin:16px 0 10px}
-#opsCharts strong,#opsPeak{display:none}
-#opsCharts button{flex:auto;padding:7px 4px!important;font-size:11.5px!important}
+#opsPeak{display:none}
 #analyticsCard .traffic-source-row{grid-template-columns:65px 1fr 82px!important}
 #analyticsCard .traffic-source-row span,#analyticsCard .traffic-source-row b{font-size:11px!important}
 #analyticsCard .traffic-source-list{padding:10px!important}
@@ -9141,7 +9131,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
           <div class="metric metric-total"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg></span><small>Tổng lượt truy cập</small><strong id="mViews30">0</strong><em id="mTotalViews">Từ khi bật thống kê</em></div>
         </div>
         <!-- v514: hàng thứ 2 gồm 4 thống kê truy cập -->
-        <div id="opsCharts"><strong>Phân tích truy cập</strong><div role="group" aria-label="Chọn biểu đồ"><button type="button" data-charts="main">Xu hướng &amp; nguồn</button><button type="button" data-charts="detail">Thiết bị &amp; giờ</button><button type="button" data-charts="all">Tất cả</button></div></div>
+        <div id="opsCharts"><strong>Phân tích truy cập</strong></div>
         <div class="traffic-insights-row traffic-insights-row-top traffic-insights-row-four">
           <div class="abox traffic-line-card traffic-box-prominent">
             <div class="traffic-chart-head">
@@ -15862,14 +15852,6 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
  });
  const mobile=button('find','');mobile.id='opsMobile';mobile.setAttribute('aria-label','Tìm chức năng');mobile.onclick=()=>openMenu();
  document.querySelector('.admin-topbar').append(mobile);
- const chartButtons=[...document.querySelectorAll('#opsCharts button')];
- function charts(mode){
-   if(!['all','main','detail'].includes(mode))mode='main';
-   id('analyticsCard').dataset.view=mode;
-   chartButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.charts===mode)));
- }
- chartButtons.forEach(b=>b.onclick=()=>{charts(b.dataset.charts);save('charts',b.dataset.charts)});
- charts(load('charts','main'));
  function privacy(state){
    id('opsPrivacy').setAttribute('aria-pressed',String(state));
    id('opsPrivacy').textContent=state?'Hiện tên & SĐT':'Ẩn tên & SĐT';
