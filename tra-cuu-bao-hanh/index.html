@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <link id="siteFavicon" rel="icon" href="/favicon.ico?v=811" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico?v=811">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=811">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=811">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=811">
+<meta name="sdd-build" content="v803-warranty-history-clean">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Tra cứu bảo hành | Siêu Di Động</title>
@@ -54,6 +60,9 @@
     max-width:none!important;
   }
 }
+
+/* v675: basic readable font */
+html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-serif!important;}
 </style>
 
 
@@ -242,7 +251,120 @@
   }
 }
 </style>
-<link rel="stylesheet" href="/shop-v21.css"><script defer src="/shop-v21.js"></script></head>
+<link rel="stylesheet" href="/shop-v21.css"><script defer src="/shop-v21.js"></script><style>
+#w22{width:min(1160px,94%);margin:26px auto 36px;color:#162942;font-size:15px;line-height:1.5;--muted:#52647a;--line:#e0e6ee;--orange:#fb6100}
+#w22 *{box-sizing:border-box}
+#w22 :is(h1,h2,h3,p,ul,ol){margin:0}
+#w22 [hidden]{display:none!important}
+#w22 .wi{width:20px;height:20px;flex:none}
+#w22 button{cursor:pointer}
+#w22 .lookup{background:radial-gradient(circle at 80% 60%,#264b7c,transparent 38%),linear-gradient(110deg,#0c203c,#162e52);border-radius:22px;display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;padding:30px 42px}
+#w22 .lookupText{width:64%;z-index:1}
+#w22 .shieldArt{position:absolute;width:34%;height:100%;right:2%;top:0}
+#w22 .eyebrow{color:#ffac70;display:flex;align-items:center;gap:7px;letter-spacing:1.7px;font-size:12px;font-weight:750}
+#w22 h1{font-size:36px;color:white;line-height:1.2;margin:9px 0 6px;letter-spacing:-1px}
+#w22 label{color:#dce7f8;font-size:15px;font-weight:400}
+#warrantyForm{display:flex;align-items:center;background:white;gap:10px;border-radius:14px;padding:6px 6px 6px 16px;margin-top:21px;box-shadow:0 6px 15px #03163226;color:#697d94}
+#warrantyForm:focus-within{outline:3px solid #ffab66}
+#warrantyForm input{padding:0;min-width:0;width:100%;height:44px;flex:1;border:none;background:transparent;box-shadow:none;outline:none;color:#122842;font-size:16px}
+#warrantyForm button{display:flex;gap:8px;align-items:center;justify-content:center;background:#f35b00;border-radius:10px;border:none;color:white;font-size:15px;font-weight:700;height:46px;padding:0 24px}
+#warrantyForm button:hover{background:#d94c00}
+#warrantyForm button:disabled{cursor:wait;opacity:.72}
+#w22 .panel,#warrantyResult:not(:empty){background:#fff;border-radius:18px;border:1px solid var(--line);padding:24px 28px;margin-top:18px;box-shadow:0 4px 14px #14325605;min-width:0}
+#w22 h2{font-size:21px;letter-spacing:-.5px;line-height:1.35;display:flex;align-items:center;gap:10px}
+#w22 h2:before{content:"";display:block;width:4px;height:20px;border-radius:3px;background:var(--orange);flex:none}
+#w22 .terms{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 16px;gap:12px}
+#w22 .term{display:flex;align-items:center;gap:12px;background:#f7f9fc;border:1px solid #e8edf4;border-radius:14px;padding:16px 13px}
+#w22 .term:last-child{background:#fff7ee;border-color:#ffe3ca}
+#w22 .term i{display:grid;place-items:center;border-radius:13px;width:44px;height:44px;flex:none;color:#315ca7;background:#e6eeff}
+#w22 .term:nth-child(2) i{background:#dff5ef;color:#007f6a}
+#w22 .term:nth-child(3) i{background:#efebff;color:#7053bd}
+#w22 .term:last-child i{background:#ffe6cf;color:#d85800}
+#w22 .term i svg{width:24px;height:24px}
+#w22 .term strong{font-size:20px;letter-spacing:-.4px}
+#w22 .term span,#w22 ol span{display:block;font-size:14px;color:var(--muted);line-height:1.45}
+#w22 .term span{font-size:13px}
+#w22 .qualify{font-size:14px;color:var(--muted)}
+#warrantyPolicyToggle{background:none;border:none;display:flex;align-items:center;gap:10px;color:#bf4400;font-size:14px;font-weight:700;padding:12px 0 4px}
+#warrantyPolicyToggle:after{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-top:-3px}
+#warrantyPolicyToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+#warrantyPolicyDetails{border-top:1px solid var(--line);padding-top:18px;margin-top:16px;display:grid;gap:28px;grid-template-columns:1fr 1fr}
+#w22 h3{font-size:16px}
+#w22 .termsList h3{color:#00735b}
+#w22 .excluded h3{color:#b83532}
+#w22 .termsList ul{padding-left:18px}
+#w22 .termsList li{margin-top:9px;font-size:14px;color:#405269}
+#w22 .lower{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+#w22 ol,#w22 .checklist{list-style:none;padding:0;margin-top:18px}
+#w22 ol{counter-reset:step}
+#w22 ol li{padding:0 0 16px 46px;position:relative;counter-increment:step}
+#w22 ol li:last-child{padding-bottom:0}
+#w22 ol li:before{content:counter(step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#b94b00;background:#fff1e4;font-weight:700;position:absolute;left:0;top:3px}
+#w22 ol li:not(:last-child):after{content:"";position:absolute;top:38px;bottom:0;left:15px;border-left:2px dotted #f5ccb1}
+#w22 .checklist li,#w22 .help h3,#w22 .contacts a{display:flex;align-items:center;gap:9px}
+#w22 .checklist li{align-items:flex-start;color:#405269;font-size:14px;margin:11px 0}
+#w22 .checklist svg{background:#def7ef;stroke:#007f68;width:19px;height:19px;border-radius:50%;padding:3px;stroke-width:3}
+#w22 .help{padding:18px;background:#f3f7fc;border-radius:14px;margin-top:20px}
+#w22 .contacts{display:flex;gap:10px;margin-top:12px}
+#w22 .contacts a{flex:1;text-decoration:none;margin:0;justify-content:center;color:#fff;background:#163458;font-size:14px;min-height:44px;border-radius:10px;padding:8px 4px;font-weight:700;white-space:nowrap;box-shadow:none}
+#w22 .contacts a:last-child{background:#0962db}
+#w22 .contacts a:hover{filter:brightness(.9)}
+#w22 .backShop{display:block;text-align:center;margin-top:20px;color:#465d78;text-decoration:none;font-size:14px}
+#warrantyResult{overflow-wrap:anywhere}
+#warrantyResult .warranty-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin-top:12px}
+#warrantyResult .warranty-item{padding:16px;background:#f8fafc;box-shadow:none;border:1px solid var(--line);border-radius:14px;margin:0}
+#warrantyResult .warranty-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#warrantyResult .warranty-state{background:#fce8e5;color:#a52d20;font-weight:700;font-size:13px;border-radius:16px;padding:5px 10px}
+#warrantyResult .active{background:#dcf7ec;color:#046448}
+#warrantyResult .warranty-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#warrantyResult .warranty-grid span,#warrantyResult small{display:block;font-size:13px;color:var(--muted)}
+#warrantyResult .warranty-note,#warrantyResult .warranty-imei{font-size:14px;margin-top:8px}
+#warrantyResult .error{color:#b32c16}
+@media(max-width:1020px){
+#w22 .terms{grid-template-columns:1fr 1fr}
+#w22 .lookupText{width:70%}
+#w22 .lower{grid-template-columns:1fr 1fr}
+#w22 .contacts{flex-wrap:wrap}
+#w22 .contacts a{min-width:140px}
+}
+@media(max-width:760px){
+#w22{width:calc(100% - 24px);margin:13px auto 24px}
+#w22 .lookup{padding:19px 16px;border-radius:17px}
+#w22 .lookupText{width:100%}
+#w22 .eyebrow{font-size:10px}
+#w22 .eyebrow svg{width:16px;height:16px}
+#w22 h1{font-size:clamp(20px,5.9vw,27px);letter-spacing:-.6px}
+#w22 label{display:block;font-size:13px;max-width:69%}
+#w22 .shieldArt{width:35%;height:114px;right:0;top:6px}
+#warrantyForm{gap:5px;padding:5px 5px 5px 9px;margin-top:15px;border-radius:11px}
+#warrantyForm button{padding:0 12px;font-size:14px;height:42px;gap:5px}
+#warrantyForm input{height:42px}
+#warrantyForm input::placeholder{font-size:13px}
+#warrantyForm .wi{width:17px}
+#w22 .panel,#warrantyResult:not(:empty){padding:17px 14px;border-radius:15px;margin-top:12px}
+#w22 .terms{gap:8px;margin:14px 0}
+#w22 .term{position:relative;display:block;padding:10px;border-radius:11px}
+#w22 .term i{float:left;width:27px;height:27px;margin-right:6px;border-radius:8px}
+#w22 .term i svg{width:17px;height:17px}
+#w22 .term strong{font-size:16px;line-height:27px}
+#w22 .term span{clear:both;margin-top:6px;font-size:12px}
+#w22 h2{font-size:18px}
+#w22 .lower,#warrantyPolicyDetails{display:block}
+#w22 .qualify,#warrantyPolicyToggle,#w22 .termsList li,#w22 ol span{font-size:13px}
+#w22 .excluded{margin-top:16px}
+#w22 .help{padding:12px}
+#w22 .contacts a{font-size:13px;gap:5px}
+#warrantyResult .warranty-item{padding:12px}
+}
+@media(max-width:410px){#warrantyForm button svg{display:none}}
+@media(max-width:370px){#warrantyForm>svg{display:none}#w22 .term i{display:none}#warrantyForm button{padding:0 9px}#w22 .term{padding:8px}#warrantyForm input::placeholder{font-size:12px}}
+#warrantyResult .refNote{color:#52647a;font-size:14px;margin:7px 0 14px}
+#warrantyResult .warranty-summary{font-weight:700;color:#122842;font-size:17px}
+#warrantyResult .warranty-item-top{margin-bottom:0}
+#warrantyResult .warranty-grid>div{padding:0;min-height:0}
+#warrantyResult .warranty-state{white-space:normal;line-height:1.45}
+
+</style></head>
 <body class="shop21 page-tra-cuu-bao-hanh warranty-page-body">
 <header class="commerce-header sdd-header-v164">
   <div class="sdd-top-strip">
@@ -303,7 +425,7 @@
         <a href="/tra-gop">Trả góp</a>
         <a href="/order-may">Theo yêu cầu</a>
         <button id="sddNavConsultBtn" type="button">Tư vấn</button>
-        <a id="sddWarrantyBtn" class="sdd-warranty-nav-btn active" href="/tra-cuu-bao-hanh">Tra cứu BH</a>
+        <a id="sddWarrantyBtn" class="sdd-warranty-nav-btn active" href="/tra-cuu-bao-hanh.html">Tra cứu BH</a>
       </nav>
 
       <a class="sdd-nav-store" href="/#products">
@@ -335,7 +457,7 @@
         <a href="/dich-vu" data-sdd-drawer-nav="service"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 17.5 3.5l3 3-3 3"/><path d="M4 20l8.5-8.5"/><path d="M5 4h5l1.5 1.5L8 9H4V5a1 1 0 0 1 1-1Z"/><path d="m12.5 14.5 2 2L13 18l-2-2"/></svg></span><span>Dịch vụ</span><b>›</b></a>
         <a href="/tra-gop" data-sdd-drawer-nav="installment"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span>Trả góp</span><b>›</b></a>
         <a href="/order-may" data-sdd-drawer-nav="order"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M9 13h6"/></svg></span><span>Theo yêu cầu</span><b>›</b></a>
-        <a href="/tra-cuu-bao-hanh" class="sdd-mobile-warranty-menu-item" data-sdd-drawer-nav="warranty">
+        <a href="/tra-cuu-bao-hanh.html" class="sdd-mobile-warranty-menu-item" data-sdd-drawer-nav="warranty">
           <span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.8 2.9 8.4 7 10 4.1-1.6 7-5.2 7-10V6l-7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
           <span>
             <strong>Tra cứu bảo hành</strong>
@@ -358,47 +480,47 @@
     </div>
   </div>
 </header>
-<main class="warranty-page-main">
-    <section class="warranty-page-card">
-      <div class="warranty-head">
-        <span class="warranty-icon">✓</span>
-        <div>
-          <h1>Tra cứu bảo hành</h1>
-          <p>Nhập số điện thoại đã dùng khi mua hàng tại Siêu Di Động.</p>
-        </div>
-      </div>
+<main id="w22">
+<section class="lookup">
+<div class="lookupText">
+<div class="eyebrow"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/></svg> SIÊU DI ĐỘNG</div>
+<h1>Tra cứu bảo hành</h1>
+<label for="warrantyPhone">Nhập số điện thoại bạn đã dùng khi mua hàng.</label>
+<form id="warrantyForm">
+<svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2 M10 5h4m-3 14h2"/></svg><input id="warrantyPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Số điện thoại mua hàng" aria-controls="warrantyResult">
+<button type="submit"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><span>Tra cứu</span></button>
+</form></div>
+<svg class="shieldArt" viewBox="0 0 340 220" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="edge" x2=".8" y2="1"><stop stop-color="#d6e5ff"/><stop offset=".45" stop-color="#648fce"/><stop offset=".7" stop-color="#264778"/><stop offset="1" stop-color="#76a1d4"/></linearGradient>
+<linearGradient id="glass" x2=".75" y2="1"><stop stop-color="#416397"/><stop offset="1" stop-color="#0c1e3f"/></linearGradient>
+<linearGradient id="amber" x2=".9" y2="1"><stop stop-color="#ffcf78"/><stop offset=".47" stop-color="#ff8b27"/><stop offset="1" stop-color="#ff5100"/></linearGradient>
+</defs>
+<g stroke="#9abfff" opacity=".24"><ellipse cx="177" cy="117" rx="162" ry="55" transform="rotate(-17 177 117)"/><circle cx="175" cy="112" r="97"/><circle cx="175" cy="112" r="120" stroke-dasharray="3 9"/></g>
+<g transform="rotate(-13 145 112)"><rect x="102" y="20" width="96" height="177" rx="19" fill="url(#edge)"/><rect x="108" y="21" width="90" height="175" rx="18" fill="#071b38" stroke="#c5dbff"/><rect x="112" y="25" width="82" height="167" rx="14" fill="url(#glass)"/><rect x="138" y="30" width="30" height="7" rx="4" fill="#071b38"/><path d="M121 27h54l-63 97V47Q112 31 121 27" fill="white" opacity=".08"/><path d="M139 185h27" stroke="#b3cdf6" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="rotate(9 212 124)"><path d="M208 52q31 19 62 21v42q0 46-62 78-62-32-62-78V73q31-2 62-21" fill="#b3390b" stroke="#fa6719" stroke-width="4"/><path d="M215 49q31 19 62 21v42q0 46-62 78-62-32-62-78V70q31-2 62-21" fill="url(#amber)" stroke="#ffdf9c" stroke-width="3"/><path d="M215 61q25 15 51 18v33q0 39-51 66-51-27-51-66V79q26-3 51-18Z" stroke="#fff3ba" stroke-opacity=".56" stroke-width="2"/><path d="M215 61v117q-51-27-51-66V79q26-3 51-18" fill="#ffde9a" opacity=".19"/><path d="m188 116 19 18 34-41" stroke="#cc4d0a" opacity=".38" stroke-linecap="round" stroke-linejoin="round" stroke-width="14"/><path d="m188 112 19 18 34-41" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/></g>
+<path d="M66 60l3 10 10 3-10 3-3 10-3-10-10-3 10-3ZM285 28l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#fcd393"/><circle cx="58" cy="183" r="5" fill="#ff8534"/><circle cx="308" cy="76" r="4" fill="#accfff"/>
+</svg>
 
-      <form id="warrantyForm" class="warranty-form">
-        <label for="warrantyPhone">Số điện thoại mua hàng</label>
-        <div class="warranty-search-row">
-          <input id="warrantyPhone" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="Ví dụ: 0353 105 423" required>
-          <button type="submit">Tra cứu</button>
-        </div>
-        <small>Dữ liệu được đối chiếu trực tiếp từ hệ thống.</small>
-      </form>
-
-      <div id="warrantyResult" class="warranty-result" aria-live="polite"></div>
-
-      <div class="warranty-policy-box">
-        <strong>Chính sách bảo hành</strong>
-        <p>Trong 30 ngày đầu, sản phẩm phát sinh lỗi do nhà sản xuất và đủ điều kiện sẽ được hỗ trợ đổi máy theo chính sách Siêu Di Động.</p>
-        <button type="button" class="warranty-policy-toggle" id="warrantyPolicyToggle" aria-expanded="false">
-          Xem chính sách chi tiết <span>⌄</span>
-        </button>
-
-        <div class="warranty-policy-details" id="warrantyPolicyDetails" hidden>
-          <div class="warranty-policy-section">
+</section>
+<div id="warrantyResult" aria-live="polite"></div>
+<section class="panel policy">
+<h2>Chính sách bảo hành</h2>
+<div class="terms"><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></i><div><strong>12 tháng</strong><span>Mainboard</span></div></div><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2 M10 5h4m-3 14h2"/></svg></i><div><strong>3 tháng</strong><span>Nguồn, màn hình, camera</span></div></div><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0z M12 17v5"/></svg></i><div><strong>1 tháng</strong><span>Phụ kiện</span></div></div><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 16-3l2 3m-5 0h5V5M21 14a9 9 0 0 1-16 3l-2-3m5 0H3v5"/></svg></i><div><strong>30 ngày đầu</strong><span>Đổi máy nếu đủ điều kiện</span></div></div></div>
+<p class="qualify">Trong 30 ngày đầu, máy lỗi do nhà sản xuất có thể được đổi nếu còn đầy đủ tem, hóa đơn và đáp ứng điều kiện của cửa hàng.</p>
+<button type="button" id="warrantyPolicyToggle" aria-expanded="false" aria-controls="warrantyPolicyDetails">Xem điều kiện và trường hợp loại trừ</button>
+<div id="warrantyPolicyDetails" hidden><div class="termsList">
             <h3>Bảo hành</h3>
             <ul>
               <li><strong>Mainboard:</strong> 12 tháng, áp dụng cho lỗi kỹ thuật do nhà sản xuất.</li>
-              <li><strong>Nguồn, màn hình, camera:</strong> 3 tháng; hỗ trợ đổi hoặc sửa nếu phát sinh lỗi trong thời gian bảo hành.</li>
+              <li><strong>Nguồn, màn hình, camera:</strong> 3 tháng. Hỗ trợ đổi hoặc sửa nếu phát sinh lỗi trong thời gian bảo hành.</li>
               <li><strong>Phụ kiện (sạc, cáp,...):</strong> 1 tháng, bảo hành lỗi kỹ thuật, không áp dụng với hao mòn tự nhiên.</li>
               <li>Trong <strong>30 ngày đầu</strong>, sản phẩm lỗi do nhà sản xuất và còn đầy đủ tem, hóa đơn sẽ được hỗ trợ đổi máy theo chính sách.</li>
               <li>Hỗ trợ cài đặt và cập nhật phần mềm miễn phí. Phần mềm không thuộc phạm vi bảo hành.</li>
             </ul>
           </div>
 
-          <div class="warranty-policy-section warranty-policy-exclude">
+          <div class="termsList excluded">
             <h3>Trường hợp không bảo hành</h3>
             <ul>
               <li>Máy rơi, cong, móp, trầy xước nặng, vào nước, kể cả máy có khả năng chống nước.</li>
@@ -407,119 +529,74 @@
               <li>Mất tem, rách tem, mất hóa đơn hoặc số IMEI không trùng khớp.</li>
               <li>Màn hình sọc, chảy mực; hư cổng sạc, khay SIM, tai nghe, thẻ nhớ do người dùng gây ra.</li>
             </ul>
-          </div>
-        </div>
-      </div>
-
-      <section class="warranty-extra warranty-process">
-        <div class="warranty-extra-head">
-          <span class="warranty-extra-kicker">QUY TRÌNH HỖ TRỢ</span>
-          <h2>Bảo hành đơn giản, rõ từng bước</h2>
-          <p>Tra cứu trước tại website để kiểm tra thông tin, sau đó mang máy đến cửa hàng khi cần hỗ trợ.</p>
-        </div>
-        <div class="warranty-steps">
-          <div class="warranty-step"><span>1</span><strong>Tra cứu</strong><small>Nhập số điện thoại mua hàng.</small></div>
-          <div class="warranty-step"><span>2</span><strong>Mang máy đến shop</strong><small>Kèm máy và phụ kiện liên quan nếu có.</small></div>
-          <div class="warranty-step"><span>3</span><strong>Kiểm tra tình trạng</strong><small>Nhân viên tiếp nhận và xác định lỗi thực tế.</small></div>
-          <div class="warranty-step"><span>4</span><strong>Xử lý bảo hành</strong><small>Tư vấn phương án phù hợp theo chính sách.</small></div>
-        </div>
-      </section>
-
-      <div class="warranty-bottom-grid">
-        <section class="warranty-extra warranty-note-card">
-          <div class="warranty-extra-head">
-            <span class="warranty-extra-kicker">LƯU Ý</span>
-            <h2>Trước khi mang máy bảo hành</h2>
-          </div>
-          <ul>
-            <li>Sao lưu dữ liệu quan trọng trước khi giao máy.</li>
-            <li>Đăng xuất hoặc cung cấp mật khẩu mở máy khi cần kiểm tra lỗi.</li>
-            <li>Mang theo phụ kiện liên quan nếu lỗi có thể xuất phát từ sạc, cáp hoặc thiết bị kết nối.</li>
-          </ul>
-        </section>
-
-        <section class="warranty-extra warranty-support-card">
-          <div class="warranty-extra-head">
-            <span class="warranty-extra-kicker">CẦN HỖ TRỢ?</span>
-            <h2>Liên hệ Siêu Di Động</h2>
-            <p>Nếu chưa rõ tình trạng bảo hành, bạn có thể nhắn nhân viên trước khi mang máy đến cửa hàng.</p>
-          </div>
-          <a class="warranty-zalo-btn" href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer">Nhắn Zalo tư vấn</a>
-          <a class="warranty-home-btn" href="/">Xem sản phẩm tại Siêu Di Động</a>
-        </section>
-      </div>
-
-    </section>
-  </main>
-
-
-<script>
-(function(){
-  const btn=document.getElementById("warrantyPolicyToggle");
-  const box=document.getElementById("warrantyPolicyDetails");
-  if(!btn||!box) return;
-
-  // Mobile: mặc định thu gọn. Desktop: mặc định mở rộng.
-  if(!window.matchMedia("(max-width: 760px)").matches){
-    box.removeAttribute("hidden");
-    btn.setAttribute("aria-expanded","true");
-    btn.firstChild.nodeValue="Thu gọn chính sách ";
-  }
-
-  btn.addEventListener("click",function(){
-    const opening=box.hasAttribute("hidden");
-    if(opening) box.removeAttribute("hidden"); else box.setAttribute("hidden","");
-    btn.setAttribute("aria-expanded",opening?"true":"false");
-    btn.firstChild.nodeValue=opening?"Thu gọn chính sách ":"Xem chính sách chi tiết ";
-  });
-})();
-</script>
-
+          </div></div>
+</section>
+<div class="lower">
+<section class="panel"><h2>Quy trình bảo hành</h2><ol><li><b>Tra cứu thông tin</b><span>Nhập số điện thoại mua hàng để xem thời hạn bảo hành.</span></li><li><b>Mang máy đến cửa hàng</b><span>Mang theo hóa đơn và phụ kiện liên quan đến lỗi.</span></li><li><b>Kiểm tra tình trạng</b><span>Nhân viên tiếp nhận máy và xác định nguyên nhân lỗi.</span></li><li><b>Xử lý bảo hành</b><span>Cửa hàng tư vấn phương án xử lý theo chính sách.</span></li></ol></section>
+<aside class="panel"><h2>Trước khi mang máy đến</h2><ul class="checklist"><li><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Sao lưu dữ liệu quan trọng.</li><li><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Tự mở khóa máy khi cần kiểm tra.</li><li><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg>Mang theo sạc hoặc cáp nếu máy gặp lỗi kết nối.</li></ul>
+<div class="help"><h3><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-4a9 9 0 0 1 18 0v5q0 5-7 5 M3 11h4v7H3z M21 11h-4v7h4z"/></svg> Cần hỗ trợ?</h3>
+<div class="contacts"><a href="tel:0353105423"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3H4q-2 0-1 5 3 10 13 13 5 1 5-1v-4l-5-2-2 2q-4-2-6-6l2-2z"/></svg>0353 105 423</a><a class="warranty-zalo-btn" target="_blank" rel="noopener noreferrer" href="https://zalo.me/0353105423"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 0 1-12 9l-6 1 1-6A9 9 0 1 1 21 11 M8 11h.3m3.5 0h.3m3.5 0h.3"/></svg>Nhắn Zalo</a></div></div></aside>
+</div><a class="backShop" href="/">← Về trang chủ Siêu Di Động</a>
+</main>
 <script>
 (function(){
   const form=document.getElementById("warrantyForm");
   const phone=document.getElementById("warrantyPhone");
   const result=document.getElementById("warrantyResult");
+  const toggle=document.getElementById('warrantyPolicyToggle');
+  const policy=document.getElementById('warrantyPolicyDetails');
+  toggle.onclick=()=>{
+    policy.hidden=!policy.hidden;
+    toggle.setAttribute('aria-expanded',String(!policy.hidden));
+    toggle.textContent=policy.hidden?'Xem điều kiện và trường hợp loại trừ':'Thu gọn chính sách';
+  };
+  phone.addEventListener('input',()=>{result.replaceChildren();phone.removeAttribute('aria-invalid')});
   function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   form.addEventListener("submit",async function(e){
     e.preventDefault();
     const p=(phone.value||"").replace(/\D/g,"");
-    if(p.length<9){
+    if(p.length<9 || p.length>11 || /[^0-9+() .-]/.test(phone.value)){
+      phone.setAttribute('aria-invalid','true');phone.focus();
       result.innerHTML='<div class="warranty-alert error">Vui lòng nhập đúng số điện thoại mua hàng.</div>';
       return;
     }
     const submit=form.querySelector('button[type="submit"]');
-    submit.disabled=true; submit.textContent="Đang tra cứu...";
+    if(submit.disabled)return;
+    phone.readOnly=true;submit.disabled=true;submit.querySelector('span').textContent='Đang tìm…';
+    const request=new AbortController();
+    const timeout=setTimeout(()=>request.abort(),20000);
     result.innerHTML='<div class="warranty-loading">Đang đối chiếu dữ liệu từ hệ thống...</div>';
     try{
-      const r=await fetch("/api/warranty-lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:p})});
+      const r=await fetch("/api/warranty-lookup",{signal:request.signal,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:p})});
       let data={}; try{data=await r.json();}catch{}
       if(!r.ok) throw new Error(data.error||("Lỗi tra cứu ("+r.status+")"));
-      if(!data.found){
+
+      if(typeof data.found!=='boolean' || (data.found&&!Array.isArray(data.items)))throw new Error('Chưa nhận được kết quả. Vui lòng thử lại.');
+      if(!data.found||!data.items.length){
         result.innerHTML='<div class="warranty-alert">'+esc(data.message||"Không tìm thấy lịch sử mua hàng với số điện thoại này.")+'</div>';
         return;
       }
       result.innerHTML=
-        '<div class="warranty-summary">Tìm thấy <strong>'+data.items.length+'</strong> sản phẩm đã mua</div>'+
+        '<div class="warranty-summary">Tìm thấy <strong>'+data.items.length+'</strong> sản phẩm đã mua</div><p class="refNote">Các mốc dưới đây được tính chung từ ngày mua và chỉ dùng để tham khảo. Hãy đối chiếu với phiếu bảo hành và chính sách từng hạng mục.</p>'+
         '<div class="warranty-items">'+data.items.map(x=>`
           <article class="warranty-item">
             <div class="warranty-item-top">
               <div><h3>${esc(x.productName)}</h3>${x.productCode?`<small>Mã hàng: ${esc(x.productCode)}</small>`:""}</div>
-              <span class="warranty-state ${x.inWarranty?"active":"expired"}">${x.inWarranty?"Còn bảo hành":"Hết bảo hành"}</span>
+              <span class="warranty-state ${x.inWarranty?"active":"expired"}">${x.inWarranty?"Còn hạn theo hệ thống":"Hết hạn theo hệ thống"}</span>
             </div>
             <div class="warranty-grid">
               <div><span>Ngày mua</span><strong>${esc(x.purchaseDate)}</strong></div>
-              <div><span>Bảo hành đến</span><strong>${esc(x.warrantyEnd)}</strong></div>
+              <div><span>Hạn tham khảo</span><strong>${esc(x.warrantyEnd)}</strong></div>
               <div><span>Hóa đơn</span><strong>${esc(x.invoiceCode)}</strong></div>
               <div><span>Thời gian còn lại</span><strong>${x.inWarranty?esc(x.remainingDays+" ngày"):"Đã hết hạn"}</strong></div>
             </div>
             ${x.serialNumbers?`<div class="warranty-imei"><span>IMEI/Serial:</span> ${esc(x.serialNumbers)}</div>`:""}
-            ${x.exchangeEnd?`<div class="warranty-note">Hỗ trợ đổi máy đến: <strong>${esc(x.exchangeEnd)}</strong></div>`:""}
+            ${x.exchangeEnd?`<div class="warranty-note">Mốc đổi máy tham khảo: <strong>${esc(x.exchangeEnd)}</strong></div>`:""}
           </article>`).join("")+'</div>';
     }catch(err){
-      result.innerHTML='<div class="warranty-alert error">'+esc(err.message||"Chưa thể tra cứu. Vui lòng thử lại.")+'</div>';
+      result.innerHTML='<div class="warranty-alert error">'+esc(err.name==="AbortError"?"Kết nối quá chậm. Vui lòng thử lại.":"Chưa thể tra cứu. Vui lòng thử lại hoặc liên hệ cửa hàng.")+'</div>';
     }finally{
-      submit.disabled=false; submit.textContent="Tra cứu";
+      clearTimeout(timeout);submit.disabled=false;phone.readOnly=false;submit.querySelector('span').textContent='Tra cứu';
     }
   });
 })();
