@@ -49,7 +49,107 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--cfg
 @media(max-width:1050px){.toolbar{overflow-x:auto}.toolbar-main{min-width:980px}.toolbar-main .search{flex:1 1 220px}}
 
 </style>
-</head>
+<style id="cfgUI">@media screen{
+:root{--edge:#dfe6ef;--text:#192e47}
+body{background:#f1f5f9;color:var(--text);padding:2px;font:14px "Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;height:100dvh;gap:14px}
+.top,.editor,.proof{border-radius:15px;border:1px solid var(--edge);background:white;min-width:0;box-shadow:0 2px 5px #23395906}
+.top,.actions,.counts,.counts span,.heading,.tools,.bulk,.bar,#filters{display:flex;align-items:center;gap:9px}
+.top,.heading{justify-content:space-between;flex-wrap:wrap}
+.top{padding:13px 16px}
+.counts{gap:0;color:#65758d;font-size:13px}
+.counts span{border-right:1px solid var(--edge);padding:0 14px}
+.counts span:first-child{padding-left:0}
+.counts span:last-child{border:0}
+.counts b{font-size:20px;color:var(--text)}
+.counts span:first-child b{color:#07805a}
+.counts span:last-child b{color:#c45608}
+button,.btn,input,select{font-family:inherit;border:1px solid #d9e2ec;color:var(--text);font-size:13px;border-radius:9px;background:white;min-width:0}
+button,.btn{font-weight:600;min-height:37px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:disabled{opacity:.55;cursor:default}
+button:hover{background:#f6f8fb}
+button[hidden],nav{display:none}
+.actions{flex-wrap:wrap}
+.actions small{color:#5b7188}
+.orange,.btn.primary{background:#f46109;border-color:#f46109;color:white}
+button:focus-visible,input:focus,select:focus{outline:2px solid #ffba88;outline-offset:1px}
+main{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:14px;flex:1;min-height:0}
+.editor,.proof{display:flex;flex-direction:column;overflow:hidden}
+h2{font-size:17px;font-weight:700;letter-spacing:-.35px;margin:0}
+.heading{padding:16px}
+#status{display:block;font-size:12px;color:#65758d;margin-top:5px}
+.tools,.bulk{padding:0 16px 12px}
+.tools>div{flex:1;min-width:0;position:relative}
+.tools svg{position:absolute;top:11px;left:11px;color:#637993}
+.tools input,.tools select{height:39px;padding:0 10px}
+.tools input{width:100%;padding-left:36px;background:#f7f9fc}
+#filters{flex-wrap:wrap;padding:0 16px 10px;gap:6px}
+#filters button{min-height:30px;padding:0 8px;font-size:11px;border-radius:8px;flex:none}
+#filters button[aria-pressed=true]{color:#be4400;background:#fff2e7;border-color:#ffab6e}
+#filters button span{opacity:.75}
+.bulk b,.bar h2{margin-right:auto}
+.bulk button,.bar button,#clear{font-size:12px;min-height:31px;padding:0 9px}
+#showAllModels{background:#eef5fc;border-color:transparent}
+.line{display:grid;grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) 88px;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid #e8edf4}
+.labels{font-size:12px;color:#61718a;background:#f5f8fc;font-weight:600}
+.line>:last-child{text-align:right}
+#customizeList,.paperArea{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#c5d1df transparent}
+.record{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.record:has([aria-checked=false]){background:#f8fafc}
+.record:hover{background:#fff9f4}
+.flip{position:relative;background:#c5cfdd;width:34px;min-height:20px;height:20px;border-radius:16px;border:0}
+.flip:before{content:'';position:absolute;width:14px;height:14px;top:3px;left:3px;border-radius:50%;background:white;transition:transform .16s}
+.flip[aria-checked=true]{background:#0aaa72}
+.flip[aria-checked=true]:before{transform:translateX(14px)}
+.device input{width:100%;height:34px;font-weight:600;padding:0 8px}
+.record small{display:block;font-size:12px;color:#60738c;margin-top:4px}
+.device small{font-size:10px;font-weight:650;letter-spacing:.03em}
+.record em{color:#b35b0b;font-style:normal;font-size:12px}
+.bar{padding:14px;gap:6px;flex-wrap:wrap}
+.bar h2{font-size:15px}
+details{padding:12px 16px;border-top:1px solid var(--edge);font-size:13px;overflow:auto;flex:none;max-height:60%}
+summary{font-weight:600;cursor:pointer}
+#badge{float:right;color:#07805a;font-size:12px}
+#badge.bad{color:#bd4209}
+.adjust-body{padding:12px 0 0}
+.paperArea{background:#e5ecf4;padding:10px;flex:1}
+.admin-embed .page-wrap,.page-wrap{display:block;position:relative;overflow:hidden;padding:0;margin:0 auto;box-shadow:0 3px 12px #23395420}
+.sheet{transform-origin:top left;position:absolute;top:0;left:0;font-family:Arial,Helvetica,sans-serif}
+.expanded main{grid-template-columns:1fr}.expanded .editor{display:none}
+.empty{padding:22px;text-align:center;color:#62758c}
+@media(max-width:1160px){.actions,.counts span{gap:5px}.counts span{padding:0 9px}.counts b{font-size:17px}.line{gap:7px;grid-template-columns:35px minmax(0,1.3fr) minmax(0,1fr) 76px;padding:11px}.bar h2{font-size:14px}.bar button{padding:0 7px}}
+@media(max-width:930px){
+main{grid-template-columns:1fr}
+nav{display:flex;gap:6px}
+body:not(.showPreview) #edit,.showPreview #view{background:var(--text);color:white}
+body:not(.showPreview) .proof{position:absolute;left:-9999px;width:600px;height:800px;visibility:hidden}
+body:not(.showPreview) .editor{display:flex}
+.showPreview .editor,#expand{display:none}
+}
+@media(max-width:590px){
+body{gap:9px;height:auto;min-height:100dvh}
+.top{padding:11px}.counts{font-size:11px;flex-wrap:wrap;gap:4px}.counts span{padding:0 5px}.counts b{font-size:15px}
+.actions{width:100%}.actions button{font-size:12px;flex:auto;padding:0 7px;min-height:34px}
+.actions button span,.actions svg{display:none}#saved:not(:empty){width:100%}
+nav button{font-size:12px;min-height:34px}
+.heading{padding:12px}.heading h2{font-size:15px}#clear{font-size:11px}
+#status{font-size:11px;line-height:1.4}
+.tools,.bulk{padding:0 10px 10px;flex-wrap:wrap}
+.tools>div{flex-basis:100%}.tools select{width:100%;height:34px}
+#filters{padding:0 10px 10px;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+.labels{display:none}
+.record{grid-template-columns:35px 1fr 80px;gap:7px;padding:12px 10px}
+.device{grid-column:2/-1}.tech{grid-column:1/3}.record small{margin-top:2px}
+.bar{padding:11px}.bar h2{flex-basis:100%}
+.paperArea{max-height:65dvh;flex:auto}details{max-height:50vh}
+}
+}
+.group.huawei .group-title{background:#586881}
+@media print{
+body>header,nav,.editor,.bar,details,.loading-mask{display:none!important}
+main,.proof,.paperArea,.page-wrap{display:block!important;position:static!important;visibility:visible!important;padding:0!important;margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}
+.sheet{transform:none!important}
+}
+</style></head>
 <body>
 <script>
 (function(){
@@ -59,32 +159,22 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--cfg
   if(q.get('embed')==='1') document.documentElement.classList.add('admin-embed');
 })();
 </script>
-<div class="toolbar">
-  <div class="toolbar-main">
-    <h1>Bảng cấu hình</h1>
-    <span class="status" id="status">Đang tải danh sách máy...</span>
-    <input class="search" id="search" placeholder="Tìm tên máy...">
-    <button class="btn" id="refresh">Cập nhật cấu hình</button>
-    <button class="btn" id="customize">Tùy chỉnh sản phẩm</button>
-    <button class="btn" id="adjustA4">Căn chỉnh A4</button>
-    <button class="btn primary" id="print">In</button>
-    <button class="btn primary" id="exportPdf">Xuất PDF</button>
-  </div>
-  <div class="filters" id="filters"></div>
-</div>
-
-<div class="customize-modal" id="customizeModal" aria-hidden="true">
-  <div class="customize-panel" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
-    <div class="customize-head"><div><h2 id="customizeTitle">Tùy chỉnh Bảng cấu hình</h2><p>Sửa tên hiển thị hoặc ẩn/hiện từng model. Không thay đổi tên gốc dùng để lấy thông số.</p></div><button class="customize-close" id="customizeClose" type="button">×</button></div>
-    <div class="customize-tools"><input id="customizeSearch" placeholder="Tìm tên máy..."><button class="btn primary" id="showAllModels" type="button">Hiện tất cả</button><button class="btn" id="hideAllModels" type="button">Ẩn tất cả</button></div>
-    <div class="customize-list" id="customizeList"></div>
-  </div>
-</div>
-
-<div class="adjust-modal" id="adjustModal" aria-hidden="true">
-  <div class="adjust-panel" role="dialog" aria-modal="true" aria-labelledby="adjustTitle">
-    <div class="adjust-head"><div><h2 id="adjustTitle">Căn chỉnh Bảng cấu hình theo A4</h2><p>Tự động cân đối nội dung trong đúng 1 trang A4 dọc hoặc chỉnh thủ công nếu cần.</p></div><button class="customize-close" id="adjustClose" type="button">×</button></div>
-    <div class="adjust-body">
+<header class="top">
+<div class="counts"><span>Đang hiện <b id="shown">0</b></span><span>Đang ẩn <b id="hidden">0</b></span><span>Thiếu thông số <b id="missing">0</b></span></div>
+<div class="actions"><small id="saved" role="status"></small><button id="retry" hidden>Thử lại</button><button id="refresh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg>Cập nhật<span> cấu hình</span></button><button id="exportPdf" disabled>Xuất PDF</button><button class="orange" id="print" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg>In A4</button></div></header>
+<nav><button id="edit">Danh sách máy</button><button id="view">Xem trước A4</button></nav>
+<main>
+<section class="editor">
+<div class="heading"><div><h2>Thông số sản phẩm</h2><span id="status" role="status">Đang tải danh sách máy…</span></div><button id="clear">Đặt lại lọc</button></div>
+<div class="tools"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" aria-label="Tìm máy" placeholder="Tìm tên máy, chip, pin…"></div><select aria-label="Lọc danh sách" id="filter" title="Chỉ lọc danh sách chỉnh sửa"><option value="all">Tất cả trạng thái</option><option value="show">Đang hiện</option><option value="hide">Đang ẩn</option><option value="missing">Thiếu thông số</option><option value="full">Đủ thông số</option></select></div>
+<div id="filters"></div>
+<div class="bulk"><b id="results">0 máy</b><button id="showAllModels">Hiện tất cả</button><button id="hideAllModels">Ẩn tất cả</button></div>
+<div class="line labels"><span>Hiện</span><span>Tên máy</span><span>Màn hình / Chip</span><span>Pin / Sạc</span></div>
+<div id="customizeList"></div>
+</section>
+<section class="proof">
+<div class="bar"><h2>Xem trước A4 dọc</h2><button id="shrink" aria-label="Thu nhỏ">−</button><button id="fit">Vừa khung</button><button id="grow" aria-label="Phóng to">＋</button><button id="expand">Mở rộng</button></div>
+<details><summary>Căn chỉnh A4 <small id="badge"></small></summary><div class="adjust-body">
       <div class="adjust-mode"><label class="switchline"><input type="checkbox" id="autoFitA4" checked> Tự động cân đối A4</label><span class="fit-badge" id="fitBadge">Đang tự động</span></div>
       <div class="adjust-grid">
         <div class="adjust-card"><label><span>Cỡ chữ</span><b id="fontVal">100%</b></label><input id="fontRange" type="range" min="75" max="125" value="100"></div>
@@ -93,13 +183,9 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--cfg
         <div class="adjust-card"><label><span>Tỷ lệ toàn bảng</span><b id="scaleVal">100%</b></label><input id="scaleRange" type="range" min="70" max="120" value="100"></div>
       </div>
       <div class="adjust-actions"><button class="btn primary" id="fitNow" type="button">Cân vừa A4 ngay</button><button class="btn" id="resetAdjust" type="button">Đặt lại 100%</button></div>
-      <div class="adjust-note">Ở chế độ tự động, hệ thống sẽ tự giảm/tăng cỡ chữ, chiều cao dòng và khoảng cách giữa các hãng để tận dụng diện tích A4 nhưng không tràn sang trang 2. Tắt tự động để các thanh chỉnh có hiệu lực thủ công.</div>
-    </div>
-  </div>
-</div>
-
-<div class="page-wrap">
-  <section class="sheet" id="sheet">
+      </div></details>
+<div class="paperArea"><div class="page-wrap">
+<section class="sheet" id="sheet">
     <div class="sheet-head">
       <div class="sheet-title">Danh sách cấu hình điện thoại</div>
       <div class="updated" id="updated"></div>
@@ -108,12 +194,12 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--cfg
     <div class="sheet-foot"><span>SIÊU DI ĐỘNG</span><span>Thông số được tổng hợp tự động từ dữ liệu sản phẩm trên website</span></div>
     <div class="loading-mask" id="loading">Đang lấy cấu hình sản phẩm...</div>
   </section>
-</div>
+</div></div></section></main>
 <script>
 const $=s=>document.querySelector(s), groupsEl=$('#groups'), loading=$('#loading'), statusEl=$('#status');
 let all=[], activeBrand='all', query='';
-const BRAND_ORDER=['xiaomi','vivo','oneplus','oppo','honor','tablet','apple'];
-const BRAND_LABEL={xiaomi:'XIAOMI / REDMI',vivo:'VIVO / IQOO',oneplus:'ONEPLUS',oppo:'OPPO',honor:'HONOR',tablet:'MÁY TÍNH BẢNG',apple:'APPLE'};
+const BRAND_ORDER=['xiaomi','huawei','vivo','oneplus','oppo','honor','tablet','apple'];
+const BRAND_LABEL={huawei:'HUAWEI',xiaomi:'XIAOMI / REDMI',vivo:'VIVO / IQOO',oneplus:'ONEPLUS',oppo:'OPPO',honor:'HONOR',tablet:'MÁY TÍNH BẢNG',apple:'APPLE'};
 const PREF_KEY='sdd_config_table_product_prefs_v1';
 const ADJUST_KEY='sdd_config_table_a4_adjust_v1';
 let adjust={auto:true,font:100,row:100,gap:100,scale:100};
@@ -128,7 +214,7 @@ async function loadCloudSettings(initial=false){
     const r=await fetch('/api/config-table-settings?ts='+Date.now(),{cache:'no-store'}); if(!r.ok)return false;
     const d=await r.json(),st=d?.settings||{},remoteAt=Number(st.updatedAt)||0;
     if(initial&&remoteAt<=0){cloudReady=true;scheduleCloudSave();return false;}
-    if(initial||remoteAt>cloudUpdatedAt){
+    if(!initial&&(dirty||document.activeElement?.matches('[data-role=name]')))return false; if(initial||remoteAt>cloudUpdatedAt){
       prefs=(st.prefs&&typeof st.prefs==='object')?st.prefs:{};
       adjust=Object.assign({auto:true,font:100,row:100,gap:100,scale:100},st.adjust||{});
       cloudUpdatedAt=remoteAt;cloudReady=true;
@@ -138,10 +224,11 @@ async function loadCloudSettings(initial=false){
   }catch(e){}
   return false;
 }
-function scheduleCloudSave(){if(!cloudReady)return;clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(saveCloudSettings,280)}
+let dirty=false,revision=0;
+function scheduleCloudSave(){if(!cloudReady)return;dirty=true;revision++;$('#saved').textContent='Đang lưu…';clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(saveCloudSettings,280)}
 async function saveCloudSettings(){
-  if(cloudSaving){scheduleCloudSave();return}cloudSaving=true;
-  try{const r=await fetch('/api/admin/config-table-settings',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(localSettings())});if(r.ok){const d=await r.json();cloudUpdatedAt=Number(d?.settings?.updatedAt||d?.updatedAt)||Date.now()}}catch(e){}finally{cloudSaving=false}
+  if(cloudSaving){scheduleCloudSave();return}cloudSaving=true;const rev=revision;
+  try{const r=await fetch('/api/admin/config-table-settings',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(localSettings())});if(r.ok){const d=await r.json();cloudUpdatedAt=Number(d?.settings?.updatedAt||d?.updatedAt)||Date.now();if(rev===revision){dirty=false;$('#saved').textContent='Đã lưu';$('#retry').hidden=true}}else throw Error()}catch(e){$('#saved').textContent='Chưa đồng bộ';$('#retry').hidden=false}finally{cloudSaving=false}
 }
 function applyPrefs(){all.forEach(x=>{const k=x.originalName.toLowerCase();const p=prefs[k]||{};x.displayName=String(p.name||'').trim()||x.originalName;x.hidden=!!p.hidden})}
 function setPref(x,patch){const k=x.originalName.toLowerCase();prefs[k]=Object.assign({},prefs[k]||{},patch);if(!prefs[k].name&&!prefs[k].hidden)delete prefs[k];savePrefs();applyPrefs();renderFilters();render();renderCustomizer()}
@@ -186,7 +273,7 @@ function normalizeBase(name,mem,col,attrs=[]){
   s=s.replace(/\s+-\s*$/,'').replace(/\s{2,}/g,' ').trim();
   return s;
 }
-function brandOf(name,category=''){const n=(name+' '+category).toLowerCase();if(/ipad|tablet|máy tính bảng|may tinh bang|\bpad\b|\btab\b|matepad|y700/.test(n))return'tablet';if(/iphone|apple/.test(n))return'apple';if(/oneplus/.test(n))return'oneplus';if(/oppo/.test(n))return'oppo';if(/honor/.test(n))return'honor';if(/vivo|iqoo/.test(n))return'vivo';return'xiaomi'}
+function brandOf(name,category=''){const n=(name+' '+category).toLowerCase();if(/ipad|tablet|máy tính bảng|may tinh bang|\bpad\b|\btab\b|matepad|y700/.test(n))return'tablet';if(/huawei/.test(n))return'huawei';if(/iphone|apple/.test(n))return'apple';if(/oneplus/.test(n))return'oneplus';if(/oppo/.test(n))return'oppo';if(/honor/.test(n))return'honor';if(/vivo|iqoo/.test(n))return'vivo';return'xiaomi'}
 function catText(p){return [p?.category,p?.categoryName,p?.group,p?.type].filter(Boolean).map(x=>typeof x==='string'?x:(x?.name||'')).join(' ')}
 function modelsFromProducts(raw){const m=new Map();(raw||[]).forEach(p=>{const vars=Array.isArray(p?.variants)&&p.variants.length?p.variants:[p];vars.forEach(v=>{const attrs=Array.isArray(v?.attributes)&&v.attributes.length?v.attributes:(p?.attributes||[]);const name=v?.name||p?.name||'';const mem=memory(attrs,name),col=color(attrs,name);const base=normalizeBase(name,mem,col,attrs);if(!base)return;const key=base.toLowerCase();if(!m.has(key))m.set(key,{name:base,originalName:base,displayName:base,hidden:false,brand:brandOf(base,catText(p)),specs:[]})})});return [...m.values()]}
 function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim()}
@@ -229,7 +316,7 @@ async function specFor(name,force=false){
     }catch{}
   }
   try{
-    const r=await fetch('/api/specs?'+(force?'refresh=1&':'')+'name='+encodeURIComponent(name),{cache:'no-store'});
+    const r=await fetch('/api/specs?'+(force?'refresh=1&':'')+'name='+encodeURIComponent(name),{cache:'no-store',signal:AbortSignal.timeout(15000)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(d?.error||('HTTP '+r.status));
     const v=extract(d?.specs||[]);
@@ -252,29 +339,176 @@ function syncAdjustUI(){const a=$('#autoFitA4');if(a)a.checked=!!adjust.auto;[['
 function applyAdjust(runFit=true){const st=$('#sheet')?.style;if(!st)return;st.setProperty('--cfg-font',(7.1*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-head-font',(6.8*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-cell-y',(.7*adjust.row/100).toFixed(3)+'mm');st.setProperty('--cfg-cell-x',(1.1*Math.max(.88,adjust.font/100)).toFixed(3)+'mm');st.setProperty('--cfg-group-gap',(1.8*adjust.gap/100).toFixed(3)+'mm');st.setProperty('--cfg-title-h',(7*Math.max(.78,adjust.row/100)).toFixed(3)+'mm');st.setProperty('--cfg-title-font',(11.5*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-scale',(adjust.scale/100).toFixed(4));if(runFit&&adjust.auto)autoFitA4()}
 function a4Metrics(){const sheet=$('#sheet'),head=$('.sheet-head'),foot=$('.sheet-foot');if(!sheet||!head||!foot)return null;const cs=getComputedStyle(sheet);const pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;const max=sheet.clientHeight-pt-pb-head.offsetHeight-foot.offsetHeight-18;return{sheet,max,h:groupsEl.scrollHeight}}
 function setFitBadge(ok,msg){const b=$('#fitBadge');if(!b)return;b.textContent=msg|| (ok?'Vừa 1 trang A4':'Đang vượt A4');b.classList.toggle('warn',!ok)}
-function autoFitA4(){if(!adjust.auto||autoSizing)return;autoSizing=true;requestAnimationFrame(()=>{try{const sheet=$('#sheet');if(!sheet)return;sheet.style.setProperty('--cfg-scale','1');let m=a4Metrics();if(!m)return;let ratio=m.max/Math.max(1,m.h);let row=100,font=100,gap=100,scale=100;if(ratio<1){const r=Math.max(.62,ratio);row=Math.max(62,Math.min(100,Math.round(100*r*1.08)));font=Math.max(78,Math.min(100,Math.round(100*Math.sqrt(r))));gap=Math.max(45,Math.min(100,Math.round(100*r)));scale=Math.max(82,Math.min(100,Math.round(100*Math.min(1,r*1.08))))}else{const grow=Math.min(1.18,Math.sqrt(ratio));row=Math.min(125,Math.round(100*grow));font=Math.min(108,Math.round(100*Math.min(1.08,grow)));gap=Math.min(120,Math.round(100*grow));scale=100}adjust.row=row;adjust.font=font;adjust.gap=gap;adjust.scale=scale;applyAdjust(false);requestAnimationFrame(()=>{const mm=a4Metrics();const ok=!!mm&&mm.h*(adjust.scale/100)<=mm.max+2;setFitBadge(ok,ok?`Đã cân A4 · ${font}% chữ · ${row}% dòng`:'Nội dung quá nhiều · nên ẩn bớt máy');syncAdjustUI();saveAdjust()})}finally{autoSizing=false}})}
-function manualFitCheck(){requestAnimationFrame(()=>{const m=a4Metrics();if(!m)return;setFitBadge(m.h*(adjust.scale/100)<=m.max+2,m.h*(adjust.scale/100)<=m.max+2?'Vừa 1 trang A4':'Đang vượt A4')})}
-function renderFilters(){const counts={all:all.length};BRAND_ORDER.forEach(b=>counts[b]=all.filter(x=>x.brand===b).length);$('#filters').innerHTML=[['all','Tất cả'],...BRAND_ORDER.map(b=>[b,BRAND_LABEL[b]])].filter(([k])=>counts[k]).map(([k,l])=>`<button class="chip ${activeBrand===k?'active':''}" data-brand="${k}">${esc(l)} (${counts[k]})</button>`).join('');document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeBrand=b.dataset.brand;renderFilters();render()})}
-function visible(){return all.filter(x=>!x.hidden&&(activeBrand==='all'||x.brand===activeBrand)&&(!query||norm(x.displayName).includes(norm(query))||norm(x.originalName).includes(norm(query))))}
-function render(){const v=visible(), by={};for(const x of v)(by[x.brand]||(by[x.brand]=[])).push(x);groupsEl.innerHTML=BRAND_ORDER.filter(b=>by[b]?.length).map(b=>`<section class="group ${b}"><div class="group-title">${esc(BRAND_LABEL[b])}</div><table><thead><tr><th class="c-name">TÊN MÁY</th><th class="c-screen">MÀN HÌNH</th><th class="c-chip">CHIP</th><th class="c-battery">PIN</th><th class="c-charge">SẠC</th></tr></thead><tbody>${by[b].map(x=>`<tr><td>${esc(x.displayName)}</td><td class="${x.screen==='—'?'missing':''}">${esc(x.screen)}</td><td class="${x.chip==='—'?'missing':''}">${esc(x.chip)}</td><td class="${x.battery==='—'?'missing':''}">${esc(x.battery)}</td><td class="${x.charge==='—'?'missing':''}">${esc(x.charge)}</td></tr>`).join('')}</tbody></table></section>`).join('');fit();statusEl.textContent=`${v.length} model đang hiển thị · ${all.filter(x=>x.screen!=='—'||x.chip!=='—').length}/${all.length} model đã đọc được cấu hình`}
+const keys=['screen','chip','battery','charge'];
+const complete=x=>keys.every(k=>x[k]&&x[k]!=='—');
+let busy=false,active=true,scale=1,zoom=1,fitOk=true;
+function autoFitA4(){
+ if(!adjust.auto)return;
+ Object.assign(adjust,{font:100,row:100,gap:100,scale:100});applyAdjust(false);
+ let m=a4Metrics();
+ const ratio=m.max/Math.max(1,m.h);
+ adjust.font=Math.max(78,Math.min(108,Math.round(100*Math.sqrt(ratio))));
+ adjust.row=Math.max(60,Math.min(125,Math.round(100*ratio)));
+ adjust.gap=Math.max(40,Math.min(120,Math.round(100*ratio)));
+ applyAdjust(false);
+ for(let i=0;i<5;i++){
+  m=a4Metrics();if(m.h*adjust.scale/100<=m.max)break;
+  adjust.scale=Math.max(40,Math.floor(100*m.max/m.h));applyAdjust(false)
+ }
+ syncAdjustUI();manualFitCheck()
+}
+function manualFitCheck(){
+ const m=a4Metrics();fitOk=m.h*adjust.scale/100<=m.max+2;
+ const text=fitOk?'Vừa 1 trang':'Vượt khổ A4';
+ setFitBadge(fitOk,text);$('#badge').textContent=text;$('#badge').classList.toggle('bad',!fitOk)
+}
 function fit(){if(adjust.auto)autoFitA4();else manualFitCheck()}
-async function load(force=false){loading.hidden=false;statusEl.textContent='Đang tải danh sách sản phẩm...';try{if(!cloudReady){loadPrefs();loadAdjust();await loadCloudSettings(true);cloudReady=true;}const r=await fetch('/api/products?ts='+Date.now(),{cache:'no-store'});const d=await r.json();all=modelsFromProducts(d?.products||d||[]);applyPrefs();renderFilters();render();renderCustomizer();await pool(all,async x=>Object.assign(x,await specFor(x.originalName,force)),force?2:6);render();$('#updated').textContent='CẬP NHẬT: '+new Date().toLocaleDateString('vi-VN')}catch(e){statusEl.textContent='Lỗi: '+(e.message||e);groupsEl.innerHTML='<div style="padding:20px;color:#b42318">Không tải được dữ liệu.</div>'}finally{loading.hidden=true}}
-function renderCustomizer(){const box=$('#customizeList');if(!box)return;const q=norm($('#customizeSearch')?.value||'');const rows=all.filter(x=>!q||norm(x.displayName).includes(q)||norm(x.originalName).includes(q));box.innerHTML=rows.map((x,i)=>`<div class="customize-row" data-i="${i}" data-key="${esc(x.originalName.toLowerCase())}"><button class="toggle ${x.hidden?'':'on'}" type="button" aria-label="${x.hidden?'Hiện':'Ẩn'} ${esc(x.displayName)}"></button><div class="customize-name"><input value="${esc(x.displayName)}" data-role="name"><small>Tên gốc: ${esc(x.originalName)}</small></div><div class="customize-brand">${esc(BRAND_LABEL[x.brand]||x.brand)}</div></div>`).join('')||'<div style="padding:20px;color:#667085">Không tìm thấy sản phẩm.</div>';box.querySelectorAll('.customize-row').forEach(row=>{const x=all.find(v=>v.originalName.toLowerCase()===row.dataset.key);if(!x)return;row.querySelector('.toggle').onclick=()=>setPref(x,{hidden:!x.hidden,name:x.displayName===x.originalName?'':x.displayName});const inp=row.querySelector('[data-role="name"]');inp.addEventListener('change',()=>{const v=inp.value.trim();setPref(x,{name:v&&v!==x.originalName?v:'',hidden:x.hidden})});inp.addEventListener('keydown',e=>{if(e.key==='Enter'){inp.blur()}})})}
-function openCustomizer(){renderCustomizer();$('#customizeModal').classList.add('open');$('#customizeModal').setAttribute('aria-hidden','false')}
-function closeCustomizer(){$('#customizeModal').classList.remove('open');$('#customizeModal').setAttribute('aria-hidden','true')}
-$('#customize').onclick=openCustomizer;$('#customizeClose').onclick=closeCustomizer;$('#customizeModal').addEventListener('click',e=>{if(e.target.id==='customizeModal')closeCustomizer()});$('#customizeSearch').addEventListener('input',renderCustomizer);$('#showAllModels').onclick=()=>{all.forEach(x=>{const k=x.originalName.toLowerCase();prefs[k]=Object.assign({},prefs[k]||{},{hidden:false});if(!prefs[k].name)delete prefs[k]});savePrefs();applyPrefs();renderFilters();render();renderCustomizer()};$('#hideAllModels').onclick=()=>{all.forEach(x=>{const k=x.originalName.toLowerCase();prefs[k]=Object.assign({},prefs[k]||{},{hidden:true})});savePrefs();applyPrefs();renderFilters();render();renderCustomizer()};
-$('#adjustA4').onclick=()=>{$('#adjustModal').classList.add('open');$('#adjustModal').setAttribute('aria-hidden','false');syncAdjustUI();if(adjust.auto)autoFitA4();else manualFitCheck()};
-$('#adjustClose').onclick=()=>{$('#adjustModal').classList.remove('open');$('#adjustModal').setAttribute('aria-hidden','true')};
-$('#adjustModal').addEventListener('click',e=>{if(e.target.id==='adjustModal')$('#adjustClose').click()});
+function sizePreview(){
+ const area=$('.paperArea'),sheet=$('#sheet');if(!area.clientWidth)return;
+ scale=Math.min(1,(area.clientWidth-24)/sheet.offsetWidth)*zoom;
+ const wrap=$('.page-wrap');wrap.style.width=sheet.offsetWidth*scale+'px';wrap.style.height=sheet.offsetHeight*scale+'px';
+ sheet.style.transform='scale('+scale+')'
+}
+function renderFilters(){
+ const counts={all:all.length};BRAND_ORDER.forEach(b=>counts[b]=all.filter(x=>x.brand===b).length);
+ if(!counts[activeBrand])activeBrand='all';
+ $('#filters').innerHTML=['all',...BRAND_ORDER].filter(k=>counts[k]).map(k=>`<button data-brand="${k}" aria-pressed="${activeBrand===k}">${esc(BRAND_LABEL[k]||'Tất cả')} <span>${counts[k]}</span></button>`).join('')
+}
+function matches(x){
+ return (activeBrand==='all'||x.brand===activeBrand)&&norm(query).split(/\s+/).every(w=>norm([x.displayName,x.originalName,...keys.map(k=>x[k])].join(' ')).includes(w))
+}
+function selected(){
+ const f=$('#filter').value;
+ return all.filter(x=>matches(x)&&(f==='all'||(f==='hide'&&x.hidden)||(f==='show'&&!x.hidden)||(f==='missing'&&!complete(x))||(f==='full'&&complete(x))))
+}
+function visible(){return all.filter(x=>!x.hidden&&matches(x))}
+function render(){const v=visible(), by={};for(const x of v)(by[x.brand]||(by[x.brand]=[])).push(x);groupsEl.innerHTML=BRAND_ORDER.filter(b=>by[b]?.length).map(b=>`<section class="group ${b}"><div class="group-title">${esc(BRAND_LABEL[b])}</div><table><thead><tr><th class="c-name">TÊN MÁY</th><th class="c-screen">MÀN HÌNH</th><th class="c-chip">CHIP</th><th class="c-battery">PIN</th><th class="c-charge">SẠC</th></tr></thead><tbody>${by[b].map(x=>`<tr><td>${esc(x.displayName)}</td><td class="${x.screen==='—'?'missing':''}">${esc(x.screen)}</td><td class="${x.chip==='—'?'missing':''}">${esc(x.chip)}</td><td class="${x.battery==='—'?'missing':''}">${esc(x.battery)}</td><td class="${x.charge==='—'?'missing':''}">${esc(x.charge)}</td></tr>`).join('')}</tbody></table></section>`).join('');
+ fit();
+ $('#shown').textContent=v.length;$('#hidden').textContent=all.filter(x=>x.hidden).length;$('#missing').textContent=all.filter(x=>!complete(x)).length;
+ statusEl.textContent=all.length+' máy · '+all.filter(complete).length+' đủ thông số · '+v.length+' máy trên bản in';
+ $('#print').disabled=$('#exportPdf').disabled=busy||!v.length;
+}
+function renderCustomizer(){
+ const rows=selected(),filtered=activeBrand!=='all'||query||$('#filter').value!=='all';
+ $('#results').textContent=rows.length+' máy';
+ $('#showAllModels').textContent=filtered?'Hiện kết quả':'Hiện tất cả';
+ $('#hideAllModels').textContent=filtered?'Ẩn kết quả':'Ẩn tất cả';
+ const field=(x,k)=>x[k]&&x[k]!=='—'?esc(x[k]):'<em>'+(busy?'Đang tải…':'Chưa có')+'</em>';
+ $('#customizeList').innerHTML=rows.map(x=>`<div class="line record" data-i="${all.indexOf(x)}">
+ <button class="flip" role="switch" aria-checked="${!x.hidden}" aria-label="Hiển thị ${esc(x.displayName)}"></button>
+ <div class="device"><input data-role="name" aria-label="Tên trên bản in" title="Tên gốc: ${esc(x.originalName)}" value="${esc(x.displayName)}"><small>${esc(BRAND_LABEL[x.brand])}${x.hidden?' · Đang ẩn':''}</small></div>
+ <div class="tech"><span>${field(x,'screen')}</span><small>${field(x,'chip')}</small></div><div class="power"><span>${field(x,'battery')}</span><small>${field(x,'charge')}</small></div></div>`).join('')||'<p class="empty">Không có máy phù hợp.</p>';
+}
+function redraw(){renderFilters();render();renderCustomizer()}
+function updateList(){render();renderCustomizer();$('#customizeList').scrollTop=0}
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;activeBrand=b.dataset.brand;renderFilters();updateList()};
+$('#filter').onchange=updateList;
+$('#search').oninput=e=>{query=e.target.value;updateList()};
+$('#clear').onclick=()=>{query=$('#search').value='';activeBrand='all';$('#filter').value='all';renderFilters();updateList()};
+$('#customizeList').onclick=e=>{const b=e.target.closest('.flip');if(!b)return;const x=all[b.closest('.record').dataset.i];setPref(x,{hidden:!x.hidden})};
+$('#customizeList').onchange=e=>{
+ if(!e.target.matches('input'))return;
+ const x=all[e.target.closest('.record').dataset.i],name=e.target.value.trim();
+ x.displayName=name||x.originalName;e.target.value=x.displayName;
+ const k=x.originalName.toLowerCase();
+ if(!x.hidden&&x.displayName===x.originalName)delete prefs[k];else prefs[k]={hidden:x.hidden,name:x.displayName===x.originalName?'':x.displayName};
+ savePrefs();render()
+};
+$('#customizeList').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()};
+function bulk(hidden){
+ selected().forEach(x=>{const k=x.originalName.toLowerCase();prefs[k]={...prefs[k],hidden};if(!hidden&&!prefs[k].name)delete prefs[k]});
+ savePrefs();applyPrefs();redraw()
+}
+$('#showAllModels').onclick=()=>bulk(false);$('#hideAllModels').onclick=()=>bulk(true);
+async function load(force=false){
+ if(busy)return;busy=true;loading.hidden=false;$('#refresh').disabled=$('#print').disabled=$('#exportPdf').disabled=true;
+ $('#customizeList').inert=true;$('.bulk').inert=true;statusEl.textContent='Đang tải danh sách…';
+ try{
+  if(!cloudReady){loadPrefs();loadAdjust();await loadCloudSettings(true);cloudReady=true}
+  const r=await fetch('/api/products?ts='+Date.now(),{cache:'no-store'}),d=await r.json();
+  if(!r.ok||!Array.isArray(d.products||d))throw Error('Không tải được danh sách máy');
+  all=modelsFromProducts(d.products||d);applyPrefs();syncAdjustUI();applyAdjust(false);redraw();
+  let done=0;
+  await pool(all,async x=>{
+    Object.assign(x,await specFor(x.originalName,force));done++;
+    loading.textContent=statusEl.textContent='Đang cập nhật '+done+' / '+all.length+' máy';
+  },force?2:6);
+  $('#updated').textContent='CẬP NHẬT: '+new Date().toLocaleDateString('vi-VN');
+  busy=false;redraw()
+ }catch(e){statusEl.textContent='Lỗi: '+e.message}
+ finally{busy=false;loading.hidden=true;$('#refresh').disabled=false;$('#customizeList').inert=false;$('.bulk').inert=false;sizePreview()}
+}
 $('#autoFitA4').addEventListener('change',e=>{adjust.auto=e.target.checked;saveAdjust();syncAdjustUI();if(adjust.auto)autoFitA4();else{applyAdjust(false);manualFitCheck()}});
 [['fontRange','font'],['rowRange','row'],['gapRange','gap'],['scaleRange','scale']].forEach(([id,k])=>$('#'+id).addEventListener('input',e=>{adjust[k]=+e.target.value;adjust.auto=false;syncAdjustUI();applyAdjust(false);saveAdjust();manualFitCheck()}));
-$('#fitNow').onclick=()=>{adjust.auto=true;syncAdjustUI();autoFitA4()};
+
 $('#resetAdjust').onclick=()=>{adjust={auto:false,font:100,row:100,gap:100,scale:100};syncAdjustUI();applyAdjust(false);saveAdjust();manualFitCheck()};
-function loadExternalScript(src,globalCheck){return new Promise((resolve,reject)=>{try{if(globalCheck&&globalCheck())return resolve();const existed=[...document.scripts].find(x=>x.src===src);if(existed){if(globalCheck&&globalCheck())return resolve();existed.addEventListener('load',()=>resolve(),{once:true});existed.addEventListener('error',()=>reject(new Error('Không tải được thư viện PDF')),{once:true});return}const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=resolve;sc.onerror=()=>reject(new Error('Không tải được thư viện PDF'));document.head.appendChild(sc)}catch(e){reject(e)}})}
-async function ensurePdfLibs(){if(!window.html2canvas)await loadExternalScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',()=>!!window.html2canvas);if(!(window.jspdf&&window.jspdf.jsPDF))await loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));if(!window.html2canvas||!(window.jspdf&&window.jspdf.jsPDF))throw new Error('Không tải được thư viện xuất PDF')}
-function cfgPdfFileName(){const d=new Date(),pad=n=>String(n).padStart(2,'0');return 'bang-cau-hinh-sieu-di-dong-'+pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'.pdf'}
-async function exportConfigPdf(){const btn=$('#exportPdf');if(!btn||btn.dataset.exporting==='1')return;btn.dataset.exporting='1';btn.disabled=true;const old=btn.textContent;btn.textContent='Đang tạo PDF...';try{if(adjust.auto)autoFitA4();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));await ensurePdfLibs();try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(_){}const sheet=$('#sheet');if(!sheet)throw new Error('Không tìm thấy bảng A4');const canvas=await window.html2canvas(sheet,{backgroundColor:'#ffffff',scale:2,useCORS:true,allowTaint:false,logging:false,foreignObjectRendering:false,scrollX:0,scrollY:0,onclone:(clonedDoc)=>{const cs=clonedDoc.querySelector('.sheet');if(!cs)return;cs.style.setProperty('width','210mm','important');cs.style.setProperty('height','297mm','important');cs.style.setProperty('min-width','210mm','important');cs.style.setProperty('max-width','210mm','important');cs.style.setProperty('min-height','297mm','important');cs.style.setProperty('max-height','297mm','important');cs.style.setProperty('margin','0','important');cs.style.setProperty('overflow','hidden','important');cs.style.setProperty('box-sizing','border-box','important');const cg=cs.querySelector('.groups');if(cg){const sc=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cfg-scale'))||1;cg.style.setProperty('transform','none','important');cg.style.setProperty('zoom',String(sc),'important');cg.style.setProperty('width',(100/sc)+'%','important');}}});const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST');pdf.save(cfgPdfFileName())}catch(e){console.error(e);alert('Không thể xuất PDF: '+(e&&e.message?e.message:'Lỗi không xác định'))}finally{btn.dataset.exporting='0';btn.disabled=false;btn.textContent=old}}
-$('#search').addEventListener('input',e=>{query=e.target.value;render()});$('#refresh').onclick=()=>load(true);$('#print').onclick=()=>{if(adjust.auto)autoFitA4();setTimeout(()=>window.print(),80)};$('#exportPdf').onclick=exportConfigPdf;window.addEventListener('resize',fit);load(false);setInterval(()=>{if(cloudReady&&!cloudSaving)loadCloudSettings(false)},3000);
-</script>
-</body>
-</html>
+  async function renderSheet(){
+    const doc=document,sheet=doc.querySelector('.sheet');
+    if(!sheet||!sheet.querySelector('td'))throw Error('Chưa có dữ liệu bảng giá.');
+    await doc.fonts.ready;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const html=doc.documentElement.cloneNode(false),head=doc.createElement('head'),body=doc.body.cloneNode(false),wrap=sheet.parentElement.cloneNode(false);
+    doc.querySelectorAll('style:not(#cfgUI)').forEach(style=>head.append(style.cloneNode(true)));
+    const fix=doc.createElement('style');fix.textContent='html,body,.page-wrap{margin:0!important;display:block!important;width:794px!important;height:1123px!important;padding:0!important;overflow:hidden!important;background:#fff!important}.sheet{box-shadow:none!important;transform:none!important}.loading-mask{display:none!important}.group.huawei .group-title{background:#586881}';head.append(fix);
+    wrap.removeAttribute("style");wrap.append(sheet.cloneNode(true));body.append(wrap);html.append(head,body);
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123"><foreignObject width="794" height="1123">'+new XMLSerializer().serializeToString(html)+'</foreignObject></svg>';
+    const img=new Image();
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await img.decode();
+    const c=document.createElement('canvas');c.width=2382;c.height=3369;
+    const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img,0,0,c.width,c.height);
+    return c
+  }
+  // One portrait A4 page, a single high-resolution JPEG image.
+  function sheetPDF(canvas){
+    const jpg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.98).split(',')[1]),c=>c.charCodeAt(0));
+    const parts=[],offsets=[0];let len=0;
+    function push(data){const v=typeof data==='string'?new TextEncoder().encode(data):data;parts.push(v);len+=v.length}
+    function obj(no,txt){offsets.push(len);push(no+' 0 obj\n'+txt+'\nendobj\n')}
+    push('%PDF-1.4\n');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+    obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Sheet 5 0 R >> >> /Contents 4 0 R >>');
+    const draw='q 595.28 0 0 841.89 0 0 cm /Sheet Do Q\n';
+    obj(4,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream');
+    offsets.push(len);push('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');
+    push(jpg);push('\nendstream\nendobj\n');
+    const start=len;
+    push('xref\n0 6\n0000000000 65535 f \n');
+    offsets.slice(1).forEach(n=>push(String(n).padStart(10,'0')+' 00000 n \n'));
+    push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
+    return new Blob(parts,{type:'application/pdf'})
+  }
+function canPrint(){
+ fit();
+ if(!fitOk){$('#badge').textContent='Vượt khổ · Chọn tự động hoặc ẩn bớt máy';$('details').open=true;return false}
+ return true
+}
+$('#exportPdf').onclick=async()=>{
+ if(!canPrint())return;
+ $('#exportPdf').disabled=true;
+ try{
+  const canvas=await renderSheet(),a=document.createElement('a');
+  a.href=URL.createObjectURL(sheetPDF(canvas));a.download='bang-cau-hinh-'+new Date().toLocaleDateString('en-CA')+'.pdf';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+ }catch(e){statusEl.textContent='Lỗi xuất PDF. '+e.message}
+ finally{$('#exportPdf').disabled=false}
+};
+$('#print').onclick=()=>{if(canPrint())window.print()};
+$('#refresh').onclick=()=>load(true);
+$('#retry').onclick=scheduleCloudSave;
+$('#fitNow').onclick=()=>{adjust.auto=true;autoFitA4();saveAdjust()};
+function resetZoom(){zoom=1;sizePreview();$('.paperArea').scrollTo(0,0)}
+$('#edit').onclick=()=>document.body.classList.remove('showPreview');
+$('#view').onclick=()=>{document.body.classList.add('showPreview');resetZoom()};
+$('#expand').onclick=()=>{$('#expand').textContent=document.body.classList.toggle('expanded')?'Thu gọn':'Mở rộng';resetZoom()};
+$('#grow').onclick=()=>{zoom=Math.min(4,zoom*1.2);sizePreview()};
+$('#shrink').onclick=()=>{zoom=Math.max(.5,zoom/1.2);sizePreview()};
+$('#fit').onclick=resetZoom;
+new ResizeObserver(sizePreview).observe($('.paperArea'));
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===parent&&typeof e.data?.configActive==='boolean'){active=e.data.configActive;if(active){fit();sizePreview()}}});
+load();
+setInterval(()=>{if(active&&!document.hidden&&cloudReady&&!dirty&&!cloudSaving&&!busy&&!document.activeElement?.matches('input'))loadCloudSettings(false)},5000);
+
+</script></body></html>
