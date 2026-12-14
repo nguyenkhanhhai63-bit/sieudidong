@@ -905,6 +905,18 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage #accPublicGrid{grid-templ
 @media(min-width:601px) and (max-width:820px){
 html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!important}
 }
+</style><style id="brand26">html body.shop21 .sdd-catalog-content .brand26{position:relative!important;min-width:0!important}
+html body.shop21 .sdd-catalog-content .brand26.empty26{display:none!important}
+html body.shop21 .sdd-catalog-content .brand26 #categoryFilters{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important;justify-content:flex-start!important;max-width:100%!important;padding:0!important;direction:ltr;overscroll-behavior-x:contain}
+html body.shop21 .brand26:has(.motion26:not([hidden])) #categoryFilters{width:calc(100% - 42px)!important}
+html body.shop21 .brand26 #categoryFilters::-webkit-scrollbar{display:none}
+html body.shop21 .sdd-catalog-content .brand26 #categoryFilters button.sdd-brand-card{display:flex!important;flex:0 0 var(--tile26,140px)!important;max-width:none!important;width:var(--tile26,140px)!important;min-width:0!important;justify-content:center!important;align-items:center!important;scroll-snap-align:none!important;transform:none!important;overflow:hidden!important;cursor:pointer}
+html body.shop21 .brand26 .motion26{position:absolute;right:0;top:50%;transform:translateY(-50%);border:1px solid #dae2ed;color:#1a3354;background:#fff;width:34px;height:36px;border-radius:10px;cursor:pointer;padding:0}
+.motion26:not([hidden]){display:grid;place-items:center}
+html body.shop21 .brand26 .motion26:hover{background:#fff1e5;color:#dc5100;border-color:#ffab75}
+html body.shop21 .brand26 #categoryFilters .sdd-brand-card:focus-visible{outline-offset:-3px}
+html body.shop21 .brand26 #categoryFilters .sdd-brand-mark{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:720px){html body.shop21 .sdd-catalog-content .brand26 #categoryFilters .sdd-brand-card .sdd-brand-mark{font-size:13px!important;letter-spacing:-.2px!important;line-height:1.2!important}}
 </style></head>
 <body class="shop21  ">
 
@@ -1169,7 +1181,7 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!
  const panel=document.querySelector('.sdd-catalog-showcase');
  panel.querySelectorAll('.sdd-benefit-icon').forEach((el,i)=>el.innerHTML=['<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20v11H2z M2 12h20 M6 16h4 M5 5h14"/></svg>', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/></svg>', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-4a9 9 0 0 1 18 0v5q0 5-7 5 M3 11h4v7H3z M21 11h-4v7h4z"/></svg>', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12v12H8m-4 0H2V5m12 4h4l4 4v4h-2m-4 0h-2 M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>'][i]);
  panel.querySelector('.sdd-catalog-toolbar').insertAdjacentHTML('afterbegin','<h1 class="shopTitle">'+(usedPage?'Máy cũ':label||'Tất cả sản phẩm')+'</h1>');
- document.getElementById('categoryFilters').dataset.sddAutoBrands='1';
+
  document.addEventListener('DOMContentLoaded',()=>{
    if(usedPage||label)return;
    document.querySelectorAll('.sdd-all-section').forEach(section=>{
@@ -1182,7 +1194,7 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!
  });
  if(usedPage||label)return;
  const jobs=[...document.querySelectorAll('[data-home-cat]')];
- const HOME_CACHE_PREFIX='sdd-home-grid-v975:';
+ const HOME_CACHE_PREFIX='sdd-home-grid-v26brands:';
  function restoreGrid(host,path){
    try{const cached=JSON.parse(localStorage.getItem(HOME_CACHE_PREFIX+path)||'null');
      if(!cached?.html||Date.now()-cached.time>30*60000)return false;
@@ -1560,28 +1572,7 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!
       .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
       .replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
   }
-  function slugFromLabel(label){
-    var n=norm(label);
-    // POCO/Redmi phải bắt trước Xiaomi vì một số card logo có thể chứa thêm chữ Xiaomi.
-    if(/\bpoco\b/.test(n)) return 'poco';
-    if(/\bredmi\b/.test(n)) return 'redmi';
-    if(/\bxiaomi\b|\bmi\b/.test(n)) return 'xiaomi';
-    if(/\boppo\b/.test(n)) return 'oppo';
-    if(/\bvivo\b/.test(n)) return 'vivo';
-    if(/\bhonor\b/.test(n)) return 'honor';
-    if(/\brealme\b/.test(n)) return 'realme';
-    if(/\bsamsung\b/.test(n)) return 'samsung';
-    if(/\boneplus\b/.test(n)) return 'oneplus';
-    if(/\biqoo\b/.test(n)) return 'iqoo';
-    if(/\biphone\b|\bapple\b/.test(n)) return 'apple';
-    if(/\bnubia\b|\bzte\b/.test(n)) return 'nubia';
-    return '';
-  }
-  function slugOfBrandItem(el){
-    if(!el) return '';
-    var raw=(el.getAttribute('data-brand')||el.getAttribute('data-category')||el.getAttribute('data-value')||el.getAttribute('value')||'');
-    return slugFromLabel(raw)||slugFromLabel(text(el));
-  }
+  function slugOfBrandItem(el){return norm(el?.dataset.brand)}
   function directBrandItem(target){
     var n=target;
     while(n && n!==box){
@@ -1590,34 +1581,15 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!
     }
     return null;
   }
-  function cardHaystack(card){
-    var img=card.querySelector('img');
-    var extras='';
-    ['brand','category','name','productName','title'].forEach(function(k){ if(card.dataset && card.dataset[k]) extras+=' '+card.dataset[k]; });
-    return norm(text(card)+' '+(img?((img.alt||'')+' '+(img.title||'')):'')+' '+extras);
-  }
   function matches(card){
-    if(!activeBrand) return true;
-    var h=cardHaystack(card);
-    if(activeBrand==='xiaomi') return /\b(xiaomi|redmi|poco|mi)\b/.test(h);
-    if(activeBrand==='oppo') return /\boppo\b/.test(h);
-    if(activeBrand==='vivo') return /\bvivo\b/.test(h);
-    if(activeBrand==='honor') return /\bhonor\b/.test(h);
-    if(activeBrand==='realme') return /\brealme\b/.test(h);
-    if(activeBrand==='samsung') return /\bsamsung\b|\bgalaxy\b/.test(h);
-    if(activeBrand==='oneplus') return /\boneplus\b/.test(h);
-    if(activeBrand==='iqoo') return /\biqoo\b/.test(h);
-    if(activeBrand==='apple') return /\biphone\b|\bapple\b/.test(h);
-    if(activeBrand==='poco') return /\bpoco\b/.test(h);
-    if(activeBrand==='redmi') return /\bredmi\b/.test(h);
-    if(activeBrand==='nubia') return /\bnubia\b|\bzte\b/.test(h);
-    return true;
+    if(!activeBrand)return true;
+    try{return JSON.parse(card.dataset.kvBrands||'[]').includes(activeBrand)}catch{return false}
   }
-
   window.__sddHomeBrandMatch=matches;
 
   function brandItems(){ return Array.prototype.slice.call(box.children||[]); }
   function markActive(){
+    if(!document.body.classList.contains('sdd-home-all-mode'))return;
     brandItems().forEach(function(b){
       var slug=slugOfBrandItem(b);
       var on=!!slug && slug===activeBrand;
@@ -1680,6 +1652,13 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!
     apply();
   },true);
 
+  document.addEventListener('kv-brands-ready',()=>{
+    if(!document.body.classList.contains('sdd-home-all-mode'))return;
+    if(activeBrand&&!brandItems().some(el=>slugOfBrandItem(el)===activeBrand)){
+      activeBrand='';setUrl();apply();
+    }
+    markActive();
+  });
   document.addEventListener('sdd-home-grid-ready',function(){ markActive(); apply(); });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ markActive(); apply(); },{once:true});
   else { markActive(); apply(); }
@@ -1704,20 +1683,8 @@ body.sdd-home-all-mode #sddHomeAllProducts .sdd-all-section.sdd-v975-brand-empty
   const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
   function selected(){try{return norm(new URL(location.href).searchParams.get("brand"))}catch(_){return ""}}
   function matches(card,brand){
-    if(!brand || brand==="tat ca" || brand==="ban chay")return true;
-    const title=card.querySelector(".compact-product-title,.v615-used-name,.product-name,.acc-public-card h3,h3,h2,h4");
-    const name=norm(title?.textContent||card.dataset.name||card.querySelector("img")?.alt||"");
-    const patterns={
-      oppo:/\boppo\b/,vivo:/\bvivo\b/,oneplus:/\boneplus\b/,
-      iqoo:/\biqoo\b/,honor:/\bhonor\b/,samsung:/\bsamsung\b|\bgalaxy\b/,
-      realme:/\brealme\b/,xiaomi:/\b(xiaomi|redmi|poco|mi)\b/,
-      redmi:/\bredmi\b/,poco:/\bpoco\b/,apple:/\b(iphone|apple)\b/,
-      nubia:/\b(nubia|zte)\b/,tecno:/\btecno\b/,
-      huawei:/\bhuawei\b/,google:/\b(pixel|google)\b/,
-      motorola:/\b(motorola|moto)\b/,asus:/\b(asus|rog)\b/,
-      sony:/\bsony\b/,nothing:/\bnothing\b/
-    };
-    return (patterns[brand]||new RegExp("\\b"+brand.replace(/[^a-z0-9]/g,"")+"\\b")).test(name);
+    if(!brand||brand==='tat ca'||brand==='ban chay')return true;
+    try{return JSON.parse(card.dataset.kvBrands||'[]').includes(brand)}catch{return false}
   }
   let queued=false;
   function apply(){
@@ -2321,7 +2288,7 @@ body.sdd-home-all-mode #sddHomeAllProducts .sdd-all-section.sdd-v975-brand-empty
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=product-v24"></script>
+<script src="/app.js?v=brand-v26"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){

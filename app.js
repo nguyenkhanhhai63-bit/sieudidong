@@ -277,7 +277,7 @@ function updateSeoForProduct(group,variant){
 
 
 let PRODUCTS = [];
-const PRODUCT_CACHE_KEY = "sieudidong-products-v26-mobile";
+const PRODUCT_CACHE_KEY = "sieudidong-products-v26-kvbrands";
 const PRODUCT_CACHE_MAX_AGE = 30 * 60 * 1000;
 
 function saveProductCache(products){
@@ -1126,6 +1126,7 @@ function flattenProducts(raw){
         image:v.image || p.image || "",
         categoryName:iphoneModel ? "Máy cũ" : (p.categoryName || "Khác"),
         rootCategoryName:iphoneModel ? "Máy cũ" : (p.rootCategoryName || p.categoryName || "Khác"),
+        kvBrand:p.sourceType==='used'?'':String(v.brand||p.brand||'').trim(),
         brand:iphoneModel ? "Apple" : resolveProductBrand(p, fullName),
         sourceType,
         usedItemId:p.usedItemId || "",
@@ -1230,27 +1231,27 @@ function variantLabel(v){
 }
 
 
+function brandKey26(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+}
 function renderCategoryFilters(){
   const flat = flattenProducts(PRODUCTS).filter(productMatchesMainCategory);
 
-  // Lấy hãng từ chính dữ liệu sản phẩm + tên danh mục KiotViet.
-  // Không phụ thuộc vào việc variant có ghi hãng hay không.
-  const brandSet = new Set();
-
-  // Danh sách hãng phải lấy từ chính sản phẩm sau khi đã resolve hãng.
-  // Không quét chuỗi category + tất cả variant vì có thể tạo hãng giả/sai.
-  flat.forEach(p=>{
-    const canonical=canonicalBrand(p.brand);
-    if(canonical && canonical !== "Khác") brandSet.add(canonical);
-  });
-
+  const labels=new Map();
+  for(const p of flat){
+    const name=p.kvBrand;
+    if(!name||/^(khác|không có|không thương hiệu|no brand|n\/a|tất cả|bán chạy|-)$/i.test(name))continue;
+    const key=brandKey26(name);
+    if(key&&!labels.has(key))labels.set(key,name);
+  }
+  const brandSet=new Set(labels.values());
   const preferredOrder = [
     "Xiaomi","Samsung","OPPO","vivo","Realme",
     "OnePlus","iQOO","HONOR","POCO","TECNO","Apple",
     "Huawei","Nubia","Motorola","Google","ASUS","Sony","Nothing"
   ];
 
-  const brands = [...brandSet].sort((a,b)=>{
+  const brands = [...brandSet].map(name=>preferredOrder.find(x=>x.toLowerCase()===name.toLowerCase())||name).sort((a,b)=>{
     const ai=preferredOrder.indexOf(a);
     const bi=preferredOrder.indexOf(b);
     if(ai !== -1 || bi !== -1){
@@ -1261,31 +1262,19 @@ function renderCategoryFilters(){
     return a.localeCompare(b,"vi");
   });
 
-  const hasOther = flat.some(p => p.brand === "Khác");
-  if(hasOther && !brands.length) brands.push("Khác");
-
-  const all = [
-    "Tất cả",
-    ...brands,
-    ...(BEST_SELLER_READY ? ["Bán chạy"] : [])
-  ];
-
-  // V972: Không tự xóa hãng khách đã chọn khi danh sách sản phẩm được
-  // tải lại bất đồng bộ (cache -> KiotViet -> máy cũ). Một snapshot tạm
-  // thiếu hãng không có nghĩa khách đã yêu cầu bỏ bộ lọc.
-  // Chỉ thao tác chủ động của khách mới thay đổi ACTIVE_CATEGORY.
-  if(ACTIVE_CATEGORY && ACTIVE_CATEGORY !== "Tất cả" &&
-     ACTIVE_CATEGORY !== "Bán chạy" && !all.includes(ACTIVE_CATEGORY)){
-    all.push(ACTIVE_CATEGORY);
+  if(PRODUCTS.length && ACTIVE_CATEGORY!=='Tất cả' && ACTIVE_CATEGORY!=='Bán chạy'){
+    ACTIVE_CATEGORY=brands.find(name=>brandKey26(name)===brandKey26(ACTIVE_CATEGORY))||'Tất cả';
   }
-
-  categoryFilters.innerHTML = "";
-
-  all.forEach(filter=>{
+  categoryFilters.replaceChildren();
+  const all=brands.length>1?brands.concat(brands):brands;
+  all.forEach((filter,i)=>{
     const btn=document.createElement("button");
     btn.type="button";
     btn.className="category-btn sdd-brand-card" + (filter===ACTIVE_CATEGORY ? " active" : "");
     btn.dataset.brand=String(filter);
+    btn.setAttribute('aria-label',filter);
+    btn.setAttribute('aria-pressed',String(filter===ACTIVE_CATEGORY));
+    if(i>=brands.length){btn.dataset.copy='1';btn.tabIndex=-1;btn.setAttribute('aria-hidden','true')}
 
     const mark=document.createElement("span");
     mark.className="sdd-brand-mark";
@@ -1307,10 +1296,12 @@ function renderCategoryFilters(){
         Apple:"",Huawei:"HUAWEI",Nubia:"nubia",Motorola:"moto",Google:"G",
         ASUS:"ASUS",Sony:"SONY",Nothing:"NOTHING"
       };
-      if(filter==="Apple"){
+      const logo=Object.keys(display).find(k=>k.toLowerCase()===filter.toLowerCase())||filter;
+      btn.dataset.logo=logo;
+      if(logo==="Apple"){
         mark.innerHTML='<svg class="sdd-apple-logo" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
       }else{
-        mark.textContent=display[filter] || String(filter).toUpperCase();
+        mark.textContent=Object.hasOwn(display,logo)?display[logo]:filter;
       }
       label.textContent=filter;
     }
@@ -1329,6 +1320,7 @@ function renderCategoryFilters(){
 
     categoryFilters.appendChild(btn);
   });
+  if(PRODUCTS.length)document.dispatchEvent(new Event('kv-brands-ready'));
 
   renderPriceFilters();
 }
@@ -1895,7 +1887,7 @@ function render(){
       : new Set();
     items = items.filter(x=>bestNames.has(x.baseName));
   }else if(!q && ACTIVE_CATEGORY!=="Tất cả"){
-    items=items.filter(x=>canonicalBrand(x.brand)===canonicalBrand(ACTIVE_CATEGORY));
+    items=items.filter(x=>brandKey26(x.kvBrand)===brandKey26(ACTIVE_CATEGORY));
   }
 
   if(q){
@@ -1928,6 +1920,7 @@ function render(){
 
     const card=document.createElement("article");
     card.className="compact-product-card";
+    card.dataset.kvBrands=JSON.stringify([...new Set(group.items.map(v=>brandKey26(v.kvBrand)).filter(Boolean))]);
     card.tabIndex=0;
 
     const media=document.createElement("div");
@@ -5160,32 +5153,63 @@ window.addEventListener("load",()=>{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true}); else apply();
 })();
 
-/* V922 - Tự động trượt thương hiệu từ phải sang trái trên mobile. */
-(()=>{
-  const rail=document.getElementById('categoryFilters');
-  if(!rail || rail.dataset.sddAutoBrands==='1') return;
-  rail.dataset.sddAutoBrands='1';
-  const mobile=window.matchMedia('(max-width: 720px)');
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let last=0, holdUntil=0, running=true;
-  const pause=()=>{holdUntil=performance.now()+4500;};
-  rail.addEventListener('pointerdown',pause,{passive:true});
-  rail.addEventListener('touchstart',pause,{passive:true});
-  rail.addEventListener('wheel',pause,{passive:true});
-  rail.addEventListener('focusin',pause);
-  document.addEventListener('visibilitychange',()=>{last=0;});
-  const observer=new IntersectionObserver(entries=>{running=entries[0]?.isIntersecting??false;},{threshold:0.05});
-  observer.observe(rail);
-  function tick(now){
-    const delta=last?Math.min(now-last,60):0; last=now;
-    if(mobile.matches && !reduced.matches && running && !document.hidden && now>holdUntil){
-      const max=rail.scrollWidth-rail.clientWidth;
-      if(max>3){
-        if(rail.scrollLeft>=max-1){rail.scrollLeft=0;holdUntil=now+900;}
-        else rail.scrollLeft=Math.min(max,rail.scrollLeft+delta*0.028);
-      }
-    }
-    requestAnimationFrame(tick);
+// A second cycle keeps the transition continuous. Native scrolling remains available.
+function setupBrandRail(rail){
+  if(!rail||new URLSearchParams(location.search).has('_homeall'))return;
+  const wrapper=rail.parentElement,control=document.createElement('button');
+  wrapper.classList.add('brand26');
+  control.className='motion26';control.type='button';wrapper.append(control);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=reduced.matches,inside=false,dragging=false,visible=false,frame=0,last=0,hold=0,period=0,offset=0;
+  function label(){
+    control.setAttribute('aria-label',control.title=paused?'Chạy dải thương hiệu':'Tạm dừng dải thương hiệu');
+    control.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">'+(paused?'<path d="M7 4v16l13-8z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>')+'</svg>';
   }
-  requestAnimationFrame(tick);
-})();
+  function redraw(){
+    const originals=[...rail.querySelectorAll('button:not([data-copy])')];
+    const n=originals.length;
+    const width=rail.clientWidth;
+    wrapper.classList.toggle('empty26',!n);
+    control.hidden=n<2;
+    if(!width||!n){period=0;return}
+    const gap=8;
+    const min=width<650?86:142;
+    const size=n===1?Math.min(180,width):Math.max(min,(width+gap)/n-gap);
+    rail.style.setProperty('--tile26',size+'px');
+    const first=rail.querySelector('[data-copy]');
+    period=first?first.offsetLeft-originals[0].offsetLeft:0;
+    if(period>0&&rail.scrollLeft>=period)rail.scrollLeft%=period;
+    offset=rail.scrollLeft;
+    run();
+  }
+  function run(){
+    if(!frame&&period&&visible&&!paused&&!inside&&!dragging&&!document.hidden)frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=0;
+    if(!period||paused||inside||dragging||!visible)return;
+    if(now>hold&&!rail.matches(':focus-within:has(:focus-visible)')){
+      if(Math.abs(rail.scrollLeft-offset)>1)offset=rail.scrollLeft;
+      offset=(offset+Math.min(50,now-(last||now))*0.032)%period;
+      if(period)rail.scrollLeft=offset;
+    }else offset=rail.scrollLeft;
+    last=now;
+    run();
+  }
+  function resume(){hold=performance.now()+2100;run()}
+  control.onclick=()=>{paused=!paused;hold=0;label();run()};
+  rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')inside=true});
+  rail.addEventListener('pointerleave',()=>{inside=false;run()});
+  rail.addEventListener('pointerdown',()=>{dragging=true});
+  for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,()=>{if(dragging){dragging=false;resume()}},{passive:true});
+  rail.addEventListener('wheel',resume,{passive:true});
+  rail.addEventListener('touchend',resume,{passive:true});
+  rail.addEventListener('scroll',()=>{if(inside||dragging||performance.now()<hold)offset=rail.scrollLeft},{passive:true});
+  document.addEventListener('visibilitychange',run);
+  reduced.addEventListener('change',()=>{paused=reduced.matches;label();run()});
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;run()}).observe(rail);
+  new ResizeObserver(redraw).observe(rail);
+  new MutationObserver(redraw).observe(rail,{childList:true});
+  label();redraw();
+}
+setupBrandRail(document.getElementById('categoryFilters'));
