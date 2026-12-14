@@ -8825,19 +8825,17 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #reports6 .r6head{padding:12px 18px;min-height:60px;border-bottom:1px solid #e5ebf2;flex-wrap:wrap}
 #reports6 #opsPrivacy,#reports6 .r6foot button{border:1px solid #dbe4ef!important;background:#f8fafc!important;min-height:33px!important;padding:5px 10px!important;font-size:12px!important}
 #reports6 .r6body{overflow:visible!important;max-height:none!important;height:auto!important;width:100%!important;padding:0!important;margin:0!important}
-#reports6 summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:4px 10px;align-items:center;list-style:none;padding:12px 18px;min-height:74px}
-#reports6 summary::-webkit-details-marker{display:none}
-#reports6 summary:after{content:'';width:7px;height:7px;border:solid #74859a;border-width:0 2px 2px 0;transform:rotate(45deg);grid-area:1/2/3/3;justify-self:center}
-#reports6 details[open] summary:after{transform:rotate(225deg);border-color:#cf4a08}
-#reports6 summary:hover,#reports6 details[open] summary,#reports6 button:hover:enabled{background:#f5f8fc!important}
-#reports6 :is(details,.r6rank)+:is(details,.r6rank){border-top:1px solid #edf0f5}
-#reports6 summary .r6meta{justify-content:space-between;color:#596e88;font-size:12px;min-height:21px;flex-wrap:wrap;gap:5px 13px}
+#reports6 .r6entry{padding:13px 17px}
+#reports6 .r6info{display:grid;gap:5px}
+#reports6 button:hover:enabled{background:#f5f8fc!important}
+#reports6 :is(.r6entry,.r6rank)+:is(.r6entry,.r6rank){border-top:1px solid #e3e9f1}
+#reports6 .r6info .r6meta{justify-content:space-between;color:#596e88;font-size:12px;min-height:21px;flex-wrap:wrap;gap:5px 13px}
 #reports6 .r6meta time{font-variant-numeric:tabular-nums}
 #reports6 .r6meta>span{background:#eef3f8;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
 #reports6 .r6meta .r6status{background:#fff2df;color:#954501}
 #reports6 .r6meta .r6status.ok{background:#e2f7ef;color:#076749}
-#reports6 summary strong,#reports6 .r6rank strong{font-size:14px!important;font-weight:600!important;line-height:1.45!important;white-space:normal!important}
-#reports6 .r6answer{padding:14px 18px;color:#344b66;font-size:14px;white-space:pre-wrap;line-height:1.6;background:#f5f8fc;border-left:3px solid #ff7b25}
+#reports6 .r6info strong,#reports6 .r6rank strong{font-size:14px!important;font-weight:600!important;line-height:1.45!important;white-space:normal!important}
+#reports6 .r6answer{margin-top:7px;border-radius:7px;padding:9px 12px;color:#344b66;font-size:14px;white-space:pre-wrap;line-height:1.6;background:#f5f8fc;border-left:3px solid #ff7b25}
 #reports6 .r6answer b{display:block;font-size:12px;color:#a34109;margin-bottom:4px}
 #reports6 .r6foot{border-top:1px solid #e6ebf1;padding:9px 16px;color:#596c81;font-size:12px;min-height:54px;flex-wrap:wrap}
 #reports6 .r6foot button{font-size:21px!important;min-width:36px!important;padding:0!important}
@@ -8860,7 +8858,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 @container results (max-width:570px){
 #reports6 .r6bar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 #reports6 nav button{min-height:40px!important}
-#reports6 :is(.r6head,summary,.r6rank,.r6answer,.r6foot){padding:12px}
+#reports6 :is(.r6head,.r6entry,.r6rank,.r6foot){padding:12px}
 #reports6 .r6rank{gap:8px}
 #reports6 .r6pair{grid-template-columns:1fr;gap:3px}
 #reports6 .r6foot button{min-width:42px!important;min-height:40px!important}
@@ -8886,7 +8884,9 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #analyticsCard .v920-heat-tip{display:none!important}
 #analyticsCard .traffic-hour-wrap{height:auto!important;max-height:none!important}
 #analyticsCard #reports6 .r6bar nav{scroll-margin-top:78px}
-#analyticsCard #reports6 .r6entry[open] summary{border-bottom:1px solid #e5ecf6}
+#reports6 .r6answer b{display:inline;margin-right:8px}
+#reports6 #warrantyRecentList .r6answer{white-space:normal;border-left:0;color:#445971;font-size:13px}
+#reports6 #warrantyRecentList .r6answer div+div{margin-top:3px}
 }
 }
 </style>
@@ -10440,10 +10440,10 @@ function renderAiQuestionHistory(items=[],period='today'){
   reportRows('aiQuestionHistory',items,x=>{
     const visitor=String(x.visitorId||'Khách');
     const nick=visitor.length>10?visitor.slice(0,4)+'…'+visitor.slice(-4):visitor;
-    return `<details class="r6entry"><summary>
+    return `<div class="r6entry"><div class="r6info">
       <span class="r6meta"><time>${formatAiHistoryTime(x.ts)}</time><span title="${escapeAiHistory(visitor)}">${escapeAiHistory(nick)}</span></span>
-      <strong>${escapeAiHistory(x.question||'—')}</strong></summary>
-      <div class="r6answer">${x.answer?'<b>AI trả lời</b>'+escapeAiHistory(x.answer):'Chưa có câu trả lời được lưu.'}</div></details>`;
+      <strong>${escapeAiHistory(x.question||'—')}</strong></div>
+      <div class="r6answer">${x.answer?'<b>AI trả lời</b>'+escapeAiHistory(x.answer):'Chưa có câu trả lời được lưu.'}</div></div>`;
   },'Chưa có câu hỏi trong kỳ này.',ANALYTICS_PERIOD_LABELS[period]);
 }
 function renderWarrantyRecentV803(items=[]){
@@ -10452,14 +10452,14 @@ function renderWarrantyRecentV803(items=[]){
     const found=x.status==='found';
     const devices=Array.isArray(x.items)&&x.items.length?x.items:
       (Array.isArray(x.productNames)?x.productNames:[]).map((name,i)=>({productName:name,purchaseDate:x.purchaseDates?.[i]}));
-    const dates=[...new Set([...(Array.isArray(x.purchaseDates)?x.purchaseDates:[]),x.purchaseDate].filter(Boolean))];
+    const dates=[...new Set([...(Array.isArray(x.purchaseDates)?x.purchaseDates:[]),x.purchaseDate].filter(v=>v&&!devices.some(d=>d.purchaseDate===v)))];
     const fullTime=new Date(Number(x.ts));
     const date=x.ts&&Number.isFinite(fullTime.getTime())?fullTime.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—';
-    return `<details class="r6entry"><summary><span class="r6meta"><time>${formatAiHistoryTime(x.ts)}</time>
+    return `<div class="r6entry"><div class="r6info"><span class="r6meta"><time>${esc(date)}</time>
        <span class="r6status ${found?'ok':''}">${found?'Tìm thấy':x.status==='not_found'?'Không tìm thấy':'Lỗi tra cứu'}</span></span>
-       <strong><span class="r6personal">${esc(x.phoneFull||x.phone||'—')}${x.customerName&&x.customerName!=='—'?' · '+esc(x.customerName):''}</span><span class="r6hidden">Đã ẩn tên và SĐT</span></strong></summary>
-       <div class="r6answer"><b>Tra cứu lúc ${esc(date)}</b>${found?devices.map(d=>'<div>'+esc(d.productName||'—')+(d.purchaseDate?' · Mua '+esc(d.purchaseDate):'')+'</div>').join('')||'Chưa có tên sản phẩm.':x.status==='not_found'?'Không có thông tin bảo hành.':'Lần tra cứu này gặp lỗi.'}
-       ${found&&dates.length?'<div>Ngày mua · '+dates.map(esc).join(', ')+'</div>':''}</div></details>`;
+       <strong><span class="r6personal">${esc(x.phoneFull||x.phone||'—')}${x.customerName&&x.customerName!=='—'?' · '+esc(x.customerName):''}</span><span class="r6hidden">Đã ẩn tên và SĐT</span></strong></div>
+       <div class="r6answer">${found?devices.map(d=>'<div>'+esc(d.productName||'—')+(d.purchaseDate?' · Mua '+esc(d.purchaseDate):'')+'</div>').join('')||'Chưa có tên sản phẩm.':x.status==='not_found'?'Không có thông tin bảo hành.':'Lần tra cứu này gặp lỗi.'}
+       ${found&&dates.length?'<div>Ngày mua · '+dates.map(esc).join(', ')+'</div>':''}</div></div>`;
   },'Chưa có lượt tra cứu bảo hành.','Gần đây');
 }
 
