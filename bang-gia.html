@@ -711,6 +711,7 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
     const allModels=pickLowestVariants(items);
     // Lưu toàn bộ model tìm được để trang quản trị có thể ẩn/hiện từng máy.
     try{localStorage.setItem('sdd_price_models_cache',JSON.stringify(allModels.map(it=>{const rom=romType(it);const romLabel=rom==='ROM TIẾNG VIỆT'?'TIẾNG VIỆT':rom;return {key:modelKey(it),name:baseName(it.name)+(romLabel?' - '+romLabel:''),rom:rom||'',memory:it.memory||'—',color:it.color||'—',price:it.price||0,type:it.type||'phone',group:(classify(it)||{}).title||'',stock:!!it.stock,onHand:Number(it.onHand||0)}})))}catch(e){}
+    if(!window.sddEditorReady&&window.parent!==window&&new URLSearchParams(location.search).get('editor')==='16'){window.sddEditorReady=true;window.parent.postMessage({type:'sdd-price-ready'},location.origin)}
     const hidden=hiddenModelSet();
     const filtered=allModels.filter(it=>!hidden.has(modelKey(it))).filter(it=>!q||it.name.toLocaleLowerCase('vi').includes(q));
     const buckets=[];
@@ -1096,7 +1097,7 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
       try{ fitA4Print(); }catch(_){}
     },0);
   }
-});window.addEventListener('resize',()=>{fitA4Fill()});window.addEventListener('sdd-price-a4-settings',()=>{applyA4Manual();fitA4Print();if(!document.body.classList.contains('admin-a4-preview'))requestAnimationFrame(fitA4Fill)});window.addEventListener('storage',e=>{if(['sdd_price_hidden_models','sdd_price_custom_names','sdd_price_custom_colors','sdd_price_model_order','sdd_price_a4_manual'].includes(e.key))render()});loadPriceSettingsCloud().finally(()=>sync());if(new URLSearchParams(location.search).get('adminPrint')==='1'){setTimeout(()=>{document.body.classList.add('a4-print-layout');fitA4Print();window.print()},4500)};
+});window.addEventListener('resize',()=>{fitA4Fill()});window.addEventListener('sdd-price-a4-settings',()=>{applyA4Manual();fitA4Print();if(!document.body.classList.contains('admin-a4-preview'))requestAnimationFrame(fitA4Fill)});window.addEventListener('storage',e=>{if(['sdd_price_hidden_models','sdd_price_custom_names','sdd_price_custom_colors','sdd_price_model_order','sdd_price_a4_manual'].includes(e.key))render()});if(window.parent!==window&&new URLSearchParams(location.search).get('editor')==='16'){sync()}else loadPriceSettingsCloud().finally(()=>sync());if(new URLSearchParams(location.search).get('adminPrint')==='1'){setTimeout(()=>{document.body.classList.add('a4-print-layout');fitA4Print();window.print()},4500)};
 })();
 </script>
 

@@ -9006,6 +9006,133 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #accessoryAdminCard .aStats button{gap:6px;padding:10px 8px}
 .aProduct{grid-column:1}.aMoney{text-align:right}.aQty{padding-left:46px;text-align:left}.aVis{text-align:right}.aOrigin{text-align:left}.aActs{grid-column:auto}
 }
+</style><style>#priceEditorCard{--line:#dee6f0;--ink:#182e49;--orange:#f46109;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;container:prices / inline-size;color:var(--ink);font-size:13px;overflow:visible!important}
+#priceEditorCard *{box-sizing:border-box}
+#priceEditorCard :is(button,input,select){font-family:inherit}
+#priceEditorCard button{background:white;border:1px solid var(--line);color:#263d58;padding:0 12px;border-radius:9px;display:inline-flex;gap:7px;align-items:center;justify-content:center;min-height:37px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+#priceEditorCard button[hidden]{display:none}
+#priceEditorCard button:disabled{opacity:.45;cursor:default}
+#priceEditorCard button:hover{background:#f4f7fb;border-color:#c3cfdc}
+#priceEditorCard :is(button,input,select):focus-visible{outline:2px solid #ffb073;outline-offset:1px}
+.pTop,.pCounts,.pCounts span,.pActions,.pBar,.pTools,.pBulk,#sddPriceBrandFilter{display:flex;align-items:center;gap:9px}
+.pTop,.pLeft,.pRight{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 6px #122d4906;min-width:0;overflow:hidden}
+.pTop{padding:14px 18px;justify-content:space-between;margin-bottom:15px;flex-wrap:wrap}
+.pCounts{color:#61738a;gap:0}.pCounts span{padding:0 15px;border-right:1px solid var(--line);font-weight:500}
+.pCounts span:first-child{padding-left:0}.pCounts span:last-child{border:0}
+.pCounts b{font-size:20px;color:var(--ink)}.pCounts i{height:8px;width:8px;background:#0bac76;border-radius:50%}
+#pStatus{font-size:12px;color:#5a718a;margin-right:5px}
+#priceEditorCard #sddA4AdminPrint{background:var(--orange);color:white;border-color:var(--orange);padding:0 19px}
+.pBody{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;align-items:start}
+.pLeft,.pRight{max-height:max(515px,calc(100dvh - 200px))}
+.pLeft{display:flex;flex-direction:column}
+.pRight{overflow:auto;scrollbar-width:thin}
+.pTools{padding:16px 16px 10px}
+.pTools>div{position:relative;flex:1;min-width:0}
+.pTools svg{position:absolute;top:12px;left:12px;color:#63778e}
+#priceEditorCard .pTools :is(input,select){height:40px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--ink);padding:0 10px;font-size:13px}
+#priceEditorCard #sddPriceAdminSearch{width:100%;background:#f7f9fc;padding-left:36px}
+#sddPriceBrandFilter{flex-wrap:wrap;padding:2px 16px 10px;gap:6px}
+#priceEditorCard .price-brand-filter-label{display:none}
+#priceEditorCard .price-brand-chip{border-radius:8px;min-height:30px;padding:0 9px;font-size:11px;gap:5px}
+#priceEditorCard .price-brand-chip.active{background:#fff2e7;border-color:#ffb077;color:#c44903}
+.price-brand-count{opacity:.72}
+.pBulk{padding:3px 16px 12px}
+.pBulk strong,.pBar strong{margin-right:auto;font-size:15px}
+#priceEditorCard .pBulk button,#priceEditorCard .pBar button{min-height:30px;font-size:12px;padding:0 9px}
+#priceEditorCard #sddPriceShowAll{background:#eef5fc;border-color:transparent}
+#priceEditorCard .price-admin-row,#priceEditorCard .pHead{display:grid;grid-template-columns:22px 37px minmax(0,1.6fr) minmax(0,1fr) 98px 58px;gap:8px;align-items:center;padding:12px 15px;border:0;border-top:1px solid #e9eef5;margin:0;border-radius:0;background:white;min-width:0}
+#priceEditorCard .pHead{background:#f3f6fa;color:#5d7087;font-size:12px;font-weight:600;padding-block:11px}
+.pHead span:first-child{grid-column:1/3;text-align:center}
+.pHead span:nth-child(4),.pHead span:last-child{text-align:right}
+#sddPriceAdminList{min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#priceEditorCard .price-admin-row{grid-template-rows:auto auto;row-gap:3px}
+#priceEditorCard .price-admin-row:hover{background:#f9fbfe}
+#priceEditorCard .price-admin-row:has(.price-switch:not(:checked)){background:#f8fafc}
+#priceEditorCard .price-admin-row.drag-over{box-shadow:inset 0 3px var(--orange)}
+#priceEditorCard .price-drag{grid-area:1/1/3/2;cursor:grab;color:#99a9ba;background:none;border:none;min-height:30px;padding:0;width:22px}
+#priceEditorCard .price-switch{grid-area:1/2/3/3;appearance:none;display:block;border:0;border-radius:16px;width:34px;height:20px;margin:0;background:#cbd5e1;cursor:pointer;position:relative;box-shadow:none}
+#priceEditorCard .price-switch:checked{background:#0baa74}
+#priceEditorCard .price-switch:before{content:'';display:block;position:absolute;top:3px;left:3px;width:14px;height:14px;background:white;border-radius:50%;transition:transform .16s}
+#priceEditorCard .price-switch:checked:before{transform:translateX(14px)}
+#priceEditorCard .price-admin-row>label{grid-area:1/3/3/4;min-width:0;display:block;margin:0}
+#priceEditorCard .price-color-wrap{grid-area:1/4/3/5;min-width:0;align-self:start}
+#priceEditorCard :is(.price-name-edit,.price-color-edit){min-width:0;width:100%;background:white;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:500;color:var(--ink);padding:0 8px;height:35px}
+#priceEditorCard .price-name-edit{font-weight:650}
+#priceEditorCard .price-name-note{display:none}
+#priceEditorCard .price-color-note{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#758599;margin-top:6px}
+#priceEditorCard .price-stock-badge{display:inline-block;font-weight:600;font-size:11px;color:#0a865e;margin-top:5px}
+#priceEditorCard .price-stock-badge.out{color:#b55434}
+#priceEditorCard .price-stock-dot{display:none}
+#priceEditorCard .mem{grid-area:2/5;color:#677b91;align-self:start}
+#priceEditorCard .price{grid-area:1/5;align-self:end;color:#172e49;font-weight:700}
+#priceEditorCard :is(.price,.mem){text-align:right;font-size:13px;white-space:nowrap}
+#priceEditorCard .price-move{grid-area:1/6/3/7;display:flex;gap:4px;justify-content:flex-end}
+#priceEditorCard .price-move button{width:26px;min-height:30px;padding:0}
+.pBar{padding:15px;gap:6px}
+.pDesk{background:#e5ecf4;padding:14px}
+#sddA4PreviewStage{position:relative;aspect-ratio:297/210;width:100%;overflow:auto;scrollbar-width:thin;background:white;box-shadow:0 3px 12px #182e491a}
+#priceEditorCard .sdd-a4-fixed-zoom-wrap{position:relative;overflow:hidden}
+#sddA4PreviewFrame{position:absolute;top:0;left:0;display:block;border:0;max-width:none!important;pointer-events:none}
+#priceEditorCard .sdd-a4-wheel-zoom-badge{display:none}
+.pHelp{padding:12px 16px;color:#64768b;font-size:12px}
+#priceEditorCard details{border-top:1px solid var(--line);padding:15px}
+#priceEditorCard summary{font-size:14px;font-weight:650;cursor:pointer}
+#priceEditorCard .price-manual-card{border:0;padding:0;margin:12px 0 0}
+#priceEditorCard .price-manual-head>div{display:none}
+#priceEditorCard .price-manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#priceEditorCard .price-manual-item input{width:100%;accent-color:var(--orange)}
+#priceEditorCard .price-manual-item output{float:right;color:#c54a04}
+.pSwitch{display:none}
+#priceEditorCard.wideMode .pLeft{display:none}
+#priceEditorCard.wideMode .pBody{grid-template-columns:1fr}
+#priceEditorCard.wideMode .pRight{max-height:none}
+#priceEditorCard.wideMode .pDesk{display:grid;justify-items:center}
+#priceEditorCard.wideMode #sddA4PreviewStage{max-width:1123px}
+@container prices (max-width:1240px){
+.pBody{gap:10px;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr)}
+#priceEditorCard .price-admin-row,#priceEditorCard .pHead{grid-template-columns:17px 35px minmax(0,1.45fr) minmax(0,1fr) 89px 57px;padding:10px 8px;column-gap:4px}
+.pBar{padding:10px;flex-wrap:wrap}.pBar strong{font-size:13px}
+.pCounts span{padding:0 8px}.pCounts b{font-size:17px}
+}
+@container prices (max-width:930px){
+.pSwitch{display:flex;gap:6px;margin-bottom:11px}
+#priceEditorCard:not(.viewMode) #pEdit,#priceEditorCard.viewMode #pView{background:var(--ink);color:white}
+.pBody{display:block}
+#priceEditorCard .pRight,#priceEditorCard.viewMode .pLeft,#priceEditorCard #pWide{display:none}
+#priceEditorCard.viewMode .pRight{display:block;max-height:none}
+#priceEditorCard:not(.viewMode) .pLeft{display:flex}
+.pLeft{max-height:none}#sddPriceAdminList{overflow:visible}
+.pTop{padding:12px}.pActions{flex-wrap:wrap}
+}
+@container prices (max-width:620px){
+.pTop{margin-bottom:10px}.pActions{gap:5px;width:100%}
+#priceEditorCard .pActions button,#priceEditorCard #sddA4AdminPrint{flex:auto;font-size:12px;padding:0 7px;min-height:35px}
+.pCounts span{font-size:12px;gap:5px}.pCounts b{font-size:15px}
+#pStatus{width:100%}.pTools{padding:12px;flex-wrap:wrap}
+.pTools>div{flex-basis:100%}.pTools select{width:100%}
+#sddPriceBrandFilter{flex-wrap:nowrap;overflow-x:auto;padding:0 12px 10px;scrollbar-width:thin}
+#priceEditorCard .pHead,#priceEditorCard .price-drag{display:none}
+#priceEditorCard .price-admin-row{grid-template-columns:37px minmax(0,1fr) 96px;gap:7px 6px;padding:12px 9px}
+#priceEditorCard .price-switch{grid-area:1/1}
+#priceEditorCard .price-admin-row>label{grid-area:1/2/2/4}
+#priceEditorCard .price-color-wrap{grid-area:2/1/3/3}
+#priceEditorCard .price{grid-area:2/3;align-self:start;padding-top:6px}
+#priceEditorCard .mem{grid-area:2/3;align-self:end;font-size:12px}
+#priceEditorCard .price-move{grid-area:1/3;align-self:end;z-index:1}
+#priceEditorCard .price-move button{min-height:24px;width:32px}
+#priceEditorCard .price-admin-row>label{padding-bottom:2px}
+#priceEditorCard .price-stock-badge{margin-top:10px}
+#priceEditorCard .pBar strong{width:100%;flex-basis:100%}
+.pDesk{padding:8px}.pBulk{padding:6px 10px 12px}.pBulk strong{font-size:13px}
+}
+#priceEditorCard .price-switch:after{display:none!important}
+#priceEditorCard .price-admin-row{grid-template-columns:22px 37px minmax(0,1.6fr) minmax(0,1fr) 98px 58px!important}
+#priceEditorCard .price-brand-chip{flex:none!important;width:auto!important}
+#priceEditorCard .price-brand-chip.active{background:#ffede0!important;color:#bc4300!important}
+#priceEditorCard .price-color-wrap,#priceEditorCard .price-move{min-width:0!important}
+#priceEditorCard .price-admin-empty{padding:26px 18px;text-align:center;color:#657283}
+@container prices (max-width:1240px){#priceEditorCard .price-admin-row{grid-template-columns:17px 35px minmax(0,1.45fr) minmax(0,1fr) 89px 57px!important}}
+@container prices (max-width:620px){#priceEditorCard .price-admin-row{grid-template-columns:37px minmax(0,1fr) 96px!important}#priceEditorCard .pActions{flex-wrap:wrap}#priceEditorCard .pCounts{flex-wrap:wrap}}
 </style></head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
@@ -9026,7 +9153,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     <!-- Routing tabs: dùng để các shortcut AI/SEO kích hoạt đúng panel nhưng không hiển thị lặp trong sidebar -->
     <button class="admin-tab routing-tab" data-tab="ai" type="button" aria-hidden="true" tabindex="-1"><span>Đào tạo AI</span></button>
     <button class="admin-tab routing-tab" data-tab="seo" type="button" aria-hidden="true" tabindex="-1"><span>SEO & Google</span></button>
-    <button class="admin-tab routing-tab" data-tab="invoicePrint" type="button" aria-hidden="true" tabindex="-1"><span>In hóa đơn bảo hành</span></button>
+    <button class="admin-tab routing-tab" data-tab="priceEditor" type="button" aria-hidden="true" tabindex="-1"><span>Tùy chỉnh bảng giá</span></button><button class="admin-tab routing-tab" data-tab="invoicePrint" type="button" aria-hidden="true" tabindex="-1"><span>In hóa đơn bảo hành</span></button>
     <button class="admin-tab routing-tab" data-tab="labelPrint" type="button" aria-hidden="true" tabindex="-1"><span>In tem điện thoại</span></button>
     <button class="admin-tab routing-tab" data-tab="used" type="button" aria-hidden="true" tabindex="-1"><span>Máy cũ</span></button>
     <button class="admin-tab routing-tab" data-tab="orderVisibility" type="button" aria-hidden="true" tabindex="-1"><span>Sản phẩm theo yêu cầu</span></button>
@@ -9054,7 +9181,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     <button class="sidebar-shortcut" type="button" data-go-tab="accessories">
       <span class="shortcut-icon">▣</span><span>Quản lý Phụ kiện</span><b>Mới</b>
     </button>
-    <button class="sidebar-shortcut" id="sddPriceAdminMenuOpen" type="button">
+    <button class="sidebar-shortcut" id="sddPriceAdminMenuOpen" data-go-tab="priceEditor" type="button">
       <span class="shortcut-icon">▦</span><span>Tùy chỉnh bảng giá</span><b>A4</b>
     </button>
     <button class="sidebar-shortcut" id="sddConfigTableOpen" type="button">
@@ -9857,6 +9984,44 @@ body.used-image-modal-open{overflow:hidden}
   </div>
 </section>
 
+<section id="priceEditorCard" class="panel" data-panel="priceEditor" style="display:none">
+<div class="pTop">
+<div class="pCounts"><span><i></i> Đang hiện <b id="sddPriceA4Count">0</b></span><span>Đang ẩn <b id="pHidden">0</b></span><span>Tổng <b id="pTotal">0</b></span></div>
+<div class="pActions"><small id="pStatus" role="status"></small><button id="pRetry" hidden>Thử lưu lại</button><button id="sddA4PreviewRefresh" title="Tải lại sản phẩm" aria-label="Tải lại sản phẩm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button id="sddA4AdminPng">Xuất PNG</button><button id="sddA4AdminPdf">Xuất PDF</button><button id="sddA4AdminPrint"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg> In A4</button></div>
+</div>
+<div class="pSwitch"><button id="pEdit">Danh sách máy</button><button id="pView">Xem trước A4</button></div>
+<div class="pBody">
+<div class="pLeft">
+<div class="pTools"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="sddPriceAdminSearch" aria-label="Tìm máy" type="search" placeholder="Tìm máy, màu, dung lượng…"></div>
+<select id="pMode" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option><option value="shown">Đang hiện</option><option value="hidden">Đang ẩn</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option></select></div>
+<div id="sddPriceBrandFilter"></div>
+<div class="pBulk"><strong id="pFound"></strong><button id="sddPriceShowAll">Hiện tất cả</button><button id="sddPriceHideAll">Ẩn tất cả</button></div>
+<div class="pHead"><span>Hiện</span><span>Tên máy</span><span>Màu sắc</span><span>Phiên bản / Giá</span><span>Vị trí</span></div>
+<div id="sddPriceAdminList"></div>
+</div>
+<div class="pRight">
+<div class="pBar"><strong>Xem trước A4 ngang</strong><button id="pMinus" aria-label="Thu nhỏ">−</button><button id="pFit" title="Vừa khung">Vừa khung</button><button id="pPlus" aria-label="Phóng to">＋</button><button id="pWide">Mở rộng</button></div>
+<div class="pDesk"><div id="sddA4PreviewStage"><iframe id="sddA4PreviewFrame" title="Bảng giá A4 ngang" tabindex="-1"></iframe></div></div>
+<div class="pHelp">297 × 210 mm · In ngang ở tỷ lệ 100%, tắt đầu và chân trang.</div>
+<details><summary>Căn chỉnh khổ A4</summary><p id="sddPriceA4State"></p><div class="price-manual-card">
+      <div class="price-manual-head"><div><strong>Căn chỉnh A4 thủ công</strong><div class="price-a4-sub">Dùng khi muốn tự tinh chỉnh kích thước bảng trên màn hình và khi in.</div></div><label class="price-manual-switch"><input id="sddA4ManualEnabled" type="checkbox"> Bật căn chỉnh thủ công</label></div>
+      <div class="price-manual-grid">
+        <div class="price-manual-item"><label>Cỡ chữ <output id="sddA4FontOut">100%</output></label><input id="sddA4Font" type="range" min="75" max="130" step="1" value="100"></div>
+        <div class="price-manual-item"><label>Chiều cao dòng <output id="sddA4RowOut">100%</output></label><input id="sddA4Row" type="range" min="65" max="145" step="1" value="100"></div>
+        <div class="price-manual-item"><label>Khoảng cách bảng <output id="sddA4GapOut">100%</output></label><input id="sddA4Gap" type="range" min="50" max="160" step="1" value="100"></div>
+        <div class="price-manual-item"><label>Tỷ lệ toàn trang <output id="sddA4ScaleOut">100%</output></label><input id="sddA4Scale" type="range" min="70" max="110" step="1" value="100"></div>
+        <div class="price-manual-item"><label>Cột Tên máy <output id="sddA4ColNameOut">52%</output></label><input id="sddA4ColName" type="range" min="42" max="68" step="1" value="52"></div>
+        <div class="price-manual-item"><label>Cột Bộ nhớ <output id="sddA4ColMemoryOut">13%</output></label><input id="sddA4ColMemory" type="range" min="10" max="18" step="1" value="13"></div>
+        <div class="price-manual-item"><label>Cột Màu <output id="sddA4ColColorOut">19%</output></label><input id="sddA4ColColor" type="range" min="13" max="28" step="1" value="19"></div>
+        <div class="price-manual-item"><label>Cột Giá bán <output id="sddA4ColPriceOut">16%</output></label><input id="sddA4ColPrice" type="range" min="13" max="22" step="1" value="16"></div>
+      </div>
+      <div class="price-manual-actions"><button id="sddA4Reset" type="button">Đặt lại 100%</button><button id="sddA4Auto" class="primary" type="button">Trở về tự động</button><span class="price-manual-note">Cỡ chữ = độ lớn chữ; Chiều cao dòng = độ thoáng từng máy; Khoảng cách bảng = khoảng cách giữa các hãng; Tỷ lệ toàn trang = phóng/thu toàn bộ nội dung khi in. 4 mục độ rộng cột cho phép tự cân Tên máy / Bộ nhớ / Màu / Giá bán; hệ thống sẽ tự chuẩn hóa tổng về 100% và co chữ ngang nhẹ khi cần để không che text.</span></div>
+    </div>
+    </details>
+</div>
+</div>
+</section>
+
 <section id="invoicePrintCard" class="panel" data-panel="invoicePrint" style="display:none;padding:0;background:transparent;border:0"><iframe id="invoicePrintFrame" title="In hóa đơn bảo hành" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:calc(100dvh - 126px);border:0;border-radius:14px;background:transparent;display:block" referrerpolicy="same-origin"></iframe></section>
 <section id="labelPrintCard" class="panel" data-panel="labelPrint" style="display:none; padding:0; background:transparent; border:0">
   <iframe id="labelPrintFrame" title="In tem điện thoại" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:calc(100dvh - 126px);border:0;border-radius:14px;background:transparent;display:block" referrerpolicy="same-origin"></iframe>
@@ -10032,7 +10197,7 @@ const ADMIN_DEEP_LINK_TABS={
   "in-tem":"labelPrint",
   "san-pham-theo-yeu-cau":"orderVisibility",
   "dao-tao-ai":"ai",
-  "phu-kien":"accessories",
+  "phu-kien":"accessories","bang-gia":"priceEditor",
   "seo-google":"seo",
   "footer":"footer"
 };
@@ -11873,6 +12038,13 @@ adminTabs.addEventListener("click",e=>{
   const showServices = tab==="services";
   const showUsed = tab==="used";
   const showLabelPrint = tab==="labelPrint";
+  const pricePage=document.getElementById('priceEditorCard');
+  if(pricePage){
+    const active=tab==='priceEditor';
+    pricePage.style.display=active?'block':'none';
+    pricePage.classList.toggle('active',active);
+    if(active)pricePage.dispatchEvent(new Event('openprice'));
+  }
   const showInvoicePrint = tab==="invoicePrint";
 
   adminCard.classList.toggle("active", showSpecs);
@@ -12620,6 +12792,7 @@ const ADMIN_PAGE_META={
   accessories:["Quản lý Phụ kiện","Danh sách phụ kiện riêng, giá bán và tồn kho"],
   used:["Danh sách máy cũ","Quản lý tồn kho, hình ảnh và in phiếu bảo hành"],
   labelPrint:["In tem điện thoại","Tạo và xuất tem 35 × 22 mm cho Label Expert"],
+  priceEditor:["Tùy chỉnh bảng giá","Chỉnh tên, màu sắc và thứ tự máy trên bảng giá A4"],
   invoicePrint:["In hóa đơn bảo hành","Chọn máy từ danh sách, lập phiếu và in A4"],
   orderVisibility:["Sản phẩm theo yêu cầu","Quản lý sản phẩm khách có thể đặt theo yêu cầu"],
 
@@ -14053,7 +14226,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     used:'may-cu',
     orderVisibility:'san-pham-theo-yeu-cau',
     ai:'dao-tao-ai',
-    accessories:'phu-kien',
+    accessories:'phu-kien',priceEditor:'bang-gia',
     seo:'seo-google',
     footer:'footer'
   };
@@ -14938,52 +15111,10 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
 #sddPriceAdminModal .price-a4-admin-print:disabled,#sddPriceAdminModal .price-a4-admin-pdf:disabled{opacity:.6;cursor:wait}
 @media(max-width:720px){#sddPriceAdminModal .price-a4-preview-actions{flex-wrap:wrap}#sddPriceAdminModal .price-a4-admin-print,#sddPriceAdminModal .price-a4-admin-pdf{order:3;flex:1 1 45%}}
 </style>
-<button id="sddPriceAdminFab" class="price-admin-fab" type="button">Tùy chỉnh bảng giá</button>
-<div id="sddPriceAdminModal" class="price-admin-modal" aria-hidden="true">
-  <section class="price-admin-box">
-    <div class="price-admin-head"><div><h3>Tùy chỉnh bảng giá</h3><p>Mặc định tất cả model đang bán đều hiển thị, kể cả còn hàng hoặc hết hàng. Tắt công tắc nếu muốn ẩn riêng model khỏi bảng giá. Có thể sửa tên, tùy chỉnh màu hiển thị và kéo thả để đổi thứ tự sản phẩm. Để trống ô màu sẽ tự dùng màu lấy từ dữ liệu sản phẩm. Nút ↑ ↓ dùng được trên điện thoại.</p></div><button id="sddPriceAdminClose" class="price-admin-close" type="button">×</button></div>
-    <div class="price-admin-tools"><input id="sddPriceAdminSearch" type="search" placeholder="Tìm tên máy..."><button id="sddPriceShowAll" class="primary" type="button">Hiện tất cả</button><button id="sddPriceHideAll" type="button">Ẩn tất cả</button></div>
-    <div id="sddPriceBrandFilter" class="price-brand-filter"><span class="price-brand-filter-label">Thương hiệu:</span></div>
-    <div class="v870-edit-toolbar"><div><strong>Danh sách chỉnh sửa sản phẩm</strong><span>Ẩn/hiện, sửa tên và màu ngay bên dưới.</span></div><button id="sddA4PanelToggle" type="button" aria-expanded="false">Cài đặt & xem trước A4</button></div>
-    <div id="sddPriceAdminList" class="price-admin-list"></div>
-    <div id="sddA4Panel" class="v870-a4-panel is-collapsed">
-    <div id="sddPriceA4Guide" class="price-a4-guide">
-      <div class="price-a4-guide-top"><div><strong>Gợi ý số lượng cho 1 trang A4 ngang</strong><div class="price-a4-sub">Khuyến nghị hiển thị <b>60–65 máy</b> để bảng cân đối và chữ dễ đọc.</div></div><div><span id="sddPriceA4Count" class="price-a4-count">0</span> <strong>máy</strong></div></div>
-      <div id="sddPriceA4State" class="price-a4-state low">Đang kiểm tra số lượng hiển thị...</div>
-    </div>
-
-    <div class="price-manual-card">
-      <div class="price-manual-head"><div><strong>Căn chỉnh A4 thủ công</strong><div class="price-a4-sub">Dùng khi muốn tự tinh chỉnh kích thước bảng trên màn hình và khi in.</div></div><label class="price-manual-switch"><input id="sddA4ManualEnabled" type="checkbox"> Bật căn chỉnh thủ công</label></div>
-      <div class="price-manual-grid">
-        <div class="price-manual-item"><label>Cỡ chữ <output id="sddA4FontOut">100%</output></label><input id="sddA4Font" type="range" min="75" max="130" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Chiều cao dòng <output id="sddA4RowOut">100%</output></label><input id="sddA4Row" type="range" min="65" max="145" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Khoảng cách bảng <output id="sddA4GapOut">100%</output></label><input id="sddA4Gap" type="range" min="50" max="160" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Tỷ lệ toàn trang <output id="sddA4ScaleOut">100%</output></label><input id="sddA4Scale" type="range" min="70" max="110" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Cột Tên máy <output id="sddA4ColNameOut">52%</output></label><input id="sddA4ColName" type="range" min="42" max="68" step="1" value="52"></div>
-        <div class="price-manual-item"><label>Cột Bộ nhớ <output id="sddA4ColMemoryOut">13%</output></label><input id="sddA4ColMemory" type="range" min="10" max="18" step="1" value="13"></div>
-        <div class="price-manual-item"><label>Cột Màu <output id="sddA4ColColorOut">19%</output></label><input id="sddA4ColColor" type="range" min="13" max="28" step="1" value="19"></div>
-        <div class="price-manual-item"><label>Cột Giá bán <output id="sddA4ColPriceOut">16%</output></label><input id="sddA4ColPrice" type="range" min="13" max="22" step="1" value="16"></div>
-      </div>
-      <div class="price-manual-actions"><button id="sddA4Reset" type="button">Đặt lại 100%</button><button id="sddA4Auto" class="primary" type="button">Trở về tự động</button><span class="price-manual-note">Cỡ chữ = độ lớn chữ; Chiều cao dòng = độ thoáng từng máy; Khoảng cách bảng = khoảng cách giữa các hãng; Tỷ lệ toàn trang = phóng/thu toàn bộ nội dung khi in. 4 mục độ rộng cột cho phép tự cân Tên máy / Bộ nhớ / Màu / Giá bán; hệ thống sẽ tự chuẩn hóa tổng về 100% và co chữ ngang nhẹ khi cần để không che text.</span></div>
-    </div>
-    <div class="price-a4-preview-card">
-      <div class="price-a4-preview-head">
-        <div><strong>Xem trước giao diện A4 ngang</strong><div class="price-a4-sub">Kéo các thanh phía trên và xem kết quả ngay tại đây trước khi in.</div></div>
-        <div class="price-a4-preview-actions"><span class="price-a4-preview-live">● Xem trước trực tiếp</span><button id="sddA4AdminPrint" class="price-a4-admin-print" type="button">In</button><button id="sddA4AdminPdf" class="price-a4-admin-pdf" type="button">Xuất PDF</button><button id="sddA4AdminPng" class="price-a4-admin-pdf" type="button">Xuất PNG</button><button id="sddA4PreviewRefresh" class="price-a4-preview-refresh" type="button">Làm mới</button></div>
-      </div>
-      <div id="sddA4PreviewStage" class="price-a4-preview-stage">
-        <iframe id="sddA4PreviewFrame" class="price-a4-preview-frame" src="./bang-gia.html?adminPreview=1&exact=1" title="Xem trước bảng giá A4" tabindex="-1"></iframe>
-      </div>
-      <div class="price-a4-preview-help"><b>Đây là khung A4 ngang chuẩn 297 × 210 mm.</b> Nút <b>In</b> mở máy in; nút <b>Xuất PDF</b> tạo file PDF và nút <b>Xuất PNG</b> tạo ảnh bảng giá theo đúng bố cục đang xem.</div>
-      <div class="price-a4-print-note"><b>Để trùng 1:1:</b> chọn A4 ngang, Tỷ lệ 100%/Mặc định và tắt “Đầu trang và chân trang”. Màu nền đã được ép giữ khi in; không dùng thêm “Vừa trang”.</div>
-    </div>
-    </div>
-  </section>
-</div>
 <script id="sddPriceAdminScript">
 (function(){
-  const $=id=>document.getElementById(id), fab=$('sddPriceAdminFab'),modal=$('sddPriceAdminModal'),close=$('sddPriceAdminClose'),list=$('sddPriceAdminList'),search=$('sddPriceAdminSearch'),a4Count=$('sddPriceA4Count'),a4State=$('sddPriceA4State'),manualEnabled=$('sddA4ManualEnabled'),fontRange=$('sddA4Font'),rowRange=$('sddA4Row'),gapRange=$('sddA4Gap'),scaleRange=$('sddA4Scale'),colNameRange=$('sddA4ColName'),colMemoryRange=$('sddA4ColMemory'),colColorRange=$('sddA4ColColor'),colPriceRange=$('sddA4ColPrice'),fontOut=$('sddA4FontOut'),rowOut=$('sddA4RowOut'),gapOut=$('sddA4GapOut'),scaleOut=$('sddA4ScaleOut'),colNameOut=$('sddA4ColNameOut'),colMemoryOut=$('sddA4ColMemoryOut'),colColorOut=$('sddA4ColColorOut'),colPriceOut=$('sddA4ColPriceOut'),resetA4=$('sddA4Reset'),autoA4=$('sddA4Auto'),previewStage=$('sddA4PreviewStage'),previewFrame=$('sddA4PreviewFrame'),previewRefresh=$('sddA4PreviewRefresh'),adminPrint=$('sddA4AdminPrint'),adminPdf=$('sddA4AdminPdf'),adminPng=$('sddA4AdminPng'),brandFilter=$('sddPriceBrandFilter');
-  if(!fab||!modal)return;
+  const $=id=>document.getElementById(id), panel=$('priceEditorCard'),list=$('sddPriceAdminList'),search=$('sddPriceAdminSearch'),a4Count=$('sddPriceA4Count'),a4State=$('sddPriceA4State'),manualEnabled=$('sddA4ManualEnabled'),fontRange=$('sddA4Font'),rowRange=$('sddA4Row'),gapRange=$('sddA4Gap'),scaleRange=$('sddA4Scale'),colNameRange=$('sddA4ColName'),colMemoryRange=$('sddA4ColMemory'),colColorRange=$('sddA4ColColor'),colPriceRange=$('sddA4ColPrice'),fontOut=$('sddA4FontOut'),rowOut=$('sddA4RowOut'),gapOut=$('sddA4GapOut'),scaleOut=$('sddA4ScaleOut'),colNameOut=$('sddA4ColNameOut'),colMemoryOut=$('sddA4ColMemoryOut'),colColorOut=$('sddA4ColColorOut'),colPriceOut=$('sddA4ColPriceOut'),resetA4=$('sddA4Reset'),autoA4=$('sddA4Auto'),previewStage=$('sddA4PreviewStage'),previewFrame=$('sddA4PreviewFrame'),previewRefresh=$('sddA4PreviewRefresh'),adminPrint=$('sddA4AdminPrint'),adminPdf=$('sddA4AdminPdf'),adminPng=$('sddA4AdminPng'),brandFilter=$('sddPriceBrandFilter');
+  if(!panel)return;
   let currentBrand='ALL';
   const brandOrder=['XIAOMI/REDMI','VIVO/IQOO','ONEPLUS','OPPO','HONOR','APPLE','MÁY TÍNH BẢNG'];
   const brandLabel=g=>String(g||'KHÁC').trim()||'KHÁC';
@@ -15002,16 +15133,17 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     if(rerender){syncA4Controls();try{render()}catch(_){};try{refreshA4Preview()}catch(_){} }
   }
   function saveCloud(){
-    lastLocalEditAt=Date.now();clearTimeout(cloudSaveTimer);
-    cloudSaveTimer=setTimeout(async()=>{cloudSaving=true;try{
+    lastLocalEditAt=Date.now();pendingSave=true;status('Đang lưu…');clearTimeout(cloudSaveTimer);const rev=++revision;
+    cloudSaveTimer=setTimeout(async function send(){if(cloudSaving){cloudSaveTimer=setTimeout(send,100);return}cloudSaving=true;try{
       const r=await fetch('/api/admin/price-table-settings',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify(cloudPayload())});
       if(!r.ok)throw 0;const j=await r.json();cloudUpdatedAt=Math.max(cloudUpdatedAt,Number(j.updatedAt)||Number(j.settings&&j.settings.updatedAt)||0);
-    }catch(e){console.warn('[Bảng giá] Không lưu được cấu hình máy chủ',e)}finally{cloudSaving=false}},180)
+    if(rev===revision){pendingSave=false;status('Đã lưu thay đổi')}
+    }catch(e){status('Chưa lưu lên máy chủ',true);console.warn('[Bảng giá] Không lưu được cấu hình máy chủ',e)}finally{cloudSaving=false}},180)
   }
   async function loadCloud(rerender=false){try{const r=await fetch('/api/admin/price-table-settings?_='+Date.now(),{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw 0;const j=await r.json(),v=j.settings||{};applyCloudSettings(v,rerender);return true}catch(e){return false}}
   async function pollCloud(){
-    if(cloudSaving||Date.now()-lastLocalEditAt<1200||modal.classList.contains('hidden'))return;
-    try{const r=await fetch('/api/admin/price-table-settings?_='+Date.now(),{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;const j=await r.json(),v=j.settings||{},ts=Number(v.updatedAt)||Number(j.updatedAt)||0;if(ts>cloudUpdatedAt)applyCloudSettings(v,true)}catch(_){}
+    if(cloudSaving||Date.now()-lastLocalEditAt<1200||!panel.classList.contains('active')||panel.contains(document.activeElement)||pendingSave||document.hidden)return;
+    try{const r=await fetch('/api/admin/price-table-settings?_='+Date.now(),{cache:'no-store',credentials:'same-origin'});if(!r.ok)return;const j=await r.json(),v=j.settings||{},ts=Number(v.updatedAt)||Number(j.updatedAt)||0;if(ts>cloudUpdatedAt&&!pendingSave&&!panel.contains(document.activeElement))applyCloudSettings(v,true)}catch(_){}
   }
   cloudPollTimer=setInterval(pollCloud,3000);
   const saveHidden=set=>{localStorage.setItem('sdd_price_hidden_models',JSON.stringify([...set]));saveCloud()};
@@ -15041,7 +15173,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     badge.title='Tỷ lệ thực: 100% = 1123 × 794 px (A4 ngang gốc)';
   }
   function fitA4Preview(forceFit=false){
-    if(!previewStage||!previewFrame)return;
+    if(!previewStage||!previewFrame||!previewStage.clientWidth)return;
     const usableW=Math.max(1,previewStage.clientWidth);
     previewFitScale=Math.max(.05,usableW/A4_PREVIEW_BASE_W);
     if(previewScale==null||forceFit)previewScale=previewFitScale;
@@ -15097,7 +15229,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
 
     // Giữ chuột trái và kéo để di chuyển vùng xem trước A4.
     let dragging=false,startX=0,startY=0,startLeft=0,startTop=0;
-    previewStage.addEventListener('pointerdown',e=>{
+    previewStage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;
       if(e.button!==0)return;
       if(e.target.closest('button,a,input,select,textarea,label'))return;
       dragging=true;startX=e.clientX;startY=e.clientY;startLeft=previewStage.scrollLeft;startTop=previewStage.scrollTop;
@@ -15121,85 +15253,70 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     previewStage.addEventListener('lostpointercapture',()=>{dragging=false;previewStage.classList.remove('sdd-a4-dragging')});
     previewStage.addEventListener('dragstart',e=>e.preventDefault());
   }
-  function refreshA4Preview(){if(!previewFrame)return;const base='./bang-gia.html?adminPreview=1&exact=1&ts=';previewFrame.src=base+Date.now()}
-  function loadExternalScript(src,globalName){
-    if(globalName&&window[globalName])return Promise.resolve();
-    return new Promise((resolve,reject)=>{
-      const existed=[...document.scripts].find(x=>x.src===src);
-      if(existed){existed.addEventListener('load',()=>resolve(),{once:true});existed.addEventListener('error',()=>reject(new Error('Không tải được thư viện PDF')),{once:true});if(globalName&&window[globalName])resolve();return}
-      const sc=document.createElement('script');sc.src=src;sc.async=true;sc.onload=()=>resolve();sc.onerror=()=>reject(new Error('Không tải được thư viện PDF'));document.head.appendChild(sc)
-    })
-  }
-  async function ensurePdfLibraries(){
-    // jsPDF chạy ở trang Admin. html2canvas sẽ được nạp trực tiếp trong iframe preview
-    // để tránh lỗi canvas trắng khi truyền DOM node của iframe sang window cha.
-    if(!(window.jspdf&&window.jspdf.jsPDF))await loadExternalScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
-    if(!(window.jspdf&&window.jspdf.jsPDF))throw new Error('Không tải được thư viện xuất PDF')
-  }
-  async function ensureFrameHtml2Canvas(w){
-    if(w&&w.html2canvas)return w.html2canvas;
-    if(!w||!w.document)throw new Error('Khung A4 chưa sẵn sàng');
-    await new Promise((resolve,reject)=>{
-      const src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
-      const existed=[...w.document.scripts].find(x=>x.src===src);
-      if(existed){
-        if(w.html2canvas)return resolve();
-        existed.addEventListener('load',resolve,{once:true});
-        existed.addEventListener('error',()=>reject(new Error('Không tải được html2canvas')), {once:true});
-        return;
-      }
-      const sc=w.document.createElement('script');sc.src=src;sc.async=true;
-      sc.onload=resolve;sc.onerror=()=>reject(new Error('Không tải được html2canvas'));
-      w.document.head.appendChild(sc)
-    });
-    if(!w.html2canvas)throw new Error('Không tải được html2canvas');
-    return w.html2canvas;
-  }
+  function refreshA4Preview(){if(!previewFrame)return;[adminPdf,adminPrint,adminPng].forEach(b=>b.disabled=true);const base='/bang-gia.html?adminPreview=1&exact=1&editor=16&ts=';previewFrame.src=base+Date.now()}
   function pdfFileName(){const d=new Date(),pad=n=>String(n).padStart(2,'0');return 'bang-gia-sieu-di-dong-'+pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'.pdf'}
   function pngFileName(){const d=new Date(),pad=n=>String(n).padStart(2,'0');return 'bang-gia-sieu-di-dong-'+pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()+'.png'}
-  async function captureA4Canvas(){
-    const w=previewFrame&&previewFrame.contentWindow,doc=previewFrame&&previewFrame.contentDocument;
-    if(!w||!doc)throw new Error('Khung A4 chưa sẵn sàng');
-    const sheet=doc.querySelector('.sheet');if(!sheet)throw new Error('Không tìm thấy bảng A4');
-    try{if(doc.fonts&&doc.fonts.ready)await doc.fonts.ready}catch(_){}
-    await new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r)));
-    const frameH2C=await ensureFrameHtml2Canvas(w);
-    const rect=sheet.getBoundingClientRect(),sw=Math.max(1,Math.round(rect.width)),sh=Math.max(1,Math.round(rect.height));
-    return await frameH2C(sheet,{backgroundColor:'#ffffff',scale:2,useCORS:true,allowTaint:false,logging:false,foreignObjectRendering:true,width:sw,height:sh,windowWidth:Math.max(sw,doc.documentElement.clientWidth||sw),windowHeight:Math.max(sh,doc.documentElement.clientHeight||sh),scrollX:0,scrollY:0,onclone:(clonedDoc)=>{const cs=clonedDoc.querySelector('.sheet');if(!cs)return;cs.style.setProperty('width',sw+'px','important');cs.style.setProperty('height',sh+'px','important');cs.style.setProperty('min-width',sw+'px','important');cs.style.setProperty('max-width',sw+'px','important');cs.style.setProperty('min-height',sh+'px','important');cs.style.setProperty('max-height',sh+'px','important');cs.style.setProperty('margin','0','important');cs.style.setProperty('overflow','hidden','important');cs.style.setProperty('box-sizing','border-box','important')}});
+  // Serialize only the rendered price sheet and its local styles at A4 size.
+  async function renderSheet(){
+    const doc=previewFrame.contentDocument,sheet=doc.querySelector('.sheet');
+    if(!sheet||!sheet.querySelector('td'))throw Error('Chưa có dữ liệu bảng giá.');
+    await doc.fonts.ready;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const html=doc.documentElement.cloneNode(false),head=doc.createElement('head'),body=doc.body.cloneNode(false),wrap=sheet.parentElement.cloneNode(false);
+    doc.querySelectorAll('style').forEach(style=>head.append(style.cloneNode(true)));
+    wrap.append(sheet.cloneNode(true));body.append(wrap);html.append(head,body);
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1123" height="794"><foreignObject width="1123" height="794">'+new XMLSerializer().serializeToString(html)+'</foreignObject></svg>';
+    const img=new Image();
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await img.decode();
+    const c=document.createElement('canvas');c.width=3369;c.height=2382;
+    const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);
+    ctx.drawImage(img,0,0,c.width,c.height);
+    return c
   }
-  async function exportA4Png(){
-    if(!adminPng||adminPng.dataset.exporting==='1')return;
-    adminPng.dataset.exporting='1';adminPng.disabled=true;const old=adminPng.textContent;adminPng.textContent='Đang tạo PNG...';
+  // One landscape A4 page, a single high-resolution JPEG image.
+  function sheetPDF(canvas){
+    const jpg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.98).split(',')[1]),c=>c.charCodeAt(0));
+    const parts=[],offsets=[0];let len=0;
+    function push(data){const v=typeof data==='string'?new TextEncoder().encode(data):data;parts.push(v);len+=v.length}
+    function obj(no,txt){offsets.push(len);push(no+' 0 obj\n'+txt+'\nendobj\n')}
+    push('%PDF-1.4\n');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+    obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Sheet 5 0 R >> >> /Contents 4 0 R >>');
+    const draw='q 841.89 0 0 595.28 0 0 cm /Sheet Do Q\n';
+    obj(4,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream');
+    offsets.push(len);push('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');
+    push(jpg);push('\nendstream\nendobj\n');
+    const start=len;
+    push('xref\n0 6\n0000000000 65535 f \n');
+    offsets.slice(1).forEach(n=>push(String(n).padStart(10,'0')+' 00000 n \n'));
+    push('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
+    return new Blob(parts,{type:'application/pdf'})
+  }
+  async function downloadSheet(pdf){
+    const btn=pdf?adminPdf:adminPng;
+    if(btn.disabled)return;
+    btn.disabled=true;
     try{
-      const canvas=await captureA4Canvas();
-      const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Không tạo được ảnh PNG')),'image/png'));
-      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=pngFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-    }catch(e){console.error(e);alert('Không thể xuất PNG: '+(e&&e.message?e.message:'Lỗi không xác định'))}
-    finally{adminPng.dataset.exporting='0';adminPng.disabled=false;adminPng.textContent=old}
+      const canvas=await renderSheet();
+      const blob=pdf?sheetPDF(canvas):await new Promise(r=>canvas.toBlob(r,'image/png'));
+      if(!blob)throw Error('Không tạo được tệp');
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=pdf?pdfFileName():pngFileName();document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+    }catch(e){$('pStatus').textContent='Lỗi xuất tệp. '+e.message}
+    finally{btn.disabled=false}
   }
-  async function exportA4Pdf(){
-    if(!adminPdf||adminPdf.dataset.exporting==='1')return;
-    adminPdf.dataset.exporting='1';adminPdf.disabled=true;const old=adminPdf.textContent;adminPdf.textContent='Đang tạo PDF...';
-    try{
-      await ensurePdfLibraries();
-      const canvas=await captureA4Canvas();
-
-      const {jsPDF}=window.jspdf,pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4',compress:true});
-      const img=canvas.toDataURL('image/png');
-      // Đặt đúng toàn trang A4, không đo/fit lại lần hai.
-      pdf.addImage(img,'PNG',0,0,297,210,undefined,'FAST');
-      pdf.save(pdfFileName());
-    }catch(e){console.error(e);alert('Không thể xuất PDF: '+(e&&e.message?e.message:'Lỗi không xác định'))}
-    finally{adminPdf.dataset.exporting='0';adminPdf.disabled=false;adminPdf.textContent=old}
-  }
-  function bindA4(){syncA4Controls();bindA4WheelZoom();[fontRange,rowRange,gapRange,scaleRange,colNameRange,colMemoryRange,colColorRange,colPriceRange].forEach(el=>el&&el.addEventListener('input',()=>{const v=collectA4();saveA4(v);syncA4Controls();setTimeout(fitA4Preview,0)}));manualEnabled&&manualEnabled.addEventListener('change',()=>{saveA4(collectA4());syncA4Controls()});resetA4&&resetA4.addEventListener('click',()=>{saveA4({enabled:true,font:100,row:100,gap:100,scale:100,colName:52,colMemory:13,colColor:19,colPrice:16});syncA4Controls()});autoA4&&autoA4.addEventListener('click',()=>{saveA4({...a4Defaults,enabled:false});syncA4Controls()});previewFrame&&previewFrame.addEventListener('load',fitA4Preview);previewRefresh&&previewRefresh.addEventListener('click',refreshA4Preview);adminPdf&&adminPdf.addEventListener('click',exportA4Pdf);adminPng&&adminPng.addEventListener('click',exportA4Png);adminPrint&&adminPrint.addEventListener('click',()=>{if(adminPrint.dataset.printing==='1')return;adminPrint.dataset.printing='1';adminPrint.disabled=true;setTimeout(()=>{adminPrint.dataset.printing='0';adminPrint.disabled=false},1800);try{const w=previewFrame&&previewFrame.contentWindow;if(!w)throw new Error('preview');w.focus();try{if(typeof w.sddFreezePreviewForPrint==='function'){w.sddFreezePreviewForPrint();}else{if(typeof w.fitA4Print==='function')w.fitA4Print();if(w.document&&w.document.body){w.document.body.classList.add('a4-print-layout');void w.document.body.offsetHeight;}}}catch(_){};requestAnimationFrame(()=>requestAnimationFrame(()=>w.print()))}catch(e){window.open('./bang-gia.html?adminPrint=1','_blank','noopener')}});window.addEventListener('resize',fitA4Preview);setTimeout(fitA4Preview,80)}
+  function exportA4Pdf(){return downloadSheet(true)}
+  function exportA4Png(){return downloadSheet(false)}
+  let bound=false;function bindA4(){if(bound)return;bound=true;syncA4Controls();bindA4WheelZoom();[fontRange,rowRange,gapRange,scaleRange,colNameRange,colMemoryRange,colColorRange,colPriceRange].forEach(el=>el&&el.addEventListener('input',()=>{const v=collectA4();saveA4(v);syncA4Controls();setTimeout(fitA4Preview,0)}));manualEnabled&&manualEnabled.addEventListener('change',()=>{saveA4(collectA4());syncA4Controls()});resetA4&&resetA4.addEventListener('click',()=>{saveA4({enabled:true,font:100,row:100,gap:100,scale:100,colName:52,colMemory:13,colColor:19,colPrice:16});syncA4Controls()});autoA4&&autoA4.addEventListener('click',()=>{saveA4({...a4Defaults,enabled:false});syncA4Controls()});previewFrame&&previewFrame.addEventListener('load',fitA4Preview);previewRefresh&&previewRefresh.addEventListener('click',refreshA4Preview);adminPdf&&adminPdf.addEventListener('click',exportA4Pdf);adminPng&&adminPng.addEventListener('click',exportA4Png);adminPrint&&adminPrint.addEventListener('click',()=>{if(adminPrint.dataset.printing==='1')return;adminPrint.dataset.printing='1';adminPrint.disabled=true;setTimeout(()=>{adminPrint.dataset.printing='0';adminPrint.disabled=false},1800);try{const w=previewFrame&&previewFrame.contentWindow;if(!w)throw new Error('preview');w.focus();try{if(typeof w.sddFreezePreviewForPrint==='function'){w.sddFreezePreviewForPrint();}else{if(typeof w.fitA4Print==='function')w.fitA4Print();if(w.document&&w.document.body){w.document.body.classList.add('a4-print-layout');void w.document.body.offsetHeight;}}}catch(_){};requestAnimationFrame(()=>requestAnimationFrame(()=>w.print()))}catch(e){status('Chưa thể in. Hãy tải lại bảng giá.')}});window.addEventListener('resize',fitA4Preview);setTimeout(fitA4Preview,80)}
   function orderedModels(){const models=readModels(),order=readOrder(),pos=new Map(order.map((k,i)=>[k,i]));const groupPos=g=>{const i=brandOrder.indexOf(brandLabel(g));return i<0?brandOrder.length:i};return models.slice().sort((a,b)=>groupPos(a.group)-groupPos(b.group)||(pos.has(a.key)?pos.get(a.key):1e9)-(pos.has(b.key)?pos.get(b.key):1e9)||String(a.name||'').localeCompare(String(b.name||''),'vi'))}
-  function moveKey(key,dir){const models=orderedModels(),i=models.findIndex(x=>x.key===key);if(i<0)return;const j=i+dir;if(j<0||j>=models.length)return;[models[i],models[j]]=[models[j],models[i]];saveOrder(models.map(x=>x.key));render()}
-  function moveBefore(srcKey,dstKey){if(srcKey===dstKey)return;const models=orderedModels(),from=models.findIndex(x=>x.key===srcKey),to=models.findIndex(x=>x.key===dstKey);if(from<0||to<0)return;const [row]=models.splice(from,1);models.splice(to,0,row);saveOrder(models.map(x=>x.key));render()}
+  function moveKey(key,dir){const models=orderedModels(),i=models.findIndex(x=>x.key===key);if(i<0)return;const j=i+dir;if(j<0||j>=models.length||models[i].group!==models[j].group)return;[models[i],models[j]]=[models[j],models[i]];saveOrder(models.map(x=>x.key));render()}
+  function moveBefore(srcKey,dstKey){if(srcKey===dstKey)return;const models=orderedModels(),from=models.findIndex(x=>x.key===srcKey),to=models.findIndex(x=>x.key===dstKey);if(from<0||to<0||models[from].group!==models[to].group)return;const [row]=models.splice(from,1);models.splice(to,0,row);saveOrder(models.map(x=>x.key));render()}
   const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
   const money=n=>(Number(n)||0).toLocaleString('vi-VN')+' đ';
   function updateA4Guide(){
-    const total=readModels().length, hidden=readHidden().size, visible=Math.max(0,total-hidden);
+    const models=readModels(),total=models.length,keys=readHidden(),hidden=models.filter(x=>keys.has(x.key)).length,visible=total-hidden;$('pTotal').textContent=total;$('pHidden').textContent=hidden;
     if(a4Count)a4Count.textContent=visible;
     if(!a4State)return;
     a4State.className='price-a4-state';
@@ -15230,30 +15347,77 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     bindA4();
     renderBrandFilter();
   updateA4Guide();
-    const q=(search.value||'').toLocaleLowerCase('vi').trim(),hidden=readHidden(),names=readNames(),colors=readColors();
-    const rows=orderedModels().filter(x=>(currentBrand==='ALL'||brandLabel(x.group)===currentBrand)&&(!q||String(names[x.key]||x.name||'').toLocaleLowerCase('vi').includes(q)));
+    const q=fold(search.value),hidden=readHidden(),names=readNames(),colors=readColors();
+    const mode=$('pMode').value;
+    const rows=orderedModels().filter(x=>(currentBrand==='ALL'||brandLabel(x.group)===currentBrand)&&
+      q.split(/\s+/).every(word=>fold([x.name,names[x.key],x.memory,x.group,x.color,colors[x.key]].join(' ')).includes(word))&&
+      (mode==='all'||(mode==='hidden'&&hidden.has(x.key))||(mode==='shown'&&!hidden.has(x.key))||(mode==='in'&&x.stock)||(mode==='out'&&!x.stock)));
+    $('pFound').textContent=rows.length+' máy';
+    const filtered=currentBrand!=='ALL'||q||mode!=='all';
+    $('sddPriceShowAll').textContent=filtered?'Hiện kết quả':'Hiện tất cả';
+    $('sddPriceHideAll').textContent=filtered?'Ẩn kết quả':'Ẩn tất cả';
+    for(const btn of [$('sddPriceShowAll'),$('sddPriceHideAll')])btn.disabled=!rows.length;
     if(!rows.length){list.innerHTML='<div class="price-admin-empty">Không có sản phẩm phù hợp với thương hiệu hoặc từ khóa đang chọn.</div>';return}
-    list.innerHTML=rows.map(x=>'<div class="price-admin-row" draggable="'+(!q)+'" data-key="'+esc(x.key)+'"><button class="price-drag" type="button" title="Kéo để đổi vị trí" aria-label="Kéo để đổi vị trí">☰</button><input class="price-switch" type="checkbox" data-key="'+esc(x.key)+'" '+(hidden.has(x.key)?'':'checked')+'><label><input class="price-name-edit" type="text" data-key="'+esc(x.key)+'" data-original="'+esc(x.name)+'" value="'+esc(names[x.key]||x.name)+'" title="Sửa tên hiển thị"><span class="price-name-note">Tên gốc: '+esc(x.name)+' · '+esc(x.group||'')+'</span><span class="price-stock-badge '+(x.stock?'in':'out')+'"><span class="price-stock-dot"></span>'+(x.stock?'Còn hàng':'Hết hàng')+'</span></label><div class="price-color-wrap"><input class="price-color-edit" type="text" data-key="'+esc(x.key)+'" data-original="'+esc(x.color||'—')+'" value="'+esc(colors[x.key]||x.color||'')+'" placeholder="VD: Đen|Trắng" title="Tùy chỉnh màu hiển thị"><span class="price-color-note">Màu gốc: '+esc(x.color||'—')+'</span></div><div class="price-move"><button type="button" class="move-up" data-key="'+esc(x.key)+'" title="Lên">↑</button><button type="button" class="move-down" data-key="'+esc(x.key)+'" title="Xuống">↓</button></div><div class="mem">'+esc(x.memory||'—')+'</div><div class="price">'+money(x.price)+'</div></div>').join('');
-    list.querySelectorAll('.price-switch').forEach(sw=>sw.addEventListener('change',()=>{const set=readHidden(),k=sw.dataset.key;if(sw.checked)set.delete(k);else set.add(k);saveHidden(set);updateA4Guide()}));
+    list.innerHTML=rows.map(x=>'<div class="price-admin-row" draggable="'+(!q)+'" data-key="'+esc(x.key)+'"><button class="price-drag" type="button" title="Kéo để đổi vị trí" aria-label="Kéo để đổi vị trí">☰</button><input class="price-switch" aria-label="Hiển thị trên bảng giá" type="checkbox" data-key="'+esc(x.key)+'" '+(hidden.has(x.key)?'':'checked')+'><label><input class="price-name-edit" type="text" data-key="'+esc(x.key)+'" data-original="'+esc(x.name)+'" value="'+esc(names[x.key]||x.name)+'" title="Sửa tên hiển thị"><span class="price-name-note">Gốc: '+esc(x.name)+' · '+esc(x.group||'')+'</span><span class="price-stock-badge '+(x.stock?'in':'out')+'"><span class="price-stock-dot"></span>'+(x.stock?'Còn hàng':'Hết hàng')+'</span></label><div class="price-color-wrap"><input class="price-color-edit" type="text" data-key="'+esc(x.key)+'" data-original="'+esc(x.color||'—')+'" value="'+esc(colors[x.key]||x.color||'')+'" placeholder="VD: Đen|Trắng" title="Tùy chỉnh màu hiển thị"><span class="price-color-note">Gốc: '+esc(x.color||'—')+'</span></div><div class="price-move"><button type="button" class="move-up" data-key="'+esc(x.key)+'" title="Lên">↑</button><button type="button" class="move-down" data-key="'+esc(x.key)+'" title="Xuống">↓</button></div><div class="mem">'+esc(x.memory||'—')+'</div><div class="price">'+money(x.price)+'</div></div>').join('');
+    list.querySelectorAll('.price-switch').forEach(sw=>sw.addEventListener('change',()=>{const set=readHidden(),k=sw.dataset.key;if(sw.checked)set.delete(k);else set.add(k);saveHidden(set);updateA4Guide();if(['hidden','shown'].includes(mode))render()}));
     list.querySelectorAll('.move-up').forEach(b=>b.addEventListener('click',()=>moveKey(b.dataset.key,-1)));
     list.querySelectorAll('.move-down').forEach(b=>b.addEventListener('click',()=>moveKey(b.dataset.key,1)));
     if(!q){let dragged='';list.querySelectorAll('.price-admin-row').forEach(row=>{row.addEventListener('dragstart',e=>{if(e.target.closest('input,button')&&!e.target.closest('.price-drag')){e.preventDefault();return}dragged=row.dataset.key;row.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragged)}catch(_){}});row.addEventListener('dragend',()=>{dragged='';list.querySelectorAll('.price-admin-row').forEach(r=>r.classList.remove('dragging','drag-over'))});row.addEventListener('dragover',e=>{if(!dragged||dragged===row.dataset.key)return;e.preventDefault();row.classList.add('drag-over')});row.addEventListener('dragleave',()=>row.classList.remove('drag-over'));row.addEventListener('drop',e=>{e.preventDefault();row.classList.remove('drag-over');if(dragged)moveBefore(dragged,row.dataset.key)})})}
     list.querySelectorAll('.price-name-edit').forEach(inp=>{
       const commit=()=>{const names=readNames(),k=inp.dataset.key,v=inp.value.trim(),orig=inp.dataset.original;if(!v||v===orig)delete names[k];else names[k]=v;saveNames(names);inp.value=v||orig};
-      inp.addEventListener('change',commit); inp.addEventListener('blur',commit);
+      inp.addEventListener('change',commit);
       inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}});
     });
     list.querySelectorAll('.price-color-edit').forEach(inp=>{
       const commit=()=>{const colors=readColors(),k=inp.dataset.key,v=inp.value.trim(),orig=inp.dataset.original;if(!v||v===orig)delete colors[k];else colors[k]=v;saveColors(colors);inp.value=v||orig};
-      inp.addEventListener('change',commit); inp.addEventListener('blur',commit);
+      inp.addEventListener('change',commit);
       inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}});
     });
   }
-  const menuOpen=$('sddPriceAdminMenuOpen'); if(menuOpen)menuOpen.addEventListener('click',()=>fab.click());
-  fab.addEventListener('click',async()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');await loadCloud();render();refreshA4Preview()});close.addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true')});modal.addEventListener('click',e=>{if(e.target===modal)close.click()});search.addEventListener('input',render);
-  $('sddPriceShowAll').addEventListener('click',()=>{saveHidden(new Set());render()});
-  $('sddPriceHideAll').addEventListener('click',()=>{saveHidden(new Set(readModels().map(x=>x.key)));render()});
-  updateA4Guide();
+  let pendingSave=false,revision=0,loading=false;
+  const fold=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+  function status(text,error=false){$('pStatus').textContent=text;$('pRetry').hidden=!error}
+  $('pRetry').onclick=saveCloud;
+  function bulk(show){
+    const set=readHidden();
+    list.querySelectorAll('.price-switch').forEach(el=>show?set.delete(el.dataset.key):set.add(el.dataset.key));
+    saveHidden(set);render()
+  }
+  $('sddPriceShowAll').onclick=()=>bulk(true);
+  $('sddPriceHideAll').onclick=()=>bulk(false);
+  search.oninput=$('pMode').onchange=()=>{render();list.scrollTop=0};
+  function fit(){fitA4Preview(true);previewStage.scrollTo(0,0)}
+  $('pFit').onclick=fit;
+  $('pPlus').onclick=()=>{previewScale*=1.2;fitA4Preview()};
+  $('pMinus').onclick=()=>{previewScale/=1.2;fitA4Preview()};
+  function view(on){panel.classList.toggle('viewMode',on);requestAnimationFrame(fit)}
+  $('pEdit').onclick=()=>view(false);$('pView').onclick=()=>view(true);
+  $('pWide').onclick=()=>{$('pWide').textContent=panel.classList.toggle('wideMode')?'Thu gọn':'Mở rộng';requestAnimationFrame(fit)};
+  new ResizeObserver(()=>{if(previewStage.clientWidth)fit()}).observe(previewStage);
+  window.addEventListener('storage',e=>{
+    if(e.key==='sdd_price_models_cache'&&panel.classList.contains('active')&&!list.contains(document.activeElement))render()
+  });
+  async function openPage(){
+    if(loading||!document.body.classList.contains('authenticated'))return;
+    loading=true;
+    if(!pendingSave){
+      status('Đang tải…');panel.querySelector('.pBody').inert=true;
+      const ok=await loadCloud();
+      status(ok?'Tự động lưu':'Đang dùng bản trên máy');
+      panel.querySelector('.pBody').inert=false;
+    }
+    render();syncA4Controls();refreshA4Preview();requestAnimationFrame(fit);loading=false
+  }
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin||e.source!==previewFrame.contentWindow||e.data?.type!=='sdd-price-ready')return;
+    [adminPdf,adminPrint,adminPng].forEach(b=>b.disabled=false);
+    if(!list.contains(document.activeElement))render();
+    fit();
+  });
+  panel.addEventListener('openprice',openPage);
+  document.addEventListener('admin-authenticated',()=>{if(panel.classList.contains('active'))openPage()});
+  if(panel.classList.contains('active'))openPage();
+
 })();
 </script>
 
@@ -15295,36 +15459,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
 @media(max-width:900px){#sddA4StickyMini{right:10px;top:82px;width:min(520px,74vw)}}
 @media(max-width:720px){#sddA4StickyMini{left:8px;right:8px;top:auto;bottom:10px;width:auto;padding:7px}#sddA4StickyMini .mini-stage{max-height:38vh}#sddA4StickyMini .mini-tip{display:none}}
 </style>
-<div id="sddA4StickyMini" aria-hidden="true">
-  <div class="mini-head"><div class="mini-title">Bảng A4 đang hiển thị <span class="mini-live">● trực tiếp</span></div><div class="mini-actions"><button id="sddA4MiniSmaller" type="button" title="Thu nhỏ">−</button><button id="sddA4MiniLarger" type="button" title="Phóng to">+</button><button id="sddA4MiniRefresh" type="button">Làm mới</button><button id="sddA4MiniClose" type="button">Ẩn</button></div></div>
-  <div id="sddA4MiniStage" class="mini-stage"><iframe id="sddA4MiniFrame" src="./bang-gia.html?adminPreview=1&exact=1&mini=1" title="Bản xem trước A4 thu nhỏ" tabindex="-1"></iframe></div>
-  <div class="mini-tip">Khung này tự nổi khi kéo xuống danh sách. Bật/tắt máy bên dưới vẫn có thể theo dõi bố cục A4 ngay.</div>
-</div>
-<script id="v703-sticky-a4-mini-preview-script">
-(function(){
- const modal=document.getElementById('sddPriceAdminModal'), original=document.getElementById('sddA4PreviewStage'), mini=document.getElementById('sddA4StickyMini'), stage=document.getElementById('sddA4MiniStage'), frame=document.getElementById('sddA4MiniFrame');
- if(!modal||!original||!mini||!stage||!frame)return;
- let userHidden=false, originalVisible=true, timer=0;
- const SIZE_KEY='sdd_a4_mini_width';
- function applySavedSize(){const n=parseInt(localStorage.getItem(SIZE_KEY)||'0',10);if(n>=460&&n<=900)mini.style.width=Math.min(n,Math.floor(window.innerWidth*.72))+'px'}
- function setSize(delta){const cur=Math.round(mini.getBoundingClientRect().width||720);const next=Math.max(460,Math.min(900,cur+delta));mini.style.width=next+'px';localStorage.setItem(SIZE_KEY,String(next));requestAnimationFrame(fit)}
- function fit(){const scale=Math.max(.05,stage.clientWidth/1123);frame.style.transform='scale('+scale+')'}
- function refresh(){frame.src='./bang-gia.html?adminPreview=1&exact=1&mini=1&ts='+Date.now()}
- function syncShow(){const open=modal.classList.contains('open');mini.classList.toggle('show',open&&!originalVisible&&!userHidden);mini.setAttribute('aria-hidden',mini.classList.contains('show')?'false':'true');if(mini.classList.contains('show'))requestAnimationFrame(fit)}
- const io=new IntersectionObserver(entries=>{originalVisible=entries[0]?.isIntersecting&&entries[0].intersectionRatio>.18;syncShow()},{root:null,threshold:[0,.18,.5]});io.observe(original);
- new MutationObserver(()=>{if(modal.classList.contains('open'))userHidden=false;syncShow()}).observe(modal,{attributes:true,attributeFilter:['class']});
- document.getElementById('sddA4MiniClose')?.addEventListener('click',()=>{userHidden=true;syncShow()});
- document.getElementById('sddA4MiniRefresh')?.addEventListener('click',refresh);
- document.getElementById('sddA4MiniLarger')?.addEventListener('click',()=>setSize(80));
- document.getElementById('sddA4MiniSmaller')?.addEventListener('click',()=>setSize(-80));
- frame.addEventListener('load',fit);window.addEventListener('resize',fit);applySavedSize();
- // Khi thay đổi ẩn/hiện, tên, màu hoặc thông số A4: làm mới khung nổi sau một nhịp ngắn.
- modal.addEventListener('change',e=>{if(e.target.matches('.price-switch,.price-name-edit,.price-color-edit,#sddA4ManualEnabled')){clearTimeout(timer);timer=setTimeout(refresh,180)}});
- modal.addEventListener('input',e=>{if(e.target.matches('#sddA4Font,#sddA4Row,#sddA4Gap,#sddA4Scale')){clearTimeout(timer);timer=setTimeout(refresh,180)}});
- window.addEventListener('storage',e=>{if((e.key||'').startsWith('sdd_price_')){clearTimeout(timer);timer=setTimeout(refresh,120)}});
- setTimeout(fit,100);
-})();
-</script>
+
 
 <style id="v713-config-admin-only-style">
 #sddConfigTableModal{position:fixed;inset:0;z-index:14050;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:18px}
@@ -15924,7 +16059,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
  };
  const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+(glyph[k]||glyph.services)+'"/></svg>';
  const registry=new Map();
- const labels={invoicePrint:'In bảo hành',labelPrint:'In tem',used:'Máy cũ',sddPriceAdminMenuOpen:'Bảng giá',specs:'Link thông số'};
+ const labels={priceEditor:'Bảng giá',invoicePrint:'In bảo hành',labelPrint:'In tem',used:'Máy cũ',sddPriceAdminMenuOpen:'Bảng giá',specs:'Link thông số'};
  const defaults=['used','labelPrint','invoicePrint','specs'];
  const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sdd.ops.'+k))??d}catch{return d}};
  const save=(k,v)=>{try{localStorage.setItem('sdd.ops.'+k,JSON.stringify(v));return true}catch{return false}};
