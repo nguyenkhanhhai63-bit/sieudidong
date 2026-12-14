@@ -597,7 +597,7 @@ function renderPriceFilters(){
     btn.textContent=item.label;
 
     btn.addEventListener("click",()=>{
-      ACTIVE_PRICE_FILTER=document.body.classList.contains("shop-used") && ACTIVE_PRICE_FILTER===item.label ? "Tất cả giá" : item.label;
+      ACTIVE_PRICE_FILTER=document.body.matches(".shop-used,.shop-list") && ACTIVE_PRICE_FILTER===item.label ? "Tất cả giá" : item.label;
       sendAnalytics("filter_click",{action:"Giá: "+item.label});
       renderPriceFilters();
       render();
@@ -1318,7 +1318,7 @@ function renderCategoryFilters(){
     btn.append(mark,label);
 
     btn.addEventListener("click",()=>{
-      ACTIVE_CATEGORY=document.body.classList.contains("shop-used") && ACTIVE_CATEGORY===filter ? "Tất cả" : filter;
+      ACTIVE_CATEGORY=document.body.matches(".shop-used,.shop-list") && ACTIVE_CATEGORY===filter ? "Tất cả" : filter;
       sddSaveCatalogFilters();
       sendAnalytics("filter_click",{action:"Hãng: "+filter});
       renderCategoryFilters();

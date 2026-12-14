@@ -1,0 +1,132 @@
+html body.shop21 .commerce-header{box-shadow:0 1px 0 #132a4712!important;border:none!important}
+html body.shop21 .sdd-top-strip,html body.shop21 .sdd-all-head,html body.shop21 .sdd-catalog-section-title{display:none!important}
+html body.shop21 .sdd-header-main{min-height:0!important;height:82px!important;padding-block:10px!important}
+html body.shop21 .sdd-header-search{height:46px!important;border-radius:14px!important}
+@media(max-width:767px){
+html body.shop21 .sdd-header-main{height:62px!important;padding:8px 10px!important;gap:8px!important}
+html body.shop21 .commerce-header .commerce-logo-mark,html body.shop21 #sddMobileMenuBtn{width:38px!important;height:38px!important;min-width:38px!important}
+html body.shop21 .sdd-header-search{height:41px!important;min-height:0!important}
+html body.shop21 .sdd-mobile-bottom-nav{grid-template-columns:repeat(5,1fr)!important;box-shadow:0 -3px 14px #152b420c!important}
+html body.shop21 .sdd-mobile-bottom-nav a{border:0!important;font-size:clamp(10px,2.7vw,12px)!important}
+html body.shop21 #shopChat{border:none!important;background:transparent!important;display:flex!important;flex-direction:column!important;gap:2px!important;align-items:center!important;justify-content:center!important;color:#c44900!important;font-size:11px!important;font-weight:700!important}
+html body.shop21 #shopChat svg{background:#fa6100!important;color:white!important;width:38px!important;height:34px!important;padding:6px!important;border-radius:13px!important}
+html body.shop21:has(#shopChat) #zaloConsultBtn{display:none!important}
+}
+html body.shop21 .commerce-header.sdd-header-v164 .commerce-header-inner.sdd-header-main{min-height:0!important;height:88px!important;padding-block:10px!important}
+@media(max-width:767px){
+html body.shop21 .commerce-header.sdd-header-v164 .commerce-header-inner.sdd-header-main{height:60px!important;padding-block:6px!important}
+}
+@media(min-width:768px){
+html body.shop21 .commerce-header .sdd-header-search{grid-template-columns:40px minmax(0,1fr) 35px 52px!important;height:48px!important;align-items:center!important}
+html body.shop21 .commerce-header .sdd-header-search #searchInput,html body.shop21 .commerce-header .sdd-header-search .sdd-search-submit{height:46px!important;min-height:0!important;padding-block:0!important}
+html body.shop21 .commerce-header .sdd-search-submit{width:52px!important}
+html body.shop21 .commerce-header .sdd-header-search svg,html body.shop21 .commerce-header .sdd-header-action svg{fill:none!important;stroke:currentColor!important;stroke-width:2!important;width:22px!important;height:22px!important}
+html body.shop21 .commerce-header .sdd-search-submit svg{color:white!important}
+html body.shop21 .commerce-header .sdd-header-search:has(input:placeholder-shown) #clearSearch{visibility:hidden!important}
+}
+@media(min-width:768px) and (max-width:1199px){
+html body.shop21 .commerce-header.sdd-header-v164 .commerce-header-inner.sdd-header-main{display:flex!important;gap:16px!important;height:72px!important}
+html body.shop21 .commerce-header .sdd-header-search{flex:1!important;min-width:0!important;max-width:none!important;width:auto!important}
+html body.shop21 .commerce-header .sdd-header-actions,html body.shop21 .commerce-header .commerce-brand-block{width:auto!important;flex:0 0 auto!important}
+html body.shop21 .sdd-header-nav-inner{overflow-x:auto!important;scrollbar-width:none!important}
+html body.shop21 .sdd-header-nav-inner>*:not(nav){display:none!important}
+}
+@media(max-width:767px){
+html body.shop21 .commerce-header .sdd-header-search .sdd-search-submit{display:none!important}
+}
+@media(max-width:365px){
+}
+@media(min-width:370px) and (max-width:767px){
+}
+@media(max-width:767px){
+}
+@media(min-width:768px) and (max-width:1199px){
+}
+body.shop21{--navy:#11253f;--orange:#ff6100;background:#f4f6fa!important;color:#172941}
+body.shop21 :is(input,button,select,a):focus-visible{outline:3px solid #fc843e;outline-offset:2px}
+body.shop21 :is(.tg-provider,.warranty-page-card,.order-list-card,.compare-page-ai,.compare-page-content,.service-card,.card,.contact,.note,.tg-shell,.order-hero,.detail-page,.detail-related,.technical-spec-section){border-radius:17px!important;border:1px solid #e2e8f0!important;box-shadow:0 4px 14px #142e5006!important;background:#fff!important}
+body.shop21 :is(.tg-hero,.warranty-head,.order-hero-top,.hero,.compare-page-title){background:radial-gradient(ellipse at 95% 120%,#34567f,transparent 70%),#11253f!important;color:white!important;border:none!important;border-radius:16px!important;padding:24px!important;margin:0 0 16px!important}
+body.shop21 :is(.tg-hero,.warranty-head,.order-hero-top,.hero,.compare-page-title) h1{color:white!important;font-size:26px!important;letter-spacing:-.55px!important;line-height:1.25!important;margin:0!important}
+body.shop21 :is(.tg-hero,.warranty-head,.order-hero-top,.hero,.compare-page-title) :is(p,.tg-intro){color:#dfebfc!important;font-size:14px!important;line-height:1.55!important;margin:6px 0 0!important}
+body.shop21 :is(.tg-eyebrow,.hero h1 span,.warranty-icon){color:#ffab66!important}
+body.shop21 :is(.hero .badge,.policy-nav a){background:#ffffff12!important;color:#fff!important;border:1px solid #ffffff38!important}
+body.shop21 :is(.tg-benefit,.warranty-step,.warranty-form,.order-count){border-radius:13px!important;background:#f5f8fc!important;border:1px solid #e1e8f1!important}
+body.shop21 :is(.warranty-form button,.order-contact-top,.detail-buy-zalo-btn,.acc-public-btn){background:#f65c00!important;color:white!important;border:0!important;border-radius:11px!important;box-shadow:none!important}
+body.shop21 :is(.order-title-icon,.warranty-icon){background:#fff1e5!important;color:#d54900!important;border:0!important}
+body.shop21 :is(.warranty-head,.order-hero-top){align-items:center!important}
+body.shop21 .tg-hero{overflow:hidden}
+body.shop21 .tg-shell{padding:0!important}
+body.shop21 .tg-benefits{margin-top:14px!important}
+body.shop21 .tg-benefit strong{color:var(--navy)!important}
+body.shop21 .tg-benefit small{color:#45556a!important}
+body.shop21 :is(.service-card h2,.note h3,.contact h3,.tg-section-title,.order-list-head h2){color:#132f50!important}
+body.shop21 .policy-nav a:hover{background:#b44100!important}
+body.shop21.legal21 .top{height:4px!important;background:var(--orange)!important}
+body.shop21.legal21 .back{white-space:nowrap!important;font-size:13px!important}
+body.shop21 #inlineProductDetail .detail-heading{font-size:25px!important;line-height:1.3!important;color:#122640!important}
+body.shop21 #inlineProductDetail .detail-price{color:#db4000!important}
+body.shop21 #inlineProductDetail .detail-related{background:#f6f9fc!important;padding:14px!important}
+body.shop21 #inlineProductDetail .detail-related-title{color:var(--navy)!important}
+body.shop21 #inlineProductDetail .detail-image-box{border-radius:14px!important;box-shadow:none!important}
+body.shop21 #inlineProductDetail .detail-compare-btn{border-radius:11px!important}
+body.shop21 #sddAccessoryPage .acc-public-head{background:var(--navy)!important;padding:18px!important;border-radius:15px!important;margin:0 0 12px!important}
+body.shop21 #sddAccessoryPage .acc-public-head h1{font-size:23px!important;color:#fff!important}
+body.shop21 #sddAccessoryPage .acc-public-head p{color:#d4e0ef!important}
+body.shop21 #sddAccessoryPage .acc-public-card{border:1px solid #e0e7ef!important;border-radius:15px!important;padding:11px!important;box-shadow:none!important}
+body.shop21 #sddAccessoryPage .acc-public-price{color:#d74000!important;font-size:17px!important}
+body.shop21 #sddAccessoryPage .acc-public-note:empty{display:none}
+body.shop21 #sddAccessoryPage .acc-public-btn{min-height:38px!important}
+body.shop21.shop-list #productGrid{gap:13px!important;margin-top:15px!important;padding:0!important}
+body.shop21.shop-list #categoryFilters .sdd-brand-card{max-width:210px!important}
+body.shop21.shop-list .shopTitle{border-left:4px solid #ff6600;padding-left:9px}
+body.shop21.shop-list #summary{display:none!important}
+@media(min-width:768px) and (max-width:1199px){
+body.shop21.shop-list #productGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:767px){
+body.shop21 :is(.tg-hero,.warranty-head,.order-hero-top,.hero,.compare-page-title){padding:15px!important;margin:0 0 12px!important;border-radius:13px!important}
+body.shop21 :is(.tg-hero,.warranty-head,.order-hero-top,.hero,.compare-page-title) h1{font-size:20px!important}
+body.shop21 :is(.tg-hero,.warranty-head,.order-hero-top,.hero,.compare-page-title) :is(p,.tg-intro){font-size:13px!important}
+body.shop21 :is(.order-hero,.warranty-page-card,.tg-content,.order-list-card){padding:12px!important}
+body.shop21 .order-hero-top{gap:11px!important}
+body.shop21 .order-title-icon{display:none!important}
+body.shop21 .order-contact-top{padding:10px!important;min-height:38px!important}
+body.shop21 .order-controls{gap:8px!important}
+body.shop21 .order-note{margin:10px 0!important;padding:10px!important;font-size:12px!important}
+body.shop21 .tg-benefits{grid-template-columns:1fr 1fr!important;gap:8px!important}
+body.shop21 .tg-benefit{padding:10px 5px!important;min-height:0!important}
+body.shop21 .tg-benefit-icon{height:30px!important;width:30px!important;font-size:16px!important;margin:0 auto 5px!important}
+body.shop21 .tg-benefit strong{font-size:13px!important}
+body.shop21 .warranty-form{padding:12px!important}
+body.shop21 .warranty-search-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important}
+body.shop21 .warranty-search-row :is(button,input){width:100%!important;min-width:0!important;height:44px!important;padding:0 10px!important;font-size:14px!important}
+body.shop21 #inlineProductDetail .detail-page{padding:12px!important}
+body.shop21 #inlineProductDetail .detail-heading{font-size:20px!important}
+body.shop21 #inlineProductDetail .detail-image-box{height:clamp(200px,60vw,300px)!important;min-height:0!important}
+body.shop21 #inlineProductDetail .detail-image-box img{object-fit:contain!important;max-height:100%!important}
+body.shop21.shop-list #productGrid{gap:9px!important;margin-top:12px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.shop21 #sddAccessoryPage .acc-breadcrumb,body.shop21 #sddAccessoryPage .acc-public-head p{display:none!important}
+body.shop21 #sddAccessoryPage .acc-public-head{padding:12px 14px!important;margin-bottom:10px!important}
+body.shop21 #sddAccessoryPage .acc-public-head h1{font-size:19px!important}
+body.shop21 #sddAccessoryPage .v945-quick-cat{flex:1 0 74px!important;min-height:60px!important;font-size:12px!important;border-radius:11px!important;gap:5px!important}
+body.shop21 #sddAccessoryPage .v945-quick-icon{font-size:18px!important}
+body.shop21 #sddAccessoryPage .v945-quick-cats{margin-bottom:9px!important}
+body.shop21 #sddAccessoryPage .acc-mobile-filter-actions button{min-height:39px!important;border-radius:11px!important}
+body.shop21 #sddAccessoryPage .acc-public-tools input{min-height:40px!important;height:40px!important}
+body.shop21 #sddAccessoryPage .acc-public-img{height:clamp(112px,33vw,170px)!important;min-height:0!important;aspect-ratio:auto!important}
+body.shop21 #sddAccessoryPage .acc-public-card h3{min-height:0!important;font-size:14px!important}
+body.shop21 #sddAccessoryPage .acc-public-note{min-height:0!important;height:auto!important}
+body.shop21.legal21 .brand small{display:none!important}
+body.shop21.legal21 .brand b{font-size:14px!important}
+body.shop21.legal21 .header-in{gap:6px!important;padding:10px!important}
+body.shop21.legal21 .policy-nav{gap:6px!important}
+body.shop21.legal21 .policy-nav a{padding:7px 9px!important;font-size:12px!important}
+}
+@media(max-width:899px){
+html body.shop21.compare-page-body > main.compare-page-main{margin-top:0!important;padding-top:12px!important}
+html body.shop21.compare-page-body > .commerce-header{position:sticky!important;top:0!important}
+html body.shop21.compare-page-body > main.compare-page-main > .compare-page-title{margin-top:0!important}
+body.shop21.shop-list .shopTitle{font-size:clamp(15px,4.8vw,20px)!important}
+body.shop21 .order-item{border-radius:13px!important}
+body.shop21 .service-card .section-title{background:#11253f!important;color:#fff!important}
+}
