@@ -2281,7 +2281,7 @@ if(!inlineProductDetail) return;
   inlineProductDetail.innerHTML="";
 
   const shell=document.createElement("div");
-  shell.className="detail-page inline-detail-page";
+  shell.className="detail-page inline-detail-page product23 p24";
 
   const topbar=document.createElement("div");
   topbar.className="inline-detail-topbar";
@@ -2300,8 +2300,14 @@ if(!inlineProductDetail) return;
   const breadcrumb=document.createElement("div");
   breadcrumb.className="detail-breadcrumb";
   const brand=group.items[0]?.brand || "Điện thoại";
-  breadcrumb.textContent=iphoneModelName(group.name) ? `Máy cũ  ›  ${brand}` : `Điện thoại  ›  ${brand}`;
-
+  const kind=sddProductKind(group.items[0]||group);
+  const category=document.createElement('a');
+  category.href=kind==='used'?'/may-cu':kind==='tablet'?'/may-tinh-bang':'/dien-thoai';
+  category.textContent=kind==='used'?'Máy cũ':kind==='tablet'?'Máy tính bảng':'Điện thoại';
+  const homeLink=document.createElement('a');
+  homeLink.href='/';homeLink.textContent='Trang chủ';
+  breadcrumb.append(homeLink,'  ›  ',category);
+  if(brand && category.textContent!==brand)breadcrumb.append('  ›  ',brand);
   const heading=document.createElement("div");
   heading.className="detail-heading";
 
@@ -2314,15 +2320,25 @@ if(!inlineProductDetail) return;
   const detailCompareBtn=document.createElement("button");
   detailCompareBtn.type="button";
   detailCompareBtn.className="detail-compare-btn" + (isCompared(group) ? " active" : "");
-  detailCompareBtn.textContent=isCompared(group) ? "✓ Đã chọn so sánh" : "+ Thêm vào so sánh";
+  detailCompareBtn.setAttribute('aria-pressed',String(isCompared(group)));
+  detailCompareBtn.innerHTML=isCompared(group)?'✓ Đã chọn':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="15" rx="2"/><rect x="14" y="5" width="7" height="15" rx="2"/></svg>So sánh';
   detailCompareBtn.addEventListener("click",(e)=>{
     e.stopPropagation();
     if(toggleCompare(group)){
       detailCompareBtn.classList.toggle("active",isCompared(group));
-      detailCompareBtn.textContent=isCompared(group) ? "✓ Đã chọn so sánh" : "+ Thêm vào so sánh";
+      detailCompareBtn.setAttribute('aria-pressed',String(isCompared(group)));
+  detailCompareBtn.innerHTML=isCompared(group)?'✓ Đã chọn':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="15" rx="2"/><rect x="14" y="5" width="7" height="15" rx="2"/></svg>So sánh';
     }
   });
 
+  const modelParts=group.name.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+  if(modelParts){
+    title.textContent=modelParts[1];
+    const subtitle=document.createElement('span');
+    subtitle.className='p23sub';
+    subtitle.textContent=modelParts[2];
+    title.append(subtitle);
+  }
   heading.append(title);
 
   const main=document.createElement("div");
@@ -2365,11 +2381,12 @@ if(!inlineProductDetail) return;
   const price=document.createElement("div");
   price.className="detail-price";
 
+  priceRow.setAttribute("aria-live","polite");
   priceRow.append(price,statusTop);
 
   const chooseText=document.createElement("div");
   chooseText.className="detail-choose-text";
-  chooseText.textContent="Chọn phiên bản để xem giá và tình trạng hàng:";
+  chooseText.textContent="Chọn phiên bản";
 
   const compareHint=document.createElement("div");
   compareHint.className="detail-compare-hint";
@@ -2422,12 +2439,34 @@ if(!inlineProductDetail) return;
   buyZaloBtn.target="_blank";
   buyZaloBtn.rel="noopener noreferrer";
   buyZaloBtn.dataset.analyticsZaloBound="1";
-  buyZaloBtn.textContent="Liên hệ mua hàng";
+  buyZaloBtn.title="Liên hệ nhân viên qua Zalo";
+  buyZaloBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v5q0 5-7 5M3 11h4v7H5a2 2 0 0 1-2-2zM21 11h-4v7h2a2 2 0 0 0 2-2z"/></svg>Liên hệ nhân viên';
   buyZaloBtn.addEventListener("click",()=>{
     try{ sendAnalytics("zalo_click",{source:"product_detail",product:group.name}); }catch(_){}
   });
 
   detailActions.append(buyZaloBtn,detailCompareBtn);
+  const copy=document.createElement('button');
+  copy.type='button';
+  copy.className='p24copy';
+  copy.title='Sao chép liên kết sản phẩm';
+  copy.setAttribute('aria-label',copy.title);
+  copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Chia sẻ</span>';
+  const copyLabel=copy.querySelector('span');
+  let feedbackTimer;
+  copy.onclick=async()=>{
+    const url=new URL(productUrl(group.name),location.origin).href;
+    try{
+      await navigator.clipboard.writeText(url);
+      copyLabel.textContent='Đã chép';
+      clearTimeout(feedbackTimer);
+      feedbackTimer=setTimeout(()=>copyLabel.textContent='Chia sẻ',1900);
+    }catch{
+      window.prompt('Sao chép liên kết sản phẩm',url);
+    }
+  };
+  copyLabel.setAttribute('aria-live','polite');
+  breadcrumb.append(copy);
 
   const infoBox=document.createElement("div");
   infoBox.className="detail-info-box";
@@ -2438,7 +2477,8 @@ if(!inlineProductDetail) return;
     <div class="detail-info-line"><span>Tình trạng</span><strong class="js-stock-text"></strong></div>
   `;
 
-  info.append(priceRow,chooseText);
+  info.append(heading,priceRow);
+  if(variants.some(v=>v.color||v.memory||v.rom||v.quality))info.append(chooseText);
   if(group.sourceType==="used" && group.usedData){
     const ud=group.usedData;
     const usedBox=document.createElement("div");
@@ -2486,6 +2526,8 @@ if(!inlineProductDetail) return;
       const item=document.createElement("button");
       item.type="button";
       item.className="detail-related-item";
+      item.setAttribute('role','link');item.tabIndex=0;
+      item.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();item.click()}});
 
       const thumb=document.createElement("div");
       thumb.className="detail-related-thumb";
@@ -2510,7 +2552,7 @@ if(!inlineProductDetail) return;
     });
   }
 
-  main.append(gallery,info,related);
+  main.append(gallery,info);
 
   const note=document.createElement("section");
   note.className="detail-note detail-note-compact";
@@ -2523,14 +2565,40 @@ if(!inlineProductDetail) return;
 
   const technicalTitle=document.createElement("div");
   technicalTitle.className="technical-spec-title";
-  technicalTitle.textContent="Thông Số Kỹ Thuật";
+  technicalTitle.textContent="Thông số kỹ thuật";
 
   const technicalBody=document.createElement("div");
   technicalBody.className="technical-spec-body";
 
   technical.append(technicalTitle,technicalBody);
 
-  shell.append(topbar,breadcrumb,heading,main,note,technical);
+  const lower=document.createElement('div');
+  lower.className='p23lower';
+  lower.append(technical,related);
+  technical.tabIndex=-1;
+  const links=document.createElement('div');
+  links.className='p23links';
+  links.innerHTML='<button type="button"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Thông số kỹ thuật</button><a href="/tra-cuu-bao-hanh"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/></svg>Chính sách bảo hành</a>';
+  links.firstElementChild.onclick=()=>{technical.focus({preventScroll:true});technical.scrollIntoView({block:'start'})};
+  info.append(links);
+  const expand=document.createElement('button');
+  expand.type='button';expand.className='p23zoom';expand.setAttribute('aria-label','Phóng to ảnh sản phẩm');
+  expand.innerHTML='<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>';
+  const zoom=document.createElement('dialog');
+  zoom.className='p23viewer';zoom.setAttribute('aria-label','Ảnh sản phẩm');
+  zoom.innerHTML='<button type="button" aria-label="Đóng ảnh">×</button><img alt="">';
+  const enlarge=()=>{
+    const img=imageBox.querySelector('img');
+    if(!img||!img.naturalWidth||zoom.open)return;
+    const big=zoom.querySelector('img');
+    big.src=img.currentSrc||img.src;big.alt=img.alt||group.name;
+    zoom.showModal();
+  };
+  expand.onclick=enlarge;
+  imageBox.addEventListener('click',enlarge);
+  zoom.onclick=()=>zoom.close();
+  gallery.append(expand);
+  shell.append(breadcrumb,main,lower,zoom);
   inlineProductDetail.appendChild(shell);
 
   const colors=[...new Set(variants.map(v=>v.color).filter(Boolean))];
@@ -2712,6 +2780,7 @@ if(!inlineProductDetail) return;
     }else{
       // Tổ hợp khách đang giữ không tồn tại: tuyệt đối không tự nhảy sang variant khác.
       // Hiển thị hết hàng thay vì giữ lại giá/trạng thái của lựa chọn trước.
+      price.textContent="—";
       statusTop.textContent="Hết hàng";
       statusTop.classList.add("out");
       stockText.textContent="Hết hàng";
@@ -2732,7 +2801,8 @@ if(!inlineProductDetail) return;
       btn.classList.toggle("active",q===selectedQuality);
     });
 
-    colorNote.textContent=selectedColor ? `(${selectedColor})` : "";
+    colorNote.textContent=selectedColor||"";
+    info.querySelectorAll('.detail-option-row button').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
     updateAvailability();
   }
 
@@ -2740,11 +2810,11 @@ if(!inlineProductDetail) return;
     const btn=document.createElement("button");
     btn.type="button";
     btn.className="detail-color-swatch";
-    btn.title=color;
+    btn.title=color;btn.setAttribute("aria-label",color);
 
     const swatch=document.createElement("span");
     swatch.style.background=colorHex(color);
-    btn.appendChild(swatch);
+    btn.append(swatch,document.createTextNode(color));
 
     btn.addEventListener("click",()=>{
       if(btn.disabled || btn.classList.contains("disabled")) return;
