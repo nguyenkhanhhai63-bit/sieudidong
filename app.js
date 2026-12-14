@@ -597,7 +597,7 @@ function renderPriceFilters(){
     btn.textContent=item.label;
 
     btn.addEventListener("click",()=>{
-      ACTIVE_PRICE_FILTER=item.label;
+      ACTIVE_PRICE_FILTER=document.body.classList.contains("shop-used") && ACTIVE_PRICE_FILTER===item.label ? "Tất cả giá" : item.label;
       sendAnalytics("filter_click",{action:"Giá: "+item.label});
       renderPriceFilters();
       render();
@@ -1318,7 +1318,7 @@ function renderCategoryFilters(){
     btn.append(mark,label);
 
     btn.addEventListener("click",()=>{
-      ACTIVE_CATEGORY=filter;
+      ACTIVE_CATEGORY=document.body.classList.contains("shop-used") && ACTIVE_CATEGORY===filter ? "Tất cả" : filter;
       sddSaveCatalogFilters();
       sendAnalytics("filter_click",{action:"Hãng: "+filter});
       renderCategoryFilters();
@@ -1980,7 +1980,17 @@ function render(){
     buttons.append(compareBtn,cta);
     meta.append(stock,buttons);
 
-    body.append(title,price,meta);
+    body.append(title);
+    if(document.body.classList.contains('shop-used') && defaultVariant){
+      const details=[defaultVariant.memory,defaultVariant.color].map(v=>String(v||'').trim()).filter(v=>v && !/^(mặc định|khác|chưa rõ|-)$/i.test(v));
+      if(details.length){
+        const info=document.createElement('div');
+        info.className='used-variant';
+        info.textContent=details.join(' · ');
+        body.append(info);
+      }
+    }
+    body.append(price,meta);
     card.append(media,body);
 
     const open=()=>openInlineProductDetail(group,defaultVariant);
