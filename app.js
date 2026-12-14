@@ -3616,6 +3616,7 @@ function aiChatSetHumanHandoff(show,reason=""){
 
 function aiChatCustomerRequestsHuman(text=""){
   const s=normalizeSearchText(text);
+  if(/\b(bot|chatbot|robot|nguoi that)\b/.test(s)&&!/\b(gap|chuyen|noi chuyen|nhan zalo)\b/.test(s))return false;
   const patterns=[
     "nhan vien",
     "tu van truc tiep",
@@ -3810,7 +3811,7 @@ async function aiChatAppendAssistantMessages(text,data={}){
   const messages=supplied.length ? supplied : aiChatSplitReply(text);
   const list=messages.length ? messages : [String(text||"").trim()].filter(Boolean);
 
-  let renderedProductCard=false;
+  let renderedProductCard=data?.suppressProductCard===true;
   for(let i=0;i<list.length;i++){
     if(i>0) await aiChatSleep(aiChatInterMessagePause());
     aiChatTyping(true);
@@ -4018,7 +4019,8 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
   const currentQ=normalizeSearchText(question);
   const tokens=q.split(" ").filter(x=>x.length>=2);
   const target=aiChatPriceFromText(question) || aiChatPriceFromText(recentUserContext);
-  const groups=groupItems(flattenProducts(PRODUCTS).filter(productMatchesMainCategory));
+  const memoryLookup=target>0||/\b(tu van|goi y|may nao|con nao|mau nao|re hon|choi game|chup anh|pin trau|ram|rom|bo nho|dung luong|64|128|256|512|1024|1tb)\b/.test(q)||/\d+\s*[/+]\s*\d+/.test(contextText);
+  const groups=groupItems(flattenProducts(PRODUCTS).filter(memoryLookup?sddIsActualPhoneOrTablet:productMatchesMainCategory));
 
   return groups.map((group,index)=>{
     const variants=((group.items||group.variants||[])).filter(Boolean);
@@ -4083,12 +4085,12 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
         price:Number(v?.price||0),
         onHand:Math.max(0,Number(v?.onHand||0))
       })),
-      brand,
+      brand,sourceType:group.sourceType,categoryName:group.categoryName,
       score
     };
   })
   .sort((a,b)=>b.score-a.score)
-  .slice(0,30)
+  .slice(0,memoryLookup?120:30)
   .map(({score,...x})=>x);
 }
 // V840: sau khi khách gửi, nhân viên chỉ bắt đầu soạn sau khi tin đã có thời gian được nhận/xem.
@@ -4113,12 +4115,14 @@ async function aiChatAsk(question,options={}){
   if(aiChatBusy){
     if(!alreadyAppended){
       aiChatAppend("user",text);
-      AI_CHAT_HISTORY.push({role:"user",text});
-      if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
+
     }
     if(aiChatInput) aiChatInput.value="";
     AI_CHAT_PENDING_QUESTIONS.push(text);
-    sendAnalytics("ai_chat_question",{action:"ai_chat_question_queued",question:text});
+    // Queued messages are counted when processed.
+    aiChatBusy=false;
+    const queued=AI_CHAT_PENDING_QUESTIONS.shift();
+    if(queued)void aiChatAsk(queued,{alreadyAppended:true});
     return;
   }
 
@@ -4144,17 +4148,17 @@ async function aiChatAsk(question,options={}){
     aiChatSaveHistory(text,"Oke bạn nha. Mình chuyển qua nhân viên hỗ trợ trực tiếp cho bạn nè.",{needsHuman:true,source:"human-request"});
     aiChatSetHumanHandoff(true,"Bạn đang muốn gặp nhân viên tư vấn trực tiếp. Bấm Nhắn Zalo ngay để mở cuộc trò chuyện với shop.");
     sendAnalytics("ai_chat_question",{action:"ai_chat_human_requested",question:text});
+    aiChatBusy=false;
+    const queued=AI_CHAT_PENDING_QUESTIONS.shift();
+    if(queued)void aiChatAsk(queued,{alreadyAppended:true});
     return;
   }
 
-  aiChatBusy=true;
   const aiReplyStartedAt=Date.now();
 
-  if(!alreadyAppended){
-    aiChatAppend("user",text);
-    AI_CHAT_HISTORY.push({role:"user",text});
-    if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
-  }
+  if(!alreadyAppended)aiChatAppend("user",text);
+  AI_CHAT_HISTORY.push({role:"user",text});
+  if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
 
   if(aiChatInput) aiChatInput.value="";
   sendAnalytics("ai_chat_question",{action:"ai_chat_question",question:text});
@@ -4188,7 +4192,7 @@ async function aiChatAsk(question,options={}){
     aiChatTyping(true);
 
     // Thời gian soạn thay đổi theo độ dài câu trả lời, không cố định mỗi lượt.
-    const naturalTarget=aiChatNaturalInitialDelay(text,reply);
+    const naturalTarget=data.deterministic?500:aiChatNaturalInitialDelay(text,reply);
     const typingTarget=Math.max(650,Math.round(naturalTarget*.55 + Math.min(1800,reply.length*8)));
     await aiChatSleep(aiChatRandRange(Math.round(typingTarget*.72),Math.round(typingTarget*1.18)));
 
@@ -4219,7 +4223,7 @@ async function aiChatAsk(question,options={}){
     // Nếu đã gửi thêm trong lúc nhân viên đang soạn, xử lý lần lượt sau đó.
     const nextQuestion=AI_CHAT_PENDING_QUESTIONS.shift();
     if(nextQuestion){
-      setTimeout(()=>aiChatAsk(nextQuestion,{alreadyAppended:true}),Math.round(250+Math.random()*450));
+      void aiChatAsk(nextQuestion,{alreadyAppended:true});
     }
   }
 }
