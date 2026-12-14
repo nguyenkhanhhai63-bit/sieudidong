@@ -8804,6 +8804,92 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 }
 }
 </style>
+<style>@layer sddAdmin {
+@media screen {
+#reports6{scroll-margin-top:82px;container:results / inline-size;width:100%;min-width:0;margin:22px 0 16px;color:#162b45;line-height:1.45;font-size:14px}
+#reports6 *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#reports6 :is(.r6bar,nav,.r6head,.r6meta,.r6foot,.r6foot>div){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#reports6 .r6bar{margin:0 0 13px;flex-wrap:wrap}
+#reports6 h2,#reports6 h3{margin:0!important;padding:0!important;line-height:1.4!important;color:#162b45!important;border:0!important;font-size:17px!important}
+#reports6 h3{font-size:15px!important}
+#reports6 nav{background:#e3eaf3;border-radius:12px;padding:4px;gap:3px}
+#reports6 button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;color:#4d627d!important;background:transparent!important;border:0!important;border-radius:8px!important;height:auto!important;min-height:36px!important;padding:6px 13px!important;font:600 13px Arial,sans-serif!important;box-shadow:none!important;white-space:normal!important}
+#reports6 nav button[aria-pressed=true]{color:#15324e!important;background:white!important;box-shadow:0 1px 4px #152f4715!important}
+#reports6 nav button[aria-pressed=true] svg{color:#d95406}
+#reports6 nav svg{flex:none}
+#reports6 :is(button,summary):focus-visible{outline:2px solid #3982ce!important;outline-offset:-2px!important}
+#reports6 .r6group[hidden],#reports6 .r6hidden,#reports6 .masked .r6personal{display:none!important}
+#reports6 .masked .r6hidden{display:inline!important;color:#67788d;font-weight:500}
+#reports6 .r6group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:15px}
+#reports6 article{background:white;border:1px solid #dee6ef;border-radius:16px;overflow:hidden;scroll-margin-top:80px}
+#reports6 .r6head{padding:12px 18px;min-height:60px;border-bottom:1px solid #e5ebf2;flex-wrap:wrap}
+#reports6 #opsPrivacy,#reports6 .r6foot button{border:1px solid #dbe4ef!important;background:#f8fafc!important;min-height:33px!important;padding:5px 10px!important;font-size:12px!important}
+#reports6 .r6body{overflow:visible!important;max-height:none!important;height:auto!important;width:100%!important;padding:0!important;margin:0!important}
+#reports6 summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:4px 10px;align-items:center;list-style:none;padding:12px 18px;min-height:74px}
+#reports6 summary::-webkit-details-marker{display:none}
+#reports6 summary:after{content:'';width:7px;height:7px;border:solid #74859a;border-width:0 2px 2px 0;transform:rotate(45deg);grid-area:1/2/3/3;justify-self:center}
+#reports6 details[open] summary:after{transform:rotate(225deg);border-color:#cf4a08}
+#reports6 summary:hover,#reports6 details[open] summary,#reports6 button:hover:enabled{background:#f5f8fc!important}
+#reports6 :is(details,.r6rank)+:is(details,.r6rank){border-top:1px solid #edf0f5}
+#reports6 summary .r6meta{justify-content:space-between;color:#596e88;font-size:12px;min-height:21px;flex-wrap:wrap;gap:5px 13px}
+#reports6 .r6meta time{font-variant-numeric:tabular-nums}
+#reports6 .r6meta>span{background:#eef3f8;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+#reports6 .r6meta .r6status{background:#fff2df;color:#954501}
+#reports6 .r6meta .r6status.ok{background:#e2f7ef;color:#076749}
+#reports6 summary strong,#reports6 .r6rank strong{font-size:14px!important;font-weight:600!important;line-height:1.45!important;white-space:normal!important}
+#reports6 .r6answer{padding:14px 18px;color:#344b66;font-size:14px;white-space:pre-wrap;line-height:1.6;background:#f5f8fc;border-left:3px solid #ff7b25}
+#reports6 .r6answer b{display:block;font-size:12px;color:#a34109;margin-bottom:4px}
+#reports6 .r6foot{border-top:1px solid #e6ebf1;padding:9px 16px;color:#596c81;font-size:12px;min-height:54px;flex-wrap:wrap}
+#reports6 .r6foot button{font-size:21px!important;min-width:36px!important;padding:0!important}
+#reports6 .r6foot button:disabled{opacity:.4;cursor:default}
+#reports6 .r6rank{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 18px;min-height:68px}
+#reports6 .r6pos{display:grid;place-items:center;height:27px;font-weight:700;font-size:12px;color:#52647b;background:#edf2f7;border-radius:8px}
+#reports6 .r6rank:first-child .r6pos{background:#ffead9;color:#bc4404}
+#reports6 .r6track{height:5px;background:#eef2f7;border-radius:8px;margin-top:7px}
+#reports6 .r6track i{display:block;background:#548af1;border-radius:8px;height:100%}
+#reports6 article+article .r6track i{background:#18a887}
+#reports6 .r6rank b{font-size:15px;justify-self:end}
+#reports6 .r6pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+#reports6 .r6pair small{color:#c74904;font-weight:700;font-size:11px}
+#reports6 .r6empty{padding:28px 16px;text-align:center;color:#60738a}
+@container results (max-width:880px){
+#reports6 .r6group{grid-template-columns:minmax(0,1fr)}
+#reports6 nav{width:100%}
+#reports6 nav button{flex:1;padding:6px!important}
+}
+@container results (max-width:570px){
+#reports6 .r6bar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#reports6 nav button{min-height:40px!important}
+#reports6 :is(.r6head,summary,.r6rank,.r6answer,.r6foot){padding:12px}
+#reports6 .r6rank{gap:8px}
+#reports6 .r6pair{grid-template-columns:1fr;gap:3px}
+#reports6 .r6foot button{min-width:42px!important;min-height:40px!important}
+#reports6 #opsPrivacy{min-height:36px!important;font-size:11px!important;padding:5px 7px!important}
+#reports6 .r6head h3{font-size:14px!important}
+}
+#trafficHourHeatmap{container:hourly / inline-size}
+#analyticsCard .v920-heatmap{min-width:0!important;width:100%!important}
+#analyticsCard .v920-heat-axis i{font-style:normal}
+#analyticsCard .r6hour{display:block;font-size:12px;text-align:center;margin:7px auto;color:#435774}
+#analyticsCard .traffic-insights-row .traffic-hour-box{height:auto!important;max-height:none!important}
+@container hourly (max-width:480px){
+#analyticsCard .v920-heat-axis i,#analyticsCard .v920-heat-tip{display:none!important}
+#analyticsCard .v920-heat-axis,#analyticsCard .v920-heat-grid{grid-template-columns:46px repeat(12,minmax(0,1fr))!important;column-gap:2px!important}
+#analyticsCard .v920-heat-day{font-size:9px!important;padding:0!important}
+#analyticsCard .v920-heat-levels{gap:5px!important;flex-wrap:wrap!important}
+#analyticsCard .v920-heat-cell{min-height:24px!important;min-width:0!important}
+}
+}
+}
+@layer sddAdmin {
+@media screen {
+#analyticsCard .v920-heat-tip{display:none!important}
+#analyticsCard .traffic-hour-wrap{height:auto!important;max-height:none!important}
+#analyticsCard #reports6 .r6bar nav{scroll-margin-top:78px}
+#analyticsCard #reports6 .r6entry[open] summary{border-bottom:1px solid #e5ecf6}
+}
+}
+</style>
 </head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
@@ -9074,32 +9160,15 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
           <div class="metric"><small>Tra cứu có kết quả</small><strong id="mTodayWarrantyFound">0</strong><em id="mWarrantyFound30">Theo kỳ đang chọn</em></div>
         </div>
       </div>
-      <div class="analytics-grid">
-          <div class="abox monthly-box ai-history-box">
-  <div class="ai-history-head">
-    <div>
-      <h2>Hội thoại với AI</h2>
-      <p id="aiHistoryPeriodLabel">Theo khoảng thời gian đang chọn</p>
-    </div>
-    <button id="aiHistoryMoreBtn" class="ai-history-more-btn" type="button">Xem thêm</button>
-  </div>
-  <div id="aiQuestionHistory" class="ai-question-history"></div>
-  <div id="aiHistoryPager" class="ai-history-pager" hidden></div>
-</div>
-          <div class="abox"><h2>Điện thoại khách đang dùng</h2><p class="device-analytics-note">Ghi nhận từ khách truy cập mới. Model Android lỗi hoặc không xác định sẽ được tự động gom vào một nhóm; iPhone có thể không xác định chính xác đời máy do giới hạn trình duyệt.</p><div id="deviceModelRanks" class="ranklist"></div></div>
-          <div class="abox"><h2>Hệ điều hành thiết bị</h2><p class="device-analytics-note">Thống kê Android, iOS, Windows, macOS và các hệ điều hành nhận diện được.</p><div id="deviceOsRanks" class="ranklist"></div></div>
-          <div class="abox"><h2>Sản phẩm được xem nhiều</h2><div id="productRanks" class="ranklist"></div></div>
-          <div class="abox"><h2>Từ khóa khách tìm nhiều</h2><div id="searchRanks" class="ranklist"></div></div>
-          <div class="abox"><h2>Sản phẩm được so sánh nhiều</h2><div id="compareProductRanks" class="ranklist"></div></div>
-          <div class="abox compare-pairs-box"><div class="compare-pairs-head"><h2>Cặp máy được so sánh nhiều</h2><p>Nhìn nhanh máy nào thường được khách đặt lên bàn cân với nhau.</p></div><div id="comparePairRanks" class="compare-pair-list"></div></div>
-          <div class="abox warranty-analytics-box">
-            <div class="warranty-analytics-head">
-              <div><h2>Tra cứu bảo hành gần đây</h2><p>Nhật ký tra cứu trên website</p></div>
-              <button type="button" id="opsPrivacy" aria-pressed="false">Ẩn thông tin khách</button><div id="warrantyLookupSummary" class="device-analytics-note"></div>
-            </div>
-            <div id="warrantyRecentList"></div>
-          </div>
-        </div>
+      <section id="reports6" aria-label="Thống kê chi tiết"><div class="r6bar"><h2>Thống kê chi tiết</h2><nav aria-label="Nhóm thống kê"><button type="button" aria-controls="r6group0" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg>Khách hàng</button><button type="button" aria-controls="r6group1" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg>Sản phẩm</button><button type="button" aria-controls="r6group2" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>So sánh</button><button type="button" aria-controls="r6group3" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M6 2h12v20H6zM10 18h4"/></svg>Thiết bị</button></nav></div><div class="r6group" id="r6group0"><article><div class="r6head"><h3>Hội thoại với AI</h3></div><div id="aiQuestionHistory" class="r6body"></div></article>
+<article><div class="r6head"><h3>Tra cứu bảo hành</h3><button type="button" id="opsPrivacy" aria-pressed="false">Ẩn tên &amp; SĐT</button></div><div id="warrantyRecentList" class="r6body"></div></article>
+</div><div class="r6group" id="r6group1" hidden><article><div class="r6head"><h3>Sản phẩm xem nhiều</h3></div><div id="productRanks" class="r6body"></div></article>
+<article><div class="r6head"><h3>Từ khóa tìm nhiều</h3></div><div id="searchRanks" class="r6body"></div></article>
+</div><div class="r6group" id="r6group2" hidden><article><div class="r6head"><h3>Máy được so sánh</h3></div><div id="compareProductRanks" class="r6body"></div></article>
+<article><div class="r6head"><h3>Cặp máy so sánh</h3></div><div id="comparePairRanks" class="r6body"></div></article>
+</div><div class="r6group" id="r6group3" hidden><article><div class="r6head"><h3>Điện thoại khách dùng</h3></div><div id="deviceModelRanks" class="r6body"></div></article>
+<article><div class="r6head"><h3>Hệ điều hành</h3></div><div id="deviceOsRanks" class="r6body"></div></article>
+</div></section>
       </div>
     </div>
   </section>
@@ -10314,143 +10383,84 @@ function cleanDeviceModelRanks(list){
     .sort((a,b)=>b.value-a.value);
 }
 
-function renderRank(id,list){
+const reportNav=document.querySelector('#reports6 nav');
+reportNav.addEventListener('click',e=>{
+  const tab=e.target.closest('button');
+  if(!tab)return;
+  if(reportNav.getBoundingClientRect().top<68)reportNav.scrollIntoView({block:"start"});
+  for(const btn of reportNav.children){
+    btn.setAttribute('aria-pressed',String(tab===btn));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden=tab!==btn;
+  }
+});
+function reportRows(id,items,template,empty,period=''){
   const host=document.getElementById(id);
-  if(!host)return;
-  host.innerHTML="";
-
-  // Chỉ làm sạch dữ liệu ở bảng model điện thoại.
-  if(id==="deviceModelRanks") list=cleanDeviceModelRanks(list);
-
-  if(!list?.length){host.innerHTML='<div class="empty">Chưa có dữ liệu.</div>';return;}
-
-  const compactIds=new Set(["deviceModelRanks","deviceOsRanks","productRanks","searchRanks","compareProductRanks"]);
-  const isCompact=compactIds.has(id);
-  const renderRows=(expanded)=>{
-    host.innerHTML="";
-    const data=(isCompact && !expanded) ? list.slice(0,5) : list;
-    data.forEach((x,i)=>{
-      const r=document.createElement("div");
-      r.className="rankrow";
-      r.innerHTML=`<span>${i+1}</span><span>${x.name}</span><span class="rankvalue">${fmt(x.value)}</span>`;
-      host.appendChild(r);
-    });
-    if(isCompact && list.length>5){
-      const more=document.createElement("button");
-      more.type="button";
-      more.className="rank-more-btn";
-      more.textContent=expanded ? "Thu gọn" : "Xem thêm";
-      more.onclick=()=>renderRows(!expanded);
-      host.appendChild(more);
+  const list=Array.isArray(items)?items:[];
+  const size=5;
+  let start=0;
+  const paint=()=>{
+    if(!list.length){
+      host.innerHTML='<p class="r6empty">'+empty+'</p>';return;
     }
+    const end=Math.min(start+size,list.length);
+    host.innerHTML=list.slice(start,end).map((item,i)=>template(item,start+i)).join('')+
+      `<div class="r6foot"><span>${period?escapeAiHistory(period)+' · ':''}${start+1}–${end} / ${list.length}</span>
+      ${list.length>size?`<div><button type="button" data-step="-1" aria-label="Trang trước" ${start===0?'disabled':''}>‹</button>
+      <button type="button" data-step="1" aria-label="Trang sau" ${end>=list.length?'disabled':''}>›</button></div>`:''}</div>`;
   };
-  renderRows(false);
+  host.onclick=e=>{
+    const button=e.target.closest('[data-step]');
+    if(!button||button.disabled)return;
+    const dir=Number(button.dataset.step);
+    start+=dir*size;
+    paint();
+    const next=host.querySelector('[data-step="'+dir+'"]:enabled')||host.querySelector('[data-step]:enabled');
+    next?.focus({preventScroll:true});
+    const card=host.closest('article');
+    if(card.getBoundingClientRect().top<70)card.scrollIntoView({block:'start'});
+  };
+  paint();
 }
-
+function renderRank(id,list){
+  if(id==='deviceModelRanks')list=cleanDeviceModelRanks(list);
+  const max=Math.max(1,...list.map(x=>Number(x.value)||0));
+  reportRows(id,list,(x,i)=>`<div class="r6rank"><span class="r6pos">${i+1}</span>
+    <div><strong>${escapeAiHistory(x.name)}</strong><div class="r6track"><i style="width:${Math.max(0,Number(x.value)||0)/max*100}%"></i></div></div>
+    <b>${fmt(x.value)}</b></div>`,'Chưa có dữ liệu trong kỳ này.',ANALYTICS_PERIOD_LABELS[analyticsPeriod]);
+}
 function renderComparePairs(list){
-  const host=document.getElementById("comparePairRanks");
-  if(!host)return;
-  host.innerHTML="";
-
-  if(!list?.length){
-    host.innerHTML='<div class="empty">Chưa có dữ liệu so sánh.</div>';
-    return;
-  }
-
-  function render(expanded){
-    host.innerHTML="";
-    const rows=expanded ? list : list.slice(0,5);
-
-    rows.forEach((x,i)=>{
-      const raw=String(x.name||"");
-      const parts=raw.split(/\s*↔\s*/);
-      const left=(parts[0]||raw).trim();
-      const right=(parts.slice(1).join(" ↔ ")||"").trim();
-
-      const row=document.createElement("div");
-      row.className="compare-pair-row-compact";
-      row.innerHTML=`
-        <div class="compare-pair-index">${i+1}</div>
-        <div class="compare-pair-machine-compact" title="${left.replace(/"/g,"&quot;")}">
-          <span>MÁY A</span><strong>${left||"—"}</strong>
-        </div>
-        <div class="compare-pair-vs-compact">VS</div>
-        <div class="compare-pair-machine-compact" title="${right.replace(/"/g,"&quot;")}">
-          <span>MÁY B</span><strong>${right||"—"}</strong>
-        </div>
-        <div class="compare-pair-count-compact">
-          <strong>${fmt(x.value)}</strong><span>lượt</span>
-        </div>`;
-      host.appendChild(row);
-    });
-
-    if(list.length>5){
-      const more=document.createElement("button");
-      more.type="button";
-      more.className="compare-pair-more-btn";
-      more.textContent=expanded ? "Thu gọn" : "Xem thêm";
-      more.onclick=()=>render(!expanded);
-      host.appendChild(more);
-    }
-  }
-
-  render(false);
+  reportRows('comparePairRanks',list,(x,i)=>{
+    const [a,...b]=String(x.name||'').split(/\s*↔\s*/);
+    return `<div class="r6rank"><span class="r6pos">${i+1}</span><div class="r6pair">
+      <strong>${escapeAiHistory(a||'—')}</strong><small>VS</small>
+      <strong>${escapeAiHistory(b.join(' ↔ ')||'—')}</strong></div><b>${fmt(x.value)}</b></div>`;
+  },'Chưa có cặp máy được so sánh.',ANALYTICS_PERIOD_LABELS[analyticsPeriod]);
+}
+function renderAiQuestionHistory(items=[],period='today'){
+  reportRows('aiQuestionHistory',items,x=>{
+    const visitor=String(x.visitorId||'Khách');
+    const nick=visitor.length>10?visitor.slice(0,4)+'…'+visitor.slice(-4):visitor;
+    return `<details class="r6entry"><summary>
+      <span class="r6meta"><time>${formatAiHistoryTime(x.ts)}</time><span title="${escapeAiHistory(visitor)}">${escapeAiHistory(nick)}</span></span>
+      <strong>${escapeAiHistory(x.question||'—')}</strong></summary>
+      <div class="r6answer">${x.answer?'<b>AI trả lời</b>'+escapeAiHistory(x.answer):'Chưa có câu trả lời được lưu.'}</div></details>`;
+  },'Chưa có câu hỏi trong kỳ này.',ANALYTICS_PERIOD_LABELS[period]);
 }
 function renderWarrantyRecentV803(items=[]){
-  const host=document.getElementById("warrantyRecentList");
-  if(!host) return;
-
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-  const fmtTime=ts=>{
-    const n=Number(ts||0);
-    if(!Number.isFinite(n)||n<=0) return "—";
-    return new Date(n).toLocaleString("vi-VN",{
-      timeZone:"Asia/Ho_Chi_Minh",hour:"2-digit",minute:"2-digit",second:"2-digit",
-      day:"2-digit",month:"2-digit",year:"numeric",hour12:false
-    });
-  };
-  const statusMap={found:{text:"Tìm thấy",cls:"found"},not_found:{text:"Không tìm thấy",cls:"not-found"},error:{text:"Lỗi tra cứu",cls:"error"}};
-
-  if(!Array.isArray(items)||!items.length){
-    host.innerHTML='<div class="v803-warranty-empty">Chưa có lượt tra cứu bảo hành mới.</div>';
-    return;
-  }
-
-  const draw=expanded=>{
-    const list=expanded?items:items.slice(0,5);
-    const rows=list.map(x=>{
-      const st=statusMap[x.status]||statusMap.error;
-      const itemRows=Array.isArray(x.items)?x.items:[];
-      const products=itemRows.length
-        ? itemRows.map(it=>`<div class="v803-product">${esc(it.productName||"—")}</div>`).join("")
-        : (Array.isArray(x.productNames)&&x.productNames.length
-            ? x.productNames.map(n=>`<div class="v803-product">${esc(n)}</div>`).join("")
-            : "—");
-      const dates=[];
-      const addDate=v=>{v=String(v||"").trim();if(v&&!dates.includes(v))dates.push(v)};
-      itemRows.forEach(it=>addDate(it?.purchaseDate));
-      (Array.isArray(x.purchaseDates)?x.purchaseDates:[]).forEach(addDate);
-      addDate(x.purchaseDate);
-      const dateHtml=dates.length?dates.map(d=>`<div class="v803-date">${esc(d)}</div>`).join(""):"—";
-      return `<tr>
-        <td>${fmtTime(x.ts)}</td>
-        <td class="v803-phone">${esc(x.phoneFull||x.phone||"—")}</td>
-        <td>${esc(x.customerName||"—")}</td>
-        <td><span class="warranty-status ${st.cls}">${st.text}</span></td>
-        <td>${x.status==="found"?products:"—"}</td>
-        <td class="v803-purchase">${x.status==="found"?dateHtml:"—"}</td>
-      </tr>`;
-    }).join("");
-
-    const more=items.length>5?`<button type="button" class="v803-warranty-more" id="v803WarrantyMore">${expanded?"Thu gọn":"Xem thêm"}<span>${expanded?"⌃":"⌄"}</span></button>`:"";
-    host.innerHTML=`<div class="v803-warranty-table-wrap"><table class="v803-warranty-table">
-      <thead><tr><th>Thời gian</th><th>Số điện thoại</th><th>Tên khách hàng</th><th>Kết quả</th><th>Sản phẩm đã mua</th><th>Ngày khách mua</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>${more}`;
-    const btn=document.getElementById("v803WarrantyMore");
-    if(btn) btn.onclick=()=>draw(!expanded);
-  };
-  draw(false);
+  const esc=escapeAiHistory;
+  reportRows('warrantyRecentList',items,x=>{
+    const found=x.status==='found';
+    const devices=Array.isArray(x.items)&&x.items.length?x.items:
+      (Array.isArray(x.productNames)?x.productNames:[]).map((name,i)=>({productName:name,purchaseDate:x.purchaseDates?.[i]}));
+    const dates=[...new Set([...(Array.isArray(x.purchaseDates)?x.purchaseDates:[]),x.purchaseDate].filter(Boolean))];
+    const fullTime=new Date(Number(x.ts));
+    const date=x.ts&&Number.isFinite(fullTime.getTime())?fullTime.toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}):'—';
+    return `<details class="r6entry"><summary><span class="r6meta"><time>${formatAiHistoryTime(x.ts)}</time>
+       <span class="r6status ${found?'ok':''}">${found?'Tìm thấy':x.status==='not_found'?'Không tìm thấy':'Lỗi tra cứu'}</span></span>
+       <strong><span class="r6personal">${esc(x.phoneFull||x.phone||'—')}${x.customerName&&x.customerName!=='—'?' · '+esc(x.customerName):''}</span><span class="r6hidden">Đã ẩn tên và SĐT</span></strong></summary>
+       <div class="r6answer"><b>Tra cứu lúc ${esc(date)}</b>${found?devices.map(d=>'<div>'+esc(d.productName||'—')+(d.purchaseDate?' · Mua '+esc(d.purchaseDate):'')+'</div>').join('')||'Chưa có tên sản phẩm.':x.status==='not_found'?'Không có thông tin bảo hành.':'Lần tra cứu này gặp lỗi.'}
+       ${found&&dates.length?'<div>Ngày mua · '+dates.map(esc).join(', ')+'</div>':''}</div></details>`;
+  },'Chưa có lượt tra cứu bảo hành.','Gần đây');
 }
 
 async function loadWarrantyHistoryV803(){
@@ -10582,14 +10592,6 @@ function analyticsDaysForPeriod(d,period){
 
 
 
-let aiHistoryState={
-  items:[],
-  period:"today",
-  expanded:false,
-  page:1,
-  pageSize:10
-};
-
 function formatAiHistoryTime(ts){
   const d=ts?new Date(Number(ts)):null;
   if(!d || Number.isNaN(d.getTime())) return "—";
@@ -10610,133 +10612,6 @@ function escapeAiHistory(v){
     "\"":"&quot;"
   }[c]));
 }
-
-function renderAiHistoryRows(){
-  const host=document.getElementById("aiQuestionHistory");
-  const moreBtn=document.getElementById("aiHistoryMoreBtn");
-  const pager=document.getElementById("aiHistoryPager");
-  if(!host) return;
-
-  const items=Array.isArray(aiHistoryState.items)?aiHistoryState.items:[];
-  const compactLimit=5;
-
-  if(!items.length){
-    host.innerHTML='<div class="ai-history-empty">Chưa có câu hỏi AI trong khoảng thời gian này.</div>';
-    if(moreBtn){ moreBtn.hidden=false; moreBtn.textContent="Xem thêm lịch sử"; }
-    if(pager) pager.hidden=true;
-    return;
-  }
-
-  if(moreBtn){
-    moreBtn.hidden=aiHistoryState.expanded || items.length<=compactLimit;
-    moreBtn.textContent="Xem thêm lịch sử";
-  }
-
-  let visible=[];
-  if(aiHistoryState.expanded){
-    const start=(aiHistoryState.page-1)*aiHistoryState.pageSize;
-    visible=items.slice(start,start+aiHistoryState.pageSize);
-  }else{
-    visible=items.slice(0,compactLimit);
-  }
-
-  host.innerHTML=visible.map(x=>{
-    const visitor=String(x.visitorId||"Khách");
-    const shortVisitor=visitor.length>10
-      ? visitor.slice(0,4)+"…"+visitor.slice(-4)
-      : visitor;
-
-    return `<div class="ai-history-row">
-      <div class="ai-history-time">${formatAiHistoryTime(x.ts)}</div>
-      <div>
-        <span class="ai-history-visitor" title="${escapeAiHistory(visitor)}">
-          ${escapeAiHistory(shortVisitor)}
-        </span>
-      </div>
-      <div class="ai-history-qa">
-        <div class="ai-history-question">${escapeAiHistory(x.question||"—")}</div>
-        <div class="ai-history-answer ${x.answer?'':'is-missing'}"><b>AI trả lời</b>${escapeAiHistory(x.answer||"Dữ liệu cũ chưa lưu câu AI trả lời")}</div>
-      </div>
-    </div>`;
-  }).join("");
-
-  if(!pager) return;
-
-  if(!aiHistoryState.expanded){
-    pager.hidden=true;
-    pager.innerHTML="";
-    return;
-  }
-
-  const totalPages=Math.max(1,Math.ceil(items.length/aiHistoryState.pageSize));
-  if(aiHistoryState.page>totalPages) aiHistoryState.page=totalPages;
-
-  const pageButtons=[];
-  const current=aiHistoryState.page;
-  const maxButtons=5;
-  let from=Math.max(1,current-2);
-  let to=Math.min(totalPages,from+maxButtons-1);
-  from=Math.max(1,to-maxButtons+1);
-
-  for(let i=from;i<=to;i++){
-    pageButtons.push(
-      `<button class="ai-history-page-btn ${i===current?"active":""}" data-ai-page="${i}" type="button">${i}</button>`
-    );
-  }
-
-  const first=(current-1)*aiHistoryState.pageSize+1;
-  const last=Math.min(items.length,current*aiHistoryState.pageSize);
-
-  pager.hidden=false;
-  pager.innerHTML=`
-    <div class="ai-history-pager-left">Hiển thị ${first} - ${last} trong ${items.length} câu hỏi</div>
-    <div class="ai-history-pager-actions">
-      <button class="ai-history-page-btn" data-ai-page="prev" type="button" ${current<=1?"disabled":""}>‹</button>
-      ${pageButtons.join("")}
-      <button class="ai-history-page-btn" data-ai-page="next" type="button" ${current>=totalPages?"disabled":""}>›</button>
-    </div>`;
-}
-
-function renderAiQuestionHistory(items=[],period="today"){
-  const periodLabel=document.getElementById("aiHistoryPeriodLabel");
-
-  aiHistoryState.items=Array.isArray(items)?items:[];
-  aiHistoryState.period=period;
-  aiHistoryState.page=1;
-  aiHistoryState.expanded=false;
-
-  const label=ANALYTICS_PERIOD_LABELS[period]||"Kỳ đang chọn";
-  if(periodLabel) periodLabel.textContent=`Câu hỏi khách đã gửi · ${label}`;
-
-  renderAiHistoryRows();
-}
-
-document.getElementById("aiHistoryMoreBtn")?.addEventListener("click",()=>{
-  // v502: Xem thêm ngay tại dashboard, không chuyển sang trang Lịch sử hội thoại.
-  aiHistoryState.expanded=true;
-  aiHistoryState.page=1;
-  renderAiHistoryRows();
-});
-
-document.getElementById("aiHistoryPager")?.addEventListener("click",e=>{
-  const btn=e.target.closest("[data-ai-page]");
-  if(!btn) return;
-
-  const value=btn.dataset.aiPage;
-  const totalPages=Math.max(1,Math.ceil(aiHistoryState.items.length/aiHistoryState.pageSize));
-
-  if(value==="prev"){
-    aiHistoryState.page=Math.max(1,aiHistoryState.page-1);
-  }else if(value==="next"){
-    aiHistoryState.page=Math.min(totalPages,aiHistoryState.page+1);
-  }else{
-    const page=Number(value);
-    if(Number.isFinite(page)) aiHistoryState.page=Math.min(totalPages,Math.max(1,page));
-  }
-
-  renderAiHistoryRows();
-});
-
 
 function renderTrafficHourHeatmap(matrix,dayKeys=[]){
   const host=document.getElementById("trafficHourHeatmap");
@@ -10766,7 +10641,7 @@ function renderTrafficHourHeatmap(matrix,dayKeys=[]){
     return '#2563eb';
   };
   const ranges=Array.from({length:12},(_,i)=>`${String(i*2).padStart(2,'0')}–${String(i*2+2).padStart(2,'0')}`);
-  const axis=`<div class="v920-heat-axis"><span></span>${ranges.map(x=>`<span>${x}</span>`).join("")}</div>`;
+  const axis=`<div class="v920-heat-axis"><span></span>${ranges.map(x=>`<span>${x.slice(0,2)}<i>${x.slice(2)}</i></span>`).join("")}</div>`;
   let cells='<div class="v920-heat-grid">';
   data.forEach((row,r)=>{
     cells+=`<span class="v920-heat-day">${labels[r]}</span>`;
@@ -10777,7 +10652,8 @@ function renderTrafficHourHeatmap(matrix,dayKeys=[]){
   });
   cells+='</div>';
   const legend=`<div class="v920-heat-footer"><div class="v920-heat-levels"><span><i style="background:#f1f5f9"></i>0 lượt</span><span><i style="background:#dbeafe"></i>Thấp</span><span><i style="background:#93c5fd"></i>Vừa</span><span><i style="background:#60a5fa"></i>Cao</span><span><i style="background:#2563eb"></i>Rất cao</span></div><span class="v920-heat-note">ⓘ Mỗi ô = 2 giờ · màu đậm hơn = nhiều lượt hơn</span></div>`;
-  host.innerHTML=`<div class="v920-heatmap">${axis}${cells}${legend}</div>`;
+  host.innerHTML=`<div class="v920-heatmap">${axis}${cells}${legend}<output class="r6hour">Chọn một ô để xem lượt truy cập trong 2 giờ.</output></div>`;
+  host.onmouseover=host.onfocusin=host.onclick=e=>{const cell=e.target.closest(".v920-heat-cell");if(cell)host.querySelector(".r6hour").textContent=cell.getAttribute("aria-label")};
 }
 
 function renderTrafficSources(items){
@@ -14319,41 +14195,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   }
 }
 </style>
-<script id="v517-dashboard-grid-width-fix-js">
-(function(){
-  function syncLowerGridWidth(){
-    var card=document.getElementById('analyticsCard');
-    if(!card) return;
-    var ref=card.querySelector('.traffic-insights-row-top');
-    var grid=card.querySelector('.analytics-shell > .analytics-grid');
-    if(!ref || !grid) return;
-    if(window.innerWidth<=900){
-      grid.style.removeProperty('width');
-      grid.style.removeProperty('max-width');
-      grid.style.removeProperty('min-width');
-      return;
-    }
-    var w=Math.round(ref.getBoundingClientRect().width);
-    if(w>0){
-      grid.style.setProperty('width',w+'px','important');
-      grid.style.setProperty('max-width','none','important');
-      grid.style.setProperty('min-width',w+'px','important');
-    }
-  }
-  function setup(){
-    syncLowerGridWidth();
-    setTimeout(syncLowerGridWidth,100);
-    setTimeout(syncLowerGridWidth,500);
-    setTimeout(syncLowerGridWidth,1200);
-    window.addEventListener('resize',syncLowerGridWidth,{passive:true});
-    if(window.ResizeObserver){
-      var ref=document.querySelector('#analyticsCard .traffic-insights-row-top');
-      if(ref) new ResizeObserver(syncLowerGridWidth).observe(ref);
-    }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup); else setup();
-})();
-</script>
+
 
 
 <!-- V521 COMPARE PAIRS STANDALONE FULL WIDTH ROW -->
@@ -14389,43 +14231,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   #analyticsCard .v521-compare-full-row{margin-top:10px!important}
 }
 </style>
-<script id="v521-compare-pairs-standalone-full-width-js">
-(function(){
-  function setupV521(){
-    var card=document.getElementById('analyticsCard');
-    if(!card) return;
-    var shell=card.querySelector('.analytics-shell');
-    var grid=card.querySelector('.analytics-grid');
-    var box=card.querySelector('.compare-pairs-box');
-    if(!shell || !grid || !box) return;
 
-    var row=shell.querySelector(':scope > .v521-compare-full-row');
-    if(!row){
-      row=document.createElement('div');
-      row.className='v521-compare-full-row';
-      /* Đặt ngay sau analytics-grid để khung nằm cuối nhóm thống kê và chiếm trọn hàng. */
-      grid.insertAdjacentElement('afterend',row);
-    }
-    if(box.parentElement!==row) row.appendChild(box);
-
-    /* Xóa mọi inline grid cũ có thể còn sót lại từ các bản trước. */
-    box.style.setProperty('width','100%','important');
-    box.style.setProperty('max-width','none','important');
-    box.style.setProperty('min-width','0','important');
-    box.style.removeProperty('grid-column');
-    box.style.removeProperty('grid-row');
-    box.style.removeProperty('order');
-  }
-
-  setupV521();
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupV521,{once:true});
-  [50,150,400,900,1800].forEach(function(ms){setTimeout(setupV521,ms)});
-  var card=document.getElementById('analyticsCard');
-  if(card && window.MutationObserver){
-    new MutationObserver(function(){setupV521();}).observe(card,{childList:true,subtree:true});
-  }
-})();
-</script>
 
 <!-- V523 MOBILE DASHBOARD FINAL OVERRIDE -->
 <style id="v523-mobile-dashboard-final-override">
@@ -16772,39 +16578,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
   }
 }
 </style>
-<script id="v518-primary-row-full-width-js">
-(function(){
-  function setupV518(){
-    var card=document.getElementById('analyticsCard');
-    if(!card) return;
-    var grid=card.querySelector('.analytics-grid');
-    var ai=card.querySelector('.ai-history-box');
-    var warranty=card.querySelector('.warranty-analytics-box');
-    if(!grid || !ai || !warranty) return;
 
-    var row=grid.querySelector(':scope > .v518-primary-row');
-    if(!row){
-      row=document.createElement('div');
-      row.className='v518-primary-row';
-      grid.insertBefore(row,grid.firstChild);
-    }
-    if(ai.parentElement!==row) row.appendChild(ai);
-    if(warranty.parentElement!==row) row.appendChild(warranty);
-  }
-
-  /* DOM của dashboard đã được parse trước đoạn này, chạy ngay để chặn các script layout cũ. */
-  setupV518();
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setupV518,{once:true});
-  setTimeout(setupV518,100);
-  setTimeout(setupV518,800);
-  setTimeout(setupV518,1800);
-
-  var card=document.getElementById('analyticsCard');
-  if(card && window.MutationObserver){
-    new MutationObserver(function(){ setupV518(); }).observe(card,{childList:true,subtree:true});
-  }
-})();
-</script>
 
 
 <!-- V519 FORCE PRIMARY ROW TO REFERENCE WIDTH -->
@@ -16827,56 +16601,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
   }
 }
 </style>
-<script id="v519-force-primary-row-width-js">
-(function(){
-  function forcePrimaryRowWidth(){
-    var card=document.getElementById('analyticsCard');
-    if(!card) return;
-    var grid=card.querySelector('.analytics-shell > .analytics-grid');
-    var row=grid && grid.querySelector(':scope > .v518-primary-row');
-    var ref=card.querySelector('.traffic-insights-row-top');
-    if(!grid || !row || !ref) return;
 
-    if(window.innerWidth<=900){
-      row.style.removeProperty('width');
-      row.style.removeProperty('min-width');
-      row.style.removeProperty('max-width');
-      row.style.removeProperty('grid-template-columns');
-      return;
-    }
-
-    var refRect=ref.getBoundingClientRect();
-    var gridRect=grid.getBoundingClientRect();
-    var w=Math.round(refRect.width || gridRect.width || 0);
-    if(w<100) return;
-
-    /* Ép bằng px để tránh các rule grid 10/12 cột cũ làm width:100% chỉ ăn theo grid-area. */
-    row.style.setProperty('width',w+'px','important');
-    row.style.setProperty('min-width',w+'px','important');
-    row.style.setProperty('max-width',w+'px','important');
-    row.style.setProperty('grid-column','1 / -1','important');
-    row.style.setProperty('justify-self','start','important');
-    row.style.removeProperty('grid-template-columns');
-
-    /* Đồng bộ luôn grid với hàng tham chiếu, không để container cha bó lại. */
-    grid.style.setProperty('width',w+'px','important');
-    grid.style.setProperty('min-width',w+'px','important');
-    grid.style.setProperty('max-width','none','important');
-  }
-
-  function setup(){
-    forcePrimaryRowWidth();
-    [50,150,400,900,1800].forEach(function(ms){setTimeout(forcePrimaryRowWidth,ms)});
-    window.addEventListener('resize',forcePrimaryRowWidth,{passive:true});
-    if(window.ResizeObserver){
-      var card=document.getElementById('analyticsCard');
-      var ref=card && card.querySelector('.traffic-insights-row-top');
-      if(ref) new ResizeObserver(forcePrimaryRowWidth).observe(ref);
-    }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup); else setup();
-})();
-</script>
 
 <!-- V520 COMPARE PAIRS FULL WIDTH -->
 <style id="v520-compare-pairs-full-width">
@@ -18043,40 +17768,7 @@ body > .wrap, .wrap, main{
   .admin-sidebar{padding-left:14px!important;padding-right:14px!important}
 }
 </style>
-<script id="v878-desktop-dashboard-responsive-js">
-(function(){
-  function normalizeDashboardWidth(){
-    if(window.innerWidth<=760) return;
-    var card=document.getElementById('analyticsCard');
-    if(!card) return;
-    var grid=card.querySelector('.analytics-shell > .analytics-grid');
-    var row=grid && grid.querySelector(':scope > .v518-primary-row');
-    if(grid){
-      grid.style.setProperty('width','100%','important');
-      grid.style.setProperty('min-width','0','important');
-      grid.style.setProperty('max-width','none','important');
-    }
-    if(row){
-      row.style.setProperty('width','100%','important');
-      row.style.setProperty('min-width','0','important');
-      row.style.setProperty('max-width','none','important');
-      row.style.setProperty('grid-column','1 / -1','important');
-      row.style.setProperty('justify-self','stretch','important');
-    }
-  }
-  function setup(){
-    normalizeDashboardWidth();
-    [60,180,500,1100,2100].forEach(function(ms){setTimeout(normalizeDashboardWidth,ms)});
-    window.addEventListener('resize',function(){requestAnimationFrame(normalizeDashboardWidth)},{passive:true});
-    if(window.ResizeObserver){
-      var card=document.getElementById('analyticsCard');
-      if(card) new ResizeObserver(function(){normalizeDashboardWidth()}).observe(card);
-    }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
-  else setup();
-})();
-</script>
+
 
 <!-- V879 DASHBOARD LOWER GRID NO EMPTY SPACE -->
 <style id="v879-dashboard-lower-grid-no-gap">
@@ -18144,52 +17836,7 @@ body > .wrap, .wrap, main{
   }
 }
 </style>
-<script id="v879-dashboard-lower-grid-no-gap-js">
-(function(){
-  function setupV879(){
-    var card=document.getElementById('analyticsCard');
-    if(!card) return;
-    var grid=card.querySelector('.analytics-shell > .analytics-grid');
-    if(!grid) return;
 
-    var selectors=['.device-model-box','.device-os-box','.top-products-box','.top-search-box','.compare-products-box'];
-    var boxes=[];
-    selectors.forEach(function(sel){
-      var el=card.querySelector(sel);
-      if(el && !boxes.includes(el)) boxes.push(el);
-    });
-    /* Fallback theo id nếu script gắn class cũ chưa chạy. */
-    if(boxes.length<5){
-      ['deviceModelRanks','deviceOsRanks','productRanks','searchRanks','compareProductRanks'].forEach(function(id){
-        var node=document.getElementById(id);
-        var el=node && node.closest('.abox');
-        if(el && !boxes.includes(el)) boxes.push(el);
-      });
-    }
-    if(!boxes.length) return;
-
-    var wrap=grid.querySelector(':scope > .v879-secondary-grid');
-    if(!wrap){
-      wrap=document.createElement('div');
-      wrap.className='v879-secondary-grid';
-      var compare=grid.querySelector(':scope > .compare-pairs-box');
-      if(compare) grid.insertBefore(wrap,compare); else grid.appendChild(wrap);
-    }
-    boxes.forEach(function(box){ if(box.parentElement!==wrap) wrap.appendChild(box); });
-  }
-
-  function boot(){
-    setupV879();
-    [50,180,500,1100,2200].forEach(function(ms){setTimeout(setupV879,ms)});
-    var card=document.getElementById('analyticsCard');
-    if(card && window.MutationObserver){
-      new MutationObserver(function(){ setupV879(); }).observe(card,{childList:true,subtree:true});
-    }
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot,{once:true});
-  else boot();
-})();
-</script>
 
 
 <!-- V880 FULL HD 1920x1080 DASHBOARD TUNING -->
