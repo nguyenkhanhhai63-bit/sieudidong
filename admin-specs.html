@@ -6955,16 +6955,32 @@ body.sidebar-collapsed .sidebar-logout{justify-content:center!important;padding:
 @media(max-width:700px){#aiSettingsCard .ai-history-toolbar{grid-template-columns:1fr}#aiSettingsCard .ai-history-msg{max-width:90%}#aiSettingsCard .ai-history-messages{min-height:360px;max-height:520px}}
 </style>
 
-<style id="v426-admin-auth-loading-fix">
-/* V426: kiểm tra phiên đăng nhập không còn dùng popup che toàn màn hình. */
-#authLoading{display:none!important;}
-body.auth-pending::before{
-  content:"";position:fixed;left:0;top:0;height:3px;width:42%;z-index:30000;
-  background:#ff5a00;border-radius:0 999px 999px 0;
-  animation:v426AuthBar 1.05s ease-in-out infinite alternate;
-}
-@keyframes v426AuthBar{from{transform:translateX(-70%)}to{transform:translateX(235%)}}
-body.auth-pending .wrap{display:block!important;min-height:100vh!important;padding:0!important;}
+<style id="sdd-session-screen">
+#authLoading{display:none!important}
+body.auth-pending .wrap{display:block!important;min-height:100vh!important;padding:0!important}
+body.auth-pending{background:#080f1f!important;overflow:hidden!important}
+body.auth-pending #authLoading{
+ height:100%!important;min-height:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+ background:radial-gradient(ellipse at 50% 40%,#1c3252 0%,transparent 54%),radial-gradient(ellipse at 90% 104%,#442634 0%,transparent 40%),linear-gradient(145deg,#101f37,#070e1d 72%)!important;
+ isolation:isolate;box-shadow:none!important;color:white;text-align:center;font-family:Inter,Arial,sans-serif}
+#authLoading:before{content:"";position:absolute;inset:0;background:radial-gradient(#a4c5fa29 .8px,transparent 1px) center/23px 23px;mask-image:linear-gradient(#000,transparent 65%);z-index:-1}
+.sdd-tide{position:absolute;bottom:-2%;width:100%;height:42%;left:0;z-index:-1;pointer-events:none;animation:sddDrift 8s ease-in-out infinite alternate}
+.sdd-splash{display:flex;align-items:center;flex-direction:column;position:relative;max-width:100%}
+.sdd-orbit{width:138px;height:138px;display:grid;place-items:center;position:relative;margin-bottom:22px;border-radius:50%;background:radial-gradient(circle,#ff791430,transparent 71%);box-shadow:inset 0 0 0 1px #cedffd1c}
+.sdd-orbit:before,.sdd-orbit:after{content:"";position:absolute;border-radius:50%;inset:10px;border:1px dashed #ffffff2e}
+.sdd-orbit:after{inset:-1px;border:0;background:conic-gradient(transparent 65%,#ff772c 93%,#ffdaac 99.8%,transparent);mask:radial-gradient(closest-side,transparent 96%,#000 98%);animation:sddSpin 2s linear infinite}
+#authLoading .sdd-orbit img{display:block;width:82px;height:82px;border-radius:23px;box-shadow:0 10px 36px #ff630044,0 0 0 1px #ffb26d66}
+#authLoading .sdd-name{font-size:clamp(26px,4vw,34px);font-weight:850;line-height:1.25;color:#fff;letter-spacing:-.035em}
+.sdd-caption{margin:9px 0 34px;color:#ffac70;font-size:11px;letter-spacing:.24em;font-weight:700;line-height:1.5}
+.sdd-track{width:min(260px,72vw);height:4px;border-radius:9px;background:#ffffff1a;overflow:hidden;position:relative}
+.sdd-track:after{content:"";position:absolute;inset:0 46% 0 0;background:linear-gradient(90deg,#ff6200,#ffad5d);border-radius:9px;animation:sddScan 1.35s ease-in-out infinite alternate}
+#authLoadingHint{color:#c1cfe3;font-size:14px;line-height:1.45;margin-top:16px}
+@keyframes sddScan{to{transform:translateX(85%)}}
+@keyframes sddSpin{to{transform:rotate(360deg)}}
+@keyframes sddDrift{to{transform:scale(1.12,1.09) translateY(4%)}}
+@media(max-width:600px){.sdd-tide{height:26%;width:160%;left:-30%}}
+@media(max-height:540px){.sdd-tide{opacity:.45}.sdd-orbit{width:96px;height:96px;margin-bottom:10px}#authLoading .sdd-orbit img{width:60px;height:60px;border-radius:17px}.sdd-caption{margin:4px 0 15px}#authLoadingHint{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){#authLoading * ,#authLoading *:after{animation:none!important}}
 </style>
 <style>
 /* v454 - Điều khiển cách nhắn & tốc độ AI */
@@ -8998,34 +9014,17 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 </dialog>
 <main class="wrap">
   <div id="adminBootLoading" hidden></div>
-  <section id="authLoading" class="auth-loading" aria-live="polite" aria-busy="true">
-    <div class="admin-loader-card">
-      <div class="admin-loader-brand">
-        <div class="admin-loader-logo"><img src="/assets/logo-square.jpg" alt="Siêu Di Động"></div>
-        <div>
-          <strong>SIÊU DI ĐỘNG</strong>
-          <span>Quản trị hệ thống</span>
-        </div>
-      </div>
-
-      <div class="admin-loader-main">
-        <div class="admin-loader-spinner" aria-hidden="true">
-          <span></span>
-        </div>
-        <div class="admin-loader-copy">
-          <strong>Đang chuẩn bị trang quản trị</strong>
-          <span id="authLoadingHint">Đang xác thực phiên đăng nhập...</span>
-        </div>
-      </div>
-
-      <div class="admin-loader-progress" aria-hidden="true"><i></i></div>
-
-      <div class="admin-loader-steps">
-        <span class="active"><b>1</b>Xác thực</span>
-        <span><b>2</b>Tải dữ liệu</span>
-        <span><b>3</b>Hoàn tất</span>
-      </div>
-      <small>Kết nối an toàn • Vui lòng chờ trong giây lát</small>
+  <section id="authLoading" class="auth-loading" role="status" aria-live="polite">
+    <svg class="sdd-tide" aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none">
+      <defs><linearGradient id="sddThread"><stop stop-color="#729fff" stop-opacity=".58"/><stop offset=".49" stop-color="#a4b5da" stop-opacity=".11"/><stop offset=".86" stop-color="#ff782d" stop-opacity=".7"/><stop offset="1" stop-color="#ffb469" stop-opacity=".48"/></linearGradient></defs>
+      <g stroke="url(#sddThread)" stroke-width=".85"><path d="M-20 120 C350 20 650 580 1460 55"/><path d="M-20 126 C350 26 650 566 1460 63"/><path d="M-20 132 C350 32 650 552 1460 71"/><path d="M-20 138 C350 38 650 538 1460 79"/><path d="M-20 144 C350 44 650 524 1460 87"/><path d="M-20 150 C350 50 650 510 1460 95"/><path d="M-20 156 C350 56 650 496 1460 103"/><path d="M-20 162 C350 62 650 482 1460 111"/><path d="M-20 168 C350 68 650 468 1460 119"/><path d="M-20 174 C350 74 650 454 1460 127"/><path d="M-20 180 C350 80 650 440 1460 135"/><path d="M-20 186 C350 86 650 426 1460 143"/><path d="M-20 192 C350 92 650 412 1460 151"/><path d="M-20 198 C350 98 650 398 1460 159"/><path d="M-20 204 C350 104 650 384 1460 167"/><path d="M-20 210 C350 110 650 370 1460 175"/><path d="M-20 216 C350 116 650 356 1460 183"/><path d="M-20 222 C350 122 650 342 1460 191"/><path d="M-20 228 C350 128 650 328 1460 199"/><path d="M-20 234 C350 134 650 314 1460 207"/><path d="M-20 240 C350 140 650 300 1460 215"/><path d="M-20 246 C350 146 650 286 1460 223"/><path d="M-20 252 C350 152 650 272 1460 231"/><path d="M-20 258 C350 158 650 258 1460 239"/><path d="M-20 264 C350 164 650 244 1460 247"/><path d="M-20 270 C350 170 650 230 1460 255"/><path d="M-20 276 C350 176 650 216 1460 263"/></g>
+    </svg>
+    <div class="sdd-splash">
+      <div class="sdd-orbit" aria-hidden="true"><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
+      <div class="sdd-name">SIÊU DI ĐỘNG</div>
+      <div class="sdd-caption">QUẢN TRỊ HỆ THỐNG</div>
+      <div class="sdd-track" aria-hidden="true"></div>
+      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
   </section>
 
@@ -10185,15 +10184,6 @@ function render(){
 }
 
 
-function setAdminLoadingStage(stage,hint){
-  if(authLoadingHint && hint) authLoadingHint.textContent=hint;
-  const steps=[...document.querySelectorAll(".admin-loader-steps span")];
-  steps.forEach((el,i)=>{
-    el.classList.toggle("active",i===stage);
-    el.classList.toggle("done",i<stage);
-  });
-}
-
 let __adminProductMetaPromise=null;
 async function loadAdminProductMeta(){
   if(__adminProductMetaPromise) return __adminProductMetaPromise;
@@ -10283,7 +10273,7 @@ async function loadAdminProductMeta(){
 }
 
 async function loadAdmin(){
-  setAdminLoadingStage(0,"Đang xác thực phiên đăng nhập...");
+
 
   // V426: chỉ kiểm tra cookie/session ở endpoint nhẹ.
   // Không dùng spec-links làm endpoint xác thực vì endpoint đó còn phải đọc Redis
@@ -10307,7 +10297,7 @@ async function loadAdmin(){
     }
     if(!r.ok) throw new Error(data.error||"Không kiểm tra được phiên quản trị");
 
-    setAdminLoadingStage(2,"Hoàn tất, đang mở trang quản trị...");
+    if(authLoadingHint) authLoadingHint.textContent="Đang mở trang quản trị…";
     setLoggedIn(true);
     setLoginStatus("");
     try{ document.dispatchEvent(new CustomEvent("admin-authenticated")); }catch(_){}
