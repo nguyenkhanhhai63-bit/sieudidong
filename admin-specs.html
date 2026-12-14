@@ -9133,6 +9133,67 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #priceEditorCard .price-admin-empty{padding:26px 18px;text-align:center;color:#657283}
 @container prices (max-width:1240px){#priceEditorCard .price-admin-row{grid-template-columns:17px 35px minmax(0,1.45fr) minmax(0,1fr) 89px 57px!important}}
 @container prices (max-width:620px){#priceEditorCard .price-admin-row{grid-template-columns:37px minmax(0,1fr) 96px!important}#priceEditorCard .pActions{flex-wrap:wrap}#priceEditorCard .pCounts{flex-wrap:wrap}}
+</style><style>#priceEditorCard #pTuneBtn{color:#b64200;background:#fff3e7;border-color:#ffbc89;font-weight:700}
+#priceEditorCard #pTuneBtn[aria-expanded=true]{background:#172f4b;color:white;border-color:#172f4b}
+#pTune,.tuning .pLeft,#priceEditorCard.tuning .pLeft,#priceEditorCard.tuning .pSwitch,#priceEditorCard.tuning #pWide{display:none}
+#priceEditorCard.tuning .pBody{grid-template-columns:clamp(390px,34%,510px) minmax(0,1fr);gap:14px;align-items:start}
+#priceEditorCard.tuning #pTune{display:block;min-width:0;background:white;border:1px solid var(--line);border-radius:15px;padding:16px;max-height:max(480px,calc(100dvh - 200px));overflow:auto;scrollbar-width:thin}
+#priceEditorCard.tuning .pRight{display:block;position:sticky;top:82px}
+#priceEditorCard.tuning .pDesk{display:grid;justify-items:center}
+#priceEditorCard.tuning #sddA4PreviewStage{max-width:clamp(360px,calc((100dvh - 325px) * 1.4142),1123px)}
+#pTune .tuneTitle,#pTune .tuneMode,#pTune .tuneBottom,.pTuneRow>div,.pTuneRow label{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.tuneTitle strong{font-size:17px}
+#priceEditorCard #pDone{color:white;background:#f46109;border:0;min-height:33px;padding:0 18px}
+.tuneMode{margin:14px 0 0;padding:4px;background:#eff3f8;border-radius:10px}
+#priceEditorCard .tuneMode button{flex:1;background:transparent;color:#556c85;border:none;min-height:32px}
+#priceEditorCard .tuneMode button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #13284919;color:#d74e00}
+#pTune fieldset{border:0;margin:19px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;min-width:0}
+#pTune legend{font-size:14px;color:#172f4b;font-weight:700;margin:0 0 10px;padding:0}
+.pTuneRow label{font-size:12px;color:#4a5e76;font-weight:550;margin:0 0 4px;line-height:1.4}
+.pTuneRow output{color:#c54c07;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#priceEditorCard .pTuneRow button{flex:none;width:27px;min-height:29px;padding:0;border-radius:7px;font-size:16px}
+#pTune input[type=range]{margin:0;padding:0;min-width:0;flex:1;width:100%;height:26px;accent-color:#f46109;cursor:pointer;background:transparent;appearance:none}
+#pTune input::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(to right,#ff741a var(--fill),#e1e8f0 var(--fill))}
+#pTune input::-webkit-slider-thumb{appearance:none;background:white;box-shadow:0 1px 4px #192e4733;border:3px solid #f46109;margin-top:-5px;width:15px;height:15px;border-radius:50%}
+#pTune .tuneBottom{border-top:1px solid #e6ebf0;padding-top:13px;margin-top:16px}
+#pTune .tuneBottom button{flex:1}
+#analyticsCard #releaseInfo{display:block!important;order:-100;margin:0 0 12px;background:#fff;border:1px solid #dee6ee;border-radius:12px;padding:12px 16px;color:#172f4b;font-size:13px}
+#releaseInfo summary{display:flex;align-items:center;gap:12px;cursor:pointer;flex-wrap:wrap}
+#releaseInfo summary strong{display:flex;gap:9px;align-items:center}
+#releaseInfo b{color:#c94e00;background:#fff1e4;border-radius:6px;padding:3px 7px;font-size:12px}
+#releaseInfo time{color:#62748a;font-size:12px}
+#releaseInfo summary span{margin-left:auto;font-weight:600;font-size:12px}
+#releaseInfo summary span:after{content:' ⌄'}
+#releaseInfo[open] summary span:after{content:' ⌃'}
+#releaseInfo p{margin:12px 0 0;line-height:1.65;color:#40556e}
+@container prices (max-width:990px){
+#priceEditorCard.tuning .pBody{display:flex;flex-direction:column;gap:10px}
+#priceEditorCard.tuning .pRight{order:-1;width:100%;top:64px;position:sticky;z-index:2;box-shadow:0 5px 15px #10263b10;max-height:none}
+#priceEditorCard.tuning #pTune{width:100%;max-height:none}
+#priceEditorCard.tuning #sddA4PreviewStage{max-width:min(100%,50dvh)}
+#priceEditorCard.tuning .pHelp{display:none}
+#priceEditorCard.tuning .pDesk{padding:7px}
+#priceEditorCard.tuning .pBar{padding:7px 10px}
+#priceEditorCard.tuning .pBar strong{font-size:12px;width:auto;flex:1}
+}
+@container prices (max-width:620px){
+#priceEditorCard .pActions{display:grid;grid-template-columns:auto 1fr 1fr}
+#priceEditorCard .pActions #pStatus{grid-column:1/-1}
+#priceEditorCard .pActions #pTuneBtn{grid-column:span 2}
+#priceEditorCard .pActions #pRetry{grid-column:1/-1}
+#priceEditorCard.tuning #pTune{padding:11px}
+#pTune fieldset{gap:11px}
+.pTuneRow label{font-size:11px;gap:2px}
+.pTuneRow output{font-size:11px}
+.pTuneRow>div{gap:4px}
+#priceEditorCard .pTuneRow button{width:25px;min-height:30px}
+#priceEditorCard.tuning .pBar strong{font-size:11px}
+}
+@container prices (max-width:355px){
+#pTune fieldset{grid-template-columns:1fr}
+#priceEditorCard.tuning .pBar strong{display:none}
+}
+@media(max-width:600px){#analyticsCard #releaseInfo{padding:10px}#releaseInfo summary{gap:6px}#releaseInfo summary span{margin-left:0}}
 </style></head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
@@ -9328,6 +9389,16 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
         <span class="live-chip"><i></i> Dữ liệu trực tiếp</span>
       </div>
     </div>
+    <details id="releaseInfo"><summary><strong>Siêu Di Động Admin <b>V18</b></strong><time datetime="2026-12-14">14/12/2026</time><span>Lịch sử cập nhật</span></summary><div>
+<p><b>V18</b> Căn chỉnh A4 cạnh bản xem trước bảng giá, thêm nút tăng giảm và hoàn tác.</p>
+<p><b>V17</b> Bảng cấu hình có bộ lọc máy thiếu thông số và bản in A4 dọc.</p>
+<p><b>V16</b> Bảng giá mở trực tiếp trong trang quản trị, hỗ trợ xuất PDF và PNG.</p>
+<p><b>V15</b> Lọc phụ kiện theo tồn kho và nguồn hàng.</p>
+<p><b>V14</b> Xem trước từng cặp tem 35 × 22 mm.</p>
+<p><b>V13</b> Xem trước hóa đơn khi nhập thông tin.</p>
+<p><b>V12</b> Đổi giao diện chờ đăng nhập.</p>
+<p><b>V11</b> Thu gọn logo trong thanh điều hướng.</p>
+<p><b>V10</b> Tư vấn máy theo ngân sách và nhu cầu trong Chat AI.</p></div></details>
     <div class="ops-bar"><div id="opsPins"></div><button type="button" id="opsEdit" title="Tùy chỉnh lối tắt" aria-label="Tùy chỉnh lối tắt">Tùy chỉnh</button></div>
     <div class="analytics-periodbar">
       <div class="report-caption"><strong>Hoạt động website</strong><small id="opsUpdated" role="status"></small><span id="analyticsPeriodCaption">Hôm nay</span></div>
@@ -9989,10 +10060,15 @@ body.used-image-modal-open{overflow:hidden}
 <section id="priceEditorCard" class="panel" data-panel="priceEditor" style="display:none">
 <div class="pTop">
 <div class="pCounts"><span><i></i> Đang hiện <b id="sddPriceA4Count">0</b></span><span>Đang ẩn <b id="pHidden">0</b></span><span>Tổng <b id="pTotal">0</b></span></div>
-<div class="pActions"><small id="pStatus" role="status"></small><button id="pRetry" hidden>Thử lưu lại</button><button id="sddA4PreviewRefresh" title="Tải lại sản phẩm" aria-label="Tải lại sản phẩm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button id="sddA4AdminPng">Xuất PNG</button><button id="sddA4AdminPdf">Xuất PDF</button><button id="sddA4AdminPrint"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg> In A4</button></div>
+<div class="pActions"><small id="pStatus" role="status"></small><button id="pRetry" hidden>Thử lưu lại</button><button id="sddA4PreviewRefresh" title="Tải lại sản phẩm" aria-label="Tải lại sản phẩm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button id="sddA4AdminPng">Xuất PNG</button><button id="sddA4AdminPdf">Xuất PDF</button><button id="pTuneBtn" aria-expanded="false" aria-controls="pTune"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h6m5 0h7M3 17h10m5 0h3"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Căn chỉnh A4</button><button id="sddA4AdminPrint"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1"/></svg> In A4</button></div>
 </div>
 <div class="pSwitch"><button id="pEdit">Danh sách máy</button><button id="pView">Xem trước A4</button></div>
-<div class="pBody">
+<div class="pBody"><section id="pTune" aria-label="Căn chỉnh bảng giá">
+<div class="tuneTitle"><strong>Căn chỉnh A4</strong><button id="pDone">Xong</button></div>
+<div class="tuneMode"><button id="sddA4Auto">Tự động</button><button id="pManual">Thủ công</button><input id="sddA4ManualEnabled" type="checkbox" hidden></div>
+<fieldset><legend>Bố cục trang</legend><div class="pTuneRow"><label for="sddA4Font">Cỡ chữ<output id="sddA4FontOut" for="sddA4Font"></output></label><div><button data-inc="-1" aria-label="Giảm cỡ chữ">−</button><input id="sddA4Font" type="range" min="75" max="130" step="1" value="100"><button data-inc="1" aria-label="Tăng cỡ chữ">+</button></div></div><div class="pTuneRow"><label for="sddA4Row">Chiều cao dòng<output id="sddA4RowOut" for="sddA4Row"></output></label><div><button data-inc="-1" aria-label="Giảm chiều cao dòng">−</button><input id="sddA4Row" type="range" min="65" max="145" step="1" value="100"><button data-inc="1" aria-label="Tăng chiều cao dòng">+</button></div></div><div class="pTuneRow"><label for="sddA4Gap">Khoảng cách nhóm<output id="sddA4GapOut" for="sddA4Gap"></output></label><div><button data-inc="-1" aria-label="Giảm khoảng cách nhóm">−</button><input id="sddA4Gap" type="range" min="50" max="160" step="1" value="100"><button data-inc="1" aria-label="Tăng khoảng cách nhóm">+</button></div></div><div class="pTuneRow"><label for="sddA4Scale">Tỷ lệ toàn trang<output id="sddA4ScaleOut" for="sddA4Scale"></output></label><div><button data-inc="-1" aria-label="Giảm tỷ lệ toàn trang">−</button><input id="sddA4Scale" type="range" min="70" max="110" step="1" value="100"><button data-inc="1" aria-label="Tăng tỷ lệ toàn trang">+</button></div></div></fieldset><fieldset><legend>Độ rộng các cột</legend><div class="pTuneRow"><label for="sddA4ColName">Tên máy<output id="sddA4ColNameOut" for="sddA4ColName"></output></label><div><button data-inc="-1" aria-label="Giảm tên máy">−</button><input id="sddA4ColName" type="range" min="42" max="68" step="1" value="52"><button data-inc="1" aria-label="Tăng tên máy">+</button></div></div><div class="pTuneRow"><label for="sddA4ColMemory">Bộ nhớ<output id="sddA4ColMemoryOut" for="sddA4ColMemory"></output></label><div><button data-inc="-1" aria-label="Giảm bộ nhớ">−</button><input id="sddA4ColMemory" type="range" min="10" max="18" step="1" value="13"><button data-inc="1" aria-label="Tăng bộ nhớ">+</button></div></div><div class="pTuneRow"><label for="sddA4ColColor">Màu<output id="sddA4ColColorOut" for="sddA4ColColor"></output></label><div><button data-inc="-1" aria-label="Giảm màu">−</button><input id="sddA4ColColor" type="range" min="13" max="28" step="1" value="19"><button data-inc="1" aria-label="Tăng màu">+</button></div></div><div class="pTuneRow"><label for="sddA4ColPrice">Giá bán<output id="sddA4ColPriceOut" for="sddA4ColPrice"></output></label><div><button data-inc="-1" aria-label="Giảm giá bán">−</button><input id="sddA4ColPrice" type="range" min="13" max="22" step="1" value="16"><button data-inc="1" aria-label="Tăng giá bán">+</button></div></div></fieldset>
+<div class="tuneBottom"><button id="pUndo">Hoàn tác</button><button id="sddA4Reset">Đặt lại mặc định</button></div>
+</section>
 <div class="pLeft">
 <div class="pTools"><div><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="sddPriceAdminSearch" aria-label="Tìm máy" type="search" placeholder="Tìm máy, màu, dung lượng…"></div>
 <select id="pMode" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option><option value="shown">Đang hiện</option><option value="hidden">Đang ẩn</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option></select></div>
@@ -10005,21 +10081,7 @@ body.used-image-modal-open{overflow:hidden}
 <div class="pBar"><strong>Xem trước A4 ngang</strong><button id="pMinus" aria-label="Thu nhỏ">−</button><button id="pFit" title="Vừa khung">Vừa khung</button><button id="pPlus" aria-label="Phóng to">＋</button><button id="pWide">Mở rộng</button></div>
 <div class="pDesk"><div id="sddA4PreviewStage"><iframe id="sddA4PreviewFrame" title="Bảng giá A4 ngang" tabindex="-1"></iframe></div></div>
 <div class="pHelp">297 × 210 mm · In ngang ở tỷ lệ 100%, tắt đầu và chân trang.</div>
-<details><summary>Căn chỉnh khổ A4</summary><p id="sddPriceA4State"></p><div class="price-manual-card">
-      <div class="price-manual-head"><div><strong>Căn chỉnh A4 thủ công</strong><div class="price-a4-sub">Dùng khi muốn tự tinh chỉnh kích thước bảng trên màn hình và khi in.</div></div><label class="price-manual-switch"><input id="sddA4ManualEnabled" type="checkbox"> Bật căn chỉnh thủ công</label></div>
-      <div class="price-manual-grid">
-        <div class="price-manual-item"><label>Cỡ chữ <output id="sddA4FontOut">100%</output></label><input id="sddA4Font" type="range" min="75" max="130" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Chiều cao dòng <output id="sddA4RowOut">100%</output></label><input id="sddA4Row" type="range" min="65" max="145" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Khoảng cách bảng <output id="sddA4GapOut">100%</output></label><input id="sddA4Gap" type="range" min="50" max="160" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Tỷ lệ toàn trang <output id="sddA4ScaleOut">100%</output></label><input id="sddA4Scale" type="range" min="70" max="110" step="1" value="100"></div>
-        <div class="price-manual-item"><label>Cột Tên máy <output id="sddA4ColNameOut">52%</output></label><input id="sddA4ColName" type="range" min="42" max="68" step="1" value="52"></div>
-        <div class="price-manual-item"><label>Cột Bộ nhớ <output id="sddA4ColMemoryOut">13%</output></label><input id="sddA4ColMemory" type="range" min="10" max="18" step="1" value="13"></div>
-        <div class="price-manual-item"><label>Cột Màu <output id="sddA4ColColorOut">19%</output></label><input id="sddA4ColColor" type="range" min="13" max="28" step="1" value="19"></div>
-        <div class="price-manual-item"><label>Cột Giá bán <output id="sddA4ColPriceOut">16%</output></label><input id="sddA4ColPrice" type="range" min="13" max="22" step="1" value="16"></div>
-      </div>
-      <div class="price-manual-actions"><button id="sddA4Reset" type="button">Đặt lại 100%</button><button id="sddA4Auto" class="primary" type="button">Trở về tự động</button><span class="price-manual-note">Cỡ chữ = độ lớn chữ; Chiều cao dòng = độ thoáng từng máy; Khoảng cách bảng = khoảng cách giữa các hãng; Tỷ lệ toàn trang = phóng/thu toàn bộ nội dung khi in. 4 mục độ rộng cột cho phép tự cân Tên máy / Bộ nhớ / Màu / Giá bán; hệ thống sẽ tự chuẩn hóa tổng về 100% và co chữ ngang nhẹ khi cần để không che text.</span></div>
-    </div>
-    </details>
+
 </div>
 </div>
 </section>
@@ -15168,7 +15230,10 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   const a4Defaults={enabled:false,font:100,row:100,gap:100,scale:100,colName:52,colMemory:13,colColor:19,colPrice:16};
   function readA4(){try{return Object.assign({},a4Defaults,JSON.parse(localStorage.getItem(A4_KEY)||'{}'))}catch(e){return {...a4Defaults}}}
   function saveA4(v){const x=Object.assign({},a4Defaults,v||{});localStorage.setItem(A4_KEY,JSON.stringify(x));saveCloud();window.dispatchEvent(new CustomEvent('sdd-price-a4-settings',{detail:x}));return x}
-  function syncA4Controls(){const v=readA4();if(manualEnabled)manualEnabled.checked=!!v.enabled;if(fontRange)fontRange.value=v.font;if(rowRange)rowRange.value=v.row;if(gapRange)gapRange.value=v.gap;if(scaleRange)scaleRange.value=v.scale;if(colNameRange)colNameRange.value=v.colName;if(colMemoryRange)colMemoryRange.value=v.colMemory;if(colColorRange)colColorRange.value=v.colColor;if(colPriceRange)colPriceRange.value=v.colPrice;if(fontOut)fontOut.value=v.font+'%';if(rowOut)rowOut.value=v.row+'%';if(gapOut)gapOut.value=v.gap+'%';if(scaleOut)scaleOut.value=v.scale+'%';if(colNameOut)colNameOut.value=v.colName+'%';if(colMemoryOut)colMemoryOut.value=v.colMemory+'%';if(colColorOut)colColorOut.value=v.colColor+'%';if(colPriceOut)colPriceOut.value=v.colPrice+'%'}
+  function syncA4Controls(){const v=readA4();
+    autoA4.setAttribute('aria-pressed',String(!v.enabled));$('pManual').setAttribute('aria-pressed',String(!!v.enabled));
+    panel.querySelectorAll('#pTune input[type=range]').forEach(r=>{r.style.setProperty('--fill',((v[r.dataset.pref]??+r.value)-Number(r.min))*100/(r.max-r.min)+'%')});
+    if(manualEnabled)manualEnabled.checked=!!v.enabled;if(fontRange)fontRange.value=v.font;if(rowRange)rowRange.value=v.row;if(gapRange)gapRange.value=v.gap;if(scaleRange)scaleRange.value=v.scale;if(colNameRange)colNameRange.value=v.colName;if(colMemoryRange)colMemoryRange.value=v.colMemory;if(colColorRange)colColorRange.value=v.colColor;if(colPriceRange)colPriceRange.value=v.colPrice;if(fontOut)fontOut.value=v.font+'%';if(rowOut)rowOut.value=v.row+'%';if(gapOut)gapOut.value=v.gap+'%';if(scaleOut)scaleOut.value=v.scale+'%';if(colNameOut)colNameOut.value=v.colName+'%';if(colMemoryOut)colMemoryOut.value=v.colMemory+'%';if(colColorOut)colColorOut.value=v.colColor+'%';if(colPriceOut)colPriceOut.value=v.colPrice+'%'}
   function collectA4(){return {enabled:!!manualEnabled?.checked,font:+fontRange?.value||100,row:+rowRange?.value||100,gap:+gapRange?.value||100,scale:+scaleRange?.value||100,colName:+colNameRange?.value||52,colMemory:+colMemoryRange?.value||13,colColor:+colColorRange?.value||19,colPrice:+colPriceRange?.value||16}}
   // v900: Zoom theo tỷ lệ THỰC của khung A4 gốc 1123 x 794 px.
   // 100% = đúng kích thước gốc A4 preview; 50% = đúng một nửa; 200% = đúng gấp đôi.
@@ -15320,7 +15385,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   }
   function exportA4Pdf(){return downloadSheet(true)}
   function exportA4Png(){return downloadSheet(false)}
-  let bound=false;function bindA4(){if(bound)return;bound=true;syncA4Controls();bindA4WheelZoom();[fontRange,rowRange,gapRange,scaleRange,colNameRange,colMemoryRange,colColorRange,colPriceRange].forEach(el=>el&&el.addEventListener('input',()=>{const v=collectA4();saveA4(v);syncA4Controls();setTimeout(fitA4Preview,0)}));manualEnabled&&manualEnabled.addEventListener('change',()=>{saveA4(collectA4());syncA4Controls()});resetA4&&resetA4.addEventListener('click',()=>{saveA4({enabled:true,font:100,row:100,gap:100,scale:100,colName:52,colMemory:13,colColor:19,colPrice:16});syncA4Controls()});autoA4&&autoA4.addEventListener('click',()=>{saveA4({...a4Defaults,enabled:false});syncA4Controls()});previewFrame&&previewFrame.addEventListener('load',fitA4Preview);previewRefresh&&previewRefresh.addEventListener('click',refreshA4Preview);adminPdf&&adminPdf.addEventListener('click',exportA4Pdf);adminPng&&adminPng.addEventListener('click',exportA4Png);adminPrint&&adminPrint.addEventListener('click',()=>{if(adminPrint.dataset.printing==='1')return;adminPrint.dataset.printing='1';adminPrint.disabled=true;setTimeout(()=>{adminPrint.dataset.printing='0';adminPrint.disabled=false},1800);try{const w=previewFrame&&previewFrame.contentWindow;if(!w)throw new Error('preview');w.focus();try{if(typeof w.sddFreezePreviewForPrint==='function'){w.sddFreezePreviewForPrint();}else{if(typeof w.fitA4Print==='function')w.fitA4Print();if(w.document&&w.document.body){w.document.body.classList.add('a4-print-layout');void w.document.body.offsetHeight;}}}catch(_){};requestAnimationFrame(()=>requestAnimationFrame(()=>w.print()))}catch(e){status('Chưa thể in. Hãy tải lại bảng giá.')}});window.addEventListener('resize',fitA4Preview);setTimeout(fitA4Preview,80)}
+  let bound=false;function bindA4(){if(bound)return;bound=true;syncA4Controls();bindA4WheelZoom();[fontRange,rowRange,gapRange,scaleRange,colNameRange,colMemoryRange,colColorRange,colPriceRange].forEach(el=>el&&el.addEventListener('input',()=>{manualEnabled.checked=true;const v=collectA4();saveA4(v);syncA4Controls()}));manualEnabled&&manualEnabled.addEventListener('change',()=>{saveA4(collectA4());syncA4Controls()});resetA4&&resetA4.addEventListener('click',()=>{saveA4({enabled:true,font:100,row:100,gap:100,scale:100,colName:52,colMemory:13,colColor:19,colPrice:16});syncA4Controls()});autoA4&&autoA4.addEventListener('click',()=>{saveA4({...readA4(),enabled:false});syncA4Controls()});previewFrame&&previewFrame.addEventListener('load',fitA4Preview);previewRefresh&&previewRefresh.addEventListener('click',refreshA4Preview);adminPdf&&adminPdf.addEventListener('click',exportA4Pdf);adminPng&&adminPng.addEventListener('click',exportA4Png);adminPrint&&adminPrint.addEventListener('click',()=>{if(adminPrint.dataset.printing==='1')return;adminPrint.dataset.printing='1';adminPrint.disabled=true;setTimeout(()=>{adminPrint.dataset.printing='0';adminPrint.disabled=false},1800);try{const w=previewFrame&&previewFrame.contentWindow;if(!w)throw new Error('preview');w.focus();try{if(typeof w.sddFreezePreviewForPrint==='function'){w.sddFreezePreviewForPrint();}else{if(typeof w.fitA4Print==='function')w.fitA4Print();if(w.document&&w.document.body){w.document.body.classList.add('a4-print-layout');void w.document.body.offsetHeight;}}}catch(_){};requestAnimationFrame(()=>requestAnimationFrame(()=>w.print()))}catch(e){status('Chưa thể in. Hãy tải lại bảng giá.')}});window.addEventListener('resize',fitA4Preview);setTimeout(fitA4Preview,80)}
   function orderedModels(){const models=readModels(),order=readOrder(),pos=new Map(order.map((k,i)=>[k,i]));const groupPos=g=>{const i=brandOrder.indexOf(brandLabel(g));return i<0?brandOrder.length:i};return models.slice().sort((a,b)=>groupPos(a.group)-groupPos(b.group)||(pos.has(a.key)?pos.get(a.key):1e9)-(pos.has(b.key)?pos.get(b.key):1e9)||String(a.name||'').localeCompare(String(b.name||''),'vi'))}
   function moveKey(key,dir){const models=orderedModels(),i=models.findIndex(x=>x.key===key);if(i<0)return;const j=i+dir;if(j<0||j>=models.length||models[i].group!==models[j].group)return;[models[i],models[j]]=[models[j],models[i]];saveOrder(models.map(x=>x.key));render()}
   function moveBefore(srcKey,dstKey){if(srcKey===dstKey)return;const models=orderedModels(),from=models.findIndex(x=>x.key===srcKey),to=models.findIndex(x=>x.key===dstKey);if(from<0||to<0||models[from].group!==models[to].group)return;const [row]=models.splice(from,1);models.splice(to,0,row);saveOrder(models.map(x=>x.key));render()}
@@ -15401,6 +15466,29 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   $('pFit').onclick=fit;
   $('pPlus').onclick=()=>{previewScale*=1.2;fitA4Preview()};
   $('pMinus').onclick=()=>{previewScale/=1.2;fitA4Preview()};
+  let previousA4=null,wasWide=false,wasView=false;
+  const sliders=[fontRange,rowRange,gapRange,scaleRange,colNameRange,colMemoryRange,colColorRange,colPriceRange];
+  sliders.forEach((r,i)=>r.dataset.pref=['font','row','gap','scale','colName','colMemory','colColor','colPrice'][i]);
+  function toggleTune(on){
+    if(on){
+      previousA4=readA4();wasWide=panel.classList.contains('wideMode');wasView=panel.classList.contains('viewMode');
+      panel.classList.remove('wideMode');panel.classList.add('viewMode');syncA4Controls();
+      $('pTune').scrollTop=0;
+    }else{
+      panel.classList.toggle('wideMode',wasWide);panel.classList.toggle('viewMode',wasView)
+    }
+    panel.classList.toggle('tuning',on);$('pTuneBtn').setAttribute('aria-expanded',String(on));
+    panel.querySelector('.pRight').scrollTop=0;
+    requestAnimationFrame(fit)
+  }
+  $('pTuneBtn').onclick=()=>toggleTune(!panel.classList.contains('tuning'));
+  $('pDone').onclick=()=>toggleTune(false);
+  $('pUndo').onclick=()=>{if(previousA4){saveA4(previousA4);syncA4Controls()}};
+  $('pManual').onclick=()=>{manualEnabled.checked=true;saveA4(collectA4());syncA4Controls()};
+  panel.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{
+    const r=b.parentElement.querySelector('input');if(+b.dataset.inc>0)r.stepUp();else r.stepDown();
+    r.dispatchEvent(new Event('input',{bubbles:true}))
+  });
   function view(on){panel.classList.toggle('viewMode',on);requestAnimationFrame(fit)}
   $('pEdit').onclick=()=>view(false);$('pView').onclick=()=>view(true);
   $('pWide').onclick=()=>{$('pWide').textContent=panel.classList.toggle('wideMode')?'Thu gọn':'Mở rộng';requestAnimationFrame(fit)};
