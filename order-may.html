@@ -53,7 +53,61 @@ body{margin:0;background:var(--om-bg);color:var(--om-text)}
 /* v675: basic readable font */
 html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-serif!important;}
 </style>
-<link rel="stylesheet" href="/shop-v21.css"><script defer src="/shop-v21.js"></script></head>
+<link rel="stylesheet" href="/shop-v21.css"><script defer src="/shop-v21.js"></script><style>
+#sddMobileDrawer[hidden]{display:none!important}
+#sddMobileDrawer{background:#07152685!important;backdrop-filter:blur(5px);text-align:left}
+#sddMobileDrawer .m27{height:100%;max-height:100dvh;width:min(90vw,386px);background:#f5f7fb;display:flex;flex-direction:column;overflow:hidden;border-radius:0 24px 24px 0;color:#132442;box-shadow:10px 0 52px #06153429;font:14px/1.35 system-ui,sans-serif;letter-spacing:normal}
+.m27 *{box-sizing:border-box}
+#sddMobileDrawer .m27 a{text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.m27-top,.m27-foot,.m27 a{display:flex;align-items:center;gap:12px}
+.m27-top{background:repeating-radial-gradient(circle at 105% 158%,transparent 0 15px,#ffffff0e 16px,transparent 17px),linear-gradient(115deg,#0d203c,#254671);padding:calc(20px + env(safe-area-inset-top)) 18px 20px;color:white}
+/* Source viewport x=25 y=82 w=1248 h=234, preserve original artwork. */
+#sddMobileDrawer .m27-top{padding:calc(14px + env(safe-area-inset-top)) 16px 13px}
+.m27-top .brand28{flex:0 1 222px;min-width:0}
+.m27-top .logo28{width:100%;aspect-ratio:1248/234;overflow:hidden;border-radius:9px}
+#sddMobileDrawer .logo28 img{display:block;width:102.564103%;max-width:none;height:auto;transform:translate(-1.953125%,-19.203747%);border-radius:0}
+.m27-top small{display:flex;align-items:center;gap:5px;font-size:12px;color:#d7e4f6;margin:7px 0 0 2px}
+#sddMobileDrawer .brand28 svg{width:14px;height:14px;color:#ffa464}
+#sddMobileDrawer #sddMobileDrawerClose{flex:none}
+@media(max-height:740px){#sddMobileDrawer .m27-top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px}.m27-top .brand28{flex-basis:204px}.m27-top small{display:none}}
+#sddMobileDrawer #sddMobileDrawerClose{display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:50%;background:#ffffff19!important;border:1px solid #ffffff32!important;color:white!important;margin-left:auto;padding:0}
+.m27 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+#sddMobileDrawer .m27-nav{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:14px 15px 16px;background:#fff;scrollbar-width:thin}
+.m27-nav>*{flex:none}
+.m27-nav>strong{display:flex;align-items:center;gap:13px;margin:19px 10px 7px;color:#667792;text-transform:uppercase;font:750 11px/16px system-ui;letter-spacing:1.5px}
+.m27-nav>strong:after{content:"";height:1px;background:#e8edf3;flex:1}
+#sddMobileDrawer .m27-nav a{position:relative;display:flex;align-items:center;gap:15px;min-height:clamp(46px,6.35dvh,60px);color:#162740;line-height:1.3;font-size:15px;font-weight:620;padding:8px 14px;border-radius:12px}
+#sddMobileDrawer .m27-nav a>svg{flex:none;width:22px;height:22px;stroke-width:1.75;color:#445c7b}
+.m27-nav a:after{content:'';width:6px;height:6px;margin:0 3px 0 auto;border:solid #9aa9bc;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+#sddMobileDrawer .m27-nav a:is([aria-current],:active){color:#bd4400;background:#fff1e6}
+#sddMobileDrawer .m27-nav a[aria-current]>svg{color:#f35c00}
+.m27-nav a[aria-current]:after{border:0;background:#ef6000;border-radius:50%;width:7px;height:7px}
+#sddMobileDrawer .m27-nav .w30{background:radial-gradient(circle at 100% 140%,#2e5074 0 25%,#244161 25% 36%,transparent 36%),#142b49;color:white;gap:13px;padding:14px 15px;margin-top:13px;border-radius:16px;min-height:70px}
+#sddMobileDrawer .m27-nav .w30>svg{background:#ffffff16;padding:7px;width:40px;height:40px;border-radius:13px;color:#ffab69}
+.w30 small{display:block;color:#d2dfed;font-size:12px;font-weight:450;margin-top:3px}
+.w30:after{border-color:white}
+#sddMobileDrawer .m27-nav .w30[aria-current]{box-shadow:inset 0 0 0 2px #ff7719}
+#sddMobileDrawer .m27-foot{flex:none;background:white;border-top:1px solid #e7edf3;padding:16px 18px calc(17px + env(safe-area-inset-bottom));justify-content:space-between;gap:6px}
+#sddMobileDrawer .m27-foot a{color:#132946;font-size:15px;font-weight:750;gap:9px;min-height:46px}
+.m27-foot a:first-child svg{background:#fff0e5;color:#ed5900;padding:9px;width:39px;height:39px;border-radius:50%}
+.m27-foot small{display:block;font-size:11px;font-weight:500;color:#64758b;margin-bottom:3px}
+#sddMobileDrawer .m27-foot a:last-child{background:#1166e6;color:white;padding:0 14px;border-radius:13px;gap:7px;font-size:14px}
+@media(max-height:785px){
+#sddMobileDrawer .m27-nav{padding:10px 12px}
+.m27-nav>strong{margin:12px 12px 4px}
+#sddMobileDrawer .m27-nav a{min-height:45px}
+#sddMobileDrawer .m27-nav .w30{margin-top:7px;padding:10px 12px;min-height:60px}
+#sddMobileDrawer .m27-foot{padding-block:10px calc(10px + env(safe-area-inset-bottom))}
+}
+@media(max-width:374px){
+#sddMobileDrawer .m27-foot{padding-inline:12px}
+#sddMobileDrawer .m27-foot a{gap:6px;font-size:14px}
+#sddMobileDrawer .m27-foot a:last-child{padding:0 10px}
+.m27-foot a:last-child svg{display:none}
+.m27-foot a:first-child svg{width:32px;height:32px;padding:7px}
+}
+@media(prefers-reduced-motion:no-preference){#sddMobileDrawer:not([hidden]):not([aria-hidden=true]) .m27{animation:m27in .23s ease-out}@keyframes m27in{from{transform:translateX(-100%)}}}
+</style></head>
 <body class="shop21 page-order-may ">
 <header class="commerce-header sdd-header-v164">
   <div class="sdd-top-strip">
@@ -125,48 +179,19 @@ html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-se
   </div>
 
   <div class="sdd-mobile-drawer" id="sddMobileDrawer" hidden>
-    <div class="sdd-mobile-drawer-panel">
-      <div class="sdd-mobile-drawer-head">
-        <div class="sdd-mobile-drawer-title">
-          <img src="/assets/logo-square.jpg" alt="">
-          <div>
-            <strong>Danh mục</strong>
-            <small>Siêu Di Động Quy Nhơn</small>
-          </div>
-        </div>
-        <button id="sddMobileDrawerClose" type="button" aria-label="Đóng">×</button>
-      </div>
-
-      <nav class="sdd-mobile-nav-list">
-        <a href="/" data-sdd-drawer-nav="home"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span><span>Trang chủ</span><b>›</b></a>
-        <a href="/dien-thoai" data-sdd-main-nav="phone" data-sdd-drawer-nav="phone"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4"/><path d="M11 18.5h2"/></svg></span><span>Điện thoại</span><b>›</b></a>
-        <a href="/may-tinh-bang" data-sdd-main-nav="tablet" data-sdd-drawer-nav="tablet"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9.5 17h5"/></svg></span><span>Máy tính bảng</span><b>›</b></a>
-        <a href="/may-cu" data-sdd-main-nav="used" data-sdd-drawer-nav="used"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M10 6h4"/><path d="M9 15.5c1.7-2 4.3-2 6 0"/><path d="M10.5 18h3"/></svg></span><span>Máy cũ</span><b>›</b></a>
-        <a href="/phu-kien" data-sdd-drawer-nav="accessory"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V6a4 4 0 0 1 8 0v2"/><rect x="5" y="8" width="14" height="12" rx="3"/><path d="M9 12v1M15 12v1"/></svg></span><span>Phụ kiện</span><b>›</b></a>
-        <a href="/dich-vu" data-sdd-drawer-nav="service"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 17.5 3.5l3 3-3 3"/><path d="M4 20l8.5-8.5"/><path d="M5 4h5l1.5 1.5L8 9H4V5a1 1 0 0 1 1-1Z"/><path d="m12.5 14.5 2 2L13 18l-2-2"/></svg></span><span>Dịch vụ</span><b>›</b></a>
-        <a href="/tra-gop" data-sdd-drawer-nav="installment"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><span>Trả góp</span><b>›</b></a>
-        <a href="/order-may" data-sdd-drawer-nav="order"><span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M9 13h6"/></svg></span><span>Theo yêu cầu</span><b>›</b></a>
-        <a href="/tra-cuu-bao-hanh.html" class="sdd-mobile-warranty-menu-item" data-sdd-drawer-nav="warranty">
-          <span class="sdd-mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.8 2.9 8.4 7 10 4.1-1.6 7-5.2 7-10V6l-7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
-          <span>
-            <strong>Tra cứu bảo hành</strong>
-            <small>Kiểm tra bằng số điện thoại</small>
-          </span>
-          <b>›</b>
-        </a>
-      </nav>
-
-      <div class="sdd-mobile-drawer-footer">
-        <button id="sddMobileConsultBtn" type="button">
-          <span class="sdd-zalo-dot">Z</span>
-          <span>
-            <strong>Nhắn Zalo tư vấn ngay</strong>
-            <small>Nhân viên hỗ trợ trực tiếp</small>
-          </span>
-          <b>›</b>
-        </button>
-      </div>
-    </div>
+    <div class="m27" role="dialog" aria-modal="true" aria-label="Danh mục">
+ <div class="m27-top"><div class="brand28"><div class="logo28"><img src="/assets/menu-logo-v28.webp" width="1280" height="427" alt="Siêu Di Động"></div><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Cửa hàng Quy Nhơn</small></div>
+ <button id="sddMobileDrawerClose" aria-label="Đóng danh mục" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <nav class="m27-nav" aria-label="Danh mục"><a href="/" data-sdd-drawer-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Trang chủ</span></a>
+<strong>Sản phẩm</strong><a href="/dien-thoai" data-sdd-main-nav="phone" data-sdd-drawer-nav="phone"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg><span>Điện thoại</span></a>
+<a href="/may-tinh-bang" data-sdd-main-nav="tablet" data-sdd-drawer-nav="tablet"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M18.5 11v2"/></svg><span>Máy tính bảng</span></a>
+<a href="/may-cu" data-sdd-main-nav="used" data-sdd-drawer-nav="used"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="13" height="20" rx="3"/><path d="M9 5h3"/><circle cx="16.5" cy="16.5" r="6" fill="white"/><path d="m14 16.5 1.7 1.7 3.3-3.6"/></svg><span>Máy cũ</span></a>
+<a href="/phu-kien" data-sdd-drawer-nav="accessory"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span>Phụ kiện</span></a>
+<strong>Dịch vụ &amp; hỗ trợ</strong><a href="/dich-vu" data-sdd-drawer-nav="service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 17.5 3.5l3 3-3 3"/><path d="M4 20l8.5-8.5"/><path d="M5 4h5l1.5 1.5L8 9H4V5a1 1 0 0 1 1-1Z"/><path d="m12.5 14.5 2 2L13 18l-2-2"/></svg><span>Dịch vụ</span></a>
+<a href="/tra-gop" data-sdd-drawer-nav="installment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg><span>Trả góp</span></a>
+<a href="/order-may" data-sdd-drawer-nav="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M9 13h6"/></svg><span>Máy theo yêu cầu</span></a>
+<a href="/tra-cuu-bao-hanh.html"  class="w30" data-sdd-drawer-nav="warranty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.8 2.9 8.4 7 10 4.1-1.6 7-5.2 7-10V6l-7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span>Tra cứu bảo hành<small>Nhập số điện thoại để kiểm tra</small></span></a>
+</nav><div class="m27-foot"><a href="tel:0353105423"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l1.5 5-2 2a16 16 0 0 0 6 6l2-2 5 1.5V20c0 1-1 2-3 1C10 20 4 14 3 6q0-3 2-3Z"/></svg><span><small>Gọi tư vấn · 8h – 21h</small>0353 105 423</span></a><a href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17-4Z"/><path d="M8 12h.1m4 0h.1m4 0h.1" stroke-width="2.5"/></svg>Nhắn Zalo</a></div></div>
   </div>
 </header>
 <main class="order-page">
@@ -398,4 +423,30 @@ html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-se
   else window.addEventListener('load',function(){setTimeout(preload,1600)},{once:true});
 })();
 </script>
-</body></html>
+<script>
+(()=>{
+ const d=document.getElementById('sddMobileDrawer'),btn=document.getElementById('sddMobileMenuBtn'),close=document.getElementById('sddMobileDrawerClose');
+ if(!d||!btn||!close)return;
+ btn.setAttribute('aria-controls',d.id);
+ function update(){
+   const opened=!d.hidden&&d.getAttribute('aria-hidden')!=='true';
+   btn.setAttribute('aria-expanded',opened);
+   if(!opened){if(d.contains(document.activeElement))btn.focus({preventScroll:true});return}
+   let path=location.pathname.replace(/\.html$|\/$/g,'')||'/';
+   for(const a of d.querySelectorAll('[data-sdd-drawer-nav]')){
+     if(a.pathname.replace(/\.html$/,'')===path)a.setAttribute('aria-current','page');
+     else a.removeAttribute('aria-current');
+   }
+   requestAnimationFrame(()=>{if(!d.hidden&&d.getAttribute('aria-hidden')!=='true')close.focus({preventScroll:true})})
+ }
+ new MutationObserver(update).observe(d,{attributes:true,attributeFilter:['hidden','aria-hidden','class']});
+ d.addEventListener('keydown',e=>{
+   if(e.key==='Escape')close.click();
+   if(e.key!=='Tab')return;
+   const end=d.querySelector('.m27-foot a:last-child');
+   if(e.shiftKey&&e.target===close){e.preventDefault();end.focus()}
+   if(!e.shiftKey&&e.target===end){e.preventDefault();close.focus()}
+ });
+ update()
+})();
+</script></body></html>
