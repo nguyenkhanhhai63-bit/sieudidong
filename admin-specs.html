@@ -8303,7 +8303,133 @@ window.sddR2Upload=async function(file){
   const r=await fetch('/api/admin/r2-images',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({data})});const d=await r.json();if(!r.ok||!d.secure_url)throw Error(d.error||'Upload thất bại');return d;
  } finally {source?.close?.();if(objectUrl)URL.revokeObjectURL(objectUrl);}
 };
-</script></head>
+</script><style id="sdd-admin-2026">
+@layer sddAdmin {
+@media screen {
+body.authenticated{background:#f3f6fa!important;--line:#e1e7ef;--ink:#16253d;--muted:#54657d;--gap:14px}
+.admin-sidebar,.admin-topbar{background:white!important;box-shadow:none!important;border-color:var(--line)!important}
+.admin-topbar{border-top:none!important}
+#adminPageSubtitle,.sidebar-brand span,.admin-profile span{color:var(--muted)!important;font-size:12px!important}
+#adminSidebar :is(.admin-tabs,.sidebar-shortcuts){background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut){font-size:13px!important;font-weight:600!important;min-height:43px!important;height:auto!important;padding:6px 10px!important;border-radius:10px!important;box-shadow:none!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut).active{background:#ffede0!important;color:#b43c02!important;border-color:transparent!important}
+#adminSidebar .active :is(.nav-icon,.shortcut-icon){background:#f7630c!important;color:white!important}
+#adminSidebar .sidebar-section-title{color:#677991!important;margin:18px 8px 9px!important;letter-spacing:1.2px!important}
+#adminSidebar .sidebar-shortcut b{font-size:10px!important}
+#analyticsCard,.analytics-shell,.analytics-periodbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#analyticsCard{font-variant-numeric:tabular-nums}
+#analyticsCard .analytics-periodbar{display:flex!important;align-items:center!important;flex-direction:row!important;flex-wrap:wrap!important;gap:10px!important;margin:4px 0 18px!important;height:auto!important;justify-content:flex-start!important}
+.report-caption{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);font-size:19px;letter-spacing:-.45px}
+#analyticsPeriodCaption{display:none!important}
+#analyticsPeriodTabs{display:flex!important;gap:3px!important;padding:4px!important;border:1px solid var(--line)!important;background:white!important;border-radius:12px!important;box-shadow:none!important;width:auto!important}
+#analyticsCard .period-tab,#analyticsCard #refreshAnalytics{height:35px!important;min-height:35px!important;border:0!important;padding:0 13px!important;border-radius:8px!important;background:transparent!important;font:600 13px Arial,sans-serif!important;color:var(--muted)!important;box-shadow:none!important}
+#analyticsCard #refreshAnalytics{order:2;display:inline-flex!important;align-items:center!important;gap:8px!important;justify-content:center!important;border:1px solid var(--line)!important;background:white!important;height:43px!important;width:auto!important}
+#analyticsCard :is(#refreshAnalytics,.period-tab):hover{background:#fff2e8!important;color:#b53a05!important}
+#analyticsCard .period-tab.active{color:white!important;background:#d94c05!important}
+#analyticsCard :is(button,select):focus-visible,#adminSidebar button:focus-visible{outline:3px solid #3773da!important;outline-offset:1px}
+#analyticsCard :is(.metric-grid-main,.traffic-insights-row,.analytics-grid,.v518-primary-row,.v879-secondary-grid){gap:var(--gap)!important}
+#analyticsCard .metric-grid-main{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:0 0 var(--gap)!important}
+#analyticsCard .metric-grid-main .metric,#analyticsCard .abox{border:1px solid var(--line)!important;background:white!important;border-radius:15px!important;box-shadow:0 3px 6px #1c365004!important}
+#analyticsCard .metric-grid-main .metric{display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto 1fr auto!important;grid-column:auto!important;align-items:center!important;justify-items:start!important;gap:7px 4px!important;min-height:121px!important;height:auto!important;max-height:none!important;padding:16px!important;text-align:left!important;position:relative!important}
+#analyticsCard .metric-grid-main .metric>*{margin:0!important;position:static!important;transform:none!important;white-space:normal!important}
+#analyticsCard .metric-grid-main small{grid-area:1/1/2/3;color:var(--muted)!important;font-size:13px!important;line-height:1.25!important;font-weight:600!important}
+#analyticsCard .metric-grid-main strong{grid-area:2/1/3/2;color:var(--ink)!important;font-size:clamp(25px,2vw,34px)!important;letter-spacing:-1px!important;line-height:1.15!important;max-width:100%;overflow-wrap:anywhere}
+#analyticsCard .metric-grid-main .metric-icon{grid-area:2/2/3/3;justify-self:end;width:34px!important;height:34px!important;border-radius:11px!important}
+#analyticsCard .metric-grid-main em{grid-area:3/1/4/2;font-size:11.5px!important;line-height:1.4!important;color:var(--muted)!important}
+#analyticsCard .metric-grid-main .metric-trend{grid-area:3/2/4/3;justify-self:end;font-size:12px!important}
+#analyticsCard .metric-grid-main .metric-trend.up{color:#037e59!important}
+#analyticsCard .metric-grid-main .metric-trend.down{color:#c13332!important}
+#analyticsCard .metric-grid-main .metric:first-child{background:linear-gradient(118deg,#142740,#244570)!important;border-color:#213e64!important}
+#analyticsCard .metric:first-child :is(strong,small,em){color:white!important}
+#analyticsCard .metric:first-child .metric-icon{color:white!important;background:#ffffff24!important}
+#analyticsCard .metric:first-child .metric-trend.up{color:#79f5be!important}
+#analyticsCard .metric:first-child .metric-trend.down{color:#ffbcac!important}
+#analyticsCard .metric-total .metric-icon{background:#fff2dc!important;color:#bf6304!important}
+#analyticsCard .traffic-insights-row{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;margin:0!important}
+#analyticsCard .traffic-insights-row>.abox{grid-area:auto!important;order:0!important;height:auto!important;min-height:271px!important;max-height:none!important;width:100%!important;min-width:0!important;margin:0!important}
+#analyticsCard .traffic-insights-row .traffic-hour-box{order:1!important}
+#analyticsCard .traffic-insights-row .traffic-source-box{order:2!important}
+#analyticsCard .abox h2{font-size:15px!important;color:var(--ink)!important;line-height:1.35!important;letter-spacing:-.2px!important}
+#analyticsCard .traffic-chart-head,#analyticsCard .traffic-insights-row>.abox>h2{padding:12px 16px!important;min-height:52px!important;display:flex!important;align-items:center!important;gap:6px!important}
+#analyticsCard .traffic-chart-head h2{padding:0!important}
+#analyticsCard .traffic-axis-label{font-size:13px!important;fill:var(--muted)!important}
+#analyticsCard :is(.traffic-source-row,.traffic-source-row span,.traffic-source-row b,.device-legend *:not(i),.ranklist span,.ranklist b){font-size:12.5px!important}
+#analyticsCard .analytics-grid{margin-top:var(--gap)!important}
+#analyticsCard .v518-primary-row{grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important}
+#analyticsCard .v920-heat-cell{height:19px!important;min-height:19px!important;max-height:19px!important}
+#analyticsCard .v920-heat-note{display:none!important}
+#analyticsCard .v920-heatmap{min-width:455px!important}
+#analyticsCard .traffic-hour-wrap{overflow-x:auto!important}
+@media(min-width:1850px){
+#analyticsCard .metric-grid-main{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+#analyticsCard .traffic-insights-row{grid-template-columns:1.25fr 1fr!important}
+}
+@media(max-width:1250px){
+#analyticsCard .v518-primary-row{grid-template-columns:minmax(0,1fr)!important}
+#analyticsPeriodTabs{order:3;width:100%!important}
+#analyticsPeriodTabs button{flex:1}
+#analyticsCard .metric-grid-main .metric{padding:12px!important}
+}
+@media(max-width:1050px){
+#analyticsCard .traffic-insights-row{grid-template-columns:minmax(0,1fr)!important}
+#analyticsCard .metric-grid-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+body.authenticated{--gap:10px}
+.report-caption{font-size:16px}
+#analyticsCard #refreshAnalytics{height:36px!important;padding:0 9px!important;font-size:12px!important}
+#analyticsCard .analytics-periodbar{margin:0 0 12px!important}
+#analyticsCard #analyticsPeriodTabs{display:grid!important;grid-template-columns:repeat(3,1fr)!important}
+#analyticsCard .period-tab{padding:0 3px!important}
+#analyticsCard .metric-grid-main .metric{padding:12px 10px!important;min-height:110px!important;gap:5px 2px!important}
+#analyticsCard .metric-grid-main small{font-size:12px!important}
+#analyticsCard .metric-grid-main em,#analyticsCard .metric-grid-main .metric-trend{font-size:10.5px!important}
+#analyticsCard .metric-grid-main .metric-icon{width:28px!important;height:28px!important}
+#analyticsCard .abox h2{font-size:14px!important}
+}
+}
+}
+</style>
+<style>
+@layer sddAdmin {
+@media screen {
+#analyticsCard .traffic-hour-wrap{height:auto!important;max-height:none!important;min-height:0!important;padding:10px 14px!important;overflow-y:auto!important}
+#analyticsCard .traffic-line-svg text{font-size:15px!important;fill:#53647d!important}
+#analyticsCard .traffic-chart-head{height:54px!important;min-height:54px!important;padding:8px 16px!important}
+#analyticsCard #trafficChartRange{font-size:12px!important}
+#analyticsCard .metric-grid-main .metric:not(:has(.metric-trend:not([hidden]))) em{grid-column:1/-1!important}
+#analyticsCard .v920-heat-levels{font-size:11px!important}
+#analyticsCard .traffic-source-list{justify-content:space-evenly!important}
+#adminSidebar :is(.admin-tab,.sidebar-shortcut).active:after{background:#e8661f!important}
+@media(min-width:2050px){
+#analyticsCard .traffic-insights-row{grid-template-columns:1.25fr .92fr 1.28fr 1fr!important}
+}
+@media(max-width:760px){
+#analyticsCard .traffic-line-svg text{font-size:20px!important}
+#analyticsCard .traffic-insights-row>.traffic-line-card{min-height:0!important}
+#analyticsCard #trafficChart{height:165px!important;min-height:0!important}
+#analyticsCard .traffic-line-svg{height:100%!important;min-height:0!important}
+#analyticsCard .metric-grid-main .metric-ai em{max-width:100%!important}
+#analyticsCard .traffic-hour-wrap{padding:9px!important}
+#analyticsCard .v920-heat-axis,#analyticsCard .v920-heat-grid{grid-template-columns:54px repeat(12,minmax(0,1fr))!important}
+}
+}
+}
+</style>
+<style>
+@layer sddAdmin {
+@media screen and (min-width:761px) and (max-width:900px){
+body.authenticated .admin-topbar{left:0!important;width:100%!important}
+body.authenticated #sidebarToggle{display:inline-flex!important}
+.admin-quick-search{display:none!important}
+}
+@media screen and (min-width:2200px){
+body.authenticated:not(.sidebar-collapsed){--sidebar-w:286px!important}
+}
+}
+</style>
+
+</head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
 
@@ -8534,15 +8660,9 @@ window.sddR2Upload=async function(file){
         <span class="live-chip"><i></i> Dữ liệu trực tiếp</span>
       </div>
     </div>
-    <div class="head">
-      <div><h1>Báo cáo & thống kê</h1><p>Theo dõi hoạt động website theo ngày, tuần, tháng và năm.</p></div>
-      <button id="refreshAnalytics" class="secondary" type="button">Làm mới</button>
-    </div>
     <div class="analytics-periodbar">
-      <div class="periodbar-copy">
-        <strong>Khoảng thời gian</strong>
-        <span id="analyticsPeriodCaption">Hôm nay</span>
-      </div>
+      <div class="report-caption"><strong>Hoạt động website</strong><span id="analyticsPeriodCaption">Hôm nay</span></div>
+      <button id="refreshAnalytics" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Làm mới</button>
       <div class="period-tabs" id="analyticsPeriodTabs">
         <button type="button" class="period-tab active" data-period="today">Hôm nay</button>
         <button type="button" class="period-tab" data-period="yesterday">Hôm qua</button>
@@ -8560,11 +8680,11 @@ window.sddR2Upload=async function(file){
           <div class="metric metric-accent-blue"><small>Khách truy cập</small><strong id="mTodayVisitors">0</strong><em id="mVisitors30">Theo kỳ đang chọn</em></div>
           <div class="metric"><small>Lượt truy cập</small><strong id="mTodayViews">0</strong><em id="mViews7">Theo kỳ đang chọn</em></div>
           <div class="metric"><small>Đang online</small><strong id="mOnlineNow">0</strong><em>Trong 5 phút gần nhất</em></div>
-          <div class="metric"><small>Xem chi tiết sản phẩm</small><strong id="mDetailClicks">0</strong><em id="mDetailPeriod">Theo kỳ đang chọn</em></div>
+          <div class="metric"><small>Lượt xem sản phẩm</small><strong id="mDetailClicks">0</strong><em id="mDetailPeriod">Theo kỳ đang chọn</em></div>
           <div class="metric"><small>Lượt so sánh</small><strong id="mTodayCompare">0</strong><em id="mCompare30">Theo kỳ đang chọn</em></div>
           <div class="metric"><small>Bấm Zalo</small><strong id="mTodayZalo">0</strong><em id="mZalo30">Theo kỳ đang chọn</em></div>
-          <div class="metric metric-ai"><small>Khách dùng AI chatbox</small><strong id="mAiUsers">0</strong><em id="mAiQuestionsPeriod">0 câu hỏi · Hôm nay</em></div>
-          <div class="metric metric-total"><small>Tổng lượt truy cập hệ thống</small><strong id="mViews30">0</strong><em id="mTotalViews">Từ khi bật thống kê</em></div>
+          <div class="metric metric-ai"><small>Khách dùng AI</small><strong id="mAiUsers">0</strong><em id="mAiQuestionsPeriod">0 câu hỏi · Hôm nay</em></div>
+          <div class="metric metric-total"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg></span><small>Tổng lượt truy cập</small><strong id="mViews30">0</strong><em id="mTotalViews">Từ khi bật thống kê</em></div>
         </div>
         <!-- v514: hàng thứ 2 gồm 4 thống kê truy cập -->
         <div class="traffic-insights-row traffic-insights-row-top traffic-insights-row-four">
@@ -8600,7 +8720,7 @@ window.sddR2Upload=async function(file){
           <div class="abox monthly-box ai-history-box">
   <div class="ai-history-head">
     <div>
-      <h2>Lịch sử khách hỏi AI chatbox</h2>
+      <h2>Hội thoại với AI</h2>
       <p id="aiHistoryPeriodLabel">Theo khoảng thời gian đang chọn</p>
     </div>
     <button id="aiHistoryMoreBtn" class="ai-history-more-btn" type="button">Xem thêm</button>
@@ -9968,7 +10088,7 @@ function renderTrafficForPeriod(d,period){
   const step=Math.max(1,Math.ceil(rawMax/(3*magnitude))*magnitude);
   const yMax=Math.max(step*3,Math.ceil(rawMax/step)*step);
 
-  const W=900,H=286, left=58,right=18,top=24,bottom=42;
+  const W=630,H=235, left=62,right=32,top=18,bottom=37;
   const plotW=W-left-right, plotH=H-top-bottom;
   const n=rows.length;
   const x=i=>left+(n<=1?plotW/2:(i/(n-1))*plotW);
@@ -9993,12 +10113,12 @@ function renderTrafficForPeriod(d,period){
   const linePath=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ');
   const areaPath=`M ${pts[0][0]} ${top+plotH} `+pts.map((p,i)=>(i?'L':'L')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' ')+` L ${pts[pts.length-1][0]} ${top+plotH} Z`;
 
-  const maxLabels=selected==="days30"?7:12;
+  const maxLabels=7;
   const every=Math.max(1,Math.ceil(n/maxLabels));
   let labels="",dots="";
   rows.forEach((row,i)=>{
     const [xx,yy]=pts[i];
-    if(i%every===0 || i===n-1) labels+=`<text x="${xx}" y="${H-13}" text-anchor="middle" class="tl-xlabel">${escHtml(labelFor(row))}</text>`;
+    if(i===n-1 || (i%every===0 && n-1-i >= (n-1)/8)) labels+=`<text x="${xx}" y="${H-13}" text-anchor="middle" class="tl-xlabel">${escHtml(labelFor(row))}</text>`;
     const raw=String(isYear?row.month:row.date||"");
     dots+=`<g class="tl-point"><circle cx="${xx}" cy="${yy}" r="5"/><circle cx="${xx}" cy="${yy}" r="13" class="tl-hit"><title>${escHtml(labelFor(row))}: ${fmt(values[i])} lượt truy cập</title></circle></g>`;
   });
@@ -14811,7 +14931,64 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 })();
 </script>
-\n<script id="v753-admin-kiotviet-iphone-inside-used">\n(function(){\n  function txt(el){return String((el&&el.textContent)||'').replace(/\\s+/g,' ').trim()}\n  function isIphone(el){return /\\biphone\\b/i.test(txt(el))}\n  function realCards(g){\n    if(!g)return [];\n    return Array.from(g.children).filter(function(el){\n      if(!el||el.nodeType!==1||el.matches('.loading,.empty,.acc-public-empty,.sdd-price-empty'))return false;\n      var t=txt(el); return t && !/^(Đang tải|Hiện chưa có sản phẩm|Chưa có sản phẩm|Không có sản phẩm|Chưa tải được)/i.test(t);\n    });\n  }\n  function cardName(c){var n=c.querySelector('h1,h2,h3,h4,.product-name,.name,.title,[class*="name"]');return txt(n||c)}\n  function cardPrice(c){var p=c.querySelector('.price,.product-price,[class*="price"]');return txt(p||'')}\n  function render(cards){\n    var list=document.getElementById('usedKiotIphoneList'), st=document.getElementById('usedKiotIphoneStatus');\n    if(!list||!st)return;\n    var seen=new Set(), iph=[];\n    cards.filter(isIphone).forEach(function(c){var n=cardName(c);var k=n.toLowerCase();if(n&&!seen.has(k)){seen.add(k);iph.push(c)}});\n    st.textContent='✓ KiotViet: '+iph.length+' iPhone đang được xếp vào Máy cũ'; st.style.color='#15803d';\n    list.innerHTML='';\n    iph.forEach(function(c){\n      var d=document.createElement('div'); d.style.cssText='border:1px solid #e4e7ec;border-radius:12px;padding:12px;background:#fff;min-width:0';\n      var n=document.createElement('div');n.style.cssText='font-weight:800;color:#101828;line-height:1.35';n.textContent=cardName(c);d.appendChild(n);\n      var price=cardPrice(c);if(price){var p=document.createElement('div');p.style.cssText='margin-top:6px;font-weight:800;color:#e11900';p.textContent=price;d.appendChild(p)}\n      var tag=document.createElement('div');tag.style.cssText='margin-top:7px;font-size:12px;color:#667085';tag.textContent='Nguồn: KiotViet → Máy cũ';d.appendChild(tag);list.appendChild(d);\n    });\n  }\n  function load(){\n    var st=document.getElementById('usedKiotIphoneStatus'), list=document.getElementById('usedKiotIphoneList'); if(!st||!list)return;\n    st.textContent='KiotViet: đang đồng bộ iPhone...';st.style.color='#667085';list.innerHTML='';\n    var old=document.getElementById('v753KiotIphoneFrame');if(old)old.remove();\n    var f=document.createElement('iframe');f.id='v753KiotIphoneFrame';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;border:0';\n    f.src='/dien-thoai?_sdd_used_source=1&_admin_kiot_iphone=1&_ts='+Date.now();document.body.appendChild(f);\n    var start=Date.now(),last='',stable=0;\n    function check(){\n      if(!f.isConnected)return;\n      try{var d=f.contentDocument,g=d&&d.querySelector('#productGrid,.product-grid,.products-grid'),cards=realCards(g),iph=cards.filter(isIphone),sig=iph.map(cardName).join('||');\n        if(sig&&sig!==last){last=sig;stable=Date.now()}\n        if(iph.length&&stable&&Date.now()-stable>900){render(iph);f.remove();return}\n      }catch(e){}\n      if(Date.now()-start<30000)setTimeout(check,300);else{st.textContent='Không tải được iPhone từ KiotViet. Bấm Đồng bộ iPhone để thử lại.';st.style.color='#b42318';f.remove()}\n    }\n    f.addEventListener('load',function(){setTimeout(check,350)});setTimeout(check,700);\n  }\n  document.addEventListener('click',function(e){if(e.target&&e.target.id==='reloadKiotIphones')load()});\n  document.addEventListener('DOMContentLoaded',function(){setTimeout(load,700)});\n  setTimeout(load,1200);\n})();\n</script>\n
+<script id="v753-admin-kiotviet-iphone-inside-used">
+(function(){
+  function txt(el){return String((el&&el.textContent)||'').replace(/\s+/g,' ').trim()}
+  function isIphone(el){return /\biphone\b/i.test(txt(el))}
+  function realCards(g){
+    if(!g)return [];
+    return Array.from(g.children).filter(function(el){
+      if(!el||el.nodeType!==1||el.matches('.loading,.empty,.acc-public-empty,.sdd-price-empty'))return false;
+      var t=txt(el); return t && !/^(Đang tải|Hiện chưa có sản phẩm|Chưa có sản phẩm|Không có sản phẩm|Chưa tải được)/i.test(t);
+    });
+  }
+  function cardName(c){var n=c.querySelector('h1,h2,h3,h4,.product-name,.name,.title,[class*="name"]');return txt(n||c)}
+  function cardPrice(c){var p=c.querySelector('.price,.product-price,[class*="price"]');return txt(p||'')}
+  function render(cards){
+    var list=document.getElementById('usedKiotIphoneList'), st=document.getElementById('usedKiotIphoneStatus');
+    if(!list||!st)return;
+    var seen=new Set(), iph=[];
+    cards.filter(isIphone).forEach(function(c){var n=cardName(c);var k=n.toLowerCase();if(n&&!seen.has(k)){seen.add(k);iph.push(c)}});
+    st.textContent='✓ KiotViet: '+iph.length+' iPhone đang được xếp vào Máy cũ'; st.style.color='#15803d';
+    list.innerHTML='';
+    iph.forEach(function(c){
+      var d=document.createElement('div'); d.style.cssText='border:1px solid #e4e7ec;border-radius:12px;padding:12px;background:#fff;min-width:0';
+      var n=document.createElement('div');n.style.cssText='font-weight:800;color:#101828;line-height:1.35';n.textContent=cardName(c);d.appendChild(n);
+      var price=cardPrice(c);if(price){var p=document.createElement('div');p.style.cssText='margin-top:6px;font-weight:800;color:#e11900';p.textContent=price;d.appendChild(p)}
+      var tag=document.createElement('div');tag.style.cssText='margin-top:7px;font-size:12px;color:#667085';tag.textContent='Nguồn: KiotViet → Máy cũ';d.appendChild(tag);list.appendChild(d);
+    });
+  }
+  function load(){
+    var st=document.getElementById('usedKiotIphoneStatus'), list=document.getElementById('usedKiotIphoneList'); if(!st||!list)return;
+    st.textContent='KiotViet: đang đồng bộ iPhone...';st.style.color='#667085';list.innerHTML='';
+    var old=document.getElementById('v753KiotIphoneFrame');if(old)old.remove();
+    var f=document.createElement('iframe');f.id='v753KiotIphoneFrame';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:-9999px;border:0';
+    f.src='/dien-thoai?_sdd_used_source=1&_admin_kiot_iphone=1&_ts='+Date.now();document.body.appendChild(f);
+    var start=Date.now(),last='',stable=0;
+    function check(){
+      if(!f.isConnected)return;
+      try{var d=f.contentDocument,g=d&&d.querySelector('#productGrid,.product-grid,.products-grid'),cards=realCards(g),iph=cards.filter(isIphone),sig=iph.map(cardName).join('||');
+        if(sig&&sig!==last){last=sig;stable=Date.now()}
+        if(iph.length&&stable&&Date.now()-stable>900){render(iph);f.remove();return}
+      }catch(e){}
+      if(Date.now()-start<30000)setTimeout(check,300);else{st.textContent='Không tải được iPhone từ KiotViet. Bấm Đồng bộ iPhone để thử lại.';st.style.color='#b42318';f.remove()}
+    }
+    f.addEventListener('load',function(){setTimeout(check,350)});setTimeout(check,700);
+  }
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='reloadKiotIphones')load()});
+  // Load the catalogue only when the used-phone panel is visible.
+  const panel=document.getElementById('usedKiotIphoneList');
+  if(panel && 'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        observer.disconnect();
+        if(!document.getElementById('v753KiotIphoneFrame') && !panel.children.length) load();
+      }
+    });
+    observer.observe(panel);
+  }
+})();
+</script>
 
 <style id="v870-price-editor-compact-ui">
 /* v870 - Ưu tiên thao tác edit; A4 chỉ mở khi cần */
@@ -16054,7 +16231,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
     row.style.setProperty('max-width',w+'px','important');
     row.style.setProperty('grid-column','1 / -1','important');
     row.style.setProperty('justify-self','start','important');
-    row.style.setProperty('grid-template-columns','minmax(0,5fr) minmax(0,7fr)','important');
+    row.style.removeProperty('grid-template-columns');
 
     /* Đồng bộ luôn grid với hàng tham chiếu, không để container cha bó lại. */
     grid.style.setProperty('width',w+'px','important');
