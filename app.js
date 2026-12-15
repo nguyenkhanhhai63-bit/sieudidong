@@ -1096,7 +1096,8 @@ function kvCondition34(p,v){
 }
 function showCondition34(host,item){
   host.querySelector(':scope > .kv-condition34')?.remove();
-  if(!item?.kvCondition)return;
+  // The used inventory (including KiotViet iPhones) keeps its original condition.
+  if(!item?.kvCondition || sddProductKind(item)==="used")return;
   const badge=document.createElement('span');
   badge.className='kv-condition34'+(item.kvCondition==='Hàng lướt'?' like-new34':'');
   badge.textContent=item.kvCondition;
@@ -1140,7 +1141,7 @@ function flattenProducts(raw){
         image:v.image || p.image || "",
         categoryName:iphoneModel ? "Máy cũ" : (p.categoryName || "Khác"),
         rootCategoryName:iphoneModel ? "Máy cũ" : (p.rootCategoryName || p.categoryName || "Khác"),
-        kvCondition:kvCondition34(p,v),
+        kvCondition:sourceType==="kiot-iphone-used" || [p.categoryName,p.rootCategoryName,v.categoryName,v.rootCategoryName].some(c=>/^máy cũ$/i.test(String(c||"").trim())) ? "" : kvCondition34(p,v),
         kvBrand:p.sourceType==='used'?'':String(v.brand||p.brand||'').trim(),
         brand:iphoneModel ? "Apple" : resolveProductBrand(p, fullName),
         sourceType,
