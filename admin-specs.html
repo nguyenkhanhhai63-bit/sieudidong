@@ -9194,6 +9194,70 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 #priceEditorCard.tuning .pBar strong{display:none}
 }
 @media(max-width:600px){#analyticsCard #releaseInfo{padding:10px}#releaseInfo summary{gap:6px}#releaseInfo summary span{margin-left:0}}
+</style><style id="loading46">body.auth-pending #authLoading{background:radial-gradient(ellipse at 50% 44%,#183352 0%,#0a182d 48%,#060d1b 90%)!important}
+#authLoading::before{background:linear-gradient(#8dbefe11 1px,transparent 1px),linear-gradient(90deg,#8dbefe11 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse,#000,transparent 82%)}
+#authLoading .boot46{display:grid;justify-items:center;position:relative;isolation:isolate;width:100%;gap:12px}
+#authLoading .processor46{display:grid;place-items:center;width:clamp(106px,21vh,166px);aspect-ratio:1;position:relative;margin-bottom:16px}
+#authLoading .processor46 img{width:53%;border-radius:24%;box-shadow:0 0 44px #ff730066,0 0 0 7px #101d32,0 0 0 8px #fd944b80;z-index:2}
+#authLoading .circuit46{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:740%;max-width:none;height:150%;pointer-events:none}
+#authLoading .processor46:after,#authLoading .processor46:before{content:"";position:absolute;inset:10%;border:1px solid #ffbc7955;border-radius:26%;background:#112139}
+#authLoading .processor46:after{inset:0;border-radius:50%;border-color:#ff9735 transparent #ff9735 transparent;background:transparent;animation:spin46 5s linear infinite}
+#authLoading .title46{font-size:clamp(27px,4vw,38px);letter-spacing:-1px;font-weight:900;color:#fff;line-height:1.15}
+#authLoading .sub46{color:#b5c8e3;font-size:11px;font-weight:700;letter-spacing:2.4px}
+#authLoading .sub46 b{letter-spacing:1px;color:#ffb770;margin-left:5px}
+#authLoading #authLoadingHint{margin:0;color:#c5d6ec;font-size:14px}
+#authLoading .line46{margin-top:20px;width:min(290px,82%);height:3px}
+#authLoading .live46{animation:flow46 3.4s linear infinite}
+@keyframes flow46{to{stroke-dashoffset:-650}}
+@keyframes spin46{to{transform:rotate(360deg)}}
+@keyframes scan46{from{transform:translateX(-110%)}to{transform:translateX(315%)}}
+@keyframes slide46{from{transform:translate(-2%,-3%)}to{transform:translate(2%,4%)}}
+@keyframes blink46{to{opacity:.35}}
+.line46{overflow:hidden;display:block;border-radius:9px;background:#ffffff20}
+.line46:before{content:"";display:block;width:34%;height:100%;background:linear-gradient(90deg,transparent,#ff7b20,#ffe09f,#ff872f,transparent);animation:scan46 1.65s infinite ease-in-out}
+#analyticsCard #analyticsLoading{margin:0!important;padding:0!important;text-align:left;width:100%;min-width:0;grid-column:1/-1}
+#analyticsCard #analyticsLoading.hidden,#analyticsCard #analyticsLoading:not(.hidden)~#reports6{display:none!important}
+#analyticsCard #analyticsLoading:not(.hidden){display:block!important}
+#analyticsLoading .banner46{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:17px;padding:22px 26px;border-radius:16px;background:radial-gradient(ellipse at 90% 110%,#74362560,transparent 48%),linear-gradient(115deg,#101e35,#1a3453 67%,#13253d);color:white;min-height:112px}
+#analyticsLoading .banner46:before{content:"";position:absolute;inset:0;background:radial-gradient(#acd5ff44 .9px,transparent 1px) 0 0/16px 16px;mask-image:linear-gradient(90deg,transparent 10%,#000);z-index:-2}
+#analyticsLoading .wave46{width:70%;height:115%;position:absolute;right:-3%;top:-8%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 35%);animation:slide46 4s ease-in-out infinite alternate}
+#analyticsLoading .pulse46{flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:15px;color:#ffb469;background:linear-gradient(135deg,#ff984330,#ff98430a);border:1px solid #ffb46a55}
+#analyticsLoading .pulse46 svg{width:29px;height:29px}
+#analyticsLoading .pulse46 path{stroke-dasharray:52 9;animation:flow46 16s linear infinite}
+#analyticsLoading .banner46 strong{display:block;font-size:clamp(17px,1.45vw,22px);color:white;letter-spacing:-.4px;line-height:1.35;font-weight:750}
+#analyticsLoading .banner46 small{display:flex;align-items:center;gap:8px;color:#ffd3a4;font-size:10px;font-weight:700;letter-spacing:1.65px;margin-bottom:5px}
+#analyticsLoading .banner46 small:before{content:"";width:7px;height:7px;border-radius:50%;background:#ff9d40;box-shadow:0 0 9px #ff822f;animation:blink46 .8s alternate infinite}
+#analyticsLoading .line46{height:3px;position:absolute;inset:auto 0 0}
+#analyticsLoading .numbers46,#analyticsLoading .plots46{display:grid;gap:12px;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px 0}
+#analyticsLoading .plots46{grid-template-columns:2fr 1fr 1fr}
+#analyticsLoading .unit46{background:white;border:1px solid #dfe6ef;border-radius:14px;padding:17px;min-width:0;position:relative;overflow:hidden}
+#analyticsLoading .unit46:after{content:"";position:absolute;inset:0;width:100%;background:linear-gradient(105deg,transparent 20%,#ffffffc9,transparent 80%);animation:glow46 1.8s ease-in-out infinite}
+@keyframes glow46{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+#analyticsLoading .unit46 b{display:block;font-size:13px;font-weight:650;color:#425571;line-height:1.45}
+#analyticsLoading .unit46 .placeholder46{display:block;background:#e8edf4;width:46%;height:21px;border-radius:6px;margin-top:13px}
+#analyticsLoading .unit46 .placeholder46:last-child{width:67%;height:8px;background:#f1f4f8;margin-top:10px}
+#analyticsLoading .chart46{height:162px;margin-top:16px;display:flex;align-items:end;gap:3%;background:repeating-linear-gradient(to top,#ecf1f6 0 1px,transparent 1px 25%)}
+#analyticsLoading .chart46 i{flex:1;background:linear-gradient(#dde6f0,#f5f7fa);border-radius:6px 6px 0 0}
+#analyticsLoading .ring46{height:138px;width:138px;max-width:100%;margin:24px auto 0;border-radius:50%;background:conic-gradient(#e1e8f2 35%,white 35% 36%,#f0f3f7 36% 72%,white 72% 73%,#ffe8d3 73%);mask-image:radial-gradient(circle,transparent 45%,black 46%)}
+#analyticsLoading .sources46{display:grid;gap:16px;margin-top:22px}
+#analyticsLoading .sources46 i{height:12px;border-radius:5px;background:#e7edf5}
+#analyticsCard #refreshAnalytics[aria-busy=true] svg{animation:spin46 1s linear infinite}
+#analyticsCard .period-tab[aria-busy=true]{box-shadow:inset 0 -3px #ff8617!important}
+@media(max-width:1499px){#analyticsLoading .numbers46{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1099px){#analyticsLoading .numbers46{grid-template-columns:repeat(3,minmax(0,1fr))}#analyticsLoading .plots46{grid-template-columns:1fr 1fr}#analyticsLoading .plots46>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+#analyticsLoading .numbers46{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#analyticsLoading .unit46{padding:12px}
+#analyticsLoading .unit46 b{font-size:12px}
+#analyticsLoading .banner46{padding:16px 14px;gap:11px;min-height:93px}
+#analyticsLoading .wave46{width:54%;opacity:.45}
+#analyticsLoading .pulse46{width:39px;height:39px;border-radius:11px}
+#analyticsLoading .banner46 small{font-size:9px;letter-spacing:1px}
+#analyticsLoading .plots46{gap:8px;margin:10px 0}
+#analyticsLoading .ring46{height:auto;aspect-ratio:1}
+}
+@media(max-height:430px){#authLoading .boot46{gap:6px}#authLoading .processor46{margin-bottom:7px;width:86px}#authLoading .line46{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){#analyticsCard #analyticsLoading *,#analyticsCard #analyticsLoading *:before,#analyticsCard #analyticsLoading *:after,#analyticsCard #refreshAnalytics svg,#authLoading *:before{animation:none!important}}
 </style></head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
@@ -9302,16 +9366,16 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
 <main class="wrap">
   <div id="adminBootLoading" hidden></div>
   <section id="authLoading" class="auth-loading" role="status" aria-live="polite">
-    <svg class="sdd-tide" aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="none" fill="none">
-      <defs><linearGradient id="sddThread"><stop stop-color="#729fff" stop-opacity=".58"/><stop offset=".49" stop-color="#a4b5da" stop-opacity=".11"/><stop offset=".86" stop-color="#ff782d" stop-opacity=".7"/><stop offset="1" stop-color="#ffb469" stop-opacity=".48"/></linearGradient></defs>
-      <g stroke="url(#sddThread)" stroke-width=".85"><path d="M-20 120 C350 20 650 580 1460 55"/><path d="M-20 126 C350 26 650 566 1460 63"/><path d="M-20 132 C350 32 650 552 1460 71"/><path d="M-20 138 C350 38 650 538 1460 79"/><path d="M-20 144 C350 44 650 524 1460 87"/><path d="M-20 150 C350 50 650 510 1460 95"/><path d="M-20 156 C350 56 650 496 1460 103"/><path d="M-20 162 C350 62 650 482 1460 111"/><path d="M-20 168 C350 68 650 468 1460 119"/><path d="M-20 174 C350 74 650 454 1460 127"/><path d="M-20 180 C350 80 650 440 1460 135"/><path d="M-20 186 C350 86 650 426 1460 143"/><path d="M-20 192 C350 92 650 412 1460 151"/><path d="M-20 198 C350 98 650 398 1460 159"/><path d="M-20 204 C350 104 650 384 1460 167"/><path d="M-20 210 C350 110 650 370 1460 175"/><path d="M-20 216 C350 116 650 356 1460 183"/><path d="M-20 222 C350 122 650 342 1460 191"/><path d="M-20 228 C350 128 650 328 1460 199"/><path d="M-20 234 C350 134 650 314 1460 207"/><path d="M-20 240 C350 140 650 300 1460 215"/><path d="M-20 246 C350 146 650 286 1460 223"/><path d="M-20 252 C350 152 650 272 1460 231"/><path d="M-20 258 C350 158 650 258 1460 239"/><path d="M-20 264 C350 164 650 244 1460 247"/><path d="M-20 270 C350 170 650 230 1460 255"/><path d="M-20 276 C350 176 650 216 1460 263"/></g>
-    </svg>
-    <div class="sdd-splash">
-      <div class="sdd-orbit" aria-hidden="true"><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-      <div class="sdd-name">SIÊU DI ĐỘNG</div>
-      <div class="sdd-caption">QUẢN TRỊ HỆ THỐNG</div>
-      <div class="sdd-track" aria-hidden="true"></div>
-      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
+    <div class="boot46">
+     <div class="processor46" aria-hidden="true">
+     <svg class="circuit46" viewBox="0 0 1200 240" fill="none">
+      <defs><g id="wires46"><path d="M0 12 H163 l29 12 H373 L409 60 H535"/><circle cx="163" cy="12" r="3" fill="#fdad67"/><path d="M0 39 H186 l29 9 H396 L423 75 H535"/><circle cx="186" cy="39" r="3" fill="#fdad67"/><path d="M0 66 H209 l29 6 H419 L437 90 H535"/><circle cx="209" cy="66" r="3" fill="#fdad67"/><path d="M0 93 H232 l29 3 H442 L451 105 H535"/><circle cx="232" cy="93" r="3" fill="#fdad67"/><path d="M0 120 H255 l29 0 H465 L465 120 H535"/><circle cx="255" cy="120" r="3" fill="#fdad67"/><path d="M0 147 H232 l29 -3 H442 L451 135 H535"/><circle cx="232" cy="147" r="3" fill="#fdad67"/><path d="M0 174 H209 l29 -6 H419 L437 150 H535"/><circle cx="209" cy="174" r="3" fill="#fdad67"/><path d="M0 201 H186 l29 -9 H396 L423 165 H535"/><circle cx="186" cy="201" r="3" fill="#fdad67"/><path d="M0 228 H163 l29 -12 H373 L409 180 H535"/><circle cx="163" cy="228" r="3" fill="#fdad67"/></g><linearGradient id="copper46"><stop stop-color="#6f9ac6" stop-opacity="0"/><stop offset="1" stop-color="#ffad6f"/></linearGradient></defs>
+      <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
+      <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
+     </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V46</b></div>
+     <div class="line46" aria-hidden="true"></div>
+     <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
   </section>
 
@@ -9389,7 +9453,8 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
         <span class="live-chip"><i></i> Dữ liệu trực tiếp</span>
       </div>
     </div>
-    <details id="releaseInfo"><summary><strong>Siêu Di Động Admin <b>V45</b></strong><time datetime="2026-12-15">15/12/2026</time><span>Lịch sử cập nhật</span></summary><div>
+    <details id="releaseInfo"><summary><strong>Siêu Di Động Admin <b>V46</b></strong><time datetime="2026-12-15">15/12/2026</time><span>Lịch sử cập nhật</span></summary><div>
+<p><b>V46</b> Làm mới màn hình xác thực và giao diện tải thống kê. Giữ báo cáo hiện tại khi cập nhật.</p>
 <p><b>V45</b> Tối ưu chuyển danh mục và tải dữ liệu trang chủ. <a href="/?kiemtra=45" target="_blank" rel="noopener">Xem trang chủ</a></p>
 <p><b>V44</b> Hiển thị khung chờ khi tải sản phẩm. <a href="/?kiemtra=44" target="_blank" rel="noopener">Xem trang chủ</a></p>
 <p><b>V43</b> Căn trang So sánh và Chi tiết sản phẩm theo trang chủ. <a href="/so-sanh.html?kiemtra=43" target="_blank" rel="noopener">Xem so sánh</a></p>
@@ -9440,7 +9505,15 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <div class="analytics-shell">
-      <div id="analyticsLoading" class="aload">Đang tải thống kê...</div>
+      <template id="template46">
+ <div class="banner46"><svg viewBox="0 0 1000 140" preserveAspectRatio="none" class="wave46" fill="none" aria-hidden="true"><defs><linearGradient id="hot46"><stop stop-color="#5098de"/><stop offset=".48" stop-color="#8ab2dc"/><stop offset=".72" stop-color="#ff8119"/><stop offset="1" stop-color="#ffd277"/></linearGradient></defs><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 99 C200 120 240 -20 410 60 S620 145 750 42 S920 25 1000 29"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 97 C200 116 240 -13 410 63 S620 139 750 45 S920 31 1000 33"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 95 C200 112 240 -6 410 66 S620 133 750 48 S920 37 1000 37"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 93 C200 108 240 1 410 69 S620 127 750 51 S920 43 1000 41"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 91 C200 104 240 8 410 72 S620 121 750 54 S920 49 1000 45"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 89 C200 100 240 15 410 75 S620 115 750 57 S920 55 1000 49"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 87 C200 96 240 22 410 78 S620 109 750 60 S920 61 1000 53"/><path stroke="url(#hot46)" stroke-width="1.8" opacity="1" d="M0 85 C200 92 240 29 410 81 S620 103 750 63 S920 67 1000 57"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 83 C200 88 240 36 410 84 S620 97 750 66 S920 73 1000 61"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 81 C200 84 240 43 410 87 S620 91 750 69 S920 79 1000 65"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 79 C200 80 240 50 410 90 S620 85 750 72 S920 85 1000 69"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 77 C200 76 240 57 410 93 S620 79 750 75 S920 91 1000 73"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 75 C200 72 240 64 410 96 S620 73 750 78 S920 97 1000 77"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 73 C200 68 240 71 410 99 S620 67 750 81 S920 103 1000 81"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 71 C200 64 240 78 410 102 S620 61 750 84 S920 109 1000 85"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 69 C200 60 240 85 410 105 S620 55 750 87 S920 115 1000 89"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 67 C200 56 240 92 410 108 S620 49 750 90 S920 121 1000 93"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 65 C200 52 240 99 410 111 S620 43 750 93 S920 127 1000 97"/><path stroke="url(#hot46)" stroke-width="0.9" opacity="0.52" d="M0 63 C200 48 240 106 410 114 S620 37 750 96 S920 133 1000 101"/></svg>
+ <div class="pulse46" aria-hidden="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></div>
+ <div><small>SIÊU DI ĐỘNG</small><strong>Đang tải thống kê…</strong></div><div class="line46" aria-hidden="true"></div></div>
+ <div class="numbers46" aria-hidden="true"><div class="unit46"><b>Khách truy cập</b><i class="placeholder46"></i><i class="placeholder46"></i></div><div class="unit46"><b>Lượt truy cập</b><i class="placeholder46"></i><i class="placeholder46"></i></div><div class="unit46"><b>Đang online</b><i class="placeholder46"></i><i class="placeholder46"></i></div><div class="unit46"><b>Lượt xem sản phẩm</b><i class="placeholder46"></i><i class="placeholder46"></i></div><div class="unit46"><b>Lượt so sánh</b><i class="placeholder46"></i><i class="placeholder46"></i></div><div class="unit46"><b>Bấm Zalo</b><i class="placeholder46"></i><i class="placeholder46"></i></div><div class="unit46"><b>Khách dùng AI</b><i class="placeholder46"></i><i class="placeholder46"></i></div></div>
+ <div class="plots46" aria-hidden="true"><div class="unit46"><b>Lượt truy cập</b><div class="chart46"><i style="height:26%"></i><i style="height:48%"></i><i style="height:35%"></i><i style="height:59%"></i><i style="height:42%"></i><i style="height:66%"></i><i style="height:81%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:77%"></i><i style="height:59%"></i><i style="height:88%"></i><i style="height:72%"></i><i style="height:96%"></i></div></div>
+ <div class="unit46"><b>Nguồn truy cập</b><div class="sources46"><i style="width:95%"></i><i style="width:80%"></i><i style="width:73%"></i><i style="width:57%"></i><i style="width:44%"></i><i style="width:35%"></i></div></div>
+ <div class="unit46"><b>Thiết bị truy cập</b><div class="ring46"></div></div></div></template>
+ <div id="analyticsLoading" role="status" aria-live="polite"></div>
       <div id="analyticsContent" class="hidden">
         <div class="analytics-section-title"><div><strong>Hoạt động website</strong><span>Truy cập, sản phẩm và tương tác của khách</span></div></div>
         <div class="metric-grid metric-grid-main">
@@ -11126,7 +11199,7 @@ async function loadAnalyticsPeriod(period){
 
   if(btn){
     btn.disabled=true;
-    btn.textContent="Đang tải...";
+    btn.setAttribute("aria-busy","true");
   }
 
   try{
@@ -11145,7 +11218,7 @@ async function loadAnalyticsPeriod(period){
   }finally{
     if(btn){
       btn.disabled=false;
-      btn.textContent=oldText||ANALYTICS_PERIOD_LABELS[period]||"Xem";
+      btn.removeAttribute("aria-busy");
     }
   }
 }
@@ -11335,12 +11408,18 @@ function renderDeviceDonut(dev={}){
   });
 }
 
+let analyticsRequest46;
 async function loadAnalytics(){
   const loading=document.getElementById("analyticsLoading"), content=document.getElementById("analyticsContent");
-  document.getElementById("opsUpdated").textContent="";
-  loading.textContent="Đang tải thống kê..."; loading.classList.remove("hidden"); content.classList.add("hidden");
+  analyticsRequest46?.abort();
+  const controller=analyticsRequest46=new AbortController();
+  const updating=analyticsLoaded&&!content.classList.contains("hidden");
+  refreshAnalytics.setAttribute("aria-busy","true");
+  content.setAttribute("aria-busy","true");
+  document.getElementById("opsUpdated").textContent=updating?"Đang cập nhật…":"";
+  loading.classList.toggle("hidden",updating);
+  if(!updating)loading.replaceChildren(document.getElementById("template46").content.cloneNode(true));
   try{
-    const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),15000);
     let r;
     try{
@@ -11352,7 +11431,7 @@ async function loadAnalytics(){
     }finally{
       clearTimeout(timeout);
     }
-    const d=await r.json(); if(!r.ok) throw new Error(d.error||"Không tải được thống kê");
+    const d=await r.json(); if(analyticsRequest46!==controller)return; if(!r.ok) throw new Error(d.error||"Không tải được thống kê");
 
     const o=d.overview||{};
     mTodayViews.textContent=fmt(o.todayViews); mViews7.textContent=`7 ngày: ${fmt(o.views7)}`;
@@ -11386,12 +11465,17 @@ async function loadAnalytics(){
     }
     document.getElementById("opsUpdated").textContent="Cập nhật "+new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Ho_Chi_Minh"});
     analyticsLoaded=true;
-    loading.classList.add("hidden");
+    loading.classList.add("hidden");loading.replaceChildren();
     content.classList.remove("hidden");
 
     // V356: Hôm nay hiển thị trước; sau đó tải ngầm các kỳ còn lại vào cache.
     scheduleAnalyticsBackgroundPrefetch();
   }catch(e){
+    if(analyticsRequest46!==controller)return;
+    if(updating){
+      document.getElementById("opsUpdated").textContent="Cập nhật thất bại. Đang hiển thị dữ liệu cũ.";
+      return;
+    }
     console.error("Analytics admin:", e);
     loading.classList.remove("hidden");
     const message = e?.name==="AbortError"
@@ -11400,11 +11484,18 @@ async function loadAnalytics(){
     loading.innerHTML = `
       <div style="max-width:560px;margin:auto;padding:18px;border:1px solid #ffd1bf;background:#fff8f4;border-radius:10px;color:#b43d00">
         <strong>Không tải được thống kê</strong>
-        <div style="margin-top:8px;font-size:12px;color:#6b7280">${message}</div>
+        <div id="error46" style="margin-top:8px;font-size:12px;color:#6b7280"></div>
         <button id="retryAnalyticsBtn" class="secondary" type="button" style="margin-top:12px">Thử lại</button>
       </div>`;
+    document.getElementById("error46").textContent=message;
     const retry=document.getElementById("retryAnalyticsBtn");
     if(retry) retry.addEventListener("click",loadAnalytics);
+  } finally{
+    if(analyticsRequest46===controller){
+      analyticsRequest46=null;
+      refreshAnalytics.removeAttribute("aria-busy");
+      content.removeAttribute("aria-busy");
+    }
   }
 }
 
