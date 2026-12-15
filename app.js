@@ -277,6 +277,21 @@ function updateSeoForProduct(group,variant){
 
 
 let PRODUCTS = [];
+// A new API or cache snapshot always replaces PRODUCTS. Keep derived rows only for that snapshot.
+let catalogSource45, catalogRows45;
+function catalog45(){
+  if(catalogSource45!==PRODUCTS){
+    catalogRows45=flattenProducts(PRODUCTS);
+    catalogSource45=PRODUCTS;
+  }
+  return catalogRows45;
+}
+const kind45=new WeakMap(), allowed45=new WeakMap();
+function cached45(map,fn,p){
+  if(!p||typeof p!=='object')return fn(p);
+  if(!map.has(p))map.set(p,fn(p));
+  return map.get(p);
+}
 const PRODUCT_CACHE_KEY = "sieudidong-products-v26-kvbrands";
 const PRODUCT_CACHE_MAX_AGE = 30 * 60 * 1000;
 
@@ -383,10 +398,12 @@ async function loadSearchPopularity(){
     if(!res.ok) throw new Error("HTTP "+res.status);
     const data=await res.json();
     const items=Array.isArray(data.items)?data.items:[];
+    const previous45=JSON.stringify(SEARCH_POPULAR_TERMS);
     SEARCH_POPULAR_TERMS=items
       .map(x=>({query:String(x.query||""),count:Number(x.count||0)}))
       .filter(x=>x.query&&x.count>0);
     saveSearchPopularityCache(SEARCH_POPULAR_TERMS);
+    if(previous45===JSON.stringify(SEARCH_POPULAR_TERMS))return;
 
     // Khi khách đang ở chế độ mặc định và chưa gõ từ khóa,
     // cập nhật lại thứ tự ngay sau khi lấy được dữ liệu tìm kiếm.
@@ -961,7 +978,7 @@ function normalizeProductBaseName(fullName, color, memory, rom, attrs){
 
 
 let ACTIVE_MAIN_CATEGORY = "";
-let ACTIVE_NAV_KIND = ""; // phone | tablet | used; menu chính không phụ thuộc tên danh mục KiotViet
+let ACTIVE_NAV_KIND = sddKindFromPath(location.pathname)||""; // phone | tablet | used; menu chính không phụ thuộc tên danh mục KiotViet
 let MAIN_CATEGORIES = [];
 
 function normalizeCategoryName(text=""){
@@ -973,7 +990,7 @@ function categoryKey(text=""){
 }
 
 function buildMainCategories(){
-  const flat = flattenProducts(PRODUCTS);
+  const flat = catalog45();
 
   const counts = new Map();
 
@@ -1054,7 +1071,8 @@ function renderMainCategoryMenu(){
   });
 }
 
-function sddProductKind(p){
+function sddProductKind(p){return cached45(kind45,computeKind45,p)}
+function computeKind45(p){
   if(sddIsAccessory(p)) return "other";
   const sddName=[p?.fullName,p?.baseName,p?.name].filter(Boolean).join(" ");
   if(iphoneModelName(sddName)) return "used";
@@ -1067,7 +1085,8 @@ function sddProductKind(p){
   return "phone";
 }
 
-function sddIsActualPhoneOrTablet(p){
+function sddIsActualPhoneOrTablet(p){return cached45(allowed45,computeAllowed45,p)}
+function computeAllowed45(p){
   // V962: strict storefront guard. Accessory data must never enter the main phone/used grid.
   const text=[p?.fullName,p?.parentName,p?.baseName,p?.name].filter(Boolean).join(' ');
   const category=[p?.categoryName,p?.rootCategoryName].filter(Boolean).join(' ');
@@ -1251,7 +1270,7 @@ function brandKey26(s){
   return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 }
 function renderCategoryFilters(){
-  const flat = flattenProducts(PRODUCTS).filter(productMatchesMainCategory);
+  const flat = catalog45().filter(productMatchesMainCategory);
 
   const labels=new Map();
   for(const p of flat){
@@ -1393,7 +1412,7 @@ function loadCompareItems(){
   try{
     const saved=JSON.parse(localStorage.getItem(COMPARE_STORAGE_KEY)||"[]");
     if(!Array.isArray(saved)) return;
-    const groups=groupItems(flattenProducts(PRODUCTS));
+    const groups=groupItems(catalog45());
     const names=saved.map(x=>typeof x==="string"?x:x?.name).filter(Boolean);
     // Storage is the shared source of truth across search/detail navigation.
     // Preserve stored entries until live product data resolves, rather than dropping them.
@@ -1893,9 +1912,47 @@ async function openCompareModal(){
   window.location.href="/so-sanh.html";
 }
 
+// V45: one normalized catalog for the three home lanes.
+let catalogReady45=false, homeSnapshot45=null, homeRank45=null, homePending45=false;
+function queueHome45(){
+  if(homePending45 || (homeSnapshot45===PRODUCTS && homeRank45===SEARCH_POPULAR_TERMS))return;
+  homePending45=true;
+  const paint=()=>{
+    homePending45=false;
+    if(!document.body.classList.contains("sdd-home-all-mode"))return;
+    const lanes={phone:[],tablet:[],used:[]};
+    for(const item of catalog45()){
+      if(sddIsActualPhoneOrTablet(item))lanes[sddProductKind(item)]?.push(item);
+    }
+    for(const [kind,items] of Object.entries(lanes)){
+      const path=sddMainCategoryPath(kind);
+      const host=document.querySelector('[data-home-cat="'+path+'"]');
+      if(!host)continue;
+      const fragment=document.createDocumentFragment();
+      appendCards45(sortGroups(groupItems(items)),fragment,true);
+      if(!fragment.childElementCount){
+        const empty=document.createElement("div");
+        empty.className="empty loading";
+        empty.textContent="Chưa có sản phẩm trong danh mục này.";
+        fragment.append(empty);
+      }
+      host.replaceChildren(fragment);
+    }
+    document.dispatchEvent(new CustomEvent('sdd-home-grid-ready',{detail:{batch:true,path:'/may-cu'}}));
+    homeSnapshot45=PRODUCTS;homeRank45=SEARCH_POPULAR_TERMS;
+  };
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paint,{once:true});
+  else requestAnimationFrame(paint);
+}
 function render(){
+  if(/^[/]phu-kien[/]?$/.test(location.pathname))return;
+  if(document.body.classList.contains("sdd-home-all-mode")){
+    if(PRODUCTS.length || catalogReady45)queueHome45();
+    return;
+  }
+  if(!PRODUCTS.length && !catalogReady45)return;
   const q=searchInput.value.trim().toLowerCase();
-  let items=flattenProducts(PRODUCTS).filter(p=>sddIsActualPhoneOrTablet(p) && (q ? true : productMatchesMainCategory(p)));
+  let items=catalog45().filter(p=>sddIsActualPhoneOrTablet(p) && (q ? true : productMatchesMainCategory(p)));
 
   if(!q && ACTIVE_CATEGORY==="Bán chạy"){
     const bestNames = typeof getBestSellerBaseNames==="function"
@@ -1917,9 +1974,7 @@ function render(){
   groups=groups.filter(groupMatchesPrice);
   groups=sortGroups(groups);
 
-  grid.innerHTML="";
 
-  const totalVariants=groups.reduce((sum,g)=>sum+g.items.length,0);
   summary.textContent="";
 
   if(!groups.length){
@@ -1928,7 +1983,12 @@ function render(){
     return;
   }
 
-  groups.forEach(group=>{
+  const fragment=document.createDocumentFragment();
+  appendCards45(groups,fragment,false);
+  grid.replaceChildren(fragment);
+}
+function appendCards45(groups,target,home){
+  groups.forEach((group,index)=>{
     const variants=[...group.items];
     if(!variants.length) return;
 
@@ -1941,7 +2001,7 @@ function render(){
 
     const media=document.createElement("div");
     media.className="compact-product-media";
-    media.innerHTML=imageHTML(group);
+    media.innerHTML=imageHTML(group).replace('loading="eager"',index<5 && (!home || sddProductKind(variants[0])==="phone") ? 'loading="eager"' : 'loading="lazy"');
 
     const body=document.createElement("div");
     body.className="compact-product-body";
@@ -2012,13 +2072,13 @@ function render(){
       }
     });
 
-    grid.appendChild(card);
+    target.appendChild(card);
   });
 }
 
 
 function relatedProductGroups(currentGroup, limit=3){
-  const flat=flattenProducts(PRODUCTS);
+  const flat=catalog45();
   const allGroups=groupItems(flat);
   const currentVariant=getDefaultVariantForGroup(currentGroup);
   const currentPrice=Number(currentVariant?.price||0);
@@ -2225,7 +2285,7 @@ function currentProductSlug(){
 function findGroupBySlug(slug){
   if(!slug || !PRODUCTS.length) return null;
 
-  const groups=groupItems(flattenProducts(PRODUCTS));
+  const groups=groupItems(catalog45());
   return groups.find(g=>slugifyProductName(g.name)===slug) || null;
 }
 
@@ -2995,7 +3055,13 @@ async function load(){
     // và hàm chi tiết có scrollTo(0,0), vì vậy khách đang đọc phía dưới bị nhảy lên đầu.
     const detailWasOpen=!!(currentProductSlug() && inlineProductDetail && !inlineProductDetail.hidden);
 
-    PRODUCTS=[...data.products,...sddUsedImageReferences(data.products,usedProducts)];
+    const next45=[...data.products,...sddUsedImageReferences(data.products,usedProducts)];
+    catalogReady45=true;
+    if(PRODUCTS.length && JSON.stringify(PRODUCTS)===JSON.stringify(next45)){
+      updatedAt.textContent="Cập nhật lúc "+new Date().toLocaleTimeString("vi-VN");
+      return;
+    }
+    PRODUCTS=next45;
     saveProductCache(PRODUCTS);
 
     // V954: Rehydrate compare selections after the live product list arrives.
@@ -3045,6 +3111,11 @@ if(loadProductCache()){
     }
 
     updatedAt.textContent="Không thể cập nhật";
+    document.querySelectorAll('[data-home-cat]:not([data-home-cat="/phu-kien"]) .wait44').forEach(el=>{
+      const a=document.createElement('a');a.href=el.parentNode.dataset.homeCat;
+      a.textContent="Chưa tải được sản phẩm. Thử lại";
+      el.classList.remove('wait44');el.replaceChildren(a);
+    });
     grid.innerHTML='<div class="empty">Không tải được bảng giá. Vui lòng tải lại trang sau ít phút.</div>';
   }
 }
@@ -3102,7 +3173,7 @@ function __sddRefreshMissingSearch(query){
   clearTimeout(__sddSearchRefreshTimer);
   __sddSearchRefreshTimer=setTimeout(async()=>{
     if(normalizeSearchText(searchInput.value)!==q)return;
-    if(flattenProducts(PRODUCTS).some(p=>sddIsActualPhoneOrTablet(p)&&productSearchRank(p,q)>0))return;
+    if(catalog45().some(p=>sddIsActualPhoneOrTablet(p)&&productSearchRank(p,q)>0))return;
     __sddSearchRefreshAttempted.add(q);
     try{
       const r=await fetch('/api/products?refresh=1&ts='+Date.now(),{cache:'no-store'});
@@ -3138,7 +3209,7 @@ function productSearchRank(item, query){
 function getSearchSuggestionGroups(query,limit=5){
   const q=String(query||"").trim().toLowerCase();
   if(!q) return [];
-  let items=flattenProducts(PRODUCTS).filter(p=>sddIsActualPhoneOrTablet(p));
+  let items=catalog45().filter(p=>sddIsActualPhoneOrTablet(p));
   items=items.map((item,index)=>({item,index,rank:productSearchRank(item,q)}))
     .filter(entry=>entry.rank>0)
     .sort((a,b)=>b.rank-a.rank || a.index-b.index)
@@ -3182,7 +3253,7 @@ function renderSearchSuggestions(){
 
     const media=document.createElement("div");
     media.className="search-suggestion-image";
-    media.innerHTML=imageHTML(group);
+    media.innerHTML=imageHTML(group).replace('loading="eager"',index<5 && (!home || sddProductKind(variants[0])==="phone") ? 'loading="eager"' : 'loading="lazy"');
 
     const info=document.createElement("div");
     info.className="search-suggestion-info";
@@ -3939,7 +4010,7 @@ function aiChatFindMentionedGroup(text=""){
   try{
     const raw=normalizeSearchText(text);
     if(!raw || !Array.isArray(PRODUCTS) || !PRODUCTS.length) return null;
-    const groups=groupItems(flattenProducts(PRODUCTS).filter(productMatchesMainCategory));
+    const groups=groupItems(catalog45().filter(productMatchesMainCategory));
     let best=null, bestLen=0;
     for(const group of groups){
       const name=normalizeSearchText(group?.name||"");
@@ -4113,7 +4184,7 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
   const tokens=q.split(" ").filter(x=>x.length>=2);
   const target=aiChatPriceFromText(question) || aiChatPriceFromText(recentUserContext);
   const memoryLookup=target>0||/\b(tu van|goi y|may nao|con nao|mau nao|re hon|choi game|chup anh|pin trau|ram|rom|bo nho|dung luong|64|128|256|512|1024|1tb)\b/.test(q)||/\d+\s*[/+]\s*\d+/.test(contextText);
-  const groups=groupItems(flattenProducts(PRODUCTS).filter(memoryLookup?sddIsActualPhoneOrTablet:productMatchesMainCategory));
+  const groups=groupItems(catalog45().filter(memoryLookup?sddIsActualPhoneOrTablet:productMatchesMainCategory));
 
   return groups.map((group,index)=>{
     const variants=((group.items||group.variants||[])).filter(Boolean);
@@ -4839,7 +4910,7 @@ document.querySelector(".sdd-search-submit")?.addEventListener("click",()=>{
   }else{
     enhanceStockBadges(document);
   }
-  new MutationObserver(function(){ enhanceStockBadges(document); })
+  new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1 && (n.matches(".product-card")||n.querySelector(".product-card")))enhanceStockBadges(n);})
     .observe(document.documentElement,{childList:true,subtree:true});
 })();
 
@@ -4972,11 +5043,9 @@ function sddActivateMainCategory(kind){
   ACTIVE_MAIN_CATEGORY = "";
   ACTIVE_CATEGORY = "Tất cả";
   ACTIVE_PRICE_FILTER = "Tất cả giá";
-  sddSaveCatalogFilters();
+
   if(searchInput) searchInput.value="";
 
-  renderCategoryFilters();
-  render();
   sddUpdateMainNavActive(ACTIVE_NAV_KIND);
 
   const url = new URL(location.href);
@@ -4988,13 +5057,27 @@ function sddActivateMainCategory(kind){
   const qs=url.searchParams.toString();
   history.replaceState(history.state, "", url.pathname + (qs ? "?"+qs : ""));
 
-  requestAnimationFrame(()=>document.getElementById("productGrid")?.scrollIntoView({behavior:"smooth",block:"start"}));
+  document.body.classList.toggle('shop-used',ACTIVE_NAV_KIND==='used');
+  document.body.classList.toggle('shop-list',ACTIVE_NAV_KIND!=='used');
+  const title=document.querySelector('.shopTitle');
+  if(title)title.textContent={phone:'Điện thoại',tablet:'Máy tính bảng',used:'Máy cũ'}[ACTIVE_NAV_KIND];
+  sddSaveCatalogFilters();
+  renderCategoryFilters();
+  render();
+  document.querySelectorAll('[data-bottom-page]').forEach(el=>{
+    if(ACTIVE_NAV_KIND==='used' && el.dataset.bottomPage==='used')el.setAttribute('aria-current','page');
+    else el.removeAttribute('aria-current');
+  });
+  if(window.scrollY>0)window.scrollTo({top:0,behavior:"instant"});
   return true;
 }
 
 document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
   link.addEventListener("click",event=>{
     event.preventDefault();
+    if(document.body.matches('.detail-view-active,.sdd-accessory-route,.sdd-home-all-mode')){
+      location.assign(link.href);return;
+    }
     sddActivateMainCategory(link.dataset.sddMainNav);
     const drawer=document.getElementById("sddMobileMenu");
     if(drawer) drawer.classList.remove("open");
@@ -5013,30 +5096,6 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
   sddCleanLegacyCategoryUrl();
   sddUpdateMainNavActive(ACTIVE_NAV_KIND || "");
 })();
-
-// Đồng bộ trạng thái menu sau khi dữ liệu sản phẩm được nạp.
-window.addEventListener("load",()=>{
-  let tries=0;
-  const timer=setInterval(()=>{
-    tries++;
-    if(PRODUCTS.length){
-      buildMainCategories();
-      if(ACTIVE_NAV_KIND){
-        renderCategoryFilters();
-        render();
-        sddUpdateMainNavActive(ACTIVE_NAV_KIND);
-      }else{
-        const current=String(ACTIVE_MAIN_CATEGORY||"");
-        if(/máy\s*cũ|like\s*new|likenew|used|secondhand/i.test(current)) sddUpdateMainNavActive("used");
-        else if(/máy\s*tính\s*bảng|tablet|ipad/i.test(current)) sddUpdateMainNavActive("tablet");
-        else if(/điện\s*thoại|smartphone|phone/i.test(current)) sddUpdateMainNavActive("phone");
-      }
-      clearInterval(timer);
-    }else if(tries>40){
-      clearInterval(timer);
-    }
-  },150);
-});
 
 /* V247 - Drawer active state */
 (function sddSyncDrawerActive(){
