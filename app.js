@@ -1088,6 +1088,20 @@ function productMatchesMainCategory(p){
   return categoryKey(root) === categoryKey(ACTIVE_MAIN_CATEGORY);
 }
 
+// V34: use the unmodified KiotViet names, before model and variant grouping.
+const likeNew34=/(?:^|[^\p{L}\p{N}])like[\s_-]+new(?=$|[^\p{L}\p{N}])/iu;
+function kvCondition34(p,v){
+  if(p.sourceType==="used" || p.usedItemId || p.usedData || v.usedData)return "";
+  return [p.name,p.fullName,v.name,v.fullName].some(n=>likeNew34.test(n||""))?"Hàng lướt":"Hàng mới";
+}
+function showCondition34(host,item){
+  host.querySelector(':scope > .kv-condition34')?.remove();
+  if(!item?.kvCondition)return;
+  const badge=document.createElement('span');
+  badge.className='kv-condition34'+(item.kvCondition==='Hàng lướt'?' like-new34':'');
+  badge.textContent=item.kvCondition;
+  host.append(badge);
+}
 function flattenProducts(raw){
   const items=[];
 
@@ -1126,6 +1140,7 @@ function flattenProducts(raw){
         image:v.image || p.image || "",
         categoryName:iphoneModel ? "Máy cũ" : (p.categoryName || "Khác"),
         rootCategoryName:iphoneModel ? "Máy cũ" : (p.rootCategoryName || p.categoryName || "Khác"),
+        kvCondition:kvCondition34(p,v),
         kvBrand:p.sourceType==='used'?'':String(v.brand||p.brand||'').trim(),
         brand:iphoneModel ? "Apple" : resolveProductBrand(p, fullName),
         sourceType,
@@ -1974,6 +1989,7 @@ function render(){
     meta.append(stock,buttons);
 
     body.append(title);
+    showCondition34(body,defaultVariant||variants[0]);
     if(document.body.classList.contains('shop-used') && defaultVariant){
       const details=[defaultVariant.memory,defaultVariant.color].map(v=>String(v||'').trim()).filter(v=>v && !/^(mặc định|khác|chưa rõ|-)$/i.test(v));
       if(details.length){
@@ -2537,7 +2553,9 @@ if(!inlineProductDetail) return;
       p.className="detail-related-price";
       p.textContent=rv ? money(rv.price) : "Liên hệ";
 
-      text.append(name,p);
+      text.append(name);
+      showCondition34(text,rv);
+      text.append(p);
       item.append(thumb,text);
       item.addEventListener("click",()=>openInlineProductDetail(rg,rv));
 
@@ -2734,6 +2752,7 @@ if(!inlineProductDetail) return;
   }
   function updateUI(){
     selected=findVariant();
+    showCondition34(heading,selected);
 
     if(selected){
       // V905: giữ nguyên lựa chọn khách đã bấm; không tự nhảy sang thuộc tính khác.
