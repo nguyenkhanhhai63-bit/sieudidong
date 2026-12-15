@@ -182,7 +182,7 @@ html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-se
     <div class="m27" role="dialog" aria-modal="true" aria-label="Danh mục">
  <div class="m27-top"><div class="brand28"><div class="logo28"><img src="/assets/menu-logo-v28.webp" width="1280" height="427" alt="Siêu Di Động"></div><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Cửa hàng Quy Nhơn</small></div>
  <button id="sddMobileDrawerClose" aria-label="Đóng danh mục" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
- <nav class="m27-nav" aria-label="Danh mục"><a href="/" data-sdd-drawer-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Trang chủ</span></a>
+ <nav data-menu-version="31" class="m27-nav" aria-label="Danh mục"><a href="/" data-sdd-drawer-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Trang chủ</span></a>
 <strong>Sản phẩm</strong><a href="/dien-thoai" data-sdd-main-nav="phone" data-sdd-drawer-nav="phone"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg><span>Điện thoại</span></a>
 <a href="/may-tinh-bang" data-sdd-main-nav="tablet" data-sdd-drawer-nav="tablet"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M18.5 11v2"/></svg><span>Máy tính bảng</span></a>
 <a href="/may-cu" data-sdd-main-nav="used" data-sdd-drawer-nav="used"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="2" width="13" height="20" rx="3"/><path d="M9 5h3"/><circle cx="16.5" cy="16.5" r="6" fill="white"/><path d="m14 16.5 1.7 1.7 3.3-3.6"/></svg><span>Máy cũ</span></a>
@@ -432,7 +432,7 @@ html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-se
    const opened=!d.hidden&&d.getAttribute('aria-hidden')!=='true';
    btn.setAttribute('aria-expanded',opened);
    if(!opened){if(d.contains(document.activeElement))btn.focus({preventScroll:true});return}
-   let path=location.pathname.replace(/\.html$|\/$/g,'')||'/';
+   let path=location.pathname.replace(/(?:\/index)?\.html$|\/$/g,'')||'/';
    for(const a of d.querySelectorAll('[data-sdd-drawer-nav]')){
      if(a.pathname.replace(/\.html$/,'')===path)a.setAttribute('aria-current','page');
      else a.removeAttribute('aria-current');
@@ -449,4 +449,11 @@ html,body,button,input,select,textarea,table{font-family:Arial,Helvetica,sans-se
  });
  update()
 })();
+</script><script>
+if(new URLSearchParams(location.search).get('kiemtra')==='31'){
+ const badge=document.createElement('button');
+ badge.textContent=document.querySelector('[data-menu-version="31"]')?'Menu V31 · Đã cập nhật ×':'Thiếu menu V31 ×';
+ badge.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483647;background:#103455;color:white;border:2px solid #ff7822;border-radius:10px;padding:10px;font:600 14px system-ui';
+ badge.onclick=()=>badge.remove();document.body.append(badge)
+}
 </script></body></html>
