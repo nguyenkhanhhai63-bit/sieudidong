@@ -49,6 +49,31 @@ html body.shop21 #inlineProductDetail .product23.p24 :is(.detail-gallery .detail
 html body.shop21 #inlineProductDetail .product23.p24 :is(.detail-heading h2,.detail-related-title,.detail-related-name){color:#352313!important}
 html body.shop21 #aiChatPanel .ai-chat-head{background:var(--cta37)!important;color:white!important}
 html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
+</style><style id="wide40">@media(min-width: 1024px){
+html body.shop21{--side40:clamp(24px,2.1vw,96px)}
+html body.shop21 :is(#top38 .sdd-header-main,#top38 .sdd-header-nav-inner,main.page,main.wrap,main.order-page,main.tg-wrap,main#w22,main.compare-page-main,.header-in){
+ box-sizing:border-box!important;width:calc(100% - 2 * var(--side40))!important;max-width:none!important;margin-inline:auto!important;padding-inline:0!important
+}
+html body.shop21 main.page :is(#sddAccessoryPage,#inlineProductDetail:not([hidden]),#sddHomeAllProducts,#productGrid,.catalog-overview),
+html body.shop21.sdd-accessory-route main.page #sddAccessoryPage:first-child,
+html body.shop21 main.compare-page-main>:is(.compare-top-nav,.compare-page-title,.compare-page-ai,#comparePageContent){
+ width:100%!important;max-width:none!important;box-sizing:border-box!important;margin-inline:0!important;padding-inline:0!important
+}
+html body.shop21 #siteFooter .inner39{width:94%!important;max-width:none!important}
+html body.shop21.legal21 main.wrap .card>:is(p,ul,ol){max-width:95ch}
+html body.shop21 #w22 .lookupText{max-width:100%}
+}
+@media(min-width:1450px){
+html body.shop21.sdd-accessory-route main #sddAccessoryPage #accPublicGrid.acc-public-grid{grid-template-columns:repeat(auto-fill,minmax(clamp(245px,13.8vw,345px),1fr))!important}
+html body.shop21 main.page #sddHomeAllProducts .sdd-all-section .sdd-all-grid[data-home-cat],html body.shop21 main.page #productGrid:not([hidden]){grid-template-columns:repeat(auto-fill,minmax(clamp(252px,14.4vw,360px),1fr))!important}
+}
+@media(min-width:1800px){
+html body.shop21.sdd-accessory-route main.page #sddAccessoryPage .acc-shop-layout{grid-template-columns:clamp(248px,13vw,350px) minmax(0,1fr)!important;gap:clamp(18px,1vw,36px)!important}
+html body.shop21 #top38 .sdd-main-nav a{font-size:clamp(15px,.78vw,21px)!important}
+html body.shop21 main .order-grid{grid-template-columns:repeat(auto-fill,minmax(405px,1fr))!important}
+html body.shop21 #sddAccessoryPage .hero25>div{max-width:1050px}
+html body.shop21 #siteFooter .cols39{gap:2vw}
+}
 </style></head><body class="shop21 legal21 "><div class="top"></div><header class="header"><div class="header-in"><a class="brand" href="/"><img src="/assets/logo-square.jpg" alt="Siêu Di Động"><span><b>SIÊU DI ĐỘNG</b><small>Chuyên Android giá tốt</small></span></a><a class="back" href="/">← Về trang chủ</a></div></header><main class="wrap"><section class="hero"><h1>Thông tin pháp lý</h1><p>Thông tin chủ thể vận hành website sieudidong.vn và trạng thái thông báo thương mại điện tử.</p><div class="policy-nav"><a href="/chinh-sach-bao-mat/">Bảo mật</a><a href="/chinh-sach-thanh-toan/">Thanh toán</a><a href="/chinh-sach-doi-tra/">Đổi trả & bảo hành</a><a href="/chinh-sach-van-chuyen/">Vận chuyển</a><a href="/thong-tin-phap-ly/">Thông tin pháp lý</a></div></section><section class="card"><h2>Thông tin chủ thể</h2><div id="legalData" class="legal-grid"><div class="note" style="grid-column:1/-1">Đang tải thông tin pháp lý từ hệ thống...</div></div><h3>Thông tin website</h3><p>Website: <a href="https://sieudidong.vn/">sieudidong.vn</a></p><div id="moitLegal" class="note" hidden></div></section><script>(async()=>{const box=document.getElementById('legalData'),moit=document.getElementById('moitLegal');try{const r=await fetch('/api/footer-settings',{cache:'no-store'}),j=await r.json(),d=j?.settings||{};const rows=[['Tên chủ thể',d.legalEntityName],['Mã số thuế',d.taxId],['Số ĐKKD / giấy chứng nhận',d.businessRegistration],['Địa chỉ đăng ký',d.legalAddress],['Điện thoại',d.legalPhone],['Email',d.legalEmail],['Người chịu trách nhiệm',d.legalRepresentative]].filter(x=>String(x[1]||'').trim());box.innerHTML=rows.length?rows.map(([k,v])=>`<div class="legal-row"><b>${k}</b><span>${String(v).replace(/[<>]/g,'')}</span></div>`).join(''):'<div class="note" style="grid-column:1/-1">Thông tin chủ thể đang được cập nhật. Vui lòng liên hệ Siêu Di Động để được cung cấp thông tin chính xác.</div>';if(d.moitEnabled&&/^https?:\/\//i.test(String(d.moitUrl||''))){moit.hidden=false;moit.innerHTML=`<b>${d.moitLabel||'Đã thông báo Bộ Công Thương'}</b><br><a href="${d.moitUrl}" target="_blank" rel="noopener noreferrer">Xem thông tin xác nhận</a>`}}catch(e){box.innerHTML='<div class="note" style="grid-column:1/-1">Chưa tải được thông tin. Vui lòng thử lại sau.</div>'}})()</script></main><footer class="footer">© 2026 Siêu Di Động · sieudidong.vn</footer>
 <style id="v947-mobile-bottom-navigation-style">
 .sdd-mobile-bottom-nav{display:none}
