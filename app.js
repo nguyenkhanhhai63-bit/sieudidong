@@ -1400,8 +1400,8 @@ function saveCompareItems(){
       return {
         name:group.name,
         image:group.image||"",
-        price:Number(variant?.price||0),
-        onHand:Number(variant?.onHand||0)
+        price:Number(variant?.price??group.price??0),
+        onHand:Number(variant?.onHand??group.onHand??0)
       };
     });
     localStorage.setItem(COMPARE_STORAGE_KEY,JSON.stringify(payload));
@@ -1468,67 +1468,67 @@ function showCompareNotice(message){
 }
 
 function renderCompareBar(){
-  document.querySelectorAll('#compareBar').forEach((node,i)=>{if(i>0)node.remove();});
   let bar=document.getElementById("compareBar");
+  if(!COMPARE_ITEMS.length){bar?.remove();return;}
   if(!bar){
-    bar=document.createElement("div");
+    bar=document.createElement("section");
     bar.id="compareBar";
-    bar.className="compare-bar";
-    document.body.appendChild(bar);
+    bar.setAttribute("aria-label","Máy đã chọn để so sánh");
+    bar.setAttribute("aria-live","polite");
+    document.body.append(bar);
   }
-
-  if(!COMPARE_ITEMS.length){
-    bar.classList.remove("show");
-    bar.innerHTML="";
-    return;
-  }
-
-  bar.innerHTML="";
-  const left=document.createElement("div");
-  left.className="compare-bar-items";
-
-  COMPARE_ITEMS.forEach(group=>{
-    const item=document.createElement("div");
-    item.className="compare-chip";
-    item.innerHTML=`<span>${group.name}</span><button type="button" aria-label="Bỏ ${group.name}">×</button>`;
-    item.querySelector("button").addEventListener("click",e=>{
-      e.stopPropagation();
-      toggleCompare(group);
-      render();
-    });
-    left.appendChild(item);
-  });
-
-  const actions=document.createElement("div");
-  actions.className="compare-bar-actions";
-
-  const clear=document.createElement("button");
-  clear.type="button";
-  clear.className="compare-clear-btn";
-  clear.textContent="Xóa";
-  clear.addEventListener("click",()=>{
-    COMPARE_ITEMS=[];
+  const pair=COMPARE_ITEMS.length===2;
+  bar.className="compare-bar show dock47"+(pair?" pair47":"");
+  const el=(type,cls,label)=>{
+    const n=document.createElement(type);n.className=cls;
+    if(label)n.textContent=label;
+    if(type==="button")n.type="button";
+    return n;
+  };
+  const icon=path=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+  function drop(index){
+    loadCompareItems();
+    if(index===-1)COMPARE_ITEMS=[];
+    else COMPARE_ITEMS.splice(index,1);
     saveCompareItems();
     renderCompareBar();
-    render();
+    document.dispatchEvent(new CustomEvent("sdd-compare-changed",{detail:{items:COMPARE_ITEMS}}));
+    if(!document.body.classList.contains("sdd-home-all-mode"))render();
+  }
+  const row=el("div","row47");
+  COMPARE_ITEMS.forEach((g,i)=>{
+    const card=el("div","device47");
+    const art=el("div","pic47");
+    art.innerHTML=icon("M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2");
+    if(g.image){
+      const img=new Image();img.alt="";img.onerror=()=>img.remove();img.src=g.image;art.append(img);
+    }
+    const info=el("div","info47");
+    const name=g.name.replace(/\s+\((?:Snapdragon|Dimensity|Pin |Chip |MediaTek|Exynos|Apple A|RAM |Helio).*\)$/i,"");
+    info.title=g.name;
+    info.append(el("strong","",name));
+    const price=Number(getDefaultVariantForGroup(g)?.price||g.price);
+    if(price>0)info.append(el("b","",price.toLocaleString("vi-VN")+" đ"));
+    const remove=el("button","remove47");
+    remove.setAttribute("aria-label","Bỏ "+g.name);
+    remove.innerHTML=icon("M6 6l12 12M6 18L18 6");
+    remove.onclick=()=>drop(i);
+    card.append(art,info,remove);row.append(card);
   });
-
-  const open=document.createElement("button");
-  open.type="button";
-  open.className="compare-open-btn";
-  open.disabled=COMPARE_ITEMS.length<2;
-  open.textContent=COMPARE_ITEMS.length<2 ? "Chọn thêm 1 máy" : "So sánh 2 máy";
-  open.addEventListener("click",openCompareModal);
-
-  const instruction=document.createElement("div");
-  instruction.className="compare-bar-instruction";
-  instruction.textContent=COMPARE_ITEMS.length<2
-    ? `Đã chọn ${COMPARE_ITEMS.length}/2 • Chọn thêm 1 máy`
-    : "Đã chọn đủ 2 máy • Sẵn sàng so sánh";
-
-  actions.append(instruction,clear,open);
-  bar.append(left,actions);
-  bar.classList.add("show");
+  if(pair)row.append(el("span","versus47","VS"));
+  bar.replaceChildren(row);
+  if(!pair){
+    const hint=el("div","hint47","Chọn thêm 1 máy để so sánh");
+    hint.prepend(el("b","","1/2"));bar.append(hint);return;
+  }
+  const actions=el("div","actions47");
+  const clear=el("button","clear47");
+  clear.innerHTML=icon("M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7")+"Xóa tất cả";
+  clear.onclick=()=>drop(-1);
+  const go=el("button","go47");
+  go.innerHTML="So sánh 2 máy"+icon("M4 12h16m-6-6 6 6-6 6");
+  go.onclick=openCompareModal;
+  actions.append(clear,go);bar.append(actions);
 }
 
 async function fetchCompareSpecs(group){

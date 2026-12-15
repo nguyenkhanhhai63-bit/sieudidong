@@ -60,7 +60,7 @@
   </script>
 
 
-  <link rel="stylesheet" href="/styles.css?v=975-mobile">
+  <link rel="stylesheet" href="/styles.css?v=compare-v47">
 
 
 
@@ -2404,7 +2404,7 @@ body.sdd-home-all-mode #sddHomeAllProducts .sdd-all-section.sdd-v975-brand-empty
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=fast-v45"></script>
+<script src="/app.js?v=fast-v47"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){
@@ -2499,54 +2499,11 @@ body.sdd-home-all-mode #sddHomeAllProducts .sdd-all-section.sdd-v975-brand-empty
 
 
 
-<!-- v956: Home uses the dedicated cloned compare dock. Hide only the original
-     direct-body native dock to prevent two overlapping compare layers. -->
-<style id="v956-home-single-compare-dock">
-body.sdd-home-all-mode > #compareBar.compare-bar,
-body.sdd-home-all-mode > .compare-bar#compareBar {
-  display: none !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-/* The dedicated home dock remains visible above the mobile bottom navigation. */
-@media (max-width: 767px) {
-  body.sdd-home-all-mode #sddHomeNativeCompareHost .compare-bar,
-  body.sdd-home-all-mode #sddHomeNativeCompareHost [data-sdd-native-compare-exact="1"] {
-    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-</style>
-<script id="v957-home-instant-compare-dock">
-(function(){
- const KEY='sieudidong-compare-v1', ID='sddHomeNativeCompareHost';
- const read=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.slice(0,2):[]}catch(_){return[]}};
- function draw(){
-   let host=document.getElementById(ID);
-   if(!document.body.classList.contains('sdd-home-all-mode')){if(host)host.remove();return;}
-   const a=read();if(!a.length){if(host)host.remove();return;}
-   if(!host){host=document.createElement('div');host.id=ID;document.body.appendChild(host)}
-   host.innerHTML='';
-   const bar=document.createElement('div');bar.className='compare-bar show';bar.setAttribute('data-sdd-native-compare-exact','1');
-   const chips=document.createElement('div');chips.className='compare-bar-items';
-   a.forEach((p,i)=>{const chip=document.createElement('div');chip.className='compare-chip';const span=document.createElement('span');span.textContent=typeof p==='string'?p:p.name||'';const x=document.createElement('button');x.type='button';x.textContent='×';x.onclick=()=>{const v=read();v.splice(i,1);update(v)};chip.append(span,x);chips.append(chip)});
-   const actions=document.createElement('div');actions.className='compare-bar-actions';
-   const note=document.createElement('div');note.className='compare-bar-instruction';note.textContent=a.length===2?'Đã chọn đủ 2 máy • Sẵn sàng so sánh':'Đã chọn 1/2 • Chọn thêm 1 máy';
-   const clear=document.createElement('button');clear.className='compare-clear-btn';clear.textContent='Xóa';clear.onclick=()=>update([]);
-   const go=document.createElement('button');go.className='compare-open-btn';go.textContent=a.length===2?'So sánh 2 máy':'Chọn thêm 1 máy';go.disabled=a.length!==2;go.onclick=()=>{location.href='/so-sanh.html'};
-   actions.append(note,clear,go);bar.append(chips,actions);host.append(bar);
- }
- function update(a){localStorage.setItem(KEY,JSON.stringify(a));document.dispatchEvent(new CustomEvent('sdd-compare-changed',{detail:{items:a}}));draw()}
- document.addEventListener('sdd-compare-changed',draw);
- document.addEventListener('sdd-home-grid-ready',draw);
- window.addEventListener('pageshow',draw);
- window.addEventListener('storage',e=>{if(e.key===KEY)draw()});
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();
-})();
+<script>
+document.addEventListener("sdd-compare-changed",()=>{
+ if(document.body.classList.contains("sdd-home-all-mode")){loadCompareItems();renderCompareBar();}
+});
 </script>
-
-
-
-
 <script id="v597-sync-home-compare-buttons-after-dock-clear">
 (function(){
   const KEY='sieudidong-compare-v1';
