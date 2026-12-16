@@ -130,3 +130,9 @@ body.shop21.shop-list .shopTitle{font-size:clamp(15px,4.8vw,20px)!important}
 body.shop21 .order-item{border-radius:13px!important}
 body.shop21 .service-card .section-title{background:#11253f!important;color:#fff!important}
 }
+
+/* Shared typography for standalone shop pages and header controls. */
+html:has(body.shop21) { font-family: var(--font-ui, Arial, "Liberation Sans", Roboto, "Noto Sans", "Segoe UI", system-ui, sans-serif); }
+html body.shop21, html body.shop21 :is(button,input,select,textarea,option) {
+  font-family: var(--font-ui, Arial, "Liberation Sans", Roboto, "Noto Sans", "Segoe UI", system-ui, sans-serif) !important;
+}
