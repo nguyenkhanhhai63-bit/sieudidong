@@ -9373,7 +9373,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V56</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V57</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9460,14 +9460,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V56</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V57</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V57</b> Lịch sử câu hỏi AI ở Tổng quan chỉ hiện những câu đã có câu trả lời được lưu.</p>
         <p><b>V56</b> Sắp xếp lại Đào tạo AI, thiết kế mới Kho kiến thức và khung chỉnh chat website, đồng thời gỡ tính năng tự động trả lời bình luận Facebook.</p>
         <p><b>V55</b> Chỉnh tên, nhãn và trạng thái khung chat trong Đào tạo AI. Xem trước khi lưu.</p>
         <p><b>V54</b> Kiểm tra kết nối khi mở chat, hiển thị tên trợ lý và trạng thái trực tuyến.</p>
         <p><b>V53</b> Bỏ thẻ sản phẩm tự động ở cuối câu trả lời trong chat.</p>
-        <p><b>V52</b> Hiển thị tên tư vấn theo cấu hình và xác nhận tin đến độc lập với thời gian tạo phản hồi.</p>
       </div>
     </details>
     <div class="ops-bar"><div id="opsPins"></div><button type="button" id="opsEdit" title="Tùy chỉnh lối tắt" aria-label="Tùy chỉnh lối tắt">Tùy chỉnh</button></div>
@@ -10860,14 +10860,15 @@ function renderComparePairs(list){
   },'Chưa có cặp máy được so sánh.',ANALYTICS_PERIOD_LABELS[analyticsPeriod]);
 }
 function renderAiQuestionHistory(items=[],period='today'){
-  reportRows('aiQuestionHistory',items,x=>{
+  const answered=items.filter(item=>typeof item?.answer==='string'&&item.answer.trim()!=='');
+  reportRows('aiQuestionHistory',answered,x=>{
     const visitor=String(x.visitorId||'Khách');
     const nick=visitor.length>10?visitor.slice(0,4)+'…'+visitor.slice(-4):visitor;
     return `<div class="r6entry"><div class="r6info">
       <span class="r6meta"><time>${formatAiHistoryTime(x.ts)}</time><span title="${escapeAiHistory(visitor)}">${escapeAiHistory(nick)}</span></span>
       <strong>${escapeAiHistory(x.question||'—')}</strong></div>
-      <div class="r6answer">${x.answer?'<b>AI trả lời</b>'+escapeAiHistory(x.answer):'Chưa có câu trả lời được lưu.'}</div></div>`;
-  },'Chưa có câu hỏi trong kỳ này.',ANALYTICS_PERIOD_LABELS[period]);
+      <div class="r6answer"><b>AI trả lời</b>${escapeAiHistory(x.answer)}</div></div>`;
+  },'Chưa có câu trả lời được lưu trong kỳ này.',ANALYTICS_PERIOD_LABELS[period]);
 }
 function renderWarrantyRecentV803(items=[]){
   const esc=escapeAiHistory;
