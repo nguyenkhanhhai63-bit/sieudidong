@@ -9277,6 +9277,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     <button class="admin-tab routing-tab" data-tab="accessories" type="button" aria-hidden="true" tabindex="-1"><span>Phụ kiện</span></button>
     <!-- Routing tabs: dùng để các shortcut AI/SEO kích hoạt đúng panel nhưng không hiển thị lặp trong sidebar -->
     <button class="admin-tab routing-tab" data-tab="ai" type="button" aria-hidden="true" tabindex="-1"><span>Đào tạo AI</span></button>
+    <button class="admin-tab routing-tab" data-tab="aiDiagnostics" type="button" aria-hidden="true" tabindex="-1"><span>Nhật ký AI</span></button>
     <button class="admin-tab routing-tab" data-tab="seo" type="button" aria-hidden="true" tabindex="-1"><span>SEO & Google</span></button>
     <button class="admin-tab routing-tab" data-tab="configTable" type="button" aria-hidden="true" tabindex="-1"><span>Bảng cấu hình</span></button><button class="admin-tab routing-tab" data-tab="priceEditor" type="button" aria-hidden="true" tabindex="-1"><span>Tùy chỉnh bảng giá</span></button><button class="admin-tab routing-tab" data-tab="invoicePrint" type="button" aria-hidden="true" tabindex="-1"><span>In hóa đơn bảo hành</span></button>
     <button class="admin-tab routing-tab" data-tab="labelPrint" type="button" aria-hidden="true" tabindex="-1"><span>In tem điện thoại</span></button>
@@ -9319,8 +9320,8 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     <button type="button" class="sidebar-shortcut" data-go-tab="ai">
       <span class="shortcut-icon">✦</span><span>Đào tạo AI</span><b id="aiKnowledgeBadge" class="ai-knowledge-badge">0</b>
     </button>
-    <button type="button" class="sidebar-shortcut" id="sddAiDiagnosticsOpen">
-      <span class="shortcut-icon">▤</span><span>Nhật ký AI</span><b>Mới</b>
+    <button type="button" class="sidebar-shortcut" id="sddAiDiagnosticsOpen" data-go-tab="aiDiagnostics">
+      <span class="shortcut-icon">▤</span><span>Nhật ký AI</span>
     </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="seo">
       <span class="shortcut-icon">⌕</span><span>SEO & Google</span>
@@ -9373,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V57</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V58</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9460,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V57</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V58</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V58</b> Nhật ký AI mở thành trang riêng, có bộ lọc, sắp xếp theo thời gian xử lý và xem chi tiết ngay trên trang.</p>
         <p><b>V57</b> Lịch sử câu hỏi AI ở Tổng quan chỉ hiện những câu đã có câu trả lời được lưu.</p>
         <p><b>V56</b> Sắp xếp lại Đào tạo AI, thiết kế mới Kho kiến thức và khung chỉnh chat website, đồng thời gỡ tính năng tự động trả lời bình luận Facebook.</p>
         <p><b>V55</b> Chỉnh tên, nhãn và trạng thái khung chat trong Đào tạo AI. Xem trước khi lưu.</p>
         <p><b>V54</b> Kiểm tra kết nối khi mở chat, hiển thị tên trợ lý và trạng thái trực tuyến.</p>
-        <p><b>V53</b> Bỏ thẻ sản phẩm tự động ở cuối câu trả lời trong chat.</p>
       </div>
     </details>
     <div class="ops-bar"><div id="opsPins"></div><button type="button" id="opsEdit" title="Tùy chỉnh lối tắt" aria-label="Tùy chỉnh lối tắt">Tùy chỉnh</button></div>
@@ -9549,6 +9550,34 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     </div>
   </section>
 
+
+  <section id="sddAiDiagnosticsPanel" class="card panel" data-panel="aiDiagnostics" hidden style="display:none" aria-labelledby="sddDiagTitle">
+    <header class="diag-heading">
+      <div><h2 id="sddDiagTitle">Nhật ký AI</h2><p>Theo dõi phản hồi khách, lỗi xử lý và lượt chuyển dự phòng.</p></div>
+      <div class="diag-actions"><button id="sddDiagReload" class="secondary" type="button">Tải lại</button><button id="sddDiagExport" class="secondary" type="button" disabled>Xuất CSV</button></div>
+    </header>
+    <div class="diag-summary" role="group" aria-label="Lọc nhanh nhật ký AI">
+      <button type="button" data-diag-filter="all" aria-pressed="true"><span>Bản ghi gần đây</span><strong id="sddDiagTotal">—</strong></button>
+      <button type="button" data-diag-filter="answer" aria-pressed="false"><span>Phản hồi thành công</span><strong id="sddDiagAnswers">—</strong></button>
+      <button type="button" data-diag-filter="recovery" aria-pressed="false"><span>Dự phòng / đổi model</span><strong id="sddDiagRecovery">—</strong></button>
+      <button type="button" data-diag-filter="failure" aria-pressed="false"><span>Lỗi xử lý</span><strong id="sddDiagFailures">—</strong></button>
+    </div>
+    <div class="diag-toolbar">
+      <input id="sddDiagSearch" type="search" aria-label="Tìm trong nhật ký AI" placeholder="Tìm câu hỏi, phản hồi hoặc lỗi…">
+      <select id="sddDiagFilter" aria-label="Loại sự kiện"><option value="all">Mọi sự kiện</option><option value="answer">Phản hồi thành công</option><option value="failure">Lỗi xử lý</option><option value="recovery">Dự phòng / đổi model</option><option value="fallback">Chuyển dự phòng</option><option value="gemini-switch">Đổi model Gemini</option><option value="handoff">Chuyển nhân viên</option><option value="other">Hoạt động khác</option></select>
+      <select id="sddDiagProvider" aria-label="Nguồn xử lý"><option value="all">Tất cả nguồn</option></select>
+      <select id="sddDiagSort" aria-label="Sắp xếp nhật ký"><option value="newest">Mới nhất</option><option value="slowest">Xử lý lâu nhất</option></select>
+    </div>
+    <p id="sddDiagStatus" class="diag-status" role="status"></p>
+    <div class="diag-workspace">
+      <div class="diag-list-card">
+        <h3>Bản ghi</h3>
+        <div id="sddDiagRows" class="diag-list"></div>
+        <nav class="diag-pagination" aria-label="Phân trang nhật ký"><span id="sddDiagCount" aria-live="polite"></span><div><button id="sddDiagPrev" type="button" class="secondary" aria-label="Trang trước" disabled>‹</button><button id="sddDiagNext" type="button" class="secondary" aria-label="Trang sau" disabled>›</button></div></nav>
+      </div>
+      <article id="sddDiagDetail" class="diag-detail" tabindex="-1" aria-label="Chi tiết bản ghi"></article>
+    </div>
+  </section>
 
   <section id="aiSettingsCard" class="card panel ai-v408" data-panel="ai" style="display:none">
     <div class="ai-v408-pagehead">
@@ -9728,11 +9757,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
             <table class="ai-log-table-v856"><thead><tr><th>Thời gian</th><th>Khách hàng</th><th>Câu hỏi</th><th>Sản phẩm liên quan</th><th>AI trả lời</th><th>Đánh giá</th><th>Hành động</th></tr></thead><tbody id="aiChatHistoryList"><tr><td colspan="8" class="ai-log-empty-v856">Đang tải nhật ký...</td></tr></tbody></table>
           </div>
           <div id="aiChatHistoryPagination" class="ai-history-pagination-v533"></div>
-          <details id="aiDiagnosticsPanel" class="ai-training-diagnostics">
-            <summary>Nhật ký xử lý AI</summary>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><p style="margin:4px 0;color:#667085;font-size:12px">Theo dõi AI trả lời, chuyển dự phòng, thời gian xử lý và lỗi kết nối (lưu 30 ngày, tối đa 1.000 lượt).</p></div><div style="display:flex;gap:8px"><select id="aiDiagFilter" aria-label="Lọc nhật ký AI"><option value="all">Tất cả</option><option value="fallback">Chuyển dự phòng</option><option value="failure">Lỗi không trả lời</option><option value="answer">Trả lời bình thường</option></select><button id="aiDiagReload" type="button" class="secondary">↻ Tải log</button></div></div>
-            <div style="overflow:auto;max-height:360px;margin-top:10px"><table style="width:100%;min-width:760px;border-collapse:collapse;font-size:12px"><thead><tr><th>Thời gian</th><th>Trạng thái</th><th>AI xử lý</th><th>Thời gian</th><th>Câu hỏi / Phản hồi</th><th>Chi tiết</th></tr></thead><tbody id="aiDiagRows"><tr><td colspan="6">Bấm Tải log để xem.</td></tr></tbody></table></div>
-          </details>
+          <button class="secondary" type="button" data-go-tab="aiDiagnostics">Mở Nhật ký AI →</button>
           <span id="aiChatHistoryTotalInline" hidden></span><span id="aiChatHistoryTotal" hidden></span>
         </section>
         <div id="aiChatHistoryDetail" class="ai-log-modal-v856" hidden></div>
@@ -10377,6 +10402,7 @@ const ADMIN_DEEP_LINK_TABS={
   "in-tem":"labelPrint",
   "san-pham-theo-yeu-cau":"orderVisibility",
   "dao-tao-ai":"ai",
+  "nhat-ky-ai":"aiDiagnostics",
   "phu-kien":"accessories","bang-gia":"priceEditor","bang-cau-hinh":"configTable",
   "seo-google":"seo",
   "footer":"footer"
@@ -10406,6 +10432,10 @@ function openRequestedAdminTab(){
 }
 
 function setLoggedIn(value){
+  const diagnostics=document.getElementById("sddAiDiagnosticsPanel");
+  diagnostics.hidden=true;
+  diagnostics.style.display="none";
+  diagnostics.classList.remove("active");
   if(adminBootLoading) adminBootLoading.style.display="none";
   document.body.classList.remove("auth-pending");
   document.body.classList.toggle("authenticated", value);
@@ -12326,6 +12356,12 @@ adminTabs.addEventListener("click",e=>{
   adminCard.style.display = showSpecs ? "" : "none";
   analyticsCard.style.display = showAnalytics ? "" : "none";
   aiSettingsCard.style.display = showAi ? "" : "none";
+  const diagnostics=document.getElementById("sddAiDiagnosticsPanel");
+  const showDiagnostics=tab==="aiDiagnostics"&&document.body.classList.contains("authenticated");
+  diagnostics.hidden=!showDiagnostics;
+  diagnostics.style.display=showDiagnostics?"":"none";
+  diagnostics.classList.toggle("active",showDiagnostics);
+  if(showDiagnostics)diagnostics.dispatchEvent(new Event("open-ai-diagnostics"));
   seoCard.style.display = showSeo ? "" : "none";
   installmentCard.style.display = showInstallment ? "" : "none";
   servicePricingCard.style.display = showServices ? "" : "none";
@@ -13066,6 +13102,7 @@ const ADMIN_PAGE_META={
   analytics:["Tổng quan","Theo dõi hoạt động website Siêu Di Động"],
   specs:["Link thông số","Quản lý nguồn thông số kỹ thuật của sản phẩm"],
   ai:["Đào tạo AI","Điều chỉnh cách AI so sánh và tư vấn khách"],
+  aiDiagnostics:["Nhật ký AI","Theo dõi phản hồi, lỗi và lần chuyển dự phòng"],
   seo:["SEO & Google","Quản lý nội dung hiển thị trên Google và công cụ SEO"],
   installment:["Trả góp","Quản lý HD SAISON, Mirae Asset và nhân viên Zalo tư vấn"],
   services:["Dịch vụ","Quản lý bảng giá Unlock SIM, Unlock bootloader và Up ROM"],
@@ -14508,6 +14545,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     used:'may-cu',
     orderVisibility:'san-pham-theo-yeu-cau',
     ai:'dao-tao-ai',
+    aiDiagnostics:'nhat-ky-ai',
     accessories:'phu-kien',priceEditor:'bang-gia',configTable:'bang-cau-hinh',
     seo:'seo-google',
     footer:'footer'
@@ -14658,17 +14696,6 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
 </script>
 
 
-<script id="ai-diagnostics-v1-js">
-(()=>{
- const panel=document.getElementById('aiDiagnosticsPanel');if(!panel)return;
- const tbody=document.getElementById('aiDiagRows'),filter=document.getElementById('aiDiagFilter'),reload=document.getElementById('aiDiagReload');let rows=[];
- const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const render=()=>{const list=rows.filter(x=>filter.value==='all'||x.event===filter.value);tbody.innerHTML=list.length?list.map(x=>`<tr style="border-top:1px solid #eee"><td style="padding:9px">${esc(new Date(x.at).toLocaleString('vi-VN'))}</td><td style="padding:9px">${esc(x.event==='failure'?'🔴 Lỗi':x.event==='fallback'?'🟠 Dự phòng':'🟢 OK')}</td><td style="padding:9px">${esc(x.provider)}</td><td style="padding:9px">${esc(x.durationMs)} ms</td><td style="padding:9px;max-width:340px;overflow-wrap:anywhere"><b>${esc(x.question)}</b><div style="color:#667085">${esc(x.answer)}</div></td><td style="padding:9px;overflow-wrap:anywhere">${esc(x.detail||'—')}</td></tr>`).join(''):'<tr><td colspan="6" style="padding:12px">Chưa có log phù hợp.</td></tr>'};
- const load=async()=>{tbody.innerHTML='<tr><td colspan="6">Đang tải...</td></tr>';try{const r=await fetch('/api/admin/ai-diagnostics?limit=200',{credentials:'same-origin',cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Lỗi tải log');rows=d.items||[];render()}catch(e){tbody.innerHTML='<tr><td colspan="6">'+esc(e.message)+'</td></tr>'}};
- reload.addEventListener('click',load);filter.addEventListener('change',render);
- panel.addEventListener("toggle",()=>{if(panel.open) load();});
-})();
-</script>
 <script id="ai-chat-history-v856-js">
 (function(){
  const card=document.getElementById('aiSettingsCard'); if(!card)return;
@@ -16160,75 +16187,250 @@ async function clearManualSpecs(){
 
 <script id="acc-sheet-v924">(()=>{const $=id=>document.getElementById(id);const panel=$('accSheetPanel');if(!panel)return;const msg=$('accSheetMessage');async function call(path,options){const r=await fetch(path,{credentials:'same-origin',cache:'no-store',...options});const j=await r.json();if(!r.ok||j.ok===false)throw Error(j.error||'Không thể đồng bộ');return j}async function load(){try{const d=await call('/api/admin/accessory-sheet-settings');$('accSheetUrl').value=d.url||''}catch(e){msg.textContent=e.message}}$('accSheetSave').onclick=async()=>{try{const d=await call('/api/admin/accessory-sheet-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:$('accSheetUrl').value})});msg.textContent='Đã lưu liên kết Google Sheets.';$('reloadAccessories').click()}catch(e){msg.textContent=e.message}};$('accSheetCheck').onclick=async()=>{msg.textContent='Đang kiểm tra...';try{const d=await call('/api/accessory-sheet');msg.textContent=`✓ Đọc được ${d.items.length} phụ kiện`+(d.warning?' (đang dùng cache: '+d.warning+')':'');document.getElementById('reloadAccessories')?.click()}catch(e){msg.textContent=e.message}};$('accSheetClear').onclick=async()=>{if(!confirm('Ngắt đồng bộ phụ kiện Google Sheet?'))return;try{await call('/api/admin/accessory-sheet-settings',{method:'DELETE'});$('accSheetUrl').value='';msg.textContent='Đã ngắt liên kết';$('reloadAccessories').click()}catch(e){msg.textContent=e.message}};load()})();</script>
 
-<style id="sdd-ai-diagnostics-v6-style">
-#sddAiDiagnosticsPanel[hidden]{display:none!important}
-#sddAiDiagnosticsPanel{position:fixed;inset:0;z-index:100050;background:rgba(15,23,42,.54);display:flex;align-items:center;justify-content:center;padding:20px}
-#sddAiDiagnosticsPanel .sdd-diag-box{width:min(1240px,98vw);max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 20px 80px #0003}
-#sddAiDiagnosticsPanel .sdd-diag-header{padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e5e7eb}
-#sddAiDiagnosticsPanel .sdd-diag-header h2{margin:0;font-size:21px}
-#sddAiDiagnosticsPanel .sdd-diag-tools{display:flex;flex-wrap:wrap;gap:9px;padding:14px 20px;background:#f8fafc}
-#sddAiDiagnosticsPanel select,#sddAiDiagnosticsPanel input{border:1px solid #d0d5dd;border-radius:8px;padding:9px;background:#fff;min-width:150px}
-#sddAiDiagnosticsPanel button{border:1px solid #ddd;border-radius:8px;padding:9px 14px;background:#fff;cursor:pointer}
-#sddAiDiagnosticsPanel button.primary{background:#ff5b00;color:white;border-color:#ff5b00}
-#sddAiDiagnosticsPanel .sdd-diag-scroll{overflow:auto;flex:1}
-#sddAiDiagnosticsPanel table{width:100%;border-collapse:collapse;min-width:960px;font-size:12px}
-#sddAiDiagnosticsPanel th,#sddAiDiagnosticsPanel td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;vertical-align:top}
-#sddAiDiagnosticsPanel th{background:#f8fafc;position:sticky;top:0}
-#sddAiDiagnosticsPanel .sdd-diag-text{max-width:320px;white-space:pre-wrap;overflow-wrap:anywhere}
-#sddAiDiagnosticsPanel .sdd-diag-error{color:#b42318;font-weight:700}
-#sddAiDiagnosticsPanel .sdd-diag-ok{color:#067647;font-weight:700}
-#sddAiDiagnosticsPanel .sdd-diag-footer{padding:10px 20px;color:#667085;font-size:12px;border-top:1px solid #eee}
+<style id="ai-diagnostics-page-style">
+#sddAiDiagnosticsPanel[hidden], body:not(.authenticated) #sddAiDiagnosticsPanel { display: none !important; }
+#sddAiDiagnosticsPanel { --diag-text:#172a43; --diag-muted:#566984; --diag-line:#dfe6ef; color: var(--diag-text); background: transparent; border: 0; box-shadow: none; max-width: 1580px; margin-inline: auto; }
+.diag-heading, .diag-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.diag-heading { justify-content: space-between; margin-bottom: 16px; }
+.diag-heading h2 { margin: 0; font-size: clamp(25px,4vw,34px); letter-spacing: -.035em; }
+.diag-heading p { margin: 4px 0 0; font-size: 13px; color: var(--diag-muted); }
+.diag-summary { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
+#sddAiDiagnosticsPanel .diag-summary button { text-align: left; min-width: 0; min-height: 75px; padding: 11px 13px; border: 1px solid var(--diag-line); color: var(--diag-text); background: white; border-radius: 12px; box-shadow: none; }
+.diag-summary button span { display: block; color: var(--diag-muted); font-size: 12px; }
+.diag-summary button strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+#sddAiDiagnosticsPanel .diag-summary button[aria-pressed="true"] { background: #fff3e9; border-color: #e7ab85; }
+#sddAiDiagnosticsPanel .diag-summary button:hover { border-color: #bb774a; }
+.diag-toolbar { display: grid; grid-template-columns: minmax(190px,1fr) repeat(3,minmax(130px,auto)); gap: 8px; margin: 13px 0; }
+#sddAiDiagnosticsPanel .diag-toolbar :is(input,select) { height: 41px; min-width: 0; width: 100%; padding: 7px 10px; border: 1px solid var(--diag-line); border-radius: 8px; background: #fff; color: var(--diag-text); font-size: 13px; }
+.diag-status { color: var(--diag-muted); font-size: 13px; margin: 4px 0 10px; }
+.diag-status:empty { display: none; }
+.diag-workspace { display: grid; grid-template-columns: minmax(300px,.95fr) minmax(0,1.35fr); gap: 12px; align-items: start; }
+.diag-list-card, .diag-detail { min-width: 0; background: white; border: 1px solid var(--diag-line); border-radius: 12px; overflow: hidden; }
+.diag-list-card h3 { margin: 0; padding: 12px 14px; font-size: 15px; border-bottom: 1px solid var(--diag-line); }
+.diag-list { min-height: 95px; max-height: clamp(300px,54vh,620px); overflow-y: auto; scrollbar-gutter: stable; }
+#sddAiDiagnosticsPanel .diag-row { display: grid; gap: 4px; text-align: left; width: 100%; padding: 10px 12px; background: white; color: var(--diag-text); border: 0; border-bottom: 1px solid #edf1f5; border-radius: 0; box-shadow: none; }
+#sddAiDiagnosticsPanel .diag-row:hover { background: #f5f7fb; }
+#sddAiDiagnosticsPanel .diag-row[aria-pressed="true"] { background: #fff5ed; box-shadow: inset 3px 0 #b6490e; }
+.diag-row-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.diag-row-meta time, .diag-row small { color: var(--diag-muted); font-size: 11px; font-weight: 500; overflow-wrap: anywhere; }
+.diag-row strong { font-size: 13px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.diag-tag { display: inline-block; border-radius: 5px; padding: 3px 6px; background: #eef2f7; color: #485a74; font-size: 11px; font-weight: 650; line-height: 1.2; }
+.diag-tag.is-answer { background: #e6f5ed; color: #146448; }
+.diag-tag.is-failure { background: #fce9e8; color: #942b28; }
+.diag-tag.is-recovery { background: #fff0d8; color: #855009; }
+.diag-tag.is-handoff { background: #e9f0fe; color: #36539b; }
+.diag-pagination { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 11px; border-top: 1px solid var(--diag-line); color: var(--diag-muted); font-size: 12px; }
+.diag-pagination div { display: flex; gap: 4px; }
+.diag-detail { padding: clamp(14px,2vw,24px); scroll-margin-top: 82px; }
+.diag-detail-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+.diag-detail h3 { font-size: clamp(17px,1.7vw,24px); margin: 9px 0 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.diag-detail dl { display: flex; flex-wrap: wrap; gap: 10px 18px; border-bottom: 1px solid var(--diag-line); padding-bottom: 12px; margin: 0; }
+.diag-detail dt { color: var(--diag-muted); font-size: 11px; }
+.diag-detail dd { margin: 2px 0 0; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.diag-detail h4 { margin: 12px 0 5px; font-size: 13px; }
+.diag-detail p { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; background: #f4f7fb; border-radius: 8px; padding: 10px; font-size: 13px; }
+.diag-detail p.diag-reason { background: #fff6e9; }
+.diag-list-empty { color: var(--diag-muted); padding: 15px; font-size: 13px; }
+.diag-detail button.diag-back { display: none; }
+#sddAiDiagnosticsPanel :is(button, input, select):focus-visible { outline: 2px solid #b6490e; outline-offset: -2px; }
+@media(max-width: 850px) {
+  .diag-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .diag-toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .diag-workspace { grid-template-columns: minmax(0,1fr); }
+  .diag-list { max-height: 350px; }
+  .diag-detail button.diag-back { display: inline-flex; }
+}
 </style>
-<div id="sddAiDiagnosticsPanel" hidden role="dialog" aria-modal="true" aria-label="Nhật ký AI">
- <div class="sdd-diag-box">
-  <div class="sdd-diag-header"><div><h2>Nhật ký hoạt động AI</h2><small>Gemini / ChatGPT · Theo dõi lỗi, dự phòng và phản hồi khách</small></div><button id="sddDiagClose" type="button">Đóng ✕</button></div>
-  <div class="sdd-diag-tools">
-   <select id="sddDiagFilter"><option value="all">Tất cả trạng thái</option><option value="failure">Lỗi / thất bại</option><option value="fallback">Chuyển ChatGPT</option><option value="gemini-switch">Đổi model Gemini</option><option value="answer">Trả lời thành công</option></select>
-   <input id="sddDiagSearch" placeholder="Tìm câu hỏi / lỗi / model" type="search">
-   <button id="sddDiagReload" class="primary" type="button">↻ Tải lại</button>
-   <button id="sddDiagExport" type="button">Xuất CSV</button>
-  </div>
-  <div class="sdd-diag-scroll"><table><thead><tr><th>Thời gian</th><th>AI / Model</th><th>Sự kiện</th><th>Trạng thái</th><th>Thời gian xử lý</th><th>Câu hỏi</th><th>AI trả lời</th><th>Chi tiết lỗi / dự phòng</th></tr></thead><tbody id="sddDiagRows"><tr><td colspan="8">Bấm Tải lại để xem nhật ký</td></tr></tbody></table></div>
-  <div id="sddDiagCount" class="sdd-diag-footer">Dữ liệu từ Redis · Giới hạn 200 bản ghi gần nhất · Lưu tối đa 30 ngày</div>
- </div>
-</div>
-<script id="sdd-ai-diagnostics-v6-script">
-(function(){
- const panel=document.getElementById('sddAiDiagnosticsPanel'),open=document.getElementById('sddAiDiagnosticsOpen');
- if(!panel||!open)return;
- const $=id=>document.getElementById(id);
- let records=[];
- const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function selected(){const f=$('sddDiagFilter').value,q=$('sddDiagSearch').value.trim().toLowerCase();return records.filter(x=>{
-  const event=String(x.event||'').toLowerCase(),status=String(x.status||'').toLowerCase();
-  const match=f==='all'||(f==='failure'&&(event==='failure'||['error','failed','timeout','failure'].includes(status)))||(f===event);
-  return match&&(!q||[x.question,x.answer,x.detail,x.provider,x.status].join(' ').toLowerCase().includes(q));
- });}
- function friendly(x){
- const raw=String(x.provider||'').trim(), event=String(x.event||'').toLowerCase(),status=String(x.status||'').toLowerCase();
- const lower=raw.toLowerCase();
- const handoff=lower.includes('zalo-handoff')||lower.includes('purchase-zalo')||lower.includes('handoff');
- const provider=handoff?'Hệ thống':lower.startsWith('gemini-')?'Gemini · '+raw:lower.includes('gemini')?'Gemini':lower.includes('openai')||lower.includes('gpt')?'ChatGPT':raw&& !lower.includes('handoff')?raw:'Hệ thống';
- const name=handoff?'Chuyển nhân viên Zalo':event==='gemini-switch'?'Đổi model Gemini':event==='fallback'?'Chuyển sang ChatGPT':event==='failure'?'Lỗi AI':event==='answer'?'Trả lời khách':event==='handoff'?'Chuyển nhân viên':event==='request'?'Nhận câu hỏi':'Hoạt động hệ thống';
- const failed=event==='failure'||['error','failed','timeout','failure'].includes(status);
- const state=failed?'Lỗi':event==='gemini-switch'?'Gemini đã trả lời':event==='fallback'?'Đã chuyển ChatGPT':handoff?'Đã chuyển nhân viên':status==='ok'||status==='success'?'Thành công':'Cần kiểm tra';
- return {provider,name,state,failed};
- }
- function render(){const items=selected();$('sddDiagCount').textContent=`Hiển thị ${items.length}/${records.length} bản ghi · Redis lưu tối đa 1.000 lượt, thời hạn 30 ngày`;
- $('sddDiagRows').innerHTML=items.length?items.map(x=>{const info=friendly(x);
- return `<tr><td>${esc(x.at?new Date(x.at).toLocaleString('vi-VN'):'')}</td><td><b>${esc(info.provider)}</b></td><td>${esc(info.name)}</td><td class="${info.failed?'sdd-diag-error':'sdd-diag-ok'}">${esc(info.state)}</td><td>${esc(x.durationMs)} ms</td><td class="sdd-diag-text">${esc(x.question)}</td><td class="sdd-diag-text">${esc(x.answer)}</td><td class="sdd-diag-text">${esc(x.detail)}</td></tr>`}).join(''):'<tr><td colspan="8">Không có bản ghi phù hợp.</td></tr>';}
- async function load(){ $('sddDiagRows').innerHTML='<tr><td colspan="8">Đang tải nhật ký...</td></tr>';try{
- const r=await fetch('/api/admin/ai-diagnostics?limit=200&_='+Date.now(),{credentials:'same-origin',cache:'no-store'});const data=await r.json();
- if(!r.ok)throw Error(data.error||'Không tải được nhật ký');records=Array.isArray(data.items)?data.items:[];render();
- }catch(e){$('sddDiagRows').innerHTML='<tr><td colspan="8" class="sdd-diag-error">'+esc(e.message)+'</td></tr>';}}
- open.addEventListener('click',()=>{panel.hidden=false;load()});
- $('sddDiagClose').addEventListener('click',()=>panel.hidden=true);
- panel.addEventListener('click',e=>{if(e.target===panel)panel.hidden=true});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)panel.hidden=true});
- $('sddDiagReload').addEventListener('click',load);
- $('sddDiagFilter').addEventListener('change',render);
- $('sddDiagSearch').addEventListener('input',render);
- $('sddDiagExport').addEventListener('click',()=>{const cols=['at','provider','event','status','durationMs','question','answer','detail','sessionId'];const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\ufeff'+[cols.join(','),...selected().map(x=>cols.map(k=>quote(k==='at'&&x[k]?new Date(x[k]).toLocaleString('vi-VN'):x[k])).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nhat-ky-ai-sieudidong.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+<script id="ai-diagnostics-page-script">
+(() => {
+  const get = id => document.getElementById(id);
+  const panel = get("sddAiDiagnosticsPanel");
+  const filter = get("sddDiagFilter");
+  const provider = get("sddDiagProvider");
+  const search = get("sddDiagSearch");
+  const sort = get("sddDiagSort");
+  const list = get("sddDiagRows");
+  const detail = get("sddDiagDetail");
+  const status = get("sddDiagStatus");
+  const previous = get("sddDiagPrev");
+  const next = get("sddDiagNext");
+  const reload = get("sddDiagReload");
+  const exportButton = get("sddDiagExport");
+  const pageSize = 15;
+  let records = [];
+  let matches = [];
+  let active = null;
+  let page = 0;
+  let loading = false;
+  let loaded = false;
+  let loadError = "";
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  const fold = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d");
+  const timestamp = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "medium", timeZone: "Asia/Ho_Chi_Minh" });
+  const dateLabel = at => Number.isFinite(at) && at > 0 && at <= 8.64e15 ? timestamp.format(at) : "—";
+  const durationLabel = ms => ms == null ? "—" : ms >= 1000 ? (ms / 1000).toLocaleString("vi-VN", { maximumFractionDigits: 2 }) + " s" : ms + " ms";
+
+  function describe(raw, index) {
+    const event = String(raw.event || "").toLowerCase();
+    const state = String(raw.status || "").toLowerCase();
+    const model = String(raw.provider || "").trim();
+    const handoff = event === "handoff" || /zalo-handoff|purchase-zalo|handoff/i.test(model);
+    const group = /gemini/i.test(model) ? "Gemini" : /gpt|openai/i.test(model) ? "ChatGPT" : /^website/i.test(model) ? "Dữ liệu website" : "Hệ thống / khác";
+    const failed = event === "failure" || ["error", "failed", "failure", "timeout"].includes(state);
+    const kind = failed ? "failure" : ["fallback", "gemini-switch"].includes(event) ? "recovery" : handoff ? "handoff" : event === "answer" ? "answer" : "other";
+    const labels = {
+      failure: "Lỗi xử lý", recovery: event === "gemini-switch" ? "Đổi model Gemini" : "Chuyển dự phòng",
+      handoff: /zalo/i.test(model) ? "Chuyển nhân viên Zalo" : "Chuyển nhân viên",
+      answer: "Đã trả lời", other: event === "request" ? "Nhận câu hỏi" : "Hoạt động khác"
+    };
+    const ms = raw.durationMs == null || raw.durationMs === "" ? NaN : Number(raw.durationMs);
+    return {
+      raw, index, event, kind, group, model, label: labels[kind], at: Number(raw.at) || Date.parse(raw.at),
+      ms: Number.isFinite(ms) && ms >= 0 ? ms : null,
+      haystack: fold([raw.question, raw.answer, raw.detail, model, group, event, state, labels[kind], raw.sessionId, raw.intent].join(" "))
+    };
+  }
+
+  function renderDetail() {
+    const entry = active;
+    if (!entry) {
+      detail.innerHTML = '<p>Chọn một bản ghi để xem chi tiết.</p>';
+      return;
+    }
+    const { raw } = entry;
+    const tag = '<span class="diag-tag is-' + entry.kind + '">' + esc(entry.label) + '</span>';
+    detail.innerHTML = `<div class="diag-detail-top"><button type="button" class="secondary diag-back">← Danh sách bản ghi</button>${tag}</div>
+      <h3>${esc(raw.question || entry.label)}</h3>
+      <dl>
+        <div><dt>Thời gian</dt><dd>${dateLabel(entry.at)}</dd></div>
+        <div><dt>Nguồn xử lý</dt><dd>${esc(entry.model || entry.group)}</dd></div>
+        <div><dt>Thời gian xử lý</dt><dd>${durationLabel(entry.ms)}</dd></div>
+        ${raw.sessionId ? '<div><dt>Phiên</dt><dd>' + esc(raw.sessionId) + '</dd></div>' : ""}
+      </dl>
+      ${raw.answer ? '<h4>Phản hồi</h4><p>' + esc(raw.answer) + '</p>' : ""}
+      ${raw.detail ? '<h4>Chi tiết xử lý</h4><p class="diag-reason">' + esc(raw.detail) + '</p>' : ""}`;
+  }
+
+  function render() {
+    const keyword = fold(search.value).trim();
+    matches = records.filter(entry =>
+      (filter.value === "all" || entry.kind === filter.value ||
+        (entry.kind === "recovery" && entry.event === filter.value)) &&
+      (provider.value === "all" || entry.group === provider.value) &&
+      (!keyword || entry.haystack.includes(keyword))
+    );
+    if (sort.value === "slowest") matches.sort((a, b) => (b.ms ?? -1) - (a.ms ?? -1));
+    page = Math.min(page, Math.max(0, Math.ceil(matches.length / pageSize) - 1));
+    const start = page * pageSize;
+    const visible = matches.slice(start, start + pageSize);
+    if (!visible.includes(active)) active = visible[0] || null;
+    list.innerHTML = visible.length ? visible.map(entry => `<button class="diag-row" type="button" data-diag-index="${entry.index}" aria-pressed="${active === entry}">
+      <span class="diag-row-meta"><time>${dateLabel(entry.at)}</time><span class="diag-tag is-${entry.kind}">${esc(entry.label)}</span></span>
+      <strong>${esc(entry.raw.question || entry.label)}</strong>
+      <small>${esc(entry.model || entry.group)} · ${durationLabel(entry.ms)}</small>
+    </button>`).join("") : '<p class="diag-list-empty">' +
+      (loading ? "Đang tải nhật ký…" : loadError ? "Chưa tải được dữ liệu." : "Không có bản ghi phù hợp.") + '</p>';
+    get("sddDiagCount").textContent = matches.length ? `${start + 1}–${start + visible.length} / ${matches.length} bản ghi` : "0 bản ghi";
+    previous.disabled = page === 0;
+    next.disabled = start + pageSize >= matches.length;
+    exportButton.disabled = !matches.length;
+    panel.querySelectorAll("[data-diag-filter]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.diagFilter === filter.value)));
+    renderDetail();
+  }
+
+  function updateSummary() {
+    get("sddDiagTotal").textContent = records.length;
+    [["answer", "sddDiagAnswers"], ["failure", "sddDiagFailures"], ["recovery", "sddDiagRecovery"]].forEach(([kind, id]) => {
+      get(id).textContent = records.filter(entry => entry.kind === kind).length;
+    });
+    const selected = provider.value;
+    provider.replaceChildren(new Option("Tất cả nguồn", "all"), ...[...new Set(records.map(entry => entry.group))].sort().map(group => new Option(group, group)));
+    if ([...provider.options].some(option => option.value === selected)) provider.value = selected;
+  }
+
+  async function load() {
+    if (loading || !document.body.classList.contains("authenticated")) return;
+    loading = true;
+    reload.disabled = true;
+    status.textContent = "Đang tải nhật ký…";
+    if (!loaded) render();
+    try {
+      const response = await adminTrainingFetch("/api/admin/ai-diagnostics?limit=200", { cache: "no-store" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !Array.isArray(data.items)) throw new Error(data.error || "Không tải được nhật ký AI.");
+      records = data.items.filter(item => item && typeof item === "object").map(describe).sort((a,b) => (b.at || 0) - (a.at || 0));
+      loaded = true;
+      loadError = "";
+      active = null;
+      page = 0;
+      updateSummary();
+      status.textContent = `Đã tải ${records.length} bản ghi gần nhất, tối đa 200 bản ghi.`;
+    } catch (error) {
+      loadError = error.message || "Không tải được nhật ký AI.";
+      status.textContent = loaded ? loadError + " Đang hiển thị dữ liệu đã tải trước đó." : loadError;
+    } finally {
+      loading = false;
+      reload.disabled = false;
+      render();
+    }
+  }
+
+  function applyFilters() {
+    page = 0;
+    render();
+  }
+
+  panel.addEventListener("open-ai-diagnostics", load);
+  reload.addEventListener("click", load);
+  search.addEventListener("input", applyFilters);
+  [filter, provider, sort].forEach(control => control.addEventListener("change", applyFilters));
+  panel.querySelectorAll("[data-diag-filter]").forEach(button => button.addEventListener("click", () => {
+    filter.value = button.dataset.diagFilter;
+    applyFilters();
+  }));
+  [[previous, -1], [next, 1]].forEach(([button, step]) => button.addEventListener("click", () => {
+    page += step;
+    render();
+    list.scrollTop = 0;
+    if (button.disabled) list.querySelector(".diag-row")?.focus({ preventScroll: true });
+  }));
+  list.addEventListener("click", event => {
+    const row = event.target.closest("[data-diag-index]");
+    if (!row) return;
+    active = matches.find(entry => entry.index === Number(row.dataset.diagIndex));
+    list.querySelectorAll("[data-diag-index]").forEach(button => button.setAttribute("aria-pressed", String(button === row)));
+    renderDetail();
+    if (window.matchMedia("(max-width: 850px)").matches) {
+      detail.focus({ preventScroll: true });
+      detail.scrollIntoView({ block: "start" });
+    }
+  });
+  detail.addEventListener("click", event => {
+    if (!event.target.closest(".diag-back")) return;
+    const selected = list.querySelector('[aria-pressed="true"]');
+    selected?.focus({ preventScroll: true });
+    selected?.scrollIntoView({ block: "center" });
+  });
+  exportButton.addEventListener("click", () => {
+    if (!matches.length) return;
+    const columns = ["at","provider","event","status","durationMs","question","answer","detail","sessionId"];
+    const quote = value => {
+      let text = String(value ?? "");
+      if (/^(?:\s*[=+@-]|[\t\r\n])/.test(text)) text = "'" + text;
+      return '"' + text.replace(/"/g, '""') + '"';
+    };
+    const csv = "\ufeff" + [columns.join(","), ...matches.map(entry => columns.map(key => quote(key === "at" ? dateLabel(entry.at) : entry.raw[key])).join(","))].join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "nhat-ky-ai-sieudidong.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  render();
+  if (!panel.hidden) load();
 })();
 </script>
 
