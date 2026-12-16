@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V81</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V82</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V81</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V82</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V82</b> Hiện trực tiếp nút Bỏ qua, Mở lại và Xóa trong kho kiến thức để thao tác nhanh hơn.</p>
         <p><b>V81</b> Tăng cỡ chữ ô trả lời và nội dung kho kiến thức để dễ đọc trên máy tính và điện thoại.</p>
         <p><b>V80</b> Tổ chức lại Đào tạo AI, giữ bản nháp theo câu hỏi, soạn kiến thức từ hội thoại và chọn nhanh tiêu chí tư vấn.</p>
         <p><b>V79</b> Ghi nhận câu hỏi thiếu dữ liệu vào kho kiến thức mà không hiện thông báo trong chat.</p>
         <p><b>V78</b> Sửa lỗi xuống dòng trong tin nhắn mẫu và lịch sử chat.</p>
-        <p><b>V77</b> Hiển thị nhãn Đã nhận gọn hơn cho tin mới và lịch sử chat.</p>
         
       </div>
     </details>
@@ -11742,13 +11742,10 @@ function renderAiKnowledgeDetail(){
     <div class="knowledge-question-top">
       <button class="knowledge-back" type="button" data-knowledge-back>← Danh sách câu hỏi</button>
       <span class="knowledge-badge is-${escAiKnowledge(status)}">${statusLabel}</span>
-      <details class="knowledge-options">
-        <summary>Thao tác</summary>
-        <div>
-          <button type="button" data-k-detail-action="${ignored?"reopen":"ignore"}">${ignored?"Mở lại câu hỏi":"Bỏ qua câu hỏi"}</button>
-          <button type="button" class="knowledge-delete" data-k-detail-action="delete">Xóa câu hỏi</button>
-        </div>
-      </details>
+      <div class="knowledge-actions" role="group" aria-label="Thao tác với câu hỏi">
+<button type="button" data-k-detail-action="${ignored?"reopen":"ignore"}">${ignored?"Mở lại câu hỏi":"Bỏ qua câu hỏi"}</button>
+<button type="button" class="knowledge-delete" data-k-detail-action="delete">Xóa câu hỏi</button>
+      </div>
     </div>
     <h3>${escAiKnowledge(x.question||"Câu hỏi chưa có nội dung")}</h3>
     <div class="knowledge-question-meta"><span>${escAiKnowledge(topic)}</span><span>Hỏi ${Math.max(1,Number(x.count||1))} lần</span>${date?`<time>${escAiKnowledge(date)}</time>`:""}</div>
@@ -19699,4 +19696,31 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #aiSettingsCard .knowledge-row-meta,
 #aiSettingsCard .knowledge-row-preview { white-space: normal; }
 #aiSettingsCard .knowledge-editor textarea::placeholder { font-size: 16px; }
+</style>
+
+<style>
+#aiSettingsCard .knowledge-question-top { flex-wrap: wrap; gap: 10px; }
+#aiSettingsCard .knowledge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+#aiSettingsCard .knowledge-actions button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #cdd9e6;
+  border-radius: 9px;
+  background: #fff;
+  color: #30465f;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+#aiSettingsCard .knowledge-actions button:hover { background: #edf3f9; }
+#aiSettingsCard .knowledge-actions .knowledge-delete { color: #b42323; border-color: #efcaca; background: #fff8f8; }
+#aiSettingsCard .knowledge-actions .knowledge-delete:hover { background: #ffebeb; }
+#aiSettingsCard .knowledge-actions button:focus-visible { outline: 3px solid #ff9e57; outline-offset: 3px; }
+#aiSettingsCard .knowledge-actions button:disabled { opacity: .5; cursor: wait; }
+@media(max-width: 480px) {
+  #aiSettingsCard .knowledge-actions { flex-basis: 100%; margin-left: 0; }
+  #aiSettingsCard .knowledge-actions button { flex: 1; }
+}
 </style>
