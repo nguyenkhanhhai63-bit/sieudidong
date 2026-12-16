@@ -678,8 +678,8 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
 <h2>Chính sách bảo hành</h2>
 <div class="terms"><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></i><div><strong>12 tháng</strong><span>Mainboard</span></div></div><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2 M10 5h4m-3 14h2"/></svg></i><div><strong>3 tháng</strong><span>Nguồn, màn hình, camera</span></div></div><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0z M12 17v5"/></svg></i><div><strong>1 tháng</strong><span>Phụ kiện</span></div></div><div class="term"><i><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 0 1 16-3l2 3m-5 0h5V5M21 14a9 9 0 0 1-16 3l-2-3m5 0H3v5"/></svg></i><div><strong>30 ngày đầu</strong><span>Đổi máy nếu đủ điều kiện</span></div></div></div>
 <p class="qualify">Trong 30 ngày đầu, máy lỗi do nhà sản xuất có thể được đổi nếu còn đầy đủ tem, hóa đơn và đáp ứng điều kiện của cửa hàng.</p>
-<button type="button" id="warrantyPolicyToggle" aria-expanded="false" aria-controls="warrantyPolicyDetails">Xem điều kiện và trường hợp loại trừ</button>
-<div id="warrantyPolicyDetails" hidden><div class="termsList">
+
+<div id="warrantyPolicyDetails"><div class="termsList">
             <h3>Bảo hành</h3>
             <ul>
               <li><strong>Mainboard:</strong> 12 tháng, áp dụng cho lỗi kỹ thuật do nhà sản xuất.</li>
@@ -713,13 +713,6 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
   const form=document.getElementById("warrantyForm");
   const phone=document.getElementById("warrantyPhone");
   const result=document.getElementById("warrantyResult");
-  const toggle=document.getElementById('warrantyPolicyToggle');
-  const policy=document.getElementById('warrantyPolicyDetails');
-  toggle.onclick=()=>{
-    policy.hidden=!policy.hidden;
-    toggle.setAttribute('aria-expanded',String(!policy.hidden));
-    toggle.textContent=policy.hidden?'Xem điều kiện và trường hợp loại trừ':'Thu gọn chính sách';
-  };
   phone.addEventListener('input',()=>{result.replaceChildren();phone.removeAttribute('aria-invalid')});
   function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   form.addEventListener("submit",async function(e){
