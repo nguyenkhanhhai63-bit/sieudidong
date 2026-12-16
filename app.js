@@ -3589,7 +3589,7 @@ function aiChatApplyStaffFromConfig(rawNames){
   if(hasWelcomed||!aiChatPanel.hidden){
     const el=document.getElementById("chatStaffName");
     const status=document.getElementById("chatStaffStatus") || el?.parentElement?.querySelector("span");
-    if(el) el.textContent=selected;
+    if(el) el.textContent="Siêu Di Động";
     if(status) status.style.visibility="";
   }
   return selected;
@@ -3721,11 +3721,11 @@ function aiChatShowWelcomeOnce(){
   await Promise.race([aiChatLoadWelcome(),aiChatSleep(1300)]);
   if(gen!==generation49||aiChatMessages.querySelector(".ai-chat-message"))return;
   const name=aiChatApplyStaffFromConfig(AI_CHAT_STAFF_NAMES);
-  document.getElementById("chatStaffName").textContent=name;
+  document.getElementById("chatStaffName").textContent="Siêu Di Động";
   aiChatTyping(true);
   const message=await Promise.race([aiChatGenerateLiveWelcome(name),aiChatSleep(1800)]);
   if(gen!==generation49||aiChatMessages.querySelector(".user"))return;
-  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||name;
+  document.getElementById("chatStaffName").textContent="Siêu Di Động";
   aiChatTyping(false);
   aiChatAppend("assistant",message||aiChatPickWelcome());
   aiChatWriteConversation({welcomed:true});
@@ -3744,7 +3744,7 @@ function aiChatOpen(){
   if(isMobile)document.activeElement?.blur?.();
   aiChatLoadWelcome();
   aiChatEnsureTodayDivider();
-  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
+  document.getElementById("chatStaffName").textContent="Siêu Di Động";
   topics49.open=!aiChatMessages.querySelector(".user");
   aiChatShowWelcomeOnce();
   aiChatPanel.hidden=false;
@@ -3834,7 +3834,7 @@ function aiChatRestoreConversation(){
     AI_CHAT_ASSIGNED_STAFF=staff;
     const el=document.getElementById("chatStaffName");
     const status=document.getElementById("chatStaffStatus") || el?.parentElement?.querySelector("span");
-    if(el){ el.dataset.assignedName=staff; el.textContent=staff; }
+    if(el){ el.dataset.assignedName=staff; el.textContent="Siêu Di Động"; }
     if(status) status.style.visibility="";
   }
   const messages=Array.isArray(saved.messages)?saved.messages:[];
@@ -4030,7 +4030,7 @@ function aiChatDecorateShell(){
   if(status && !status.dataset.v823){
     status.dataset.v823='1';
     const textNode=[...status.childNodes].find(n=>n.nodeType===3);
-    if(textNode) textNode.textContent=' Trợ lý AI · Siêu Di Động';
+    if(textNode) textNode.textContent=' Tư vấn tự động';
   }
   if(aiChatSend && !aiChatSend.dataset.v823){
     aiChatSend.dataset.v823='1';
@@ -4092,7 +4092,7 @@ function aiChatTyping(show){
     const staff=aiChatCurrentStaffName();
     el.innerHTML='<div class="ai-chat-typing-wrap"><div class="ai-chat-bubble ai-chat-typing"><span></span><span></span><span></span></div><div class="ai-chat-typing-label"></div></div>';
     const label=el.querySelector(".ai-chat-typing-label");
-    if(label) label.textContent=staff+" đang soạn tin...";
+    if(label) label.textContent="Đang soạn tin…";
     aiChatMessages.appendChild(el);
     if(follow49)bottom49();
   }else{
@@ -4205,12 +4205,12 @@ function aiChatAsk(question,options={}){
  if(!text)return;
  aiChatCloseEmojiPicker();
  topics49.open=false;
- aiChatTyping(false);
+ if(!aiChatBusy)aiChatTyping(false);
  const row=options.row||aiChatAppend("user",text);
  const meta=row.querySelector(".ai-chat-message-meta");
  meta.textContent=aiChatBusy?"Đang chờ":"Đang gửi…";
  AI_CHAT_PENDING_QUESTIONS.push({text,row,meta});
- if(aiChatBusy){aiChatTyping(true);return;}
+ if(aiChatBusy){const typing=document.getElementById("aiChatTyping");if(typing)aiChatMessages.append(typing);return;}
  void drain49();
 }
 async function drain49(){
@@ -4223,7 +4223,6 @@ async function drain49(){
   const stamp=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
   try{
    meta.textContent="Đang gửi…";
-   aiChatTyping(true);
    const human=aiChatCustomerRequestsHuman(text);
    sendAnalytics("ai_chat_question",{action:human?"ai_chat_human_requested":"ai_chat_question",question:text});
    const history=[...AI_CHAT_HISTORY,{role:"user",text}].slice(-12);
@@ -4240,12 +4239,25 @@ async function drain49(){
    if(!parts.length&&reply)parts.push(...aiChatSplitReply(reply).filter(Boolean));
    if(!parts.length)throw Error("empty");
    aiChatTyping(false);
-   meta.textContent=stamp+" · Đã gửi";
+   clearTimeout(timer);
+   meta.textContent=stamp+" · Đã nhận";
+   row.dataset.stamp=meta.textContent;
+   aiChatPersistMessages();
+   await aiChatSleep(480);
+   if(gen!==generation49)return;
    const answer=parts.join(" ");
    AI_CHAT_HISTORY.push({role:"user",text},{role:"assistant",text:answer});
    AI_CHAT_HISTORY.splice(0,Math.max(0,AI_CHAT_HISTORY.length-24));
    if(!data.historySaved)aiChatSaveHistory(text,answer,data);
-   parts.forEach(part=>aiChatAppend("assistant",part));
+   for(const part of parts){
+    if(AI_CHAT_BEHAVIOR.typingEnabled!==false){
+     aiChatTyping(true);
+     await aiChatSleep(Math.min(1800,550+part.length*10));
+     if(gen!==generation49)return;
+     aiChatTyping(false);
+    }
+    aiChatAppend("assistant",part);
+   }
    if(!data.suppressProductCard)aiChatMaybeRenderProductCard(answer);
    aiChatSetHumanHandoff(human||aiChatNeedsHuman(data),data.handoffReason);
   }catch(err){
@@ -4308,7 +4320,7 @@ function aiChatClearConversation(){
   aiChatCloseMoreMenu();
   const nameEl=document.getElementById("chatStaffName");
   const statusEl=document.getElementById("chatStaffStatus") || nameEl?.parentElement?.querySelector("span");
-  if(nameEl) nameEl.textContent="Đang kết nối...";
+  if(nameEl) nameEl.textContent="Siêu Di Động";
   if(statusEl) statusEl.style.visibility="hidden";
   // Tạo session mới và hiển thị lời chào như một cuộc chat mới.
   AI_CHAT_SESSION_ID=aiChatGetSessionId();
@@ -5069,7 +5081,7 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
 
     const status=document.getElementById('chatStaffStatus');
     if(status){
-      status.innerHTML='<i class="chat-online-dot" aria-hidden="true"></i> Trợ lý AI · Siêu Di Động';
+      status.innerHTML='<i class="chat-online-dot" aria-hidden="true"></i> Tư vấn tự động';
     }
 
     const foot=panel.querySelector('.ai-chat-foot');
