@@ -905,18 +905,15 @@ html body.shop21.sdd-accessory-route #sddAccessoryPage #accPublicGrid{grid-templ
 @media(min-width:601px) and (max-width:820px){
 html body.shop21.sdd-accessory-route #sddAccessoryPage:first-child{padding:14px!important}
 }
-</style><style id="brand26">html body.shop21 .sdd-catalog-content .brand26{position:relative!important;min-width:0!important}
-html body.shop21 .sdd-catalog-content .brand26.empty26{display:none!important}
-html body.shop21 .sdd-catalog-content .brand26 #categoryFilters{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important;justify-content:flex-start!important;max-width:100%!important;padding:0!important;direction:ltr;overscroll-behavior-x:contain}
-html body.shop21 .brand26:has(.motion26:not([hidden])) #categoryFilters{width:calc(100% - 42px)!important}
-html body.shop21 .brand26 #categoryFilters::-webkit-scrollbar{display:none}
-html body.shop21 .sdd-catalog-content .brand26 #categoryFilters button.sdd-brand-card{display:flex!important;flex:0 0 var(--tile26,140px)!important;max-width:none!important;width:var(--tile26,140px)!important;min-width:0!important;justify-content:center!important;align-items:center!important;scroll-snap-align:none!important;transform:none!important;overflow:hidden!important;cursor:pointer}
-html body.shop21 .brand26 .motion26{position:absolute;right:0;top:50%;transform:translateY(-50%);border:1px solid #dae2ed;color:#1a3354;background:#fff;width:34px;height:36px;border-radius:10px;cursor:pointer;padding:0}
-.motion26:not([hidden]){display:grid;place-items:center}
-html body.shop21 .brand26 .motion26:hover{background:#fff1e5;color:#dc5100;border-color:#ffab75}
-html body.shop21 .brand26 #categoryFilters .sdd-brand-card:focus-visible{outline-offset:-3px}
-html body.shop21 .brand26 #categoryFilters .sdd-brand-mark{max-width:100%;white-space:normal;overflow-wrap:anywhere}
-@media(max-width:720px){html body.shop21 .sdd-catalog-content .brand26 #categoryFilters .sdd-brand-card .sdd-brand-mark{font-size:13px!important;letter-spacing:-.2px!important;line-height:1.2!important}}
+</style><style id="sdd-brand-logos">
+html body.shop21 .sdd-brand-section.sdd-brand-section-empty{display:none!important}
+html body.shop21 .sdd-brand-section #categoryFilters{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(106px,1fr);gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity!important;scroll-behavior:auto!important;scrollbar-width:thin!important;scrollbar-color:#b7c4d4 transparent;justify-content:stretch!important;max-width:100%!important;padding:0 0 3px!important}
+html body.shop21 .sdd-brand-section #categoryFilters button.sdd-brand-card{display:flex!important;flex:none!important;justify-content:center!important;align-items:center!important;width:100%!important;max-width:none!important;height:52px!important;min-height:52px!important;padding:5px 8px!important;scroll-snap-align:start!important;transform:none!important;cursor:pointer}
+html body.shop21 .sdd-brand-section #categoryFilters button.sdd-brand-card:focus-visible{outline-offset:-3px}
+html body.shop21 .sdd-brand-section #categoryFilters .sdd-brand-logo{display:block;width:auto;max-width:min(94px,100%);height:26px;object-fit:contain}
+html body.shop21 .sdd-brand-section #categoryFilters .sdd-brand-fallback{max-width:100%;color:#172334;font-size:13px!important;font-weight:700!important;line-height:1.2;overflow-wrap:anywhere;text-align:center}
+html body.shop21 .sdd-brand-section #categoryFilters [hidden]{display:none!important}
+@media(max-width:767px){html body.shop21 .sdd-brand-section #categoryFilters{grid-auto-columns:minmax(88px,1fr)}html body.shop21 .sdd-brand-section #categoryFilters button.sdd-brand-card{height:46px!important;min-height:46px!important}html body.shop21 .sdd-brand-section #categoryFilters .sdd-brand-logo{height:22px;max-width:min(76px,100%)}}
 </style><style>
 #sddMobileDrawer[hidden]{display:none!important}
 #sddMobileDrawer{background:#07152685!important;backdrop-filter:blur(5px);text-align:left}
@@ -2227,7 +2224,7 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=chat-v55"></script>
+<script src="/app.js?v=brands-v63"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){

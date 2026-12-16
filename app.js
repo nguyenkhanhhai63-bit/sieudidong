@@ -1274,6 +1274,26 @@ function variantLabel(v){
 function brandKey26(s){
   return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
 }
+const catalogBrandLogos = {
+  "apple": "apple.svg",
+  "xiaomi": "xiaomi.svg",
+  "vivo": "vivo.svg",
+  "oppo": "oppo.svg",
+  "oneplus": "oneplus.svg",
+  "honor": "honor.svg",
+  "huawei": "huawei.png",
+  "tecno": "tecno.svg",
+  "realme": "realme.svg",
+  "poco": "poco.svg",
+  "nubia": "nubia.svg",
+  "samsung": "samsung.svg",
+  "motorola": "motorola.svg",
+  "google": "google.svg",
+  "asus": "asus.svg",
+  "sony": "sony.svg",
+  "iqoo": "iqoo.svg"
+};
+
 function renderCategoryFilters(){
   const flat = catalog45().filter(productMatchesMainCategory);
 
@@ -1305,48 +1325,38 @@ function renderCategoryFilters(){
   if(PRODUCTS.length && ACTIVE_CATEGORY!=='Tất cả' && ACTIVE_CATEGORY!=='Bán chạy'){
     ACTIVE_CATEGORY=brands.find(name=>brandKey26(name)===brandKey26(ACTIVE_CATEGORY))||'Tất cả';
   }
+  const scrollLeft = categoryFilters.scrollLeft;
+  const focusedBrand = categoryFilters.contains(document.activeElement) ? document.activeElement.dataset.brand : null;
+  let focusTarget;
   categoryFilters.replaceChildren();
-  const all=brands.length>1?brands.concat(brands):brands;
-  all.forEach((filter,i)=>{
+  categoryFilters.parentElement.classList.toggle("sdd-brand-section-empty", !brands.length);
+  brands.forEach(filter => {
     const btn=document.createElement("button");
     btn.type="button";
     btn.className="category-btn sdd-brand-card" + (filter===ACTIVE_CATEGORY ? " active" : "");
     btn.dataset.brand=String(filter);
     btn.setAttribute('aria-label',filter);
     btn.setAttribute('aria-pressed',String(filter===ACTIVE_CATEGORY));
-    if(i>=brands.length){btn.dataset.copy='1';btn.tabIndex=-1;btn.setAttribute('aria-hidden','true')}
 
-    const mark=document.createElement("span");
-    mark.className="sdd-brand-mark";
-    const label=document.createElement("span");
-    label.className="sdd-brand-name";
+    const label = document.createElement("span");
+    label.className = "sdd-brand-fallback";
+    label.textContent = filter;
+    btn.appendChild(label);
 
-    if(filter==="Tất cả"){
-      mark.textContent="ALL";
-      label.textContent="Tất cả";
-      btn.classList.add("sdd-brand-all");
-    }else if(filter==="Bán chạy"){
-      mark.textContent="★";
-      label.textContent="Bán chạy";
-      btn.classList.add("best-seller-filter","sdd-brand-hot");
-    }else{
-      const display={
-        Xiaomi:"mi",Samsung:"SAMSUNG",OPPO:"oppo",vivo:"vivo",Realme:"R",
-        OnePlus:"1+",iQOO:"iQOO",HONOR:"HONOR",POCO:"POCO",TECNO:"TECNO",
-        Apple:"",Huawei:"HUAWEI",Nubia:"nubia",Motorola:"moto",Google:"G",
-        ASUS:"ASUS",Sony:"SONY",Nothing:"NOTHING"
-      };
-      const logo=Object.keys(display).find(k=>k.toLowerCase()===filter.toLowerCase())||filter;
-      btn.dataset.logo=logo;
-      if(logo==="Apple"){
-        mark.innerHTML='<svg class="sdd-apple-logo" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
-      }else{
-        mark.textContent=Object.hasOwn(display,logo)?display[logo]:filter;
-      }
-      label.textContent=filter;
+    const key = brandKey26(filter);
+    if (Object.hasOwn(catalogBrandLogos, key)) {
+      const image = document.createElement("img");
+      image.className = "sdd-brand-logo";
+      image.alt = "";
+      image.hidden = true;
+      image.addEventListener("load", () => {
+        image.hidden = false;
+        label.hidden = true;
+      }, { once: true });
+      image.addEventListener("error", () => image.remove(), { once: true });
+      btn.prepend(image);
+      image.src = "/assets/brand-logos/" + catalogBrandLogos[key];
     }
-
-    btn.append(mark,label);
 
     btn.addEventListener("click",()=>{
       ACTIVE_CATEGORY=document.body.matches(".shop-used,.shop-list,.sdd-home-all-mode") && ACTIVE_CATEGORY===filter ? "Tất cả" : filter;
@@ -1358,8 +1368,11 @@ function renderCategoryFilters(){
       document.querySelectorAll("[data-sdd-quick]").forEach(x=>x.classList.remove("active"));
     });
 
+    if (focusedBrand === filter) focusTarget = btn;
     categoryFilters.appendChild(btn);
   });
+  categoryFilters.scrollLeft = scrollLeft;
+  focusTarget?.focus({ preventScroll: true });
   if(PRODUCTS.length)document.dispatchEvent(new Event('kv-brands-ready'));
 
   renderPriceFilters();
@@ -5093,63 +5106,4 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true}); else apply();
 })();
 
-// A second cycle keeps the transition continuous. Native scrolling remains available.
-function setupBrandRail(rail){
-  if(!rail||new URLSearchParams(location.search).has('_homeall'))return;
-  const wrapper=rail.parentElement,control=document.createElement('button');
-  wrapper.classList.add('brand26');
-  control.className='motion26';control.type='button';wrapper.append(control);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let paused=reduced.matches,inside=false,dragging=false,visible=false,frame=0,last=0,hold=0,period=0,offset=0;
-  function label(){
-    control.setAttribute('aria-label',control.title=paused?'Chạy dải thương hiệu':'Tạm dừng dải thương hiệu');
-    control.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">'+(paused?'<path d="M7 4v16l13-8z"/>':'<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>')+'</svg>';
-  }
-  function redraw(){
-    const originals=[...rail.querySelectorAll('button:not([data-copy])')];
-    const n=originals.length;
-    const width=rail.clientWidth;
-    wrapper.classList.toggle('empty26',!n);
-    control.hidden=n<2;
-    if(!width||!n){period=0;return}
-    const gap=8;
-    const min=width<650?86:142;
-    const size=n===1?Math.min(180,width):Math.max(min,(width+gap)/n-gap);
-    rail.style.setProperty('--tile26',size+'px');
-    const first=rail.querySelector('[data-copy]');
-    period=first?first.offsetLeft-originals[0].offsetLeft:0;
-    if(period>0&&rail.scrollLeft>=period)rail.scrollLeft%=period;
-    offset=rail.scrollLeft;
-    run();
-  }
-  function run(){
-    if(!frame&&period&&visible&&!paused&&!inside&&!dragging&&!document.hidden)frame=requestAnimationFrame(tick);
-  }
-  function tick(now){
-    frame=0;
-    if(!period||paused||inside||dragging||!visible)return;
-    if(now>hold&&!rail.matches(':focus-within:has(:focus-visible)')){
-      if(Math.abs(rail.scrollLeft-offset)>1)offset=rail.scrollLeft;
-      offset=(offset+Math.min(50,now-(last||now))*0.032)%period;
-      if(period)rail.scrollLeft=offset;
-    }else offset=rail.scrollLeft;
-    last=now;
-    run();
-  }
-  function resume(){hold=performance.now()+2100;run()}
-  control.onclick=()=>{paused=!paused;hold=0;label();run()};
-  rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')inside=true});
-  rail.addEventListener('pointerleave',()=>{inside=false;run()});
-  rail.addEventListener('pointerdown',()=>{dragging=true});
-  for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,()=>{if(dragging){dragging=false;resume()}},{passive:true});
-  rail.addEventListener('wheel',resume,{passive:true});
-  rail.addEventListener('touchend',resume,{passive:true});
-  rail.addEventListener('scroll',()=>{if(inside||dragging||performance.now()<hold)offset=rail.scrollLeft},{passive:true});
-  document.addEventListener('visibilitychange',run);
-  reduced.addEventListener('change',()=>{paused=reduced.matches;label();run()});
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;run()}).observe(rail);
-  new ResizeObserver(redraw).observe(rail);
-  new MutationObserver(redraw).observe(rail,{childList:true});
-  label();redraw();
-}
-setupBrandRail(document.getElementById('categoryFilters'));
+
