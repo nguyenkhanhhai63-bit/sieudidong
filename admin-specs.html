@@ -9373,7 +9373,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V54</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V55</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9453,7 +9453,8 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
         <span class="live-chip"><i></i> Dữ liệu trực tiếp</span>
       </div>
     </div>
-    <details id="releaseInfo"><summary><strong>Siêu Di Động Admin <b>V54</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Lịch sử cập nhật</span></summary><div>
+    <details id="releaseInfo"><summary><strong>Siêu Di Động Admin <b>V55</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Lịch sử cập nhật</span></summary><div>
+<p><b>V55</b> Chỉnh tên, nhãn và trạng thái khung chat trong Đào tạo AI. Xem trước khi lưu.</p>
 <p><b>V54</b> Kiểm tra kết nối khi mở chat, hiển thị tên trợ lý và trạng thái trực tuyến.</p>
 <p><b>V53</b> Bỏ thẻ sản phẩm tự động ở cuối câu trả lời trong chat.</p>
 <p><b>V52</b> Hiển thị tên tư vấn theo cấu hình và xác nhận tin đến độc lập với thời gian tạo phản hồi.</p>
@@ -9652,8 +9653,18 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
             <div class="ai-v408-title"><div><h2>Cách nhắn & tốc độ trả lời</h2><p>Chỉnh cách nói chuyện, viết tắt và thời gian chờ giữa các tin nhắn.</p></div></div>
             <div class="ai-field"><label for="aiChatInstructions">Cách AI tư vấn</label><textarea id="aiChatInstructions" maxlength="4000"></textarea></div>
             <div class="ai-field"><label for="aiChatMessageStyle">Cách nhắn tin với khách</label><textarea id="aiChatMessageStyle" maxlength="3000" style="min-height:120px" placeholder="VD: câu ngắn, viết tắt nhẹ, dùng nha/nè/á vừa phải, không văn phong tổng đài..."></textarea><small class="ai-field-help">Ô này điều khiển giọng chat, cách viết tắt, Gen Z/địa phương và cách tách ý thành từng tin.</small></div>
-            <div class="ai-field"><label for="aiChatStaffNames">Tên nhân viên trực chat</label><textarea id="aiChatStaffNames" maxlength="1000" rows="4" placeholder="Hải&#10;Minh Đang&#10;Tiến"></textarea><small class="ai-field-help">Mỗi tên 1 dòng. Khi khách mở chat, hệ thống sẽ chọn ngẫu nhiên 1 tên và giữ nguyên trong phiên chat.</small></div>
-            <div class="ai-chat-speed-box">
+            <section style="background:#fffaf5;border:1px solid #ffdfbf;padding:15px;border-radius:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
+<b>Hiển thị khung chat</b>
+<div style="background:linear-gradient(110deg,#db4700,#ff8616);padding:15px;display:flex;align-items:center;gap:12px;color:white;border-radius:14px">
+<img src="/assets/logo-square.jpg" alt="" width="42" height="42" style="border-radius:12px;border:2px solid white">
+<div style="overflow-wrap:anywhere;min-width:0"><b id="name55" style="font-size:16px;color:white"></b> <span id="tag55" style="font-size:11px;background:#94360070;padding:3px 6px;border-radius:6px"></span>
+<div style="margin-top:6px;font-size:12px"><span style="color:#59ffb0">●</span> <span id="status55"></span></div></div></div>
+<div class="ai-field"><label for="aiChatStaffNames">Tên hiển thị</label><textarea id="aiChatStaffNames" maxlength="1000" rows="3" placeholder="Thu Thủy"></textarea><small>Mỗi dòng một tên, tối đa 20 tên. Nhập một tên để dùng cố định. Bản xem trước dùng tên đầu tiên.</small></div>
+<div class="ai-field"><label for="badge55">Nhãn cạnh tên</label><input id="badge55" maxlength="22" placeholder="Trợ lý ảo"></div>
+<div class="ai-field"><label for="online55">Trạng thái khi đã kết nối</label><input id="online55" maxlength="36" placeholder="Đang trực tuyến"></div>
+<small>Để trống nhãn hoặc trạng thái để dùng nội dung mặc định.</small>
+</section>
+<div class="ai-chat-speed-box">
               <div class="ai-chat-speed-head"><div><b>Tốc độ trả lời khách</b><span>Tùy chỉnh khoảng chờ để chat trông tự nhiên hơn.</span></div><label class="ai-chat-toggle"><input id="aiChatTypingEnabled" type="checkbox" checked><span>Hiện “đang soạn tin”</span></label></div>
               <div class="ai-chat-speed-grid">
                 <label>Phản hồi đầu tiên (giây)<div><input id="aiChatInitialDelayMin" type="number" min="0.3" max="15" step="0.1"><span>đến</span><input id="aiChatInitialDelayMax" type="number" min="0.3" max="20" step="0.1"></div></label>
@@ -10241,6 +10252,14 @@ const aiSettingsStatus=document.getElementById("aiSettingsStatus");
 const aiChatInstructions=document.getElementById("aiChatInstructions");
 const aiChatMessageStyle=document.getElementById("aiChatMessageStyle");
 const aiChatStaffNames=document.getElementById("aiChatStaffNames");
+const badgeField55=document.getElementById("badge55"),onlineField55=document.getElementById("online55");
+function preview55(){
+ document.getElementById("name55").textContent=aiChatStaffNames.value.split(/[\n,;|]+/).map(n=>n.trim()).find(Boolean)||"Hải";
+ document.getElementById("tag55").textContent=badgeField55.value.trim()||"Trợ lý ảo";
+ document.getElementById("status55").textContent=onlineField55.value.trim()||"Đang trực tuyến";
+}
+for(const field of [badgeField55,onlineField55,aiChatStaffNames])field.addEventListener("input",preview55);
+preview55();
 const aiChatTypingEnabled=document.getElementById("aiChatTypingEnabled");
 const aiChatInitialDelayMin=document.getElementById("aiChatInitialDelayMin");
 const aiChatInitialDelayMax=document.getElementById("aiChatInitialDelayMax");
@@ -11562,7 +11581,7 @@ function currentAiSettingsPayload(){
     allowTieRecommendation:aiAllowTie.checked,
     chatInstructions:aiChatInstructions.value,
     chatMessageStyle:aiChatMessageStyle?.value||"",
-    chatStaffNames:aiChatStaffNames?.value||"",
+    chatStaffNames:aiChatStaffNames?.value||"",chatBadge:badgeField55.value.trim(),chatOnline:onlineField55.value.trim(),
     chatTypingEnabled:aiChatTypingEnabled?.checked!==false,
     chatInitialDelayMin:Math.round((Number(aiChatInitialDelayMin?.value)||2.8)*1000),
     chatInitialDelayMax:Math.round((Number(aiChatInitialDelayMax?.value)||4.5)*1000),
@@ -11814,7 +11833,7 @@ function currentAiChatTrainingPayload(){
   return {
     chatInstructions:aiChatInstructions.value,
     chatMessageStyle:aiChatMessageStyle?.value||"",
-    chatStaffNames:aiChatStaffNames?.value||"",
+    chatStaffNames:aiChatStaffNames?.value||"",chatBadge:badgeField55.value.trim(),chatOnline:onlineField55.value.trim(),
     chatTypingEnabled:aiChatTypingEnabled?.checked!==false,
     chatInitialDelayMin:Math.round((Number(aiChatInitialDelayMin?.value)||2.8)*1000),
     chatInitialDelayMax:Math.round((Number(aiChatInitialDelayMax?.value)||4.5)*1000),
@@ -11836,6 +11855,7 @@ function fillAiChatTraining(s={}){
   if("chatInstructions" in s) aiChatInstructions.value=s.chatInstructions||"";
   if(aiChatMessageStyle && "chatMessageStyle" in s) aiChatMessageStyle.value=s.chatMessageStyle||"";
   if(aiChatStaffNames && "chatStaffNames" in s) aiChatStaffNames.value=s.chatStaffNames||"";
+  badgeField55.value=s.chatBadge||"Trợ lý ảo";onlineField55.value=s.chatOnline||"Đang trực tuyến";preview55();
   if(aiChatTypingEnabled) aiChatTypingEnabled.checked=s.chatTypingEnabled!==false;
   if(aiChatInitialDelayMin) aiChatInitialDelayMin.value=((Number(s.chatInitialDelayMin)||2800)/1000).toFixed(1);
   if(aiChatInitialDelayMax) aiChatInitialDelayMax.value=((Number(s.chatInitialDelayMax)||4500)/1000).toFixed(1);
@@ -11905,7 +11925,7 @@ async function loadAiChatTraining(){
 
 
 ["input","change"].forEach(evt=>{
-  [aiChatInstructions,aiChatMessageStyle,aiChatStaffNames,aiChatTypingEnabled,aiChatInitialDelayMin,aiChatInitialDelayMax,aiChatBubbleDelayMin,aiChatBubbleDelayMax,aiChatInterMessageMin,aiChatInterMessageMax,aiChatWelcomeMessages,aiChatWelcomePrompt,aiChatStoreFacts,aiChatTechnicalKnowledge,aiChatHandoffRules,aiChatSuggestionsInput]
+  [aiChatInstructions,aiChatMessageStyle,aiChatStaffNames,badgeField55,onlineField55,aiChatTypingEnabled,aiChatInitialDelayMin,aiChatInitialDelayMax,aiChatBubbleDelayMin,aiChatBubbleDelayMax,aiChatInterMessageMin,aiChatInterMessageMax,aiChatWelcomeMessages,aiChatWelcomePrompt,aiChatStoreFacts,aiChatTechnicalKnowledge,aiChatHandoffRules,aiChatSuggestionsInput]
     .filter(Boolean)
     .forEach(el=>el.addEventListener(evt,()=>{
       try{ saveAiChatLocalBackup(currentAiChatTrainingPayload()); }catch(_){}

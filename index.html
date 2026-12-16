@@ -1383,9 +1383,9 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
 #aiChatPanel.chat49:not(.ready54) #chatStaffName{display:none!important}
 #aiChatPanel.chat49:not(.ready54) .ai-chat-brand>div:before{content:"Siêu Di Động";font-weight:800;color:white;font-size:16px}
 #aiChatPanel.chat49:not(.ready54) #chatStaffStatus i{background:#ffe39b!important;animation:none!important}
-#aiChatPanel.chat49.ready54 #chatStaffName:after{content:"Trợ lý ảo";display:inline-block;vertical-align:middle;background:#962c0066;color:white;border-radius:6px;padding:3px 5px;font:700 10px Arial;margin-left:6px}
+#aiChatPanel.chat49.ready54 #chatStaffName:after{content:attr(data-badge);max-width:100%;white-space:normal;overflow-wrap:anywhere;display:inline-block;vertical-align:middle;background:#962c0066;color:white;border-radius:6px;padding:3px 5px;font:700 10px Arial;margin-left:6px}
 @media(max-width:360px){#aiChatPanel.chat49 #chatStaffName{font-size:13px!important}#contact49{gap:5px}#contact49 a{font-size:11px}}
-</style></head>
+</style><style>#aiChatPanel.chat49 .ai-chat-brand,#aiChatPanel.chat49 .ai-chat-brand>div{min-width:0!important}#aiChatPanel.chat49 #chatStaffName,#aiChatPanel.chat49 #chatStaffStatus{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}</style></head>
 <body class="shop21  ">
 
 <header id="top38" class="commerce-header sdd-header-v164">
@@ -1980,7 +1980,7 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
     <div class="ai-chat-brand">
       <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
       <div>
-        <strong id="chatStaffName">Siêu Di Động</strong>
+        <strong id="chatStaffName" data-badge="Trợ lý ảo">Siêu Di Động</strong>
         <span id="chatStaffStatus" role="status" style="visibility:hidden"><i class="chat-online-dot" aria-hidden="true"></i> Đang online</span>
       </div>
     </div>
@@ -2227,7 +2227,7 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=chat-v54"></script>
+<script src="/app.js?v=chat-v55"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){

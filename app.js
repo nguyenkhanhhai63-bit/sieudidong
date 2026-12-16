@@ -3646,6 +3646,8 @@ function aiChatLoadWelcome(){
       if(welcomeList.length) AI_CHAT_WELCOME_TEXTS=welcomeList;
       if(text) AI_CHAT_WELCOME_TEXT=text;
       if(!welcomeList.length && text) AI_CHAT_WELCOME_TEXTS=[text];
+      document.getElementById("chatStaffName").dataset.badge=data.chatBadge||"Trợ lý ảo";
+      aiChatPanel.dataset.online=data.chatOnline||"Đang trực tuyến";
       renderAiChatSuggestions(data?.suggestions||"");
       aiChatApplyStaffFromConfig(data?.staffNames||[]);
       if(data?.chatBehavior&&typeof data.chatBehavior==="object") AI_CHAT_BEHAVIOR={...AI_CHAT_BEHAVIOR,...data.chatBehavior};
@@ -3751,7 +3753,7 @@ async function connect54(){
  if(!ok||!navigator.onLine){show("Chưa kết nối · Thử lại");return;}
  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
  aiChatPanel.classList.add("ready54");
- show("Đang trực tuyến");
+ show(aiChatPanel.dataset.online||"Đang trực tuyến");
  aiChatShowWelcomeOnce();
 }
 window.addEventListener("offline",()=>{
