@@ -1169,7 +1169,12 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
  #top38 #sddMobileMenuBtn{background:#fff9eb!important;color:#903700!important;border:none!important}
 }
 #top38 .commerce-brand-block .commerce-logo img.brand38{max-height:none!important;min-height:0!important;min-width:0!important;object-fit:fill!important;inset:auto!important;left:-4%!important;top:-48%!important;transform:none!important;margin:0!important;padding:0!important;border:0!important;filter:none!important;mix-blend-mode:lighten!important}
-@media(max-width:767px){#top38 .commerce-brand-block .commerce-logo img.brand38{left:-27%!important;top:-52%!important}}
+@media(max-width:767px){
+ #top38 .commerce-brand-block .commerce-logo img.brand38{
+  left:-27%!important;top:-52%!important;
+  filter:url(#sdd-mobile-logo-white)!important;mix-blend-mode:normal!important
+ }
+}
 #top38 .sdd-header-action .sdd-action-icon{flex:none!important;min-width:0!important;padding:0!important}
 #top38 .sdd-header-actions .sdd-header-action{flex:0 0 auto!important;max-width:none!important}
 #top38 .sdd-main-nav a svg{pointer-events:none}
@@ -1476,6 +1481,14 @@ html body.shop21.sdd-home-all-mode #sddHomeAllProducts .sdd-category-more {
 <body class="shop21  ">
 
 <header id="top38" class="commerce-header sdd-header-v164">
+  <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="sdd-mobile-logo-white" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 3 0 -1.35"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="sdd-top-strip">
     <div class="sdd-top-strip-inner">
       <span class="sdd-top-message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 1 0 5 9c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Siêu Di Động - Chuyên Android giá tốt tại Quy Nhơn</span></span>
