@@ -4005,12 +4005,15 @@ function aiChatRestoreConversation(){
     requestAnimationFrame(()=>{ aiChatMessages.scrollTop=aiChatMessages.scrollHeight; });
   }
 }
+function aiChatNormalizeReply(text){
+  return String(text||"").replace(/\\r\\n|\\n/g,"\n");
+}
 function aiChatAppend(role,text){
   const row=document.createElement("div");
   row.className="ai-chat-message "+(role==="user"?"user":"assistant")+" ai-chat-message-enter";
   const bubble=document.createElement("div");
   bubble.className="ai-chat-bubble";
-  bubble.textContent=String(text||"");
+  bubble.textContent=role==="user"?String(text||""):aiChatNormalizeReply(text);
   row.appendChild(bubble);
 
   // V821: metadata nhỏ như live chat thật, nhưng vẫn ghi rõ đây là Hỗ trợ trực tuyến.
@@ -4348,8 +4351,8 @@ async function drain49(){
     data=await r.json();
    }
    if(gen!==generation49)return;
-   const reply=String(data.text||"").trim();
-   const parts=Array.isArray(data.messages)?data.messages.map(x=>String(x||"").trim()).filter(Boolean):[];
+   const reply=aiChatNormalizeReply(data.text).trim();
+   const parts=Array.isArray(data.messages)?data.messages.map(x=>aiChatNormalizeReply(x).trim()).filter(Boolean):[];
    if(!parts.length&&reply)parts.push(...aiChatSplitReply(reply).filter(Boolean));
    if(!parts.length)throw Error("empty");
    clearTimeout(timer);
