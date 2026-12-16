@@ -1379,6 +1379,12 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
  #aiChatPanel.chat49 #topics49{display:none}
  html body #aiChatPanel.chat49 .ai-chat-head{min-height:50px!important;padding:6px 12px!important}
 }
+</style><style>
+#aiChatPanel.chat49:not(.ready54) #chatStaffName{display:none!important}
+#aiChatPanel.chat49:not(.ready54) .ai-chat-brand>div:before{content:"Siêu Di Động";font-weight:800;color:white;font-size:16px}
+#aiChatPanel.chat49:not(.ready54) #chatStaffStatus i{background:#ffe39b!important;animation:none!important}
+#aiChatPanel.chat49.ready54 #chatStaffName:after{content:"Trợ lý ảo";display:inline-block;vertical-align:middle;background:#962c0066;color:white;border-radius:6px;padding:3px 5px;font:700 10px Arial;margin-left:6px}
+@media(max-width:360px){#aiChatPanel.chat49 #chatStaffName{font-size:13px!important}#contact49{gap:5px}#contact49 a{font-size:11px}}
 </style></head>
 <body class="shop21  ">
 
@@ -1975,7 +1981,7 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
       <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
       <div>
         <strong id="chatStaffName">Siêu Di Động</strong>
-        <span id="chatStaffStatus" style="visibility:hidden"><i class="chat-online-dot" aria-hidden="true"></i> Đang online</span>
+        <span id="chatStaffStatus" role="status" style="visibility:hidden"><i class="chat-online-dot" aria-hidden="true"></i> Đang online</span>
       </div>
     </div>
     <div class="ai-chat-head-actions">
@@ -2028,7 +2034,7 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
     </div>
   </form>
 
-  <div id="contact49"><a href="tel:0353105423">0353 105 423</a><a href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></div></section>
+  <div id="contact49"><a href="tel:0353105423">0353 105 423</a><a href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer">Gặp nhân viên qua Zalo</a></div></section>
 
 <button id="zaloConsultBtn" class="zalo-float ai-first-help ai-round-float ai-chat-launcher ai-chat-pill" type="button" aria-label="Mở tư vấn Siêu Di Động" title="Chạm để mở tư vấn">
       <span class="ai-round-logo ai-simple-chat-icon" aria-hidden="true">
@@ -2221,7 +2227,7 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=chat-v52"></script>
+<script src="/app.js?v=chat-v54"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){

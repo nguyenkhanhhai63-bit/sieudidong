@@ -3636,7 +3636,7 @@ function aiChatLoadWelcome(){
   aiChatWelcomeLoaded=true;
   aiChatWelcomePromise=(async()=>{
     try{
-      const r=await fetch("/api/ai-chat",{cache:"no-store"});
+      const r=await fetch("/api/ai-chat",{cache:"no-store",signal:AbortSignal.timeout(8000)});
       const data=await r.json();
       if(data && (data.needsPhone===true || data.warrantyPending===true)) sddWarrantyPending=true;
       if(data && (data.warrantyCompleted===true || data.warrantyPending===false)) sddWarrantyPending=false;
@@ -3649,6 +3649,7 @@ function aiChatLoadWelcome(){
       renderAiChatSuggestions(data?.suggestions||"");
       aiChatApplyStaffFromConfig(data?.staffNames||[]);
       if(data?.chatBehavior&&typeof data.chatBehavior==="object") AI_CHAT_BEHAVIOR={...AI_CHAT_BEHAVIOR,...data.chatBehavior};
+      return true;
     }catch(_){}
   })();
   return aiChatWelcomePromise;
@@ -3718,7 +3719,7 @@ function aiChatShowWelcomeOnce(){
  if(greeting49||aiChatMessages.querySelector(".ai-chat-message"))return;
  const gen=generation49;
  greeting49=(async()=>{
-  await Promise.race([aiChatLoadWelcome(),aiChatSleep(1300)]);
+  if(!await aiChatLoadWelcome())return;
   if(gen!==generation49||aiChatMessages.querySelector(".ai-chat-message"))return;
   const name=aiChatApplyStaffFromConfig(AI_CHAT_STAFF_NAMES);
   document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
@@ -3737,6 +3738,30 @@ function aiChatShowWelcomeOnce(){
 let aiChatBusy=false;
 const AI_CHAT_PENDING_QUESTIONS=[];
 
+let opening54=0;
+async function connect54(){
+ const token=++opening54;
+ const status=document.getElementById("chatStaffStatus");
+ aiChatPanel.classList.remove("ready54");
+ const show=text=>{status.lastChild.textContent=" "+text};
+ show("Đang kết nối…");
+ aiChatWelcomePromise=null;
+ const [ok]=await Promise.all([aiChatLoadWelcome(),aiChatSleep(900)]);
+ if(token!==opening54||aiChatPanel.hidden)return;
+ if(!ok||!navigator.onLine){show("Chưa kết nối · Thử lại");return;}
+ document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
+ aiChatPanel.classList.add("ready54");
+ show("Đang trực tuyến");
+ aiChatShowWelcomeOnce();
+}
+window.addEventListener("offline",()=>{
+ if(aiChatPanel.hidden)return;
+ opening54++;
+ aiChatPanel.classList.remove("ready54");
+ document.getElementById("chatStaffStatus").lastChild.textContent=" Mất kết nối · Thử lại";
+});
+window.addEventListener("online",()=>{if(!aiChatPanel.hidden)connect54()});
+document.getElementById("chatStaffStatus").onclick=()=>{if(!aiChatPanel.classList.contains("ready54"))connect54()};
 function aiChatOpen(){
   if(!aiChatPanel) return;
   aiChatDecorateShell();
@@ -3745,11 +3770,10 @@ function aiChatOpen(){
 
   // V468: phiên chat mới phải ở trạng thái kết nối, chưa được hiện tên/online.
   if(isMobile)document.activeElement?.blur?.();
-  aiChatLoadWelcome();
+  connect54();
   aiChatEnsureTodayDivider();
   document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
   topics49.open=!aiChatMessages.querySelector(".user");
-  aiChatShowWelcomeOnce();
   aiChatPanel.hidden=false;
   document.body.classList.add("ai-chat-open");
   aiChatAdjustForKeyboard();resize49();requestAnimationFrame(bottom49);
@@ -3947,81 +3971,6 @@ function aiChatCurrentStaffName(){
   return "Nhân viên";
 }
 
-function aiChatEscapeHtml(value=""){
-  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-}
-function aiChatFormatMoney(value){
-  const n=Number(value||0);
-  return n>0 ? n.toLocaleString("vi-VN")+" đ" : "Liên hệ";
-}
-function aiChatFindMentionedGroup(text=""){
-  try{
-    const raw=normalizeSearchText(text);
-    if(!raw || !Array.isArray(PRODUCTS) || !PRODUCTS.length) return null;
-    const groups=groupItems(catalog45().filter(productMatchesMainCategory));
-    let best=null, bestLen=0;
-    for(const group of groups){
-      const name=normalizeSearchText(group?.name||"");
-      if(name.length<5) continue;
-      // Cho phép AI viết thêm cấu hình phía sau tên máy nhưng phải khớp model đủ rõ.
-      if(raw.includes(name) && name.length>bestLen){ best=group; bestLen=name.length; continue; }
-      const compact=name.replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim();
-      if(compact.length>=8 && raw.includes(compact) && compact.length>bestLen){ best=group; bestLen=compact.length; }
-    }
-    return best;
-  }catch(_){ return null; }
-}
-function aiChatMaybeRenderProductCard(text=""){
-  if(!aiChatMessages) return false;
-  const group=aiChatFindMentionedGroup(text);
-  if(!group) return false;
-  const variant=getDefaultVariantForGroup(group);
-  if(!variant) return false;
-  const key=String(group.groupKey||group.name||"");
-  const lastCard=aiChatMessages.querySelector('.ai-chat-product-card:last-of-type');
-  if(lastCard?.dataset?.productKey===key) return false;
-
-  const wrap=document.createElement("div");
-  wrap.className="ai-chat-product-wrap ai-chat-message-enter";
-  const card=document.createElement("div");
-  card.className="ai-chat-product-card";
-  card.dataset.productKey=key;
-  const img=String(variant.image||group.image||"").trim();
-  const memory=String(variant.memory||"").trim();
-  const color=String(variant.color||"").trim();
-  const onHand=Math.max(0,Number(variant.onHand||0));
-  const price=Number(variant.price||0);
-  card.innerHTML=`
-    <div class="ai-chat-product-main">
-      <div class="ai-chat-product-image">${img?`<img src="${aiChatEscapeHtml(img)}" alt="${aiChatEscapeHtml(group.name||'Sản phẩm')}" loading="lazy" referrerpolicy="no-referrer">`:'<span>S</span>'}</div>
-      <div class="ai-chat-product-info">
-        <strong>${aiChatEscapeHtml(group.name||"Sản phẩm")}</strong>
-        <small>${aiChatEscapeHtml([memory,color].filter(Boolean).join(" · ")||"Xem phiên bản đang có")}</small>
-        <b>${aiChatFormatMoney(price)}</b>
-        <em class="${onHand>0?'is-stock':'is-out'}">${onHand>0?'✓ Còn hàng':'Hết hàng'}</em>
-      </div>
-      <span class="ai-chat-product-arrow" aria-hidden="true">›</span>
-    </div>
-    <div class="ai-chat-product-actions">
-      <button type="button" data-chat-product-action="detail">Xem chi tiết</button>
-      <button type="button" data-chat-product-action="compare">So sánh</button>
-      <button type="button" data-chat-product-action="installment">Trả góp</button>
-    </div>`;
-  card.querySelector('[data-chat-product-action="detail"]')?.addEventListener("click",()=>openInlineProductDetail(group,variant));
-  card.querySelector('[data-chat-product-action="compare"]')?.addEventListener("click",()=>{
-    try{ toggleCompare(group); renderCompareBar(); }catch(_){ openInlineProductDetail(group,variant); }
-  });
-  card.querySelector('[data-chat-product-action="installment"]')?.addEventListener("click",()=>{
-    aiChatAsk(`Máy ${group.name} trả góp như thế nào?`);
-  });
-  wrap.appendChild(card);
-  aiChatMessages.appendChild(wrap);
-  requestAnimationFrame(()=>{
-    wrap.classList.remove("ai-chat-message-enter");
-    if(follow49)bottom49();
-  });
-  return true;
-}
 function aiChatEnsureTodayDivider(){
   if(!aiChatMessages || aiChatMessages.querySelector('.ai-chat-day-divider')) return;
   const el=document.createElement('div');
@@ -4042,7 +3991,7 @@ function aiChatDecorateShell(){
   if(status && !status.dataset.v823){
     status.dataset.v823='1';
     const textNode=[...status.childNodes].find(n=>n.nodeType===3);
-    if(textNode) textNode.textContent=' Tư vấn tự động';
+    if(textNode) textNode.textContent=' Đang kết nối…';
   }
   if(aiChatSend && !aiChatSend.dataset.v823){
     aiChatSend.dataset.v823='1';
@@ -4297,7 +4246,7 @@ async function drain49(){
     aiChatTyping(false);
     aiChatAppend("assistant",part);
    }
-   if(!data.suppressProductCard)aiChatMaybeRenderProductCard(answer);
+
    aiChatSetHumanHandoff(human||aiChatNeedsHuman(data),data.handoffReason);
   }catch(err){
    if(gen!==generation49)return;
@@ -4363,7 +4312,7 @@ function aiChatClearConversation(){
   if(statusEl) statusEl.style.visibility="hidden";
   // Tạo session mới và hiển thị lời chào như một cuộc chat mới.
   AI_CHAT_SESSION_ID=aiChatGetSessionId();
-  aiChatEnsureTodayDivider();aiChatShowWelcomeOnce();
+  aiChatEnsureTodayDivider();connect54();
   setTimeout(()=>{ if(aiChatMessages) aiChatMessages.scrollTop=aiChatMessages.scrollHeight; },60);
 }
 aiChatMore?.addEventListener("click",aiChatToggleMoreMenu);
@@ -5120,7 +5069,7 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
 
     const status=document.getElementById('chatStaffStatus');
     if(status){
-      status.innerHTML='<i class="chat-online-dot" aria-hidden="true"></i> Tư vấn tự động';
+      status.innerHTML='<i class="chat-online-dot" aria-hidden="true"></i> Đang kết nối…';
     }
 
     const foot=panel.querySelector('.ai-chat-foot');
