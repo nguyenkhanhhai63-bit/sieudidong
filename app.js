@@ -3723,7 +3723,10 @@ function aiChatShowWelcomeOnce(){
   const name=aiChatApplyStaffFromConfig(AI_CHAT_STAFF_NAMES);
   document.getElementById("chatStaffName").textContent="Siêu Di Động";
   aiChatTyping(true);
-  const message=await Promise.race([aiChatGenerateLiveWelcome(name),aiChatSleep(1800)]);
+  const [message]=await Promise.all([
+   Promise.race([aiChatGenerateLiveWelcome(name),aiChatSleep(1800)]),
+   aiChatSleep(delay51("bubbleDelay",1500,3000))
+  ]);
   if(gen!==generation49||aiChatMessages.querySelector(".user"))return;
   document.getElementById("chatStaffName").textContent="Siêu Di Động";
   aiChatTyping(false);
@@ -3920,6 +3923,15 @@ function aiChatSplitReply(text=""){
   return compact;
 }
 
+function delay51(key,minimum,maximum){
+ const bound=(value,fallback)=>Math.min(maximum,Math.max(minimum,Number(value)||fallback));
+ const low=bound(AI_CHAT_BEHAVIOR[key+"Min"],minimum);
+ const high=Math.max(low,bound(AI_CHAT_BEHAVIOR[key+"Max"],maximum));
+ return low+Math.random()*(high-low);
+}
+function compose51(part){
+ return Math.min(8500,delay51("bubbleDelay",1500,3600)+Array.from(part.trim()).length*(36+Math.random()*18));
+}
 function aiChatSleep(ms){
   return new Promise(resolve=>setTimeout(resolve,ms));
 }
@@ -4243,19 +4255,21 @@ async function drain49(){
    meta.textContent=stamp+" · Đã nhận";
    row.dataset.stamp=meta.textContent;
    aiChatPersistMessages();
-   await aiChatSleep(480);
+   await aiChatSleep(delay51("initialDelay",1600,4800));
    if(gen!==generation49)return;
    const answer=parts.join(" ");
    AI_CHAT_HISTORY.push({role:"user",text},{role:"assistant",text:answer});
    AI_CHAT_HISTORY.splice(0,Math.max(0,AI_CHAT_HISTORY.length-24));
    if(!data.historySaved)aiChatSaveHistory(text,answer,data);
-   for(const part of parts){
-    if(AI_CHAT_BEHAVIOR.typingEnabled!==false){
-     aiChatTyping(true);
-     await aiChatSleep(Math.min(1800,550+part.length*10));
+   for(const [index,part] of parts.entries()){
+    if(index){
+     await aiChatSleep(delay51("interMessage",1000,2600));
      if(gen!==generation49)return;
-     aiChatTyping(false);
     }
+    aiChatTyping(true);
+    await aiChatSleep(compose51(part));
+    if(gen!==generation49)return;
+    aiChatTyping(false);
     aiChatAppend("assistant",part);
    }
    if(!data.suppressProductCard)aiChatMaybeRenderProductCard(answer);
