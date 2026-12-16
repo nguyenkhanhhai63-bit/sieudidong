@@ -1383,7 +1383,124 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
 #aiChatPanel.chat49:not(.ready54) #chatStaffStatus i{background:#ffe39b!important;animation:none!important}
 #aiChatPanel.chat49.ready54 #chatStaffName:after{content:attr(data-badge);max-width:100%;white-space:normal;overflow-wrap:anywhere;display:inline-block;vertical-align:middle;background:#962c0066;color:white;border-radius:6px;padding:3px 5px;font:700 10px Arial;margin-left:6px}
 @media(max-width:360px){#aiChatPanel.chat49 #chatStaffName{font-size:13px!important}#contact49{gap:5px}#contact49 a{font-size:11px}}
-</style><style>#aiChatPanel.chat49 .ai-chat-brand,#aiChatPanel.chat49 .ai-chat-brand>div{min-width:0!important}#aiChatPanel.chat49 #chatStaffName,#aiChatPanel.chat49 #chatStaffStatus{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}</style></head>
+</style><style>#aiChatPanel.chat49 .ai-chat-brand,#aiChatPanel.chat49 .ai-chat-brand>div{min-width:0!important}#aiChatPanel.chat49 #chatStaffName,#aiChatPanel.chat49 #chatStaffStatus{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}</style><style id="sdd-category-headings">
+html body.shop21:is(.sdd-home-all-mode,.shop-list,.shop-used):not(.detail-view-active) .catalog-overview .sdd-catalog-toolbar {
+  margin: 13px 0 0 !important;
+  padding: 13px 15px !important;
+  min-height: 54px !important;
+  border: 1px solid #f0dccb !important;
+  border-radius: 13px !important;
+  background: linear-gradient(115deg,#fffbf6,#fff0e1) !important;
+  gap: 7px 12px !important;
+  flex-wrap: wrap !important;
+}
+html body.shop21:is(.sdd-home-all-mode,.shop-list,.shop-used):not(.detail-view-active) .sdd-catalog-toolbar .shopTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  font-size: clamp(20px,2.15vw,29px) !important;
+  font-weight: 750;
+  letter-spacing: -.045em !important;
+  color: #38251a !important;
+}
+.sdd-catalog-toolbar .sdd-grid-icon, .sdd-category-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  border-radius: 9px;
+  width: 35px;
+  height: 35px;
+}
+.sdd-catalog-toolbar .sdd-grid-icon { background: #ffe4cd; color: #963508; }
+.sdd-grid-icon svg, .sdd-category-icon svg, .sdd-category-more svg { width: 18px; height: 18px; }
+#sddHomeAllProducts > .sdd-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  order: 0;
+}
+#sddHomeAllProducts .sdd-category-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #dfe6ee;
+  border-radius: 8px;
+  color: #31445d;
+  background: white;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+#sddHomeAllProducts .sdd-category-nav a:hover { color: #923407; border-color: #e4a578; background: #fff6ee; }
+#sddHomeAllProducts:not(:has(>.sdd-all-section:not(.excluded48))) > .sdd-category-nav,
+#sddHomeAllProducts:has(>#catalog-phones.excluded48) .sdd-category-nav a[href="#catalog-phones"],
+#sddHomeAllProducts:has(>#catalog-tablets.excluded48) .sdd-category-nav a[href="#catalog-tablets"],
+#sddHomeAllProducts:has(>#catalog-used.excluded48) .sdd-category-nav a[href="#catalog-used"],
+#sddHomeAllProducts:has(>#catalog-accessories.excluded48) .sdd-category-nav a[href="#catalog-accessories"] { display: none; }
+#sddHomeAllProducts > .sdd-all-section {
+  --category-accent: #a0390c;
+  --category-tint: #ffebdb;
+  scroll-margin-top: 96px;
+}
+#sddHomeAllProducts > #catalog-tablets { --category-accent: #275788; --category-tint: #e6f0fd; }
+#sddHomeAllProducts > #catalog-used { --category-accent: #17634d; --category-tint: #e4f4eb; }
+#sddHomeAllProducts > #catalog-accessories { --category-accent: #604497; --category-tint: #eee8fc; }
+html body.shop21.sdd-home-all-mode:not(.detail-view-active) #sddHomeAllProducts .sdd-all-title {
+  min-height: 52px;
+  padding: 8px 11px;
+  border: 1px solid #e3e9f1;
+  border-radius: 11px;
+  gap: 7px;
+  background: white;
+  margin: 11px 0 8px !important;
+}
+html body.shop21.sdd-home-all-mode:not(.detail-view-active) #sddHomeAllProducts .sdd-all-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #20324a !important;
+  font-size: clamp(16px,1.7vw,22px) !important;
+  font-weight: 750;
+  line-height: 1.24 !important;
+}
+.sdd-all-title .sdd-category-icon { background: var(--category-tint); color: var(--category-accent); }
+html body.shop21.sdd-home-all-mode #sddHomeAllProducts .sdd-category-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  flex: none;
+  padding: 4px 8px !important;
+  border-radius: 7px;
+  background: var(--category-tint);
+  color: var(--category-accent) !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+#sddHomeAllProducts .sdd-category-more:hover { box-shadow: inset 0 0 0 1px var(--category-accent); }
+#sddHomeAllProducts :is(a,section):focus-visible { outline: 2px solid #a0390c; outline-offset: 2px; }
+@media(max-width:520px){
+  html body.shop21:is(.sdd-home-all-mode,.shop-list,.shop-used):not(.detail-view-active) .catalog-overview .sdd-catalog-toolbar{padding:9px !important}
+  .sdd-catalog-toolbar .sdd-grid-icon,.sdd-category-icon{width:29px;height:29px;border-radius:7px}
+  .sdd-grid-icon svg,.sdd-category-icon svg,.sdd-category-more svg{width:16px;height:16px}
+  #sddHomeAllProducts .sdd-category-nav {gap:4px}
+  #sddHomeAllProducts .sdd-category-nav a {min-height:33px;padding:4px 7px}
+  html body.shop21.sdd-home-all-mode:not(.detail-view-active) #sddHomeAllProducts .sdd-all-title{padding:6px 7px;min-height:47px}
+}
+@media(max-width:365px){
+  html body.shop21:is(.sdd-home-all-mode,.shop-list,.shop-used):not(.detail-view-active) .sdd-catalog-toolbar .shopTitle{font-size:18px!important;gap:6px}
+}
+</style>
+</head>
 <body class="shop21  ">
 
 <header id="top38" class="commerce-header sdd-header-v164">
@@ -1595,11 +1712,11 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
 <style>html body.sdd-home-all-mode #sddHomeAllProducts :is(.sdd-all-section,.sdd-all-grid>article).excluded48,#empty48[hidden]{display:none!important}</style>
 <section id="sddHomeAllProducts" aria-label="Tất cả sản phẩm tại Siêu Di Động">
 <div id="empty48" class="empty" role="status" hidden>Không tìm thấy sản phẩm phù hợp. Hãy thử từ khóa khác hoặc bỏ bớt bộ lọc.</div>
- <div class="sdd-all-head"><div><h1>Tất cả sản phẩm</h1><p>Toàn bộ sản phẩm shop đang có, chia theo từng danh mục.</p></div></div>
- <section class="sdd-all-section"><div class="sdd-all-title"><h2>Điện thoại</h2></div><div class="sdd-all-grid" data-home-cat="/dien-thoai"><div class="loading wait44" role="status" aria-label="Đang tải điện thoại"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
- <section class="sdd-all-section"><div class="sdd-all-title"><h2>Máy tính bảng</h2></div><div class="sdd-all-grid" data-home-cat="/may-tinh-bang"><div class="loading wait44" role="status" aria-label="Đang tải máy tính bảng"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
- <section class="sdd-all-section"><div class="sdd-all-title"><h2>Phụ kiện</h2></div><div class="sdd-all-grid" data-home-cat="/phu-kien"><div class="loading wait44" role="status" aria-label="Đang tải phụ kiện"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
- <section class="sdd-all-section"><div class="sdd-all-title"><h2>Máy cũ</h2></div><div class="sdd-all-grid" data-home-cat="/may-cu"><div class="loading wait44" role="status" aria-label="Đang tải máy cũ"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
+ <nav class="sdd-category-nav" aria-label="Chuyển nhanh đến danh mục"><a href="#catalog-phones">Điện thoại</a><a href="#catalog-tablets">Máy tính bảng</a><a href="#catalog-used">Máy cũ</a><a href="#catalog-accessories">Phụ kiện</a></nav>
+ <section class="sdd-all-section" id="catalog-phones" aria-labelledby="catalog-phones-title" tabindex="-1"><div class="sdd-all-title"><h2 id="catalog-phones-title"><span class="sdd-category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg></span><span>Điện thoại</span></h2><a class="sdd-category-more" href="/dien-thoai" aria-label="Xem tất cả Điện thoại">Xem tất cả<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a></div><div class="sdd-all-grid" data-home-cat="/dien-thoai"><div class="loading wait44" role="status" aria-label="Đang tải điện thoại"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
+ <section class="sdd-all-section" id="catalog-tablets" aria-labelledby="catalog-tablets-title" tabindex="-1"><div class="sdd-all-title"><h2 id="catalog-tablets-title"><span class="sdd-category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M17 11v2"/></svg></span><span>Máy tính bảng</span></h2><a class="sdd-category-more" href="/may-tinh-bang" aria-label="Xem tất cả Máy tính bảng">Xem tất cả<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a></div><div class="sdd-all-grid" data-home-cat="/may-tinh-bang"><div class="loading wait44" role="status" aria-label="Đang tải máy tính bảng"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="22" y="6" width="106" height="138" rx="10"/><rect x="28" y="12" width="94" height="126" rx="6"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
+ <section class="sdd-all-section" id="catalog-accessories" aria-labelledby="catalog-accessories-title" tabindex="-1"><div class="sdd-all-title"><h2 id="catalog-accessories-title"><span class="sdd-category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14a2 2 0 0 1 2-2h2v7H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v7h2a2 2 0 0 0 2-2z"/></svg></span><span>Phụ kiện</span></h2><a class="sdd-category-more" href="/phu-kien" aria-label="Xem tất cả Phụ kiện">Xem tất cả<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a></div><div class="sdd-all-grid" data-home-cat="/phu-kien"><div class="loading wait44" role="status" aria-label="Đang tải phụ kiện"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="52" y="16" width="11" height="50" rx="5"/><rect x="87" y="16" width="11" height="50" rx="5"/><rect x="32" y="47" width="86" height="89" rx="18"/><path d="M81 61 58 96h15l-6 24 25-36H77Z" fill="#fafbfc"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
+ <section class="sdd-all-section" id="catalog-used" aria-labelledby="catalog-used-title" tabindex="-1"><div class="sdd-all-title"><h2 id="catalog-used-title"><span class="sdd-category-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 4v4h-4M20 14a8 8 0 0 1-14 4l-2-2m0 4v-4h4"/></svg></span><span>Máy cũ</span></h2><a class="sdd-category-more" href="/may-cu" aria-label="Xem tất cả Máy cũ">Xem tất cả<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a></div><div class="sdd-all-grid" data-home-cat="/may-cu"><div class="loading wait44" role="status" aria-label="Đang tải máy cũ"><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div><div class="ghost44" aria-hidden="true"><div class="shell44"><div class="face44"><svg viewBox="0 0 150 150"><rect x="21" y="4" width="67" height="142" rx="12"/><circle cx="36" cy="21" r="7"/><circle cx="36" cy="39" r="7"/><rect x="59" y="5" width="69" height="141" rx="12"/><circle cx="94" cy="14" r="1"/></svg></div><div class="rail44"></div><div class="rail44"></div><div class="rail44 price44"></div><div class="foot44"></div></div></div></div></div></section>
 </section>
 <script id="v743-home-all-products-stable-category-load">
 (function(){
@@ -1613,19 +1730,9 @@ body.ai-keyboard-open #aiChatPanel.chat49 #topics49:not([open]){padding:6px 12px
  labelBrands();new MutationObserver(labelBrands).observe(brands,{childList:true});
  const panel=document.querySelector('.sdd-catalog-showcase');
  panel.querySelectorAll('.sdd-benefit-icon').forEach((el,i)=>el.innerHTML=['<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20v11H2z M2 12h20 M6 16h4 M5 5h14"/></svg>', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6Z M8 12l3 3 5-6"/></svg>', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-4a9 9 0 0 1 18 0v5q0 5-7 5 M3 11h4v7H3z M21 11h-4v7h4z"/></svg>', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h12v12H8m-4 0H2V5m12 4h4l4 4v4h-2m-4 0h-2 M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>'][i]);
- panel.querySelector('.sdd-catalog-toolbar').insertAdjacentHTML('afterbegin','<h1 class="shopTitle">'+(usedPage?'Máy cũ':label||'Tất cả sản phẩm')+'</h1>');
+ panel.querySelector('.sdd-catalog-toolbar').insertAdjacentHTML('afterbegin','<h1 class="shopTitle"><span class="sdd-grid-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.2"/></svg></span>'+(usedPage?'Máy cũ':label||'Tất cả sản phẩm')+'</h1>');
 
- document.addEventListener('DOMContentLoaded',()=>{
-   if(usedPage||label)return;
-   document.querySelectorAll('.sdd-all-section').forEach(section=>{
-     const all=document.createElement('a');
-     all.href=section.querySelector('[data-home-cat]').dataset.homeCat;
-     all.textContent='Xem tất cả ›';
-     all.setAttribute('aria-label','Xem tất cả '+section.querySelector('h2').textContent);
-     section.querySelector('.sdd-all-title').append(all);
-   });
- });
- if(usedPage||label)return;
+
 })();
 </script>
 
