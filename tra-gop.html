@@ -910,24 +910,24 @@ main.installment-directory {
   gap: clamp(14px,4vw,48px);
   padding: clamp(22px,4.5vw,56px);
   border-radius: 22px;
-  background: radial-gradient(ellipse at 100% 12%,#773416 0,transparent 64%), #271c1b;
-  color: #fff8f2;
+  background: linear-gradient(112deg,#fff9ef 0%,#ffeed8 60%,#ffdab5 100%);
+  color: #2d211c;
 }
-.installment-directory .inst-intro h1 { margin: 0; color: #fff8f2; font-size: clamp(31px,4.4vw,60px); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; }
-.installment-directory .inst-intro p { margin: 14px 0 19px; max-width: 570px; color: #ffe1ce; font-size: clamp(14px,1.3vw,17px); line-height: 1.55; white-space: pre-line; }
+.installment-directory .inst-intro h1 { margin: 0; color: #2d211c; font-size: clamp(31px,4.4vw,60px); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; }
+.installment-directory .inst-intro p { margin: 14px 0 19px; max-width: 570px; color: #594235; font-size: clamp(14px,1.3vw,17px); line-height: 1.55; white-space: pre-line; }
 .inst-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .installment-directory .inst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 1px solid transparent; border-radius: 8px; padding: 8px 13px; text-decoration: none; font: inherit; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
 .installment-directory button.inst-button { cursor: pointer; }
-.installment-directory .inst-primary { color: #311909; background: #ff9e5f; }
-.installment-directory .inst-primary:hover { background: #ffbd91; }
-.installment-directory .inst-light { color: white; background: #ffffff13; border-color: #ffffff4d; }
-.installment-directory .inst-light:hover { background: #ffffff25; }
+.installment-directory .inst-primary { color: #ffffff; background: #a63a0b; }
+.installment-directory .inst-primary:hover { background: #873008; }
+.installment-directory .inst-light { color: #71330f; background: #fffaf4; border-color: #dec2ad; }
+.installment-directory .inst-light:hover { background: #fff0df; }
 .installment-directory .inst-outline { background: white; color: var(--inst-accent); border-color: #ead4c8; }
 .installment-directory .inst-outline:hover { background: #fff2e6; }
-.inst-checklist { padding: 15px 16px; border: 1px solid #ffffff45; border-radius: 13px; background: #ffffff12; }
-.installment-directory .inst-checklist h2 { margin: 0; font-size: 15px; color: #fff8f2; }
-.inst-checklist ul { display: grid; gap: 7px; padding-left: 18px; margin: 9px 0 0; color: #ffe1ce; font-size: 13px; }
-.inst-checklist li::marker { color: #ffae79; }
+.inst-checklist { padding: 15px 16px; border: 1px solid #dec2ad; border-radius: 13px; background: #fffaf4; }
+.installment-directory .inst-checklist h2 { margin: 0; font-size: 15px; color: #2d211c; }
+.inst-checklist ul { display: grid; gap: 7px; padding-left: 18px; margin: 9px 0 0; color: #594235; font-size: 13px; }
+.inst-checklist li::marker { color: #9a3d13; }
 .inst-partners, .inst-process, .inst-bottom { margin-top: 18px; scroll-margin-top: 95px; }
 .installment-directory :is(.inst-heading,.inst-process,.inst-bottom) h2 { margin: 0; color: var(--inst-ink); font-size: clamp(19px,2vw,24px); letter-spacing: -.025em; }
 .inst-heading p { margin: 4px 0 11px; color: var(--inst-muted); font-size: 13px; }
@@ -958,7 +958,7 @@ main.installment-directory {
 .inst-faq details p, .inst-help p { color: var(--inst-muted); margin: 6px 0 4px; line-height: 1.55; font-size: 13px; }
 .inst-help .inst-actions { margin-top: 9px; }
 .installment-directory :is(a,button,summary):focus-visible { outline: 2px solid #c55b24; outline-offset: 2px; }
-.installment-directory .inst-intro a:focus-visible { outline-color: #ffbc91; }
+.installment-directory .inst-intro a:focus-visible { outline-color: #a63a0b; }
 @media(max-width: 770px) {
   .inst-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .inst-bottom { grid-template-columns: minmax(0,1fr); }
@@ -973,6 +973,8 @@ main.installment-directory {
   .inst-steps li::before { grid-row: span 2; }
   .inst-steps span { grid-column: 2; }
 }
+
+html body main.installment-directory .inst-intro h1 { color: #2d211c !important; }
 </style>
 </head>
 <body class="shop21 page-tra-gop ">
