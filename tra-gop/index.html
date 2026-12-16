@@ -887,7 +887,91 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
 #top38 .sdd-header-action .sdd-action-icon{flex:none!important;min-width:0!important;padding:0!important}
 #top38 .sdd-header-actions .sdd-header-action{flex:0 0 auto!important;max-width:none!important}
 #top38 .sdd-main-nav a svg{pointer-events:none}
-</style></head>
+</style><style id="installment-directory-style">
+main.installment-directory {
+  --inst-ink: #211a19;
+  --inst-muted: #645a56;
+  --inst-line: #e9dfda;
+  --inst-accent: #a63408;
+  width: min(1340px, calc(100% - 48px)) !important;
+  max-width: none !important;
+  margin: 26px auto 46px !important;
+  padding: 0 !important;
+  color: var(--inst-ink);
+}
+.installment-directory [hidden] { display: none !important; }
+.installment-directory .inst-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(220px,.68fr);
+  align-items: center;
+  gap: clamp(14px,4vw,48px);
+  padding: clamp(22px,4.5vw,56px);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 100% 12%,#773416 0,transparent 64%), #271c1b;
+  color: #fff8f2;
+}
+.installment-directory .inst-intro h1 { margin: 0; color: #fff8f2; font-size: clamp(31px,4.4vw,60px); line-height: 1.06; letter-spacing: -.045em; font-weight: 800; }
+.installment-directory .inst-intro p { margin: 14px 0 19px; max-width: 570px; color: #ffe1ce; font-size: clamp(14px,1.3vw,17px); line-height: 1.55; white-space: pre-line; }
+.inst-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.installment-directory .inst-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: 1px solid transparent; border-radius: 8px; padding: 8px 13px; text-decoration: none; font: inherit; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.installment-directory button.inst-button { cursor: pointer; }
+.installment-directory .inst-primary { color: #311909; background: #ff9e5f; }
+.installment-directory .inst-primary:hover { background: #ffbd91; }
+.installment-directory .inst-light { color: white; background: #ffffff13; border-color: #ffffff4d; }
+.installment-directory .inst-light:hover { background: #ffffff25; }
+.installment-directory .inst-outline { background: white; color: var(--inst-accent); border-color: #ead4c8; }
+.installment-directory .inst-outline:hover { background: #fff2e6; }
+.inst-checklist { padding: 15px 16px; border: 1px solid #ffffff45; border-radius: 13px; background: #ffffff12; }
+.installment-directory .inst-checklist h2 { margin: 0; font-size: 15px; color: #fff8f2; }
+.inst-checklist ul { display: grid; gap: 7px; padding-left: 18px; margin: 9px 0 0; color: #ffe1ce; font-size: 13px; }
+.inst-checklist li::marker { color: #ffae79; }
+.inst-partners, .inst-process, .inst-bottom { margin-top: 18px; scroll-margin-top: 95px; }
+.installment-directory :is(.inst-heading,.inst-process,.inst-bottom) h2 { margin: 0; color: var(--inst-ink); font-size: clamp(19px,2vw,24px); letter-spacing: -.025em; }
+.inst-heading p { margin: 4px 0 11px; color: var(--inst-muted); font-size: 13px; }
+.inst-provider-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.inst-provider, .inst-process, .inst-bottom > section, .inst-message { min-width: 0; padding: clamp(13px,2vw,20px); border: 1px solid var(--inst-line); border-radius: 13px; background: white; }
+.inst-provider-head { display: flex; align-items: center; min-height: 51px; gap: 11px; }
+.inst-provider-head h3 { margin: 0; color: var(--inst-ink); font-size: 19px; line-height: 1.25; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.inst-logo { display: grid; place-items: center; width: 78px; height: 50px; flex: none; border: 1px solid #eee3dc; border-radius: 8px; background: white; padding: 4px; }
+.inst-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.inst-contacts { margin-top: 10px; }
+.inst-contacts-heading { color: var(--inst-muted); font-size: 12px; font-weight: 650; margin: 0 0 5px; }
+.inst-staff { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 9px 0; border-top: 1px solid #f0e7e2; }
+.inst-person { flex: 1 1 150px; min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.inst-person strong { color: var(--inst-ink); font-size: 14px; }
+.inst-person span { color: var(--inst-muted); font-size: 12px; }
+.inst-empty { margin: 10px 0 6px; color: var(--inst-muted); font-size: 13px; }
+.inst-message { grid-column: 1 / -1; display: block; margin: 0; color: var(--inst-muted); font-size: 13px; }
+.inst-message p { margin: 0 0 9px; }
+.inst-steps { counter-reset: installment-step; list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; padding: 0; margin: 11px 0 0; }
+.inst-steps li { counter-increment: installment-step; min-width: 0; display: grid; align-content: start; gap: 4px; min-height: 104px; padding: 9px; border: 1px solid #f0e3db; border-radius: 9px; background: #fffbf8; }
+.inst-steps li::before { content: counter(installment-step); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: #ffe7d6; color: var(--inst-accent); font-size: 12px; font-weight: 750; }
+.inst-steps strong { color: var(--inst-ink); font-size: 13px; }
+.inst-steps span { color: var(--inst-muted); font-size: 12px; line-height: 1.4; }
+.inst-bottom { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 12px; }
+.inst-faq details { border-top: 1px solid #eee4df; padding: 8px 0; }
+.inst-faq details:first-of-type { margin-top: 8px; }
+.inst-faq summary { cursor: pointer; color: var(--inst-ink); font-weight: 650; font-size: 13px; }
+.inst-faq details p, .inst-help p { color: var(--inst-muted); margin: 6px 0 4px; line-height: 1.55; font-size: 13px; }
+.inst-help .inst-actions { margin-top: 9px; }
+.installment-directory :is(a,button,summary):focus-visible { outline: 2px solid #c55b24; outline-offset: 2px; }
+.installment-directory .inst-intro a:focus-visible { outline-color: #ffbc91; }
+@media(max-width: 770px) {
+  .inst-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .inst-bottom { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width: 620px) {
+  main.installment-directory { width: calc(100% - 22px) !important; margin-top: 13px !important; }
+  .installment-directory .inst-intro { grid-template-columns: minmax(0,1fr); border-radius: 16px; }
+  .inst-provider-list { grid-template-columns: minmax(0,1fr); }
+  .inst-checklist { padding: 11px 12px; }
+  .inst-steps { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .inst-steps li { grid-template-columns: auto minmax(0,1fr); min-height: 0; gap: 2px 8px; }
+  .inst-steps li::before { grid-row: span 2; }
+  .inst-steps span { grid-column: 2; }
+}
+</style>
+</head>
 <body class="shop21 page-tra-gop ">
 <header id="top38" class="commerce-header sdd-header-v164">
   <div class="sdd-top-strip">
@@ -968,192 +1052,137 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
   </div>
 </header>
 <div class="tg-page">
-  <main class="tg-wrap">
-  <section class="tg-shell">
-    <div class="tg-hero">
-      <div>
-        <span class="tg-eyebrow">HỖ TRỢ MUA MÁY</span>
-        <h1>Trả góp tại Siêu Di Động</h1>
-        <p id="tgIntro" class="tg-intro">Trả góp đơn giản chỉ với CCCD, dành cho khách hàng từ 18 tuổi. Mang CCCD đến shop làm hồ sơ hoặc gửi nhân viên tài chính kiểm tra điều kiện trước. Hỗ trợ trả trước 0đ, nhận máy ngay khi hồ sơ được duyệt.</p>
-      </div>
-
-      <div class="tg-hero-visual">
-        <div class="tg-phone-art tg-finance-visual">
-      <div class="tg-visual-phone">
-        <div class="tg-visual-speaker"></div>
-        <div class="tg-visual-screen">
-          <div class="tg-screen-logo">S</div>
-          <div class="tg-screen-copy">
-            <strong>Trả góp 0đ</strong>
-            <span>Duyệt nhanh · Nhận máy ngay</span>
-          </div>
-        </div>
-      </div>
-      <div class="tg-visual-card">
-        <span>HỖ TRỢ TRẢ GÓP</span>
-        <strong>0đ</strong>
-        <small>Trả trước</small>
-      </div>
-      <div class="tg-visual-badge">✓</div>
-    </div>
-      </div>
-
-      <div class="tg-benefits">
-        <div class="tg-benefit">
-          <div class="tg-benefit-icon">👥</div>
-          <strong>Từ 18 tuổi</strong>
-          <span>Chỉ cần CCCD hợp lệ</span>
-        </div>
-        <div class="tg-benefit">
-          <div class="tg-benefit-icon">0đ</div>
-          <strong>Trả trước 0đ</strong>
-          <span>Tùy kết quả xét duyệt</span>
-        </div>
-        <div class="tg-benefit">
-          <div class="tg-benefit-icon">◷</div>
-          <strong>Duyệt nhanh</strong>
-          <span>Nhận máy ngay</span>
-        </div>
-        <div class="tg-benefit">
-          <div class="tg-benefit-icon">🛡</div>
-          <strong>Bảo mật</strong>
-          <span>Thông tin an toàn</span>
-        </div>
+  <main class="installment-directory">
+  <section class="inst-intro" aria-labelledby="instTitle">
+    <div>
+      <h1 id="instTitle">Trả góp tại<br>Siêu Di Động</h1>
+      <p id="tgIntro">Chọn điện thoại bạn muốn mua và liên hệ nhân viên để được tư vấn phương án trả góp theo hồ sơ.</p>
+      <div class="inst-actions">
+        <a class="inst-button inst-primary" href="#don-vi-tai-chinh">Chọn đơn vị tài chính <span aria-hidden="true">↓</span></a>
+        <a class="inst-button inst-light" href="#quy-trinh-tra-gop">Xem các bước đăng ký</a>
       </div>
     </div>
-
-    <div class="tg-content">
-      <div class="tg-section-title">
-        <h2>Chọn đơn vị tài chính</h2>
-        <p>Liên hệ nhân viên để kiểm tra điều kiện và phương án góp phù hợp.</p>
-      </div>
-
-      <div id="tgProviderList" class="tg-provider-list">
-        <div class="tg-loading">Đang tải thông tin...</div>
-      </div>
-
-      <div class="tg-process-wrap">
-        <div class="tg-process">
-          <h3>Quy trình trả góp</h3>
-          <div class="tg-steps">
-            <div class="tg-step">
-              <div class="tg-step-num">1</div>
-              <strong>Chọn sản phẩm</strong>
-              <span>Chọn máy và gói trả góp phù hợp</span>
-            </div>
-            <div class="tg-step">
-              <div class="tg-step-num">2</div>
-              <strong>Cung cấp CCCD</strong>
-              <span>Gửi CCCD cho nhân viên kiểm tra điều kiện</span>
-            </div>
-            <div class="tg-step">
-              <div class="tg-step-num">3</div>
-              <strong>Duyệt hồ sơ</strong>
-              <span>Hồ sơ được xét duyệt nhanh chóng</span>
-            </div>
-            <div class="tg-step">
-              <div class="tg-step-num">4</div>
-              <strong>Ký hợp đồng</strong>
-              <span>Ký hợp đồng điện tử hoặc tại shop</span>
-            </div>
-            <div class="tg-step">
-              <div class="tg-step-num">5</div>
-              <strong>Nhận máy</strong>
-              <span>Nhận máy ngay sau khi duyệt thành công</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="tg-tip">
-          <h4>💡 Mẹo nhỏ</h4>
-          <p>Có thể gửi CCCD để nhân viên kiểm tra điều kiện trước khi đến shop.</p>
-        </aside>
-      </div>
-
-      <div class="tg-footer-row">
-        <div class="tg-note">
-          Hồ sơ và kết quả duyệt do công ty tài chính quyết định. Số tiền trả trước, kỳ hạn và khoản góp hàng tháng sẽ được nhân viên xác nhận trước khi đăng ký.
-        </div>
-        <div class="tg-support">
-          <strong>Hỗ trợ trực tiếp tại Siêu Di Động</strong>
-          <div>📍 314 Nguyễn Thái Học, Quy Nhơn</div>
-          <div>💬 Nhắn Zalo nhân viên tài chính để được tư vấn</div>
-        </div>
-      </div>
-    </div>
+    <aside class="inst-checklist" aria-labelledby="instChecklistTitle">
+      <h2 id="instChecklistTitle">Cần xác nhận trước khi đăng ký</h2>
+      <ul><li>Số tiền trả trước</li><li>Kỳ hạn và số tiền góp mỗi tháng</li><li>Tổng số tiền phải trả và các khoản phí</li></ul>
+    </aside>
   </section>
+
+  <section class="inst-partners" id="don-vi-tai-chinh" aria-labelledby="instPartnersTitle">
+    <div class="inst-heading"><h2 id="instPartnersTitle">Đơn vị tài chính</h2><p>Chọn đơn vị rồi nhắn nhân viên phụ trách để hỏi về hồ sơ và phương án góp.</p></div>
+    <div id="tgProviderList" class="inst-provider-list" aria-busy="true"><p class="inst-message" role="status">Đang tải danh sách đơn vị tài chính…</p></div>
+    <noscript><p class="inst-message">Bật JavaScript để xem danh sách đơn vị tài chính hoặc gọi <a href="tel:0353105423">0353 105 423</a> để được hỗ trợ.</p></noscript>
+  </section>
+
+  <section class="inst-process" id="quy-trinh-tra-gop" aria-labelledby="instProcessTitle">
+    <h2 id="instProcessTitle">Quy trình trả góp</h2>
+    <ol class="inst-steps">
+      <li><strong>Chọn máy</strong><span>Xác định mẫu máy và mức trả trước bạn dự tính.</span></li>
+      <li><strong>Kiểm tra hồ sơ</strong><span>Hỏi nhân viên về giấy tờ cần chuẩn bị.</span></li>
+      <li><strong>Xét duyệt</strong><span>Đơn vị tài chính kiểm tra và thông báo kết quả.</span></li>
+      <li><strong>Ký hợp đồng</strong><span>Đọc kỹ số tiền, kỳ hạn và các khoản phí trước khi ký.</span></li>
+      <li><strong>Nhận máy</strong><span>Shop hướng dẫn nhận máy sau khi hoàn tất thủ tục.</span></li>
+    </ol>
+  </section>
+
+  <div class="inst-bottom">
+    <section class="inst-faq" aria-labelledby="instFaqTitle">
+      <h2 id="instFaqTitle">Câu hỏi thường gặp</h2>
+      <details><summary>Cần chuẩn bị giấy tờ gì?</summary><p>Hãy chuẩn bị CCCD còn hiệu lực và hỏi nhân viên của đơn vị đã chọn xem hồ sơ có cần bổ sung giấy tờ hay không.</p></details>
+      <details><summary>Có thể trả trước 0đ không?</summary><p>Hãy hỏi nhân viên về phương án trả trước. Mức trả trước thực tế phụ thuộc vào sản phẩm và kết quả xét duyệt hồ sơ.</p></details>
+      <details><summary>Biết khoản góp mỗi tháng bằng cách nào?</summary><p>Gửi tên máy, giá máy và mức trả trước dự kiến cho nhân viên để nhận phương án theo từng kỳ hạn.</p></details>
+    </section>
+    <section class="inst-help" aria-labelledby="instHelpTitle">
+      <h2 id="instHelpTitle">Cần Shop hỗ trợ?</h2>
+      <p>Liên hệ Siêu Di Động Quy Nhơn để hỏi về máy hoặc tìm đúng nhân viên tư vấn trả góp.</p>
+      <div class="inst-actions"><a class="inst-button inst-outline" href="tel:0353105423">Gọi 0353 105 423</a><a class="inst-button inst-outline" href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer" data-installment-source="installment_shop_zalo">Nhắn Zalo Shop</a></div>
+    </section>
+  </div>
 </main>
 
 </div>
-<script>
-(function(){
-  const intro=document.getElementById('tgIntro');
-  const list=document.getElementById('tgProviderList');
-  const fallback={
-    intro:'Trả góp đơn giản với CCCD dành cho khách từ 18 tuổi. Có thể kiểm tra điều kiện trước và hỗ trợ trả trước 0đ tùy hồ sơ.',
-    providers:[
-      {id:'hd-saison',name:'HD SAISON',logo:'',enabled:true,staff:[]},
-      {id:'mirae-asset',name:'Mirae Asset',logo:'',enabled:true,staff:[]}
-    ]
-  };
-  function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function zaloUrl(v){
-    let raw=String(v||'').trim();
-    if(!raw)return '';
-    if(/^https?:\/\//i.test(raw))return raw;
-    let n=raw.replace(/\D/g,'');
-    if(n.startsWith('0'))n='84'+n.slice(1);
-    return n?'https://zalo.me/'+n:'';
-  }
-  function render(data){
-    const settings=data&&typeof data==='object'?data:fallback;
-    intro.textContent=settings.intro||fallback.intro;
-    const providers=(Array.isArray(settings.providers)?settings.providers:[]).filter(p=>p&&p.enabled!==false);
-    list.innerHTML=providers.map(p=>{
-      const name=esc(p.name||'Công ty tài chính');
-      const logo=p.logo?`<img class="tg-logo" src="${esc(p.logo)}" alt="${name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:'';
-      const fallbackLogo=`<div class="tg-logo-fallback"${p.logo?' style="display:none"':''}>${name}</div>`;
-      const staff=(Array.isArray(p.staff)?p.staff:[]).filter(s=>s&&s.enabled!==false&&zaloUrl(s.zalo));
-      const staffHtml=staff.length?staff.map(s=>`<div class="tg-person">
-        <div class="tg-zalo-mini">Zalo</div>
-        <div class="tg-person-copy">
-          <strong>Nhân viên: ${esc(s.name||'Nhân viên tư vấn')}</strong>
-          <span>${esc(s.note||'Tư vấn trả góp')}</span>
-        </div>
-        <a class="tg-zalo" href="${esc(zaloUrl(s.zalo))}" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo</a>
-      </div>`).join(''):`<div class="tg-empty">Hiện chưa có nhân viên tư vấn trực tuyến cho đơn vị này.</div>`;
-      return `<article class="tg-provider">
-        <div class="tg-provider-head">
-          ${logo}${fallbackLogo}
-          <div class="tg-provider-title">
-            <h2>${name}</h2>
-            <small>Công ty tài chính</small>
-          </div>
-        </div>
+<script id="installment-directory-client">
+(() => {
+  const intro = document.getElementById("tgIntro");
+  const list = document.getElementById("tgProviderList");
+  const defaultIntro = intro.textContent;
+  let loading = false;
+  const clean = value => String(value ?? "").trim();
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  const shopLink = '<a class="inst-button inst-outline" href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer" data-installment-source="installment_shop_zalo">Nhắn Zalo Shop</a>';
 
-        <div class="tg-provider-features">
-          <div class="tg-feature">
-            <i>👤</i>
-            <div><strong>Hồ sơ đơn giản</strong><span>Chỉ cần CCCD</span></div>
-          </div>
-          <div class="tg-feature">
-            <i>◷</i>
-            <div><strong>Duyệt nhanh</strong><span>15 - 30 phút</span></div>
-          </div>
-          <div class="tg-feature">
-            <i>▦</i>
-            <div><strong>Kỳ hạn linh hoạt</strong><span>3 - 12 tháng</span></div>
-          </div>
-        </div>
-
-        <div class="tg-staff">${staffHtml}</div>
-      </article>`;
-    }).join('')||'<div class="tg-empty">Hiện chưa có đơn vị trả góp đang bật.</div>';
+  function zaloUrl(value) {
+    const raw = clean(value);
+    if (/^https?:\/\//i.test(raw)) {
+      try { return new URL(raw).href; } catch (_) { return ""; }
+    }
+    if (!/^[+\d\s().-]+$/.test(raw)) return "";
+    const digits = raw.replace(/\D/g, "");
+    const phone = digits.startsWith("0") ? "84" + digits.slice(1) : digits;
+    return /^[1-9]\d{7,14}$/.test(phone) ? "https://zalo.me/" + phone : "";
   }
-  fetch('/api/installment-settings',{cache:'no-store'})
-    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
-    .then(d=>render(d.settings||fallback))
-    .catch(()=>render(fallback));
+
+  function logoUrl(value) {
+    const raw = clean(value);
+    if (!raw) return "";
+    if (/^data:image\/(?:png|jpeg|gif|webp|avif);base64,[a-z0-9+/=]+$/i.test(raw)) return raw;
+    try {
+      const url = new URL(raw, location.href);
+      return url.protocol === "http:" || url.protocol === "https:" ? raw : "";
+    } catch (_) { return ""; }
+  }
+
+  function providerCard(provider) {
+    const name = esc(clean(provider.name) || "Đơn vị tài chính");
+    const logo = logoUrl(provider.logo);
+    const contacts = Array.isArray(provider.staff) ? provider.staff.flatMap(person => {
+      if (!person || person.enabled === false) return [];
+      const url = zaloUrl(person.zalo);
+      return url ? [{ person, url }] : [];
+    }) : [];
+    return `<article class="inst-provider">
+      <div class="inst-provider-head">
+        ${logo ? '<span class="inst-logo"><img src="' + esc(logo) + '" alt="" width="70" height="42"></span>' : ""}
+        <h3>${name}</h3>
+      </div>
+      ${contacts.length ? '<div class="inst-contacts"><p class="inst-contacts-heading">Nhân viên tư vấn</p>' + contacts.map(({ person, url }) => {
+        const staffName = esc(clean(person.name) || "Nhân viên tư vấn");
+        const note = clean(person.note);
+        return `<div class="inst-staff"><div class="inst-person"><strong>${staffName}</strong>${note ? '<span>' + esc(note) + '</span>' : ""}</div>
+          <a class="inst-button inst-outline" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-installment-source="tg-zalo" aria-label="Nhắn Zalo: ${staffName}, ${name}">Nhắn Zalo <span aria-hidden="true">↗</span></a></div>`;
+      }).join("") + '</div>' : '<p class="inst-empty">Chưa có liên hệ trực tiếp. Nhắn Shop để được hướng dẫn.</p>' + shopLink}
+    </article>`;
+  }
+
+  async function load() {
+    if (loading) return;
+    loading = true;
+    list.setAttribute("aria-busy", "true");
+    list.innerHTML = '<p class="inst-message" role="status">Đang tải danh sách đơn vị tài chính…</p>';
+    try {
+      const response = await fetch("/api/installment-settings", { cache: "no-store" });
+      if (!response.ok) throw new Error("Không tải được thông tin trả góp");
+      const data = await response.json();
+      if (!Array.isArray(data?.settings?.providers)) throw new Error("Dữ liệu trả góp không hợp lệ");
+      intro.textContent = clean(data.settings.intro) || defaultIntro;
+      const providers = data.settings.providers.filter(provider => provider && provider.enabled !== false);
+      list.innerHTML = providers.length ? providers.map(providerCard).join("") :
+        '<div class="inst-message"><p>Hiện chưa có đơn vị tài chính đang hiển thị. Bạn có thể hỏi Shop về phương án trả góp.</p>' + shopLink + '</div>';
+    } catch (_) {
+      list.innerHTML = '<div class="inst-message"><p role="status">Chưa tải được danh sách đơn vị tài chính. Bạn có thể thử lại hoặc nhắn Shop.</p><div class="inst-actions"><button class="inst-button inst-outline" type="button" data-inst-retry>Thử lại</button>' + shopLink + '</div></div>';
+    } finally {
+      loading = false;
+      list.setAttribute("aria-busy", "false");
+    }
+  }
+
+  list.addEventListener("error", event => {
+    if (event.target.matches(".inst-logo img")) event.target.parentElement.hidden = true;
+  }, true);
+  list.addEventListener("click", event => { if (event.target.closest("[data-inst-retry]")) load(); });
+  load();
 })();
 </script>
 
@@ -1190,7 +1219,7 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
   }
   document.addEventListener("click",function(e){
     var a=e.target && e.target.closest ? e.target.closest('a[href*="zalo.me"]') : null;
-    if(a) track(a.className||a.id||location.pathname);
+    if(a) track(a.dataset.installmentSource||a.className||a.id||location.pathname);
   },true);
 })();
 </script>
@@ -1243,54 +1272,6 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
 </script>
 
 
-<script id="v341-runtime-header-alignment-js">
-(function(){
-  function getHeaderAxis(){
-    return document.querySelector(".sdd-header-nav-inner")
-      || document.querySelector(".commerce-header-inner.sdd-header-main")
-      || document.querySelector(".sdd-top-strip-inner");
-  }
-
-  function align(){
-    const axis=getHeaderAxis();
-    const main=document.querySelector("main.tg-wrap");
-    if(!axis || !main) return;
-
-    if(window.innerWidth>=900){
-      const r=axis.getBoundingClientRect();
-      if(r.width>0){
-        main.style.width=r.width+"px";
-        main.style.maxWidth=r.width+"px";
-        main.style.marginLeft="auto";
-        main.style.marginRight="auto";
-        main.classList.add("v341-header-axis");
-      }
-    }else{
-      main.style.width="";
-      main.style.maxWidth="";
-      main.style.marginLeft="";
-      main.style.marginRight="";
-      main.classList.add("v341-header-axis");
-    }
-  }
-
-  let timer=0;
-  function schedule(){
-    clearTimeout(timer);
-    timer=setTimeout(align,50);
-  }
-
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",schedule,{once:true});
-  }else{
-    schedule();
-  }
-
-  window.addEventListener("resize",schedule);
-  setTimeout(align,300);
-  setTimeout(align,900);
-})();
-</script>
 <!-- v947: Mobile bottom navigation, independent of existing header and page layout -->
 <style id="v947-mobile-bottom-navigation-style">
 .sdd-mobile-bottom-nav{display:none}
