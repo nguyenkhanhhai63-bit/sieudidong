@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V72</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V73</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V72</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V73</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V73</b> Làm mới bố cục quản lý Footer: biểu mẫu thoáng hơn, xem trước gọn và nút lưu rõ ràng.</p>
         <p><b>V72</b> AI tra cứu danh sách phụ kiện và tồn kho trước khi trả lời khách.</p>
         <p><b>V71</b> Cải thiện câu trả lời AI và lưu câu hỏi chưa đủ thông tin vào kho kiến thức.</p>
         <p><b>V70</b> Làm lại đoàn xe Noel: tuần lộc chuyển động mềm mại, xe quà đỏ và lời chúc riêng không chồng hình.</p>
         <p><b>V69</b> Thêm ông già Noel kéo xe tuần lộc chạy qua trang chủ cùng lời chúc Giáng sinh.</p>
-        <p><b>V68</b> Sửa nền logo trên thanh đầu trang điện thoại để màu cam hiển thị liền mạch.</p>
         
       </div>
     </details>
@@ -19496,3 +19496,34 @@ body > .wrap, .wrap, main{
   });
 })();
 </script>
+
+<style id="footer-admin-v73">
+/* V73: bố cục dễ quét cho trình quản lý footer */
+#footerCard.active{max-width:1680px;margin:0 auto 30px;background:#f4f7fb;border:1px solid #e2e8f0;border-radius:20px;overflow:clip;box-shadow:0 12px 32px #102a430b}
+#footerCard .footer-admin-head{padding:22px 28px;background:linear-gradient(120deg,#fff 0%,#fff8f2 100%);border-bottom:1px solid #e8edf3;align-items:center}
+#footerCard .footer-admin-head h1{font-size:25px;letter-spacing:-.45px}
+#footerCard .footer-admin-head p{font-size:13px}
+#footerCard .footer-admin-actions{align-items:center}
+#footerCard .footer-admin-wrap{padding:22px 26px 32px;grid-template-columns:minmax(0,1fr) minmax(340px,.43fr);gap:20px}
+#footerCard .footer-admin-main{gap:18px}
+#footerCard .footer-admin-box{padding:22px;border-radius:17px;box-shadow:0 4px 15px #18324b08;transition:border-color .18s,box-shadow .18s}
+#footerCard .footer-admin-box:focus-within{border-color:#ffc49d;box-shadow:0 5px 18px #e95a1510}
+#footerCard .footer-admin-box h2{font-size:18px;letter-spacing:-.2px}
+#footerCard .footer-admin-help{font-size:12.5px;margin-bottom:18px}
+#footerCard .footer-form-grid{gap:14px 16px}
+#footerCard .footer-field label{font-size:12.5px}
+#footerCard .footer-field input,#footerCard .footer-field textarea,#footerCard .footer-field select{min-height:43px;border-radius:10px;padding:10px 12px;font-size:13px}
+#footerCard .footer-field textarea{min-height:96px}
+#footerCard .footer-repeat-list{gap:9px}
+#footerCard .footer-repeat-row{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:9px}
+#footerCard .footer-repeat-row.utility{grid-template-columns:110px minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr)}
+#footerCard .footer-repeat-row input,#footerCard .footer-repeat-row select{min-height:42px;border-radius:9px;font-size:12.5px;padding:9px 11px}
+#footerCard .footer-admin-preview{top:104px;min-height:0;padding:18px;border-radius:17px;background:linear-gradient(150deg,#132335,#0e1722)}
+#footerCard .footer-preview-card{padding:16px}
+#footerCard .footer-admin-preview h3{font-size:15px}
+#footerCard .footer-btn{min-height:42px;border-radius:10px}
+#footerCard .footer-add-btn{padding:10px 14px}
+@media(max-width:1100px){#footerCard .footer-admin-wrap{grid-template-columns:minmax(0,1fr) 320px}}
+@media(max-width:820px){#footerCard .footer-admin-wrap{grid-template-columns:1fr;padding:14px}.footer-admin-preview{order:-1!important;position:relative!important;top:auto!important}.footer-admin-preview .footer-preview-card{max-width:none}}
+@media(max-width:600px){#footerCard.active{border-radius:14px}#footerCard .footer-admin-head{padding:17px 15px}.footer-admin-actions{display:grid;grid-template-columns:1fr 1fr}.footer-admin-actions #saveFooterSettings{grid-column:1/-1;grid-row:1}.footer-admin-actions #footerAdminStatus{grid-column:1/-1}#footerCard .footer-admin-wrap{padding:10px;gap:12px}#footerCard .footer-admin-box{padding:16px;border-radius:14px}#footerCard .footer-form-grid{grid-template-columns:1fr}#footerCard .footer-field.wide{grid-column:auto}#footerCard .footer-repeat-row,#footerCard .footer-repeat-row.utility{grid-template-columns:minmax(0,1fr)}#footerCard .footer-remove-btn{justify-self:end}}
+</style>
