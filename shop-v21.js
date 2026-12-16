@@ -105,60 +105,53 @@
   update();
 })();
 
-// Lời chúc Giáng sinh đi cùng đoàn tuần lộc trên trang chủ.
-(() => {
-  if (new URLSearchParams(location.search).has("_homeall")) return;
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Asia/Ho_Chi_Minh", month: "numeric", day: "numeric"
-  }).formatToParts();
-  const month = Number(parts.find(part => part.type === "month")?.value);
-  const day = Number(parts.find(part => part.type === "day")?.value);
-  if (month !== 12 || day < 15 || day > 26 || !document.body.classList.contains("shop21")) return;
-  if (document.getElementById("sdd-santa-flight")) return;
-
-  const style = document.createElement("style");
-  style.id = "sdd-santa-flight-style";
-  style.textContent = `
-    #sdd-santa-flight{position:fixed;top:clamp(108px,17vh,200px);left:0;width:660px;height:150px;z-index:9498;pointer-events:none;will-change:transform;animation:sdd-santa-travel 52s linear 2s infinite;filter:drop-shadow(0 8px 10px #233b5850)}
-    #sdd-santa-flight .sdd-santa-greeting{position:absolute;right:4px;top:0;width:265px;box-sizing:border-box;padding:10px 14px;background:#fffaf0;border:2px solid #f8a039;border-radius:17px;color:#603004;font:700 15px/1.35 Arial,sans-serif;text-align:center;box-shadow:0 5px 0 #d8471c;white-space:normal}
-    #sdd-santa-flight .sdd-santa-greeting strong{display:block;color:#c5321c;font-size:17px}
-    #sdd-santa-flight svg{position:absolute;left:0;bottom:0;width:660px;height:119px;overflow:visible}
-    #sdd-santa-flight[data-inactive]{animation-play-state:paused}
-    @keyframes sdd-santa-travel{0%{transform:translate3d(calc(100vw + 24px),0,0)}30%{transform:translate3d(-690px,-28px,0)}100%{transform:translate3d(-690px,-28px,0)}}
-    @media(max-width:650px){#sdd-santa-flight{top:105px;transform-origin:left top;animation-name:sdd-santa-travel-mobile}#sdd-santa-flight .sdd-santa-greeting{top:7px;right:60px;width:245px;font-size:14px}#sdd-santa-flight .sdd-santa-greeting strong{font-size:15px}@keyframes sdd-santa-travel-mobile{0%{transform:translate3d(calc(100vw + 24px),0,0) scale(.72)}30%{transform:translate3d(-500px,-15px,0) scale(.72)}100%{transform:translate3d(-500px,-15px,0) scale(.72)}}}
-    @media(prefers-reduced-motion:reduce){#sdd-santa-flight{animation:none;top:auto;bottom:82px;left:auto;right:10px;width:265px;height:67px;filter:none}#sdd-santa-flight svg{display:none}#sdd-santa-flight .sdd-santa-greeting{position:static;width:100%;font-size:12px;padding:7px 9px}#sdd-santa-flight .sdd-santa-greeting strong{font-size:13px}}
-  `;
-  document.head.appendChild(style);
-
-  const flight = document.createElement("div");
-  flight.id = "sdd-santa-flight";
-  flight.setAttribute("role", "status");
-  flight.setAttribute("aria-label", "Chào mừng Giáng sinh! Chúc bạn mùa lễ an lành và ấm áp.");
-  flight.toggleAttribute("data-inactive", document.hidden);
-  flight.innerHTML = `<div class="sdd-santa-greeting" aria-hidden="true"><strong>🎄 Chào mừng Giáng sinh!</strong>Chúc bạn mùa lễ an lành và ấm áp.</div>
-    <svg viewBox="0 0 660 119" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="sdd-sleigh-red" x2="0" y2="1"><stop stop-color="#f65b48"/><stop offset="1" stop-color="#a91d25"/></linearGradient></defs>
-      <path d="M164 79 Q216 60 263 76 M269 78 Q330 62 393 78" fill="none" stroke="#85482c" stroke-width="3" stroke-dasharray="5 5"/>
-      <g fill="#9b623b" stroke="#6e3d25" stroke-width="2.5" stroke-linejoin="round">
-        <g transform="translate(35 19)"><path d="M10 79 17 45 38 44 46 79 M27 46 44 24 60 27 57 42 39 50Z"/><path d="M56 27 70 33 58 37Z" fill="#7d462a"/><path d="M14 48 3 31 M3 31 0 18 M3 31 12 19 M42 26 48 8 M48 8 42 0 M48 8 57 1" fill="none" stroke="#7a482d" stroke-width="3"/><path d="M18 79 12 91 M44 79 51 90" fill="none" stroke="#7a482d" stroke-width="4"/><circle cx="49" cy="27" r="2" fill="#1f2430" stroke="none"/><circle cx="68" cy="33" r="3" fill="#d9272f" stroke="none"/></g>
-        <g transform="translate(115 27) scale(.84)"><path d="M10 79 17 45 38 44 46 79 M27 46 44 24 60 27 57 42 39 50Z"/><path d="M56 27 70 33 58 37Z" fill="#7d462a"/><path d="M14 48 3 31 M3 31 0 18 M3 31 12 19 M42 26 48 8 M48 8 42 0 M48 8 57 1" fill="none" stroke="#7a482d" stroke-width="3"/><path d="M18 79 12 91 M44 79 51 90" fill="none" stroke="#7a482d" stroke-width="4"/><circle cx="49" cy="27" r="2" fill="#1f2430" stroke="none"/></g>
-      </g>
-      <path d="M375 78 Q393 67 419 70 L447 84" fill="none" stroke="#6b452d" stroke-width="3"/>
-      <g transform="translate(410 5)">
-        <path d="M20 68 Q52 79 92 71 L124 58 Q118 99 81 103 L17 102 Q2 96 0 83Z" fill="url(#sdd-sleigh-red)" stroke="#852331" stroke-width="3"/>
-        <path d="M14 104 Q74 114 125 96 M34 99 Q30 110 18 111 M90 99 Q92 111 112 109" fill="none" stroke="#e8af52" stroke-width="5" stroke-linecap="round"/>
-        <path d="M53 65 Q39 54 48 34 Q57 17 80 27 Q98 36 94 65Z" fill="#d9212b" stroke="#9a1927" stroke-width="3"/>
-        <ellipse cx="74" cy="67" rx="22" ry="10" fill="#fff6e6"/>
-        <circle cx="73" cy="30" r="14" fill="#ffd8ad"/>
-        <path d="M58 22 Q58 -1 82 1 Q96 10 88 22Z" fill="#d5252b"/><path d="M56 22 Q74 17 93 23" fill="none" stroke="#fff8ed" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="2" r="5" fill="#fff8ed"/>
-        <path d="M63 32 Q69 49 82 42 Q91 35 85 32" fill="#fffaf1"/><circle cx="77" cy="30" r="1.7" fill="#2c2430"/>
-        <path d="M94 49 113 58" stroke="#d9212b" stroke-width="10" stroke-linecap="round"/><circle cx="115" cy="59" r="6" fill="#fff8ed"/>
-        <rect x="4" y="48" width="29" height="31" rx="6" fill="#20915e" stroke="#126240" stroke-width="2"/><path d="M19 48V79 M4 61h29" stroke="#ffe4a4" stroke-width="3"/>
-      </g>
-      <path d="M12 109h35 M555 111h45 M615 106h19" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-    </svg>`;
-  document.body.appendChild(flight);
-  document.addEventListener("visibilitychange", () => {
-    flight.toggleAttribute("data-inactive", document.hidden);
-  });
+// V70: đoàn xe Noel với lời chúc tách riêng.
+(()=>{
+ const date=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Ho_Chi_Minh',month:'numeric',day:'numeric'}).formatToParts();
+ const val=t=>Number(date.find(p=>p.type===t)?.value);
+ if(val('month')!==12||val('day')<15||val('day')>26||!document.body.classList.contains('shop21')||new URLSearchParams(location.search).has('_homeall')||document.getElementById('sdd-santa-flight'))return;
+ const style=document.createElement('style');
+ style.textContent=`
+ #sdd-santa-flight{--scale:1;position:fixed;left:0;top:clamp(120px,21vh,230px);width:480px;height:210px;z-index:9498;pointer-events:none;transform:translate3d(-600px,0,0);transform-origin:top left;animation:santa-pass-v70 60s linear 2s infinite}
+ #sdd-santa-flight .greeting{position:absolute;top:0;left:112px;width:345px;box-sizing:border-box;padding:10px 12px;background:#fffcf5;border:1px solid #e5c28a;border-radius:18px;box-shadow:0 4px 15px #5a29171a;text-align:center;color:#735245;font:400 13px/1.5 Arial,sans-serif}
+ #sdd-santa-flight strong{display:block;font-size:17px;color:#ac2534}
+ #sdd-santa-flight svg{position:absolute;top:78px;left:0;width:480px;height:130px;overflow:visible;filter:drop-shadow(0 5px 5px #5b372b20)}
+ #sdd-santa-flight .deer{animation:santa-hop-v70 .7s ease-in-out infinite alternate}
+ #sdd-santa-flight .back{animation-delay:-.35s}
+ #sdd-santa-flight .leg{transform-box:fill-box;transform-origin:top center;animation:santa-stride-v70 .7s ease-in-out infinite alternate}
+ #sdd-santa-flight .alt{animation-delay:-.7s}
+ #sdd-santa-flight .sleigh{animation:santa-hop-v70 1.5s ease-in-out infinite alternate}
+ #sdd-santa-flight[data-inactive],#sdd-santa-flight[data-inactive] *{animation-play-state:paused!important}
+ @keyframes santa-pass-v70{0%{transform:translate3d(calc(100vw + 30px),0,0) scale(var(--scale))}32%,100%{transform:translate3d(-520px,-20px,0) scale(var(--scale))}}
+ @keyframes santa-hop-v70{to{translate:0 -4px}}
+ @keyframes santa-stride-v70{from{rotate:-18deg}to{rotate:18deg}}
+ @media(max-width:650px){#sdd-santa-flight{--scale:.72;top:112px}}
+ @media(prefers-reduced-motion:reduce){#sdd-santa-flight{display:none}}
+ `;
+ document.head.appendChild(style);
+ const deer=`<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M78 65 91 81 105 86" stroke="#925635" stroke-width="8" fill="none" class="leg alt"/><path d="M42 64 32 81 18 86" stroke="#925635" stroke-width="8" fill="none" class="leg"/>
+ <ellipse cx="62" cy="53" rx="31" ry="19" fill="#bc8150"/><path d="M38 55Q16 54 18 27L35 25Q40 42 49 44" fill="#bc8150"/>
+ <ellipse cx="22" cy="25" rx="19" ry="14" fill="#c18a58"/><ellipse cx="11" cy="30" rx="12" ry="8" fill="#e4ba86"/>
+ <path d="M31 16Q45 1 46 15Q44 22 31 23" fill="#a3633d"/><path d="M24 12 27 0 19 -10 M27 0 36 -9 M20 4 12 -3" fill="none" stroke="#734931" stroke-width="4"/>
+ <circle cx="17" cy="22" r="2.5" fill="#332b2b"/><circle cx="16.5" cy="21" r=".8" fill="white"/><circle cx="1" cy="29" r="5" fill="#d63843"/><ellipse cx="0" cy="27" rx="2" ry="1" fill="#ffafa5"/>
+ <path d="M87 45Q104 32 100 45L91 51" fill="#e4ba86"/>
+ <path d="M42 65 50 81 66 88" stroke="#b77848" stroke-width="8" fill="none" class="leg alt"/><path d="M78 65 67 79 55 89" stroke="#b77848" stroke-width="8" fill="none" class="leg"/>
+ <path d="M28 36 42 41" stroke="#ae2638" stroke-width="6"/><circle cx="34" cy="41" r="4" fill="#edc66f"/><path d="M44 42Q57 49 77 42" fill="none" stroke="#ae2638" stroke-width="3"/></g>`;
+ const el=document.createElement('div');el.id='sdd-santa-flight';el.setAttribute('role','img');el.setAttribute('aria-label','Chào mừng Giáng sinh! Siêu Di Động chúc bạn an lành và hạnh phúc.');
+ el.innerHTML=`<div class="greeting" aria-hidden="true"><strong>Chào mừng Giáng sinh!</strong>Siêu Di Động chúc bạn an lành &amp; hạnh phúc.</div><svg viewBox="0 0 480 130" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="santa-red-v70" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e64c53"/><stop offset="1" stop-color="#a71932"/></linearGradient></defs>
+ <path d="M58 65Q187 87 340 69 M165 66Q240 81 340 74" fill="none" stroke="#bc975d" stroke-width="1.8"/>
+ <g transform="translate(14 24)"><g class="deer">${deer}</g></g><g transform="translate(137 28) scale(.88)"><g class="deer back">${deer}</g></g>
+ <g class="sleigh"><path d="M365 64Q364 27 396 32Q426 27 431 73" fill="#358168"/><path d="M387 33 380 20 398 26 410 20 405 33" fill="#226b52"/>
+ <rect x="407" y="55" width="29" height="30" rx="4" fill="#dda647"/><path d="M422 55V85 M408 65h28" stroke="#fff0bf" stroke-width="3"/>
+ <path d="M302 82Q293 61 304 50Q323 39 340 51Q354 61 348 88" fill="url(#santa-red-v70)"/><path d="M302 76Q321 85 348 79" fill="none" stroke="#fff7e8" stroke-width="7"/>
+ <path d="M312 56Q295 53 285 65" fill="none" stroke="#d93446" stroke-width="12" stroke-linecap="round"/><ellipse cx="283" cy="66" rx="7" ry="6" fill="#fff3e4"/>
+ <ellipse cx="323" cy="34" rx="18" ry="20" fill="#ffe0bc"/><path d="M307 37Q302 60 324 62Q346 57 340 36Q332 47 324 44Q314 46 307 37" fill="#fff9ed"/>
+ <path d="M306 23Q307 0 328 6Q342 6 350 20Q336 15 334 25" fill="url(#santa-red-v70)"/><path d="M305 24Q321 18 339 25" stroke="#fff9ed" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="350" cy="20" r="6" fill="#fff9ed"/>
+ <circle cx="316" cy="32" r="1.7" fill="#363031"/><circle cx="331" cy="32" r="1.7" fill="#363031"/><ellipse cx="323" cy="37" rx="4" ry="3" fill="#efae91"/><path d="M318 49Q324 53 329 48" fill="none" stroke="#cb7465" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M283 75Q313 92 384 83Q413 81 440 67Q433 105 398 108L326 108Q296 105 283 75" fill="url(#santa-red-v70)"/><path d="M285 75Q340 99 439 68" fill="none" stroke="#f8d99d" stroke-width="4" stroke-linecap="round"/>
+ <path d="M320 105 314 118 M403 105 410 117 M293 118H424Q447 118 454 104" stroke="#dba64f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M335 100Q347 93 360 100Q350 101 351 106" fill="none" stroke="#efbc68" stroke-width="2"/></g>
+ <g fill="#eacb86"><path d="m252 95 2-5 2 5 5 2-5 2-2 5-2-5-5-2Z"/><path d="m465 74 1-4 2 4 4 1-4 2-2 4-1-4-4-2Z"/><circle cx="473" cy="107" r="2"/></g></svg>`;
+ el.toggleAttribute('data-inactive',document.hidden);document.body.appendChild(el);document.addEventListener('visibilitychange',()=>el.toggleAttribute('data-inactive',document.hidden));
 })();
