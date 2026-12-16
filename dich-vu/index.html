@@ -638,48 +638,6 @@ body > main p{
 
 
 
-<style id="v343-service-exact-runtime-css">
-/* V343: JS sets exact left + width from real header nav rect */
-@media(min-width:900px){
-  body > main.wrap.v343-exact-axis{
-    box-sizing:border-box!important;
-    max-width:none!important;
-    padding-left:0!important;
-    padding-right:0!important;
-    transform:none!important;
-  }
-
-  body > main.wrap.v343-exact-axis > .hero,
-  body > main.wrap.v343-exact-axis > #servicePricingMount,
-  body > main.wrap.v343-exact-axis > .price-note,
-  body > main.wrap.v343-exact-axis > .note-grid{
-    box-sizing:border-box!important;
-    width:100%!important;
-    max-width:none!important;
-    margin-left:0!important;
-    margin-right:0!important;
-  }
-
-  body > main.wrap.v343-exact-axis #servicePricingMount > .service-card,
-  body > main.wrap.v343-exact-axis .service-card,
-  body > main.wrap.v343-exact-axis .service-card table{
-    width:100%!important;
-    max-width:none!important;
-    margin-left:0!important;
-    margin-right:0!important;
-    box-sizing:border-box!important;
-  }
-}
-
-@media(max-width:899px){
-  body > main.wrap.v343-exact-axis{
-    width:100%!important;
-    max-width:none!important;
-    margin:10px 0 28px!important;
-    padding:0 10px!important;
-  }
-}
-</style>
 
 <link rel="stylesheet" href="/shop-v21.css"><script defer src="/shop-v21.js"></script><style>
 #sddMobileDrawer[hidden]{display:none!important}
@@ -880,7 +838,100 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
 #top38 .sdd-header-action .sdd-action-icon{flex:none!important;min-width:0!important;padding:0!important}
 #top38 .sdd-header-actions .sdd-header-action{flex:0 0 auto!important;max-width:none!important}
 #top38 .sdd-main-nav a svg{pointer-events:none}
-</style></head>
+</style><style id="service-directory-style">
+body > main.service-directory {
+  --svc-ink: #211a19;
+  --svc-muted: #645a56;
+  --svc-border: #e9dfda;
+  --svc-accent: #a63408;
+  width: min(1340px, calc(100% - 48px)) !important;
+  max-width: none !important;
+  margin: 26px auto 46px !important;
+  padding: 0 !important;
+  color: var(--svc-ink);
+}
+.service-directory [hidden] { display: none !important; }
+.service-directory .svc-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1.55fr) minmax(220px,.7fr);
+  align-items: end;
+  gap: 24px;
+  overflow: hidden;
+  padding: clamp(23px,4.5vw,56px);
+  border-radius: 22px;
+  color: #fff8f2;
+  background: radial-gradient(ellipse at 100% 15%,#773416 0,transparent 62%), #271c1b;
+}
+.svc-intro::after { content: ""; position: absolute; right: -115px; bottom: -270px; width: 565px; height: 565px; border: 1px solid #ffbd822e; border-radius: 50%; box-shadow: 0 0 0 35px #ffbd820b,0 0 0 75px #ffbd8209; pointer-events: none; }
+.svc-intro > * { position: relative; z-index: 1; }
+.service-directory .svc-intro h1 { margin: 0; font-size: clamp(29px,4.1vw,59px); line-height: 1.07; letter-spacing: -.048em; color: #fff8f2; font-weight: 800; }
+.service-directory .svc-intro p { margin: 14px 0 20px; max-width: 540px; color: #ffdfca; font-size: clamp(14px,1.3vw,17px); line-height: 1.55; }
+.svc-intro-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.service-directory .svc-button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; padding: 8px 13px; min-height: 42px; border-radius: 8px; border: 1px solid transparent; font: inherit; font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; }
+.service-directory button.svc-button { cursor: pointer; }
+.service-directory .svc-button:disabled { opacity: .5; cursor: default; }
+.service-directory .svc-primary { background: #ff9e5f; color: #311909; }
+.service-directory .svc-primary:hover { background: #ffbd91; }
+.service-directory .svc-light { background: #ffffff13; border-color: #ffffff57; color: white; }
+.service-directory .svc-light:hover { background: #ffffff24; }
+.service-directory .svc-outline { background: white; color: var(--svc-accent); border-color: #ead4c8; }
+.service-directory .svc-outline:hover:not(:disabled) { background: #fff2e6; }
+.svc-shortcuts { display: grid; gap: 6px; }
+.service-directory .svc-shortcuts a { display: flex; min-height: 43px; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; color: #fff3ea; background: #ffffff12; border: 1px solid #ffffff40; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+.service-directory .svc-shortcuts a:hover { background: #ffffff25; }
+.service-directory .svc-shortcuts a span:last-child { color: #ffc099; }
+.svc-catalog { margin-top: 18px; background: white; border: 1px solid var(--svc-border); border-radius: 17px; overflow: hidden; scroll-margin-top: 100px; }
+.svc-catalog-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; padding: 18px 20px 13px; }
+.service-directory :is(.svc-catalog-head,.svc-bottom) h2 { margin: 0; color: var(--svc-ink); font-size: clamp(19px,2vw,25px); letter-spacing: -.025em; }
+.svc-catalog-head p { margin: 4px 0 0; color: var(--svc-muted); font-size: 13px; }
+.svc-count { padding: 4px 8px; background: #fff3e9; color: var(--svc-accent); border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.svc-toolbar { display: grid; grid-template-columns: minmax(180px,1fr) minmax(140px,190px) minmax(140px,210px) auto; align-items: end; gap: 8px; padding: 0 20px 17px; }
+.svc-toolbar label { display: grid; gap: 4px; min-width: 0; color: #49372d; font-size: 12px; font-weight: 700; }
+.service-directory .svc-toolbar :is(input,select) { min-height: 42px; width: 100%; min-width: 0; padding: 7px 10px; background: #fffcfa; color: var(--svc-ink); border: 1px solid #e4d9d2; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 400; }
+.svc-group-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; padding: 11px 20px; background: #fcf1e9; border-block: 1px solid #f0e1d6; font-size: 14px; color: #6b2d17; }
+.svc-group-title span { color: #775345; font-size: 11px; white-space: nowrap; font-weight: 600; }
+.svc-list { list-style: none; margin: 0; padding: 0; }
+.svc-row { display: grid; grid-template-columns: minmax(150px,.77fr) minmax(0,1.65fr); gap: 8px 18px; align-items: start; padding: 11px 20px; border-bottom: 1px solid #f0e9e4; }
+.svc-row:last-child { border-bottom: 0; }
+.svc-row:hover { background: #fefbf8; }
+.svc-device { margin: 0; color: var(--svc-ink); font-size: 14px; font-weight: 750; overflow-wrap: anywhere; }
+.svc-offers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 18px; margin: 0; }
+.svc-offer { display: flex; justify-content: space-between; gap: 7px; align-items: baseline; min-width: 0; }
+.svc-offer dt { color: var(--svc-muted); font-size: 13px; overflow-wrap: anywhere; }
+.svc-offer dd { margin: 0; color: var(--svc-accent); font-size: 13px; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.svc-message { padding: 18px 20px; color: var(--svc-muted); font-size: 14px; margin: 0; border-top: 1px solid var(--svc-border); }
+.svc-message button { margin-top: 8px; }
+.svc-price-note { padding: 13px 20px; border-top: 1px solid var(--svc-border); background: #fffaf5; color: #5d4d43; font-size: 13px; }
+.svc-price-note p { margin: 4px 0 0; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.svc-bottom { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 12px; margin-top: 14px; }
+.svc-bottom section { padding: 15px 18px; background: white; border: 1px solid var(--svc-border); border-radius: 12px; color: var(--svc-muted); font-size: 13px; line-height: 1.55; }
+.svc-bottom ul { padding-left: 17px; margin: 6px 0 0; }
+.svc-bottom p { margin: 6px 0 9px; }
+.service-directory :is(a,button,input,select):focus-visible { outline: 2px solid #c55b24; outline-offset: 2px; }
+.service-directory .svc-intro :is(a,button):focus-visible { outline-color: #ffbc91; }
+@media(max-width: 880px) {
+  .svc-toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .svc-row { grid-template-columns: minmax(135px,.65fr) minmax(0,1.4fr); }
+}
+@media(max-width: 620px) {
+  body > main.service-directory { width: calc(100% - 22px) !important; margin-top: 13px !important; }
+  .service-directory .svc-intro { grid-template-columns: minmax(0,1fr); gap: 15px; border-radius: 16px; }
+  .svc-shortcuts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+  .service-directory .svc-shortcuts a { font-size: 11px; padding: 5px; min-height: 40px; overflow-wrap: anywhere; }
+  .svc-shortcuts a span:last-child { display: none; }
+  .svc-search { grid-column: 1 / -1; }
+  .svc-toolbar > button { grid-column: 1 / -1; justify-self: start; }
+  .service-directory .svc-toolbar :is(input,select) { font-size: 16px; }
+  .svc-toolbar, .svc-catalog-head, .svc-group-title, .svc-price-note { padding-inline: 12px; }
+  .svc-list { display: grid; gap: 6px; background: #faf6f2; padding: 7px; }
+  .svc-row { grid-template-columns: minmax(0,1fr); gap: 5px; padding: 9px; border: 1px solid #eee2d9; border-radius: 8px; background: #fff; }
+  .svc-row:last-child { border-bottom: 1px solid #eee2d9; }
+  .svc-offers { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .svc-bottom { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
 <body class="shop21 page-dich-vu ">
 <header id="top38" class="commerce-header sdd-header-v164">
   <div class="sdd-top-strip">
@@ -961,48 +1012,175 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
 </nav><div class="m27-foot"><a href="tel:0353105423"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l1.5 5-2 2a16 16 0 0 0 6 6l2-2 5 1.5V20c0 1-1 2-3 1C10 20 4 14 3 6q0-3 2-3Z"/></svg><span><small>Gọi tư vấn · 8h – 21h</small>0353 105 423</span></a><a href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17-4Z"/><path d="M8 12h.1m4 0h.1m4 0h.1" stroke-width="2.5"/></svg>Nhắn Zalo</a></div></div>
   </div>
 </header>
-<main class="wrap">
-<section class="hero">
-<img class="hero-logo" src="/assets/logo-square.jpg" alt="Siêu Di Động">
-<div><h1>BẢNG GIÁ DỊCH VỤ<span>UP ROM QUỐC TẾ · UNLOCK SIM</span></h1><p>Hỗ trợ phần mềm điện thoại Android tại Siêu Di Động Quy Nhơn.</p></div>
-<div class="hero-badges"><div class="badge">✓ Uy tín - chất lượng</div><div class="badge">🛡 Bảo mật dữ liệu</div><div class="badge">◷ Xử lý trong ngày</div></div>
-</section>
+<main class="service-directory">
+  <section class="svc-intro" aria-labelledby="svcTitle">
+    <div class="svc-intro-copy">
+      <h1 id="svcTitle">Dịch vụ phần mềm<br>điện thoại Android</h1>
+      <p>Tra giá mở khóa bootloader, Unlock SIM và cài ROM quốc tế theo từng dòng máy tại Siêu Di Động Quy Nhơn.</p>
+      <div class="svc-intro-actions">
+        <a class="svc-button svc-primary" href="#bang-gia">Tra bảng giá <span aria-hidden="true">↓</span></a>
+        <a class="svc-button svc-light" href="https://zalo.me/0353105423" rel="noopener noreferrer" target="_blank">Nhắn Zalo</a>
+      </div>
+    </div>
+    <nav class="svc-shortcuts" aria-label="Tra nhanh theo dịch vụ">
+      <a href="#bang-gia" data-svc-quick="unlock bootloader"><span>Unlock bootloader</span><span aria-hidden="true">↗</span></a>
+      <a href="#bang-gia" data-svc-quick="unlock sim"><span>Unlock SIM</span><span aria-hidden="true">↗</span></a>
+      <a href="#bang-gia" data-svc-quick="up rom quoc te"><span>Up ROM quốc tế</span><span aria-hidden="true">↗</span></a>
+    </nav>
+  </section>
 
-<div id="servicePricingMount"></div>
-<div class="price-note"><strong>Lưu ý:</strong> Giá có thể thay đổi tùy tình trạng máy và phiên bản phần mềm. Nhân viên sẽ kiểm tra và báo chính xác trước khi thực hiện.</div>
+  <section class="svc-catalog" id="bang-gia" aria-labelledby="svcCatalogTitle">
+    <div class="svc-catalog-head">
+      <div><h2 id="svcCatalogTitle">Bảng giá dịch vụ</h2><p>Chọn hãng và dịch vụ, hoặc tìm trực tiếp tên máy.</p></div>
+      <span class="svc-count" id="svcCount" role="status" hidden></span>
+    </div>
+    <div class="svc-toolbar">
+      <label class="svc-search"><span>Tên máy</span><input id="svcSearch" type="search" placeholder="Ví dụ: Redmi K90, OnePlus 13…" autocomplete="off"></label>
+      <label><span>Hãng / nhóm máy</span><select id="svcBrand"><option value="">Tất cả hãng</option></select></label>
+      <label><span>Dịch vụ</span><select id="svcType"><option value="">Tất cả dịch vụ</option></select></label>
+      <button type="button" id="svcClear" class="svc-button svc-outline" disabled>Xóa lọc</button>
+    </div>
+    <div id="servicePricingMount" aria-busy="true"><p class="svc-message" role="status">Đang tải bảng giá…</p></div>
+    <noscript><p class="svc-message">Bật JavaScript để tra giá theo tên máy hoặc gọi <a href="tel:0353105423">0353 105 423</a>.</p></noscript>
+    <div class="svc-price-note"><strong>Lưu ý về giá</strong><p id="svcPriceNote">Giá có thể thay đổi tùy tình trạng máy và phiên bản phần mềm. Nhân viên sẽ kiểm tra và báo giá trước khi thực hiện.</p></div>
+  </section>
 
-<div class="note-grid">
-<section class="note"><h3>Lưu ý dịch vụ</h3><ul>
-<li>Giá trên đã bao gồm công dịch vụ.</li>
-<li>Thời gian xử lý dự kiến: 30 - 120 phút tùy dòng máy.</li>
-<li>Có thể sử dụng các ứng dụng ngân hàng, ngân hàng bình thường sau khi hoàn tất nếu máy hỗ trợ.</li>
-<li>Vui lòng sao lưu dữ liệu trước khi thực hiện.</li>
-</ul></section>
-<section class="contact"><h3>Liên hệ dịch vụ</h3><p><strong>Siêu Di Động Quy Nhơn</strong></p><p>Nhắn nhân viên để kiểm tra model, phiên bản ROM và tình trạng máy trước khi đến shop.</p><p>Website: <strong>sieudidong.vn</strong></p></section>
-</div>
+  <div class="svc-bottom">
+    <section class="svc-before" aria-labelledby="svcBeforeTitle">
+      <h2 id="svcBeforeTitle">Trước khi mang máy đến</h2>
+      <ul><li>Sao lưu dữ liệu cá nhân trên máy.</li><li>Gửi tên máy và phiên bản phần mềm để Shop kiểm tra khả năng hỗ trợ.</li><li>Thời gian xử lý dự kiến 30–120 phút, tùy dòng máy.</li></ul>
+    </section>
+    <section class="svc-contact" aria-labelledby="svcContactTitle">
+      <h2 id="svcContactTitle">Cần xác nhận giá?</h2><p>Liên hệ Siêu Di Động Quy Nhơn để kiểm tra tình trạng máy và báo giá trước khi làm.</p>
+      <a class="svc-button svc-outline" href="tel:0353105423">Gọi 0353 105 423</a>
+    </section>
+  </div>
 </main>
 
-<script id="v330-service-pricing-loader">
-(function(){
-  const mount=document.getElementById("servicePricingMount");
-  const priceNote=document.querySelector(".price-note");
-  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  function render(data){
-    const groups=Array.isArray(data?.groups)?data.groups:[];
-    mount.innerHTML=groups.map(g=>`
-      <section class="service-card">
-        <div class="section-title">${esc(g.name)}</div>
-        <table>
-          <thead><tr><th>Tên máy</th><th>Dịch vụ</th><th>Giá</th><th>Dịch vụ bổ sung</th><th>Giá</th></tr></thead>
-          <tbody>${(g.rows||[]).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")}</tbody>
-        </table>
-      </section>`).join("");
-    if(priceNote && data?.note) priceNote.innerHTML=`<strong>Lưu ý:</strong> ${esc(data.note)}`;
+<script id="service-directory-client">
+(() => {
+  const get = id => document.getElementById(id);
+  const search = get("svcSearch");
+  const brand = get("svcBrand");
+  const type = get("svcType");
+  const clear = get("svcClear");
+  const mount = get("servicePricingMount");
+  const count = get("svcCount");
+  const quick = [...document.querySelectorAll("[data-svc-quick]")];
+  const esc = text => String(text ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  const clean = value => String(value ?? "").trim();
+  const fold = value => clean(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, " ").trim();
+  const serviceLabels = new Map([
+    ["unlock bootloader", "Unlock bootloader"],
+    ["unlock sim", "Unlock SIM"],
+    ["up rom quoc te", "Up ROM quốc tế"]
+  ]);
+  let groups = [];
+  let requestedType = "";
+  let ready = false;
+  let loading = false;
+
+  function normalizeGroups(raw) {
+    return raw.filter(group => group && Array.isArray(group.rows)).map((group, index) => ({
+      id: String(index),
+      name: clean(group.name) || "Nhóm máy khác",
+      rows: group.rows.filter(row => Array.isArray(row) && clean(row[0])).map(row => {
+        const device = clean(row[0]);
+        const offers = [[row[1], row[2], "Dịch vụ chính"], [row[3], row[4], "Dịch vụ bổ sung"]]
+          .filter(([name, price]) => clean(name) || clean(price))
+          .map(([name, price, fallback]) => {
+            const label = clean(name) || fallback;
+            const key = fold(label);
+            return { key, label: serviceLabels.get(key) || label, price: clean(price) || "Liên hệ" };
+          });
+        return { device, offers };
+      })
+    })).filter(group => group.rows.length);
   }
-  fetch("/api/service-pricing",{cache:"no-store"})
-    .then(r=>r.json())
-    .then(d=>render(d.settings||{}))
-    .catch(()=>{mount.innerHTML='<div class="price-note">Không tải được bảng giá dịch vụ. Vui lòng thử lại sau.</div>'});
+
+  function populateFilters() {
+    brand.replaceChildren(new Option("Tất cả hãng", ""), ...groups.map(group => new Option(group.name, group.id)));
+    const services = new Map(serviceLabels);
+    groups.forEach(group => group.rows.forEach(row => row.offers.forEach(offer => services.set(offer.key, offer.label))));
+    type.replaceChildren(new Option("Tất cả dịch vụ", ""), ...[...services].map(([id, label]) => new Option(label, id)));
+    if (requestedType) type.value = requestedType;
+  }
+
+  function render() {
+    if (!ready) return;
+    const query = fold(search.value);
+    const terms = query.split(" ").filter(Boolean);
+    const show = [];
+    let matches = 0;
+    for (const group of groups) {
+      if (brand.value && group.id !== brand.value) continue;
+      const groupName = fold(group.name);
+      const rows = group.rows.flatMap(row => {
+        const offers = type.value ? row.offers.filter(offer => offer.key === type.value) : row.offers;
+        const haystack = fold([groupName, row.device, ...offers.map(offer => offer.label)].join(" "));
+        if ((type.value && !offers.length) || terms.some(term => !haystack.includes(term))) return [];
+        return [{ device: row.device, offers }];
+      });
+      if (!rows.length) continue;
+      matches += rows.length;
+      show.push(`<section class="svc-group"><h3 class="svc-group-title">${esc(group.name)} <span>${rows.length} mẫu máy</span></h3>
+        <ul class="svc-list" role="list">${rows.map(row => `<li class="svc-row">
+          <h4 class="svc-device">${esc(row.device)}</h4>
+          ${row.offers.length ? '<dl class="svc-offers">' + row.offers.map(offer =>
+            '<div class="svc-offer"><dt>' + esc(offer.label) + '</dt><dd>' + esc(offer.price) + '</dd></div>').join("") + '</dl>'
+            : '<span class="svc-offer"><span>Liên hệ để báo giá</span></span>'}
+        </li>`).join("")}</ul></section>`);
+    }
+    count.hidden = false;
+    count.textContent = `${matches} mẫu máy`;
+    clear.disabled = !search.value && !brand.value && !type.value;
+    mount.innerHTML = show.length ? show.join("") : '<p class="svc-message">' +
+      (groups.length ? "Không tìm thấy mẫu máy phù hợp. Hãy thử tên khác hoặc xóa bộ lọc." : "Bảng giá chưa có dữ liệu. Vui lòng liên hệ Shop để được báo giá.") + "</p>";
+  }
+
+  async function load() {
+    if (loading) return;
+    loading = true;
+    mount.setAttribute("aria-busy", "true");
+    mount.innerHTML = '<p class="svc-message" role="status">Đang tải bảng giá…</p>';
+    try {
+      const response = await fetch("/api/service-pricing", { cache: "no-store" });
+      if (!response.ok) throw new Error("Không tải được bảng giá");
+      const result = await response.json();
+      if (!Array.isArray(result?.settings?.groups)) throw new Error("Dữ liệu bảng giá không hợp lệ");
+      groups = normalizeGroups(result.settings.groups);
+      if (clean(result.settings.note)) get("svcPriceNote").textContent = clean(result.settings.note);
+      populateFilters();
+      ready = true;
+      render();
+    } catch (_) {
+      mount.innerHTML = '<div class="svc-message"><p role="status">Không tải được bảng giá lúc này. Bạn có thể thử lại hoặc gọi Shop để hỏi giá.</p><button class="svc-button svc-outline" type="button" data-svc-retry>Thử lại</button></div>';
+    } finally {
+      loading = false;
+      mount.setAttribute("aria-busy", "false");
+    }
+  }
+
+  quick.forEach(link => link.addEventListener("click", () => {
+    requestedType = link.dataset.svcQuick;
+    search.value = "";
+    brand.value = "";
+    if (ready) type.value = requestedType;
+    render();
+  }));
+  mount.addEventListener("click", event => { if (event.target.closest("[data-svc-retry]")) load(); });
+  search.addEventListener("input", render);
+  [brand, type].forEach(control => control.addEventListener("change", render));
+  clear.addEventListener("click", () => {
+    requestedType = "";
+    search.value = brand.value = type.value = "";
+    render();
+    search.focus();
+  });
+  load();
 })();
 </script>
 
@@ -1055,89 +1233,6 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
 
 
 
-<script id="v343-service-exact-runtime-js">
-(function(){
-  function setImp(el,prop,val){
-    if(el) el.style.setProperty(prop,val,"important");
-  }
-
-  function alignService(){
-    const main=document.querySelector("body > main.wrap");
-    if(!main) return;
-
-    main.classList.add("v343-exact-axis");
-
-    if(window.innerWidth < 900){
-      ["width","max-width","margin-left","margin-right"].forEach(p=>main.style.removeProperty(p));
-      return;
-    }
-
-    // Use the same horizontal axis as the real desktop nav/header.
-    const axis =
-      document.querySelector(".sdd-header-nav-inner") ||
-      document.querySelector(".commerce-header-inner.sdd-header-main");
-
-    if(!axis) return;
-
-    const r=axis.getBoundingClientRect();
-    if(!r.width) return;
-
-    // Exact viewport coordinates — no guessed max-width or auto-centering.
-    setImp(main,"width",r.width+"px");
-    setImp(main,"max-width",r.width+"px");
-    setImp(main,"margin-left",r.left+"px");
-    setImp(main,"margin-right","0px");
-    setImp(main,"padding-left","0px");
-    setImp(main,"padding-right","0px");
-
-    const blocks=[
-      main.querySelector(":scope > .hero"),
-      main.querySelector(":scope > #servicePricingMount"),
-      main.querySelector(":scope > .price-note"),
-      main.querySelector(":scope > .note-grid")
-    ].filter(Boolean);
-
-    blocks.forEach(el=>{
-      setImp(el,"width","100%");
-      setImp(el,"max-width","none");
-      setImp(el,"margin-left","0px");
-      setImp(el,"margin-right","0px");
-    });
-
-    // Dynamic service cards are rendered after API load.
-    main.querySelectorAll(".service-card").forEach(el=>{
-      setImp(el,"width","100%");
-      setImp(el,"max-width","none");
-      setImp(el,"margin-left","0px");
-      setImp(el,"margin-right","0px");
-    });
-  }
-
-  let timer=0;
-  function schedule(){
-    clearTimeout(timer);
-    timer=setTimeout(alignService,40);
-  }
-
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",schedule,{once:true});
-  }else{
-    schedule();
-  }
-
-  window.addEventListener("resize",schedule);
-
-  // service table is rendered asynchronously from API
-  const mount=document.getElementById("servicePricingMount");
-  if(mount){
-    new MutationObserver(schedule).observe(mount,{childList:true,subtree:true});
-  }
-
-  setTimeout(alignService,150);
-  setTimeout(alignService,500);
-  setTimeout(alignService,1200);
-})();
-</script>
 <!-- v947: Mobile bottom navigation, independent of existing header and page layout -->
 <style id="v947-mobile-bottom-navigation-style">
 .sdd-mobile-bottom-nav{display:none}
