@@ -2316,7 +2316,22 @@ html body.shop21.sdd-home-all-mode #sddHomeAllProducts .sdd-category-more {
 </script>
 
 <!-- v784: iPhone machine-used cards are rendered only by native app.js compact-product-card, exactly the same DOM/CSS as Android. Legacy iPhone card CSS/JS removed. -->
-<script src="/app.js?v=brands-v64"></script>
+<style id="chat-receipt-v77">
+/* V77: nhãn xác nhận tin nhắn */
+#aiChatPanel.chat49 #aiChatMessages .ai-chat-message.user .ai-chat-message-meta {
+  display:flex!important; align-items:center; justify-content:flex-end; gap:6px;
+  font-size:11px!important; font-weight:400!important; color:#665f59!important;
+}
+#aiChatPanel.chat49 #aiChatMessages .ai-chat-message.user .ai-chat-message-meta::before,
+#aiChatPanel.chat49 #aiChatMessages .ai-chat-message.user .ai-chat-message-meta::after {
+  content:none!important; display:none!important;
+}
+#aiChatPanel.chat49 .ai-chat-receipt {
+  display:inline-block; padding:2px 8px; border-radius:999px;
+  background:#eaeff6; color:#425875; font-weight:600; line-height:1.4; white-space:nowrap;
+}
+</style>
+<script src="/app.js?v=chat-receipt-v77"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){
