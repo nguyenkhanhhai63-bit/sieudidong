@@ -9619,29 +9619,39 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     </dialog>
     <div class="ai-v408-body">
       <div class="ai-v408-panel is-active" data-ai-v408-panel="missing">
-        <div class="ai-knowledge-heading">
-          <div><h2>Kho kiến thức</h2><p>Bổ sung thông tin còn thiếu và cập nhật câu trả lời đã lưu.</p></div>
-          <button id="aiKnowledgeOpenManual" class="primary" type="button">+ Thêm câu trả lời</button>
+        <div class="knowledge-heading">
+          <div><h2>Kho kiến thức</h2><p>Câu hỏi của khách và câu trả lời từ Shop.</p></div>
+          <button id="aiKnowledgeOpenManual" class="primary knowledge-add" type="button"><span aria-hidden="true">+</span> Thêm câu trả lời</button>
         </div>
-    <div class="ai-v408-kpis" role="group" aria-label="Lọc theo trạng thái">
-      <button class="ai-v408-kpi is-orange" type="button" aria-pressed="false" data-ai-training-summary="pending"><span class="ai-v408-kpi-icon" aria-hidden="true">?</span><span class="ai-training-kpi-copy"><span>Cần bổ sung</span><strong id="aiKnowledgeStatPending">0</strong></span><span class="ai-training-kpi-arrow" aria-hidden="true">›</span></button>
-      <button class="ai-v408-kpi is-green" type="button" aria-pressed="false" data-ai-training-summary="answered"><span class="ai-v408-kpi-icon" aria-hidden="true">✓</span><span class="ai-training-kpi-copy"><span>Đã đào tạo</span><strong id="aiKnowledgeStatAnswered">0</strong></span><span class="ai-training-kpi-arrow" aria-hidden="true">›</span></button>
-      <button class="ai-v408-kpi is-blue" type="button" aria-pressed="false" data-ai-training-summary="all"><span class="ai-v408-kpi-icon" aria-hidden="true">▣</span><span class="ai-training-kpi-copy"><span>Tổng kiến thức</span><strong id="aiKnowledgeStatTotal">0</strong></span><span class="ai-training-kpi-arrow" aria-hidden="true">›</span></button>
-    </div>
-        <div class="ai-v409-toolbar">
-          <div class="ai-v408-search">⌕ <input id="aiKnowledgeSearch" type="search" aria-label="Tìm trong kho kiến thức" placeholder="Tìm kiếm câu hỏi, chủ đề..."></div>
-          <select id="aiKnowledgeTopic" aria-label="Chủ đề"><option value="all">Tất cả chủ đề</option><option value="Trả góp">Trả góp</option><option value="Bảo hành">Bảo hành</option><option value="Thu cũ đổi mới">Thu cũ đổi mới</option><option value="Sửa chữa">Sửa chữa</option><option value="Vận chuyển">Vận chuyển</option><option value="Sản phẩm">Sản phẩm</option></select>
-          <select id="aiKnowledgeFilter" aria-label="Trạng thái"><option value="all">Tất cả trạng thái</option><option value="pending" selected>Cần bổ sung</option><option value="answered">Đã đào tạo</option><option value="ignored">Đã bỏ qua</option></select>
-          <select id="aiKnowledgeSort" aria-label="Sắp xếp câu hỏi"><option value="newest">Sắp xếp mới nhất</option><option value="asked">Hỏi nhiều nhất</option></select>
-          <button id="reloadAiKnowledge" class="secondary ai-v409-reload" type="button" aria-label="Tải lại kho kiến thức">↻</button>
-        </div>
-        <div class="ai-v409-master-detail">
-          <section class="ai-v409-list-card">
-            <div id="aiKnowledgeList" class="ai-knowledge-list ai-v409-question-list"></div>
-            <div class="ai-v409-list-foot"><span id="aiKnowledgeStatus" role="status"></span><span id="aiKnowledgePager"></span></div>
+        <div class="knowledge-workspace">
+          <section class="knowledge-inbox" aria-label="Danh sách câu hỏi">
+            <div class="knowledge-inbox-top">
+              <div class="knowledge-inbox-heading">
+                <h3>Câu hỏi</h3>
+                <button id="reloadAiKnowledge" class="knowledge-icon-button" type="button" aria-label="Tải lại kho kiến thức" title="Tải lại"><span aria-hidden="true">↻</span></button>
+              </div>
+              <div class="knowledge-filters" role="group" aria-label="Trạng thái câu hỏi">
+                <button type="button" aria-pressed="true" data-ai-training-summary="pending">Cần bổ sung <span id="aiKnowledgeStatPending">0</span></button>
+                <button type="button" aria-pressed="false" data-ai-training-summary="answered">Đã đào tạo <span id="aiKnowledgeStatAnswered">0</span></button>
+                <button type="button" aria-pressed="false" data-ai-training-summary="ignored">Bỏ qua <span id="aiKnowledgeStatIgnored">0</span></button>
+                <button type="button" aria-pressed="false" data-ai-training-summary="all">Tất cả <span id="aiKnowledgeStatTotal">0</span></button>
+              </div>
+              <div class="knowledge-search">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+                <input id="aiKnowledgeSearch" type="search" aria-label="Tìm trong kho kiến thức" placeholder="Tìm câu hỏi hoặc câu trả lời…">
+              </div>
+              <div class="knowledge-filter-row">
+                <select id="aiKnowledgeTopic" aria-label="Chủ đề"><option value="all">Tất cả chủ đề</option><option value="Trả góp">Trả góp</option><option value="Bảo hành">Bảo hành</option><option value="Thu cũ đổi mới">Thu cũ đổi mới</option><option value="Sửa chữa">Sửa chữa</option><option value="Vận chuyển">Vận chuyển</option><option value="Sản phẩm">Sản phẩm</option></select>
+                <select id="aiKnowledgeSort" aria-label="Sắp xếp câu hỏi"><option value="newest">Mới nhất</option><option value="asked">Hỏi nhiều nhất</option></select>
+                <select id="aiKnowledgeFilter" hidden aria-label="Trạng thái"><option value="all">Tất cả</option><option value="pending" selected>Cần bổ sung</option><option value="answered">Đã đào tạo</option><option value="ignored">Đã bỏ qua</option></select>
+              </div>
+              <p id="aiKnowledgeStatus" class="knowledge-status" role="status"></p>
+            </div>
+            <div id="aiKnowledgeList" class="knowledge-list"></div>
+            <nav id="aiKnowledgePager" aria-label="Phân trang câu hỏi"></nav>
           </section>
-          <section id="aiKnowledgeDetail" class="ai-v409-detail-card">
-            <div class="ai-v409-detail-empty"><div>?</div><b>Chọn một câu hỏi</b><span>Chi tiết và ô đào tạo AI sẽ hiển thị tại đây.</span></div>
+          <section id="aiKnowledgeDetail" class="knowledge-detail" tabindex="-1" aria-label="Chi tiết câu hỏi">
+            <p class="knowledge-empty">Chọn một câu hỏi để xem và chỉnh câu trả lời.</p>
           </section>
         </div>
       </div>
@@ -11724,26 +11734,56 @@ function renderAiKnowledgePager(){
   const add=n=>{if(n>=1&&n<=pages&&!nums.includes(n))nums.push(n)};
   add(1); add(aiKnowledgePage-2); add(aiKnowledgePage-1); add(aiKnowledgePage); add(aiKnowledgePage+1); add(aiKnowledgePage+2); add(pages); nums.sort((a,b)=>a-b);
   let buttons='',prev=0;
-  for(const n of nums){if(prev&&n-prev>1)buttons+='<span class="ai-k-page-dots">…</span>';buttons+=`<button type="button" class="ai-k-page-btn ${n===aiKnowledgePage?'is-active':''}" data-ai-k-page="${n}">${n}</button>`;prev=n;}
-  el.innerHTML=`<div class="ai-k-pager-info">${start}-${end} / ${total} câu</div><div class="ai-k-pager-controls"><button type="button" class="ai-k-page-btn" data-ai-k-page="prev" ${aiKnowledgePage<=1?'disabled':''}>‹</button>${buttons}<button type="button" class="ai-k-page-btn" data-ai-k-page="next" ${aiKnowledgePage>=pages?'disabled':''}>›</button><select id="aiKnowledgePageSize" aria-label="Số câu mỗi trang"><option value="10" ${aiKnowledgePageSize===10?'selected':''}>10 / trang</option><option value="20" ${aiKnowledgePageSize===20?'selected':''}>20 / trang</option><option value="50" ${aiKnowledgePageSize===50?'selected':''}>50 / trang</option></select></div>`;
+  for(const n of nums){
+    if(prev&&n-prev>1)buttons+='<span class="ai-k-page-dots">…</span>';
+    const selected=n===aiKnowledgePage;
+    buttons+=`<button type="button" class="ai-k-page-btn ${selected?'is-active':''}" data-ai-k-page="${n}" aria-label="Trang ${n}" ${selected?'aria-current="page"':''}>${n}</button>`;
+    prev=n;
+  }
+  el.innerHTML=`<div class="ai-k-pager-info">${total?`${start}–${end} / ${total} câu`:"0 câu"}</div><div class="ai-k-pager-controls"><button type="button" class="ai-k-page-btn" data-ai-k-page="prev" aria-label="Trang trước" ${aiKnowledgePage<=1?'disabled':''}>‹</button>${buttons}<button type="button" class="ai-k-page-btn" data-ai-k-page="next" aria-label="Trang sau" ${aiKnowledgePage>=pages?'disabled':''}>›</button><select id="aiKnowledgePageSize" aria-label="Số câu mỗi trang"><option value="10" ${aiKnowledgePageSize===10?'selected':''}>10 / trang</option><option value="20" ${aiKnowledgePageSize===20?'selected':''}>20 / trang</option><option value="50" ${aiKnowledgePageSize===50?'selected':''}>50 / trang</option></select></div>`;
 }
 function renderAiKnowledgeDetail(){
-  const box=document.getElementById("aiKnowledgeDetail"); if(!box)return;
-  const x=aiKnowledgeItems.find(v=>String(v.id)===String(aiKnowledgeSelectedId));
-  if(!x){box.innerHTML='<div class="ai-v409-detail-empty"><div>?</div><b>Chọn một câu hỏi</b><span>Chi tiết và ô đào tạo AI sẽ hiển thị tại đây.</span></div>';return;}
-  const status=x.status||"pending", topic=aiKnowledgeTopicOf(x);
+  const box=document.getElementById("aiKnowledgeDetail");
+  if(!box)return;
+  const x=aiKnowledgeItems.find(item=>String(item.id)===String(aiKnowledgeSelectedId));
+  if(!x){
+    box.innerHTML='<p class="knowledge-empty">Chọn một câu hỏi để xem và chỉnh câu trả lời.</p>';
+    return;
+  }
+  const status=x.status||"pending";
   const trained=status==="answered";
-  const statusLabel=trained?"Đã đào tạo":status==="ignored"?"Đã bỏ qua":"Cần bổ sung";
-  const context=x.missing && (!trained || x.missing!=="Kiến thức shop bổ sung thủ công")
-    ? `<div class="ai-v409-missing${trained?' is-resolved':''}"><div class="ai-v409-missing-title">${trained?"Thông tin từng thiếu":"Thông tin cần bổ sung"}</div><div class="ai-v409-missing-box">${escAiKnowledge(x.missing)}</div></div>` : "";
-  box.innerHTML=`<div class="ai-v409-detail-head"><h2>Chi tiết câu hỏi</h2><div class="ai-v409-detail-id">ID: #${escAiKnowledge(String(x.id||"").slice(-14))} &nbsp; <span class="ai-v409-status${trained?' is-resolved':''}">${statusLabel}</span></div></div>
-  <div class="ai-v409-customer"><div class="ai-v409-avatar">KH</div><div><b>Khách hàng hỏi</b><strong>${escAiKnowledge(x.question||"Câu hỏi chưa có nội dung")}</strong></div><time>Ngày hỏi: ${escAiKnowledge(fmtAiKnowledgeDate(x.lastAskedAt||x.updatedAt))}</time></div>
-  ${context}
-  <div class="ai-v409-detail-meta"><span>Chủ đề: &nbsp;<b class="ai-v409-topic">${escAiKnowledge(topic)}</b></span><span>Đã hỏi: &nbsp;<b>${Math.max(1,Number(x.count||1))} lần</b></span></div>
-  <div class="ai-v409-answer-wrap"><label for="aiKnowledgeDetailAnswer">${trained?"Câu trả lời đã lưu":"Câu trả lời đúng của Shop"}</label><textarea id="aiKnowledgeDetailAnswer" maxlength="1000" placeholder="Nhập câu trả lời chính xác để AI học...">${escAiKnowledge(x.answer||"")}</textarea><div class="ai-v409-answer-help"><span>Gợi ý: Trả lời ngắn gọn, rõ ràng, đúng sự thật.</span><span id="aiKnowledgeCharCount">${String(x.answer||"").length}/1000</span></div></div>
-  <div class="ai-v409-detail-actions" data-ai-knowledge-id="${escAiKnowledge(x.id)}"><button class="secondary" data-k-detail-action="${status==="ignored"?"reopen":"ignore"}" type="button">⊘ ${status==="ignored"?"Mở lại":"Bỏ qua câu này"}</button><button class="danger push" data-k-detail-action="delete" type="button">✕ Xóa câu hỏi</button><button class="train" data-k-detail-action="answer" type="button">${trained?"Cập nhật câu trả lời":"Lưu & đào tạo AI"}</button></div>`;
-  const ta=document.getElementById("aiKnowledgeDetailAnswer"), cc=document.getElementById("aiKnowledgeCharCount");
-  ta?.addEventListener("input",()=>{if(cc)cc.textContent=ta.value.length+"/1000"});
+  const ignored=status==="ignored";
+  const statusLabel=trained?"Đã đào tạo":ignored?"Đã bỏ qua":"Cần bổ sung";
+  const answer=String(x.answer||"");
+  const topic=aiKnowledgeTopicOf(x);
+  const date=fmtAiKnowledgeDate(x.lastAskedAt||x.updatedAt);
+  const context=x.missing && x.missing!=="Kiến thức shop bổ sung thủ công"
+    ? `<aside class="knowledge-context ${trained||ignored?"is-resolved":""}"><strong>${trained||ignored?"Thông tin từng thiếu":"Thông tin cần bổ sung"}</strong><p>${escAiKnowledge(x.missing)}</p></aside>`
+    : "";
+  box.innerHTML=`<article class="knowledge-question" data-ai-knowledge-id="${escAiKnowledge(x.id)}">
+    <div class="knowledge-question-top">
+      <button class="knowledge-back" type="button" data-knowledge-back>← Danh sách câu hỏi</button>
+      <span class="knowledge-badge is-${escAiKnowledge(status)}">${statusLabel}</span>
+      <details class="knowledge-options">
+        <summary>Thao tác</summary>
+        <div>
+          <button type="button" data-k-detail-action="${ignored?"reopen":"ignore"}">${ignored?"Mở lại câu hỏi":"Bỏ qua câu hỏi"}</button>
+          <button type="button" class="knowledge-delete" data-k-detail-action="delete">Xóa câu hỏi</button>
+        </div>
+      </details>
+    </div>
+    <h3>${escAiKnowledge(x.question||"Câu hỏi chưa có nội dung")}</h3>
+    <div class="knowledge-question-meta"><span>${escAiKnowledge(topic)}</span><span>Hỏi ${Math.max(1,Number(x.count||1))} lần</span>${date?`<time>${escAiKnowledge(date)}</time>`:""}</div>
+    ${context}
+    <div class="knowledge-editor">
+      <div class="knowledge-editor-label"><label for="aiKnowledgeDetailAnswer">${trained?"Câu trả lời đã lưu":"Câu trả lời của Shop"}</label><span id="aiKnowledgeCharCount">${answer.length}/1000</span></div>
+      <textarea id="aiKnowledgeDetailAnswer" rows="6" maxlength="1000" placeholder="Nhập câu trả lời để AI dùng khi khách hỏi lại…">${escAiKnowledge(answer)}</textarea>
+      <div class="knowledge-save-row"><p id="aiKnowledgeDetailStatus" role="status"></p><button class="primary" data-k-detail-action="answer" type="button">${trained?"Cập nhật câu trả lời":"Lưu &amp; đào tạo AI"}</button></div>
+    </div>
+  </article>`;
+  const editor=document.getElementById("aiKnowledgeDetailAnswer");
+  const count=document.getElementById("aiKnowledgeCharCount");
+  editor.addEventListener("input",()=>{count.textContent=editor.value.length+"/1000";});
 }
 function renderAiKnowledge(){
   if(!aiKnowledgeList) return;
@@ -11755,10 +11795,13 @@ function renderAiKnowledge(){
   }
   if(aiKnowledgeStatPending) aiKnowledgeStatPending.textContent=pending.length;
   if(aiKnowledgeStatAnswered) aiKnowledgeStatAnswered.textContent=answered.length;
-  const total=document.getElementById("aiKnowledgeStatTotal"); if(total) total.textContent=aiKnowledgeItems.length;
+  const total=document.getElementById("aiKnowledgeStatTotal");
+  const ignored=document.getElementById("aiKnowledgeStatIgnored");
+  if(total) total.textContent=aiKnowledgeItems.length;
+  if(ignored) ignored.textContent=aiKnowledgeItems.length-pending.length-answered.length;
   if(aiKnowledgeBadge){aiKnowledgeBadge.textContent=pending.length;aiKnowledgeBadge.style.display=pending.length?"inline-flex":"none";}
   const rows=aiKnowledgeVisibleRows();
-  if(!rows.length){aiKnowledgeList.innerHTML='<div class="ai-knowledge-empty">Không có mục nào trong bộ lọc này.</div>';aiKnowledgeSelectedId="";renderAiKnowledgePager();renderAiKnowledgeDetail();return;}
+  if(!rows.length){aiKnowledgeList.innerHTML='<p class="knowledge-empty">Không có câu hỏi phù hợp.</p>';aiKnowledgeSelectedId="";renderAiKnowledgePager();renderAiKnowledgeDetail();return;}
   if(!rows.some(x=>String(x.id)===String(aiKnowledgeSelectedId))) aiKnowledgeSelectedId=String(rows[0].id);
   aiKnowledgeList.innerHTML=rows.map(x=>{
     const status=x.status||"pending",topic=aiKnowledgeTopicOf(x);
@@ -11766,15 +11809,13 @@ function renderAiKnowledge(){
     const previewLabel=status==="answered"?"Câu trả lời:":status==="ignored"?"Thông tin từng thiếu:":"Cần bổ sung:";
     const previewText=status==="answered"?x.answer||"Chưa có nội dung câu trả lời."
       :x.missing||"Shop cần bổ sung thông tin cho câu hỏi này.";
-    return `<div class="ai-knowledge-item ai-knowledge-chat-card ${String(x.id)===String(aiKnowledgeSelectedId)?"is-selected":""} is-${escAiKnowledge(status)}" data-ai-knowledge-id="${escAiKnowledge(x.id)}">
-      <div class="ai-knowledge-chat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17.5 3.8 20v-4.4A7.5 7.5 0 0 1 3 12.2C3 7.7 7 4 12 4s9 3.7 9 8.2-4 8.2-9 8.2c-1.8 0-3.5-.5-5-1.3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11.8h.01M12 11.8h.01M16 11.8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
-      <div class="ai-knowledge-chat-main">
-        <div class="ai-knowledge-chat-top"><div class="ai-knowledge-q">${escAiKnowledge(x.question||"Câu hỏi chưa có nội dung")}</div><span class="ai-v409-status">${statusText}</span></div>
-        <div class="ai-knowledge-chat-preview"><span>${previewLabel}</span> ${escAiKnowledge(previewText)}</div>
-        <div class="ai-knowledge-meta"><span>${escAiKnowledge(topic)}</span><span>•</span><span>Hỏi ${Math.max(1,Number(x.count||1))} lần</span><span>•</span><time>${escAiKnowledge(fmtAiKnowledgeDate(x.lastAskedAt||x.updatedAt))}</time></div>
-      </div>
-      <div class="ai-knowledge-chat-chevron" aria-hidden="true">›</div>
-    </div>`
+    const selected=String(x.id)===String(aiKnowledgeSelectedId);
+    return `<button type="button" class="knowledge-row" aria-pressed="${selected}" data-ai-knowledge-id="${escAiKnowledge(x.id)}">
+      <span class="knowledge-row-title">${escAiKnowledge(x.question||"Câu hỏi chưa có nội dung")}</span>
+      <span class="knowledge-badge is-${escAiKnowledge(status)}">${statusText}</span>
+      <span class="knowledge-row-preview"><b>${previewLabel}</b> ${escAiKnowledge(previewText)}</span>
+      <span class="knowledge-row-meta">${escAiKnowledge(topic)} <span aria-hidden="true">·</span> Hỏi ${Math.max(1,Number(x.count||1))} lần</span>
+    </button>`;
   }).join("");
   renderAiKnowledgePager();
   renderAiKnowledgeDetail();
@@ -11788,7 +11829,7 @@ async function loadAiKnowledgeAdmin(){
     if(!r.ok) throw new Error(data.error||"Không tải được dữ liệu AI cần bổ sung");
     aiKnowledgeItems=Array.isArray(data.items)?data.items:[];
     renderAiKnowledge();
-    if(aiKnowledgeStatus) aiKnowledgeStatus.textContent=`Đã tải ${aiKnowledgeItems.length} mục.`;
+    if(aiKnowledgeStatus) aiKnowledgeStatus.textContent="";
   }catch(e){if(aiKnowledgeStatus) aiKnowledgeStatus.textContent=e.message||"Không tải được dữ liệu.";}
 }
 async function mutateAiKnowledge(id,action,answer=""){
@@ -11800,33 +11841,43 @@ async function mutateAiKnowledge(id,action,answer=""){
   await loadAiKnowledgeAdmin();
 }
 if(aiKnowledgeList) aiKnowledgeList.addEventListener("click",e=>{
-  const item=e.target.closest("[data-ai-knowledge-id]"); if(!item)return;
-  aiKnowledgeSelectedId=String(item.dataset.aiKnowledgeId||"");
-  renderAiKnowledge();
-
-  // v541: Trên mobile, chọn câu hỏi xong tự cuộn xuống phần Chi tiết câu hỏi.
-  if(window.matchMedia && window.matchMedia("(max-width: 760px)").matches){
-    requestAnimationFrame(()=>{
-      requestAnimationFrame(()=>{
-        const detail=document.getElementById("aiKnowledgeDetail");
-        if(!detail) return;
-        const topbar=document.querySelector(".admin-mobile-header, .mobile-admin-header, .admin-topbar, header");
-        const topOffset=(topbar && topbar.getBoundingClientRect().height) ? Math.min(110, topbar.getBoundingClientRect().height + 12) : 82;
-        const y=detail.getBoundingClientRect().top + window.pageYOffset - topOffset;
-        window.scrollTo({top:Math.max(0,y),behavior:"smooth"});
-      });
-    });
+  const item=e.target.closest("[data-ai-knowledge-id]");
+  if(!item) return;
+  aiKnowledgeSelectedId=item.dataset.aiKnowledgeId||"";
+  aiKnowledgeList.querySelectorAll("[data-ai-knowledge-id]").forEach(row=>{
+    row.setAttribute("aria-pressed",String(row===item));
+  });
+  renderAiKnowledgeDetail();
+  if(window.matchMedia("(max-width: 780px)").matches){
+    const detail=document.getElementById("aiKnowledgeDetail");
+    detail.focus({preventScroll:true});
+    detail.scrollIntoView({block:"start"});
   }
 });
 const aiKnowledgeDetailBox=document.getElementById("aiKnowledgeDetail");
 if(aiKnowledgeDetailBox) aiKnowledgeDetailBox.addEventListener("click",async e=>{
+  if(e.target.closest("[data-knowledge-back]")){
+    const row=aiKnowledgeList.querySelector('[aria-pressed="true"]');
+    const target=row||aiKnowledgeSearch;
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:"center"});
+    return;
+  }
   const btn=e.target.closest("[data-k-detail-action]"); if(!btn)return;
   const wrap=btn.closest("[data-ai-knowledge-id]"); if(!wrap)return;
   const id=wrap.dataset.aiKnowledgeId, action=btn.dataset.kDetailAction;
-  const answer=document.getElementById("aiKnowledgeDetailAnswer")?.value||"";
+  const editor=document.getElementById("aiKnowledgeDetailAnswer");
+  const answer=editor?.value||"";
+  const status=document.getElementById("aiKnowledgeDetailStatus");
+  if(action==="answer"&&!answer.trim()){
+    status.textContent="Nhập câu trả lời trước khi lưu.";
+    editor?.focus();
+    return;
+  }
+  status.textContent="";
   btn.disabled=true;
   try{await mutateAiKnowledge(id,action,answer);try{showToast(action==="answer"?"Đã lưu & đào tạo AI":"Đã cập nhật");}catch(_){}}
-  catch(err){if(aiKnowledgeStatus)aiKnowledgeStatus.textContent=err.message||"Không cập nhật được";}
+  catch(err){status.textContent=err.message||"Không cập nhật được câu hỏi.";}
   finally{btn.disabled=false;}
 });
 if(aiKnowledgeSearch) aiKnowledgeSearch.addEventListener("input",()=>{aiKnowledgePage=1;renderAiKnowledge()});
@@ -19069,64 +19120,7 @@ body > .wrap, .wrap, main{
   max-width: 1640px;
   margin-inline: auto !important;
 }
-#aiSettingsCard .ai-knowledge-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  margin: 0 0 14px;
-}
-#aiSettingsCard .ai-knowledge-heading h2 {
-  margin: 0 0 3px;
-  color: var(--training-ink);
-  font-size: 21px;
-}
-#aiSettingsCard .ai-knowledge-heading p {
-  margin: 0;
-  color: var(--training-muted);
-  font-size: 13px;
-}
-#aiSettingsCard #aiKnowledgeOpenManual {
-  min-height: 40px;
-  background: #ad4105;
-  color: white;
-}
-#aiSettingsCard .ai-v408-kpis[role="group"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  margin: 0 0 15px !important;
-}
-#aiSettingsCard .ai-v408-kpis[role="group"] .ai-v408-kpi {
-  min-height: 76px !important;
-  padding: 10px 13px !important;
-  gap: 10px !important;
-}
-#aiSettingsCard .ai-v408-kpi[aria-pressed="true"] {
-  border-color: #c97543 !important;
-  background: #fff7f1 !important;
-}
-#aiSettingsCard .ai-v408-kpi[data-ai-training-summary] .ai-v408-kpi-icon {
-  width: 34px !important;
-  height: 34px !important;
-  flex-basis: 34px !important;
-}
 #aiSettingsCard #aiKnowledgePendingCount[hidden] { display: none !important; }
-#aiSettingsCard .ai-v409-toolbar {
-  grid-template-columns: minmax(200px, 1fr) repeat(3, minmax(145px, 175px)) auto !important;
-  gap: 9px !important;
-}
-#aiSettingsCard .ai-v409-toolbar :is(select, button, input) {
-  min-width: 0 !important;
-}
-#aiSettingsCard .ai-v409-missing.is-resolved,
-#aiSettingsCard .ai-v409-missing.is-resolved .ai-v409-missing-box {
-  background: #f4f7fa !important;
-  border-color: #dde5ed !important;
-}
-#aiSettingsCard .ai-v409-detail-head .ai-v409-status.is-resolved {
-  background: #e8f7ee !important;
-  color: #176244 !important;
-}
 #aiSettingsCard .ai-training-dialog {
   width: min(550px, calc(100% - 28px));
   max-height: calc(100dvh - 28px);
@@ -19152,18 +19146,185 @@ body > .wrap, .wrap, main{
 }
 #aiSettingsCard .ai-training-diagnostics summary { cursor: pointer; color: var(--training-ink); font-weight: 680; }
 #aiSettingsCard .ai-training-diagnostics[open] summary { margin-bottom: 9px; }
-@media (max-width: 1050px) {
-  #aiSettingsCard .ai-v409-toolbar {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto !important;
-  }
-  #aiSettingsCard .ai-v409-toolbar .ai-v408-search { grid-column: 1 / -1; }
+#aiSettingsCard .knowledge-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  margin-bottom: 14px;
 }
-@media (max-width: 570px) {
-  #aiSettingsCard .ai-v409-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  #aiSettingsCard .ai-v409-toolbar #reloadAiKnowledge { justify-self: end; width: 44px !important; }
-  #aiSettingsCard .ai-v408-kpis[role="group"] { gap: 6px !important; }
-  #aiSettingsCard .ai-v408-kpis[role="group"] .ai-v408-kpi { padding: 8px !important; min-height: 60px !important; }
-  #aiSettingsCard .ai-v408-kpis[role="group"] .ai-v408-kpi :is(.ai-v408-kpi-icon, .ai-training-kpi-arrow) { display: none !important; }
+.knowledge-heading h2 { margin: 0; font-size: 25px; letter-spacing: -.035em; color: var(--training-ink); }
+.knowledge-heading p { margin: 3px 0 0; color: var(--training-muted); font-size: 13px; }
+#aiSettingsCard .knowledge-add,
+#aiSettingsCard .knowledge-save-row .primary { background: #aa3d08 !important; color: #fff; min-height: 42px; }
+#aiSettingsCard .knowledge-add:hover,
+#aiSettingsCard .knowledge-save-row .primary:hover:not(:disabled) { background: #8d3004 !important; }
+.knowledge-add span { margin-right: 3px; }
+.knowledge-workspace {
+  display: grid;
+  grid-template-columns: minmax(365px, 465px) minmax(0, 1fr);
+  min-width: 0;
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 17px;
+  box-shadow: 0 8px 24px #25365108;
+}
+.knowledge-inbox {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e3e8ef;
+}
+.knowledge-inbox-top { padding: 13px 14px 11px; border-bottom: 1px solid #e3e8ef; }
+.knowledge-inbox-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.knowledge-inbox-heading h3 { margin: 0; font-size: 17px; }
+#aiSettingsCard .knowledge-icon-button {
+  background: #f5f7fa;
+  color: #45556c;
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  height: 33px;
+  width: 33px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+.knowledge-filters { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 11px; }
+#aiSettingsCard .knowledge-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #dfe6ef;
+  background: #fff;
+  color: #42516a;
+  min-height: 34px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  box-shadow: none;
+}
+.knowledge-filters button span { font-variant-numeric: tabular-nums; min-width: 16px; text-align: center; background: #edf1f6; color: #46556c; font-size: 10px; border-radius: 4px; padding: 1px 3px; }
+#aiSettingsCard .knowledge-filters button:hover { border-color: #b3c0d1; }
+#aiSettingsCard .knowledge-filters button[aria-pressed="true"] { background: #fff1e6; border-color: #f3c7ac; color: #963508; }
+.knowledge-filters button[aria-pressed="true"] span { background: #fbe0cf; color: #963508; }
+.knowledge-search { position: relative; }
+.knowledge-search svg { width: 18px; height: 18px; position: absolute; left: 10px; top: 10px; stroke: #5c6d85; stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.knowledge-filter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px; margin-top: 7px; }
+#aiSettingsCard .knowledge-inbox :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  border-radius: 8px;
+  border: 1px solid #d9e1ec;
+  background: #fcfdff;
+  color: #25354c;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+#aiSettingsCard .knowledge-search input { padding-left: 34px; }
+#aiSettingsCard .knowledge-inbox select[hidden] { display: none !important; }
+.knowledge-status { margin: 7px 0 0; font-size: 12px; color: #556780; overflow-wrap: anywhere; }
+.knowledge-status:empty { display: none; }
+.knowledge-list { max-height: clamp(290px, 48vh, 530px); overflow-y: auto; overscroll-behavior: contain; min-height: 210px; scrollbar-gutter: stable; }
+#aiSettingsCard .knowledge-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 4px 6px;
+  width: 100%;
+  padding: 11px 10px 11px 14px;
+  border: 0;
+  border-bottom: 1px solid #edf0f5;
+  border-radius: 0;
+  color: #20304a;
+  background: white;
+  box-shadow: none;
+  text-align: left;
+  font-weight: 400;
+}
+#aiSettingsCard .knowledge-row:hover { background: #f6f8fc; }
+#aiSettingsCard .knowledge-row[aria-pressed="true"] { background: #fff6ef; box-shadow: inset 3px 0 #b84b15; }
+.knowledge-row-title { font-size: 13px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.knowledge-row-preview, .knowledge-row-meta { grid-column: 1 / -1; color: #53657d; font-size: 12px; }
+.knowledge-row-preview { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.knowledge-row-preview b { font-weight: 650; }
+.knowledge-row-meta { font-size: 11px; }
+.knowledge-badge { display: inline-flex; align-items: center; justify-self: end; align-self: start; border-radius: 5px; padding: 2px 5px; font-size: 10px; font-weight: 700; white-space: nowrap; color: #58667b; background: #edf1f6; }
+.knowledge-badge.is-pending { color: #963508; background: #ffeadb; }
+.knowledge-badge.is-answered { color: #186748; background: #e8f7ef; }
+#aiSettingsCard .knowledge-inbox #aiKnowledgePager {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 12px;
+  margin-top: auto;
+  border-top: 1px solid #e3e8ef;
+}
+#aiSettingsCard .knowledge-inbox #aiKnowledgePageSize { width: auto; min-height: 31px; font-size: 11px; }
+.knowledge-detail { min-width: 0; scroll-margin-top: 80px; }
+.knowledge-empty { padding: 24px 16px; margin: 0; color: #52637a; font-size: 13px; }
+.knowledge-question { padding: clamp(14px, 2.4vw, 30px); max-width: 950px; margin: 0 auto; }
+.knowledge-question-top { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.knowledge-question-top .knowledge-badge { align-self: center; font-size: 11px; padding: 4px 8px; }
+.knowledge-question h3 { margin: 0; color: #192840; font-size: clamp(19px, 2vw, 28px); letter-spacing: -.026em; line-height: 1.27; overflow-wrap: anywhere; }
+.knowledge-question-meta { display: flex; flex-wrap: wrap; gap: 5px 13px; margin-top: 9px; color: #53657d; font-size: 12px; }
+.knowledge-question-meta > span:first-child { font-weight: 650; color: #344b68; }
+.knowledge-back { display: none; }
+.knowledge-options { position: relative; margin-left: auto; }
+.knowledge-options summary {
+  cursor: pointer;
+  color: #41536d;
+  font-size: 12px;
+  font-weight: 650;
+  border: 1px solid #dce4ef;
+  border-radius: 7px;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+.knowledge-options > div { position: absolute; top: calc(100% + 4px); right: 0; z-index: 3; min-width: 155px; padding: 4px; border: 1px solid #dce4ef; border-radius: 8px; background: white; box-shadow: 0 5px 18px #22345022; }
+#aiSettingsCard .knowledge-options button { display: block; width: 100%; text-align: left; color: #293b54; background: white; border: 0; box-shadow: none; font-size: 12px; padding: 8px; }
+#aiSettingsCard .knowledge-options button:hover { background: #f1f4f8; }
+#aiSettingsCard .knowledge-options .knowledge-delete { color: #a42727; }
+.knowledge-context { margin-top: 16px; padding: 10px 12px; border: 1px solid #f1d9c5; border-left: 3px solid #c16933; border-radius: 8px; background: #fff8f0; color: #6f3918; font-size: 13px; overflow-wrap: anywhere; }
+.knowledge-context.is-resolved { background: #f5f7fb; border-color: #e1e7ef; border-left-color: #879bb5; color: #40556f; }
+.knowledge-context p { margin: 3px 0 0; }
+.knowledge-editor { margin-top: 18px; }
+.knowledge-editor-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+.knowledge-editor-label label { font-size: 14px; font-weight: 700; color: #24364e; }
+.knowledge-editor-label span { color: #596a80; font-size: 11px; font-variant-numeric: tabular-nums; }
+#aiSettingsCard .knowledge-editor textarea {
+  width: 100%;
+  display: block;
+  padding: 11px;
+  resize: vertical;
+  min-height: 120px;
+  border: 1px solid #d6dfeb;
+  border-radius: 9px;
+  background: #fcfdff;
+  color: #25354c;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.knowledge-save-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: flex-end; margin-top: 9px; }
+.knowledge-save-row p { margin: 0 auto 0 0; color: #a42727; font-size: 12px; }
+.knowledge-save-row p:empty { display: none; }
+#aiSettingsCard .knowledge-workspace :is(button, summary, select, textarea, input):focus-visible { outline: 2px solid #b94f16; outline-offset: 2px; }
+#aiSettingsCard .knowledge-row:focus-visible { outline-offset: -3px; }
+@media (max-width: 1080px) {
+  .knowledge-workspace { grid-template-columns: minmax(300px, 42%) minmax(0, 1fr); }
+}
+@media (max-width: 780px) {
+  .knowledge-workspace { grid-template-columns: minmax(0, 1fr); }
+  .knowledge-inbox { border-right: 0; border-bottom: 1px solid #e3e8ef; }
+  .knowledge-list { max-height: 315px; min-height: 0; }
+  #aiSettingsCard .knowledge-back { display: inline-flex; padding: 5px 0; border: 0; background: transparent; box-shadow: none; color: #963508; font-size: 12px; margin-right: auto; }
+  #aiSettingsCard .knowledge-editor textarea, #aiSettingsCard .knowledge-search input { font-size: 16px; }
 }
 </style>
 <script id="ai-training-refresh-js">
@@ -19203,24 +19364,17 @@ body > .wrap, .wrap, main{
   }));
 
   const knowledgeFilter = document.getElementById("aiKnowledgeFilter");
-  const knowledgeSearch = document.getElementById("aiKnowledgeSearch");
-  const knowledgeTopic = document.getElementById("aiKnowledgeTopic");
   const summaries = [...card.querySelectorAll("[data-ai-training-summary]")];
   function syncKnowledgeSummary() {
-    const aggregate = !knowledgeSearch.value.trim() && knowledgeTopic.value === "all";
     summaries.forEach(summary => {
-      summary.setAttribute("aria-pressed", String(aggregate && summary.dataset.aiTrainingSummary === knowledgeFilter.value));
+      summary.setAttribute("aria-pressed", String(summary.dataset.aiTrainingSummary === knowledgeFilter.value));
     });
   }
   summaries.forEach(summary => summary.addEventListener("click", () => {
-    knowledgeSearch.value = "";
-    knowledgeTopic.value = "all";
     knowledgeFilter.value = summary.dataset.aiTrainingSummary;
     knowledgeFilter.dispatchEvent(new Event("change", { bubbles: true }));
   }));
   knowledgeFilter.addEventListener("change", syncKnowledgeSummary);
-  knowledgeSearch.addEventListener("input", syncKnowledgeSummary);
-  knowledgeTopic.addEventListener("change", syncKnowledgeSummary);
   syncKnowledgeSummary();
 
   document.getElementById("aiKnowledgeOpenManual").addEventListener("click", () => {
