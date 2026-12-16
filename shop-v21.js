@@ -110,9 +110,10 @@
  const date=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Ho_Chi_Minh',month:'numeric',day:'numeric'}).formatToParts();
  const val=t=>Number(date.find(p=>p.type===t)?.value);
  if(val('month')!==12||val('day')<15||val('day')>26||!document.body.classList.contains('shop21')||new URLSearchParams(location.search).has('_homeall')||document.getElementById('sdd-santa-flight'))return;
+ try{if(sessionStorage.getItem('sdd-santa-shown-v76'))return;sessionStorage.setItem('sdd-santa-shown-v76','1')}catch(_){}
  const style=document.createElement('style');
  style.textContent=`
- #sdd-santa-flight{--scale:1;position:fixed;left:0;top:clamp(120px,21vh,230px);width:480px;height:210px;z-index:9498;pointer-events:none;transform:translate3d(-600px,0,0);transform-origin:top left;animation:santa-pass-v70 60s linear 2s infinite}
+ #sdd-santa-flight{--scale:1;position:fixed;left:0;top:clamp(120px,21vh,230px);width:480px;height:210px;z-index:9498;pointer-events:none;transform:translate3d(-600px,0,0);transform-origin:top left;animation:santa-pass-v76 12s ease-in-out 1s 1 both}
  #sdd-santa-flight .greeting{position:absolute;top:0;left:112px;width:345px;box-sizing:border-box;padding:10px 12px;background:#fffcf5;border:1px solid #e5c28a;border-radius:18px;box-shadow:0 4px 15px #5a29171a;text-align:center;color:#735245;font:400 13px/1.5 Arial,sans-serif}
  #sdd-santa-flight strong{display:block;font-size:17px;color:#ac2534}
  #sdd-santa-flight svg{position:absolute;top:78px;left:0;width:480px;height:130px;overflow:visible;filter:drop-shadow(0 5px 5px #5b372b20)}
@@ -122,7 +123,7 @@
  #sdd-santa-flight .alt{animation-delay:-.7s}
  #sdd-santa-flight .sleigh{animation:santa-hop-v70 1.5s ease-in-out infinite alternate}
  #sdd-santa-flight[data-inactive],#sdd-santa-flight[data-inactive] *{animation-play-state:paused!important}
- @keyframes santa-pass-v70{0%{transform:translate3d(calc(100vw + 30px),0,0) scale(var(--scale))}32%,100%{transform:translate3d(-520px,-20px,0) scale(var(--scale))}}
+ @keyframes santa-pass-v76{0%{transform:translate3d(calc(100vw + 30px),0,0) scale(var(--scale))}15%{transform:translate3d(calc(100vw - 520px),-8px,0) scale(var(--scale))}55%{transform:translate3d(20px,-22px,0) scale(var(--scale))}100%{transform:translate3d(-520px,-30px,0) scale(var(--scale))}}
  @keyframes santa-hop-v70{to{translate:0 -4px}}
  @keyframes santa-stride-v70{from{rotate:-18deg}to{rotate:18deg}}
  @media(max-width:650px){#sdd-santa-flight{--scale:.72;top:112px}}
