@@ -1330,13 +1330,20 @@ function renderCategoryFilters(){
   let focusTarget;
   categoryFilters.replaceChildren();
   categoryFilters.parentElement.classList.toggle("sdd-brand-section-empty", !brands.length);
-  brands.forEach(filter => {
+  const railBrands = brands.length > 1 ? [...brands, ...brands] : brands;
+  railBrands.forEach((filter, index) => {
+    const isCopy = index >= brands.length;
     const btn=document.createElement("button");
     btn.type="button";
     btn.className="category-btn sdd-brand-card" + (filter===ACTIVE_CATEGORY ? " active" : "");
     btn.dataset.brand=String(filter);
     btn.setAttribute('aria-label',filter);
     btn.setAttribute('aria-pressed',String(filter===ACTIVE_CATEGORY));
+    if (isCopy) {
+      btn.dataset.brandCopy = "";
+      btn.tabIndex = -1;
+      btn.setAttribute("aria-hidden", "true");
+    }
 
     const label = document.createElement("span");
     label.className = "sdd-brand-fallback";
@@ -1368,7 +1375,7 @@ function renderCategoryFilters(){
       document.querySelectorAll("[data-sdd-quick]").forEach(x=>x.classList.remove("active"));
     });
 
-    if (focusedBrand === filter) focusTarget = btn;
+    if (!isCopy && focusedBrand === filter) focusTarget = btn;
     categoryFilters.appendChild(btn);
   });
   categoryFilters.scrollLeft = scrollLeft;
@@ -1377,6 +1384,97 @@ function renderCategoryFilters(){
 
   renderPriceFilters();
 }
+
+function startCatalogBrandMotion(rail) {
+  if (!rail) return;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  let lastTime = 0;
+  let offset = 0;
+  let period = 0;
+  let holdUntil = 0;
+  let pointerInside = false;
+  let touching = false;
+  let visible = false;
+
+  function canMove() {
+    return period > 0 && visible && !reducedMotion.matches && !document.hidden &&
+      !pointerInside && !touching && !rail.matches(":focus-within:has(:focus-visible)");
+  }
+
+  function schedule() {
+    if (!frame && canMove()) {
+      lastTime = 0;
+      offset = rail.scrollLeft;
+      frame = requestAnimationFrame(advance);
+    }
+  }
+
+  function advance(now) {
+    frame = 0;
+    if (!canMove()) return;
+    if (now >= holdUntil) {
+      if (Math.abs(rail.scrollLeft - offset) > 1) offset = rail.scrollLeft;
+      if (lastTime) offset = (offset + Math.min(50, now - lastTime) * 0.029) % period;
+      rail.scrollLeft = offset;
+      lastTime = now;
+    } else {
+      offset = rail.scrollLeft;
+      lastTime = 0;
+    }
+    frame = requestAnimationFrame(advance);
+  }
+
+  function measure() {
+    const cards = rail.querySelectorAll(".sdd-brand-card:not([data-brand-copy])");
+    const copy = rail.querySelector("[data-brand-copy]");
+    const width = rail.clientWidth;
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    const minimum = width < 620 ? 88 : 120;
+    if (width && cards.length) {
+      const slot = Math.max(minimum, (width - gap * (cards.length - 1)) / cards.length);
+      rail.style.setProperty("--brand-slot", Math.min(width, slot) + "px");
+    }
+    period = copy && width && !reducedMotion.matches
+      ? copy.getBoundingClientRect().left - cards[0].getBoundingClientRect().left
+      : 0;
+    if (period > 0 && rail.scrollLeft >= period) rail.scrollLeft %= period;
+    offset = rail.scrollLeft;
+    schedule();
+  }
+
+  function restoreLater() {
+    holdUntil = performance.now() + 1800;
+    schedule();
+  }
+
+  rail.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") pointerInside = true;
+  });
+  rail.addEventListener("pointerleave", () => {
+    pointerInside = false;
+    schedule();
+  });
+  rail.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+  for (const name of ["touchend", "touchcancel"]) {
+    rail.addEventListener(name, () => {
+      touching = false;
+      restoreLater();
+    }, { passive: true });
+  }
+  rail.addEventListener("wheel", restoreLater, { passive: true });
+  rail.addEventListener("focusout", () => requestAnimationFrame(schedule));
+  document.addEventListener("visibilitychange", schedule);
+  reducedMotion.addEventListener("change", measure);
+  new ResizeObserver(measure).observe(rail);
+  new MutationObserver(measure).observe(rail, { childList: true });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(rail);
+}
+
+startCatalogBrandMotion(categoryFilters);
 
 function colorHex(name){
   const s=String(name||"").trim().toLowerCase();
