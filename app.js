@@ -3553,7 +3553,7 @@ function renderAiChatSuggestions(raw=""){
     btn.dataset.aiQuestion=item.question;
     btn.textContent=item.label;
     aiChatSuggestions.appendChild(btn);
-  });
+  });icons49();
 }
 
 let AI_CHAT_BEHAVIOR={typingEnabled:true,initialDelayMin:2800,initialDelayMax:4500,bubbleDelayMin:1500,bubbleDelayMax:2800,interMessageMin:900,interMessageMax:1800};
@@ -3586,7 +3586,7 @@ function aiChatApplyStaffFromConfig(rawNames){
   // Tránh vừa mở chat đã lộ tên nhân viên trước màn hình "Đang kết nối...".
   let hasWelcomed=false;
   try{hasWelcomed=aiChatReadConversation()?.welcomed===true;}catch(_){}
-  if(hasWelcomed){
+  if(hasWelcomed||!aiChatPanel.hidden){
     const el=document.getElementById("chatStaffName");
     const status=document.getElementById("chatStaffStatus") || el?.parentElement?.querySelector("span");
     if(el) el.textContent=selected;
@@ -3673,79 +3673,64 @@ function aiChatShowAssigningStatus(show){
   el?.remove();
 }
 
-async function aiChatShowWelcomeOnce(){
-  if(!aiChatMessages) return;
-
-  // V464: lịch sử chat thực tế mới là nguồn xác định đã chào hay chưa.
-  // Bản cũ có thể đã set sessionStorage trước khi bubble chào kịp render,
-  // làm mở chat ra trắng. Nếu chưa có tin assistant nào thì phải chào lại.
-  const hasAssistantMessage=!!aiChatMessages.querySelector(".ai-chat-message.assistant");
-  if(hasAssistantMessage){
-    aiChatWriteConversation({welcomed:true,sessionId:AI_CHAT_SESSION_ID});
-    return;
-  }
-
-  let shown=false;
-  try{ shown=sessionStorage.getItem(AI_CHAT_WELCOME_SHOWN_KEY)==="1"; }catch(_){}
-  // Chỉ tôn trọng cờ khi trong khung đã thực sự có nội dung.
-  if(shown && aiChatMessages.querySelector(".ai-chat-message")) return;
-
-  try{ await aiChatLoadWelcome(); }catch(_){}
-
-  // V465: khi khách mở chat lần đầu, hiển thị trạng thái đang sắp xếp hỗ trợ
-  // trước khi nhân viên trực bắt đầu soạn câu chào.
-  // V467: trong lúc kết nối chưa tiết lộ tên nhân viên. Sau khoảng 5 giây
-  // mới hiện nhân viên được phân công rồi bắt đầu trạng thái đang soạn.
-  const staffNameEl=document.getElementById("chatStaffName");
-  const staffStatusEl=document.getElementById("chatStaffStatus") || staffNameEl?.parentElement?.querySelector("span");
-  let assignedName=AI_CHAT_ASSIGNED_STAFF;
-  const savedStaff=String(aiChatReadConversation()?.staffName||"").trim();
-  if(AI_CHAT_STAFF_NAMES.includes(savedStaff)){
-    assignedName=savedStaff;
-    AI_CHAT_ASSIGNED_STAFF=savedStaff;
-  }
-  if(!AI_CHAT_STAFF_NAMES.includes(assignedName)){
-    let last="";
-    try{last=localStorage.getItem(AI_CHAT_LAST_STAFF_KEY)||"";}catch(_){}
-    let pool=AI_CHAT_STAFF_NAMES.filter(n=>n!==last);
-    if(!pool.length) pool=AI_CHAT_STAFF_NAMES.slice();
-    assignedName=pool[Math.floor(Math.random()*pool.length)]||AI_CHAT_STAFF_NAMES[0]||"Nhân viên";
-    AI_CHAT_ASSIGNED_STAFF=assignedName;
-    try{localStorage.setItem(AI_CHAT_LAST_STAFF_KEY,assignedName);}catch(_){}
-    aiChatWriteConversation({staffName:assignedName,sessionId:AI_CHAT_SESSION_ID});
-  }
-  if(staffNameEl){
-    staffNameEl.dataset.assignedName=assignedName;
-    staffNameEl.textContent="Đang kết nối...";
-  }
-  if(staffStatusEl) staffStatusEl.style.visibility="hidden";
-
-  const liveWelcomePromise=aiChatGenerateLiveWelcome(assignedName);
-  aiChatShowAssigningStatus(true);
-  await aiChatSleep(aiChatRandRange(4800,5200));
-  aiChatShowAssigningStatus(false);
-
-  if(staffNameEl) staffNameEl.textContent=staffNameEl.dataset.assignedName||assignedName;
-  if(staffStatusEl) staffStatusEl.style.visibility="";
-
-  // Sau khi kết nối xong mới hiện tên nhân viên, rồi trạng thái đang soạn và gửi lời chào.
-  if(AI_CHAT_BEHAVIOR.typingEnabled!==false){
-    aiChatTyping(true);
-    await aiChatSleep(aiChatRandRange(
-      Math.max(700, Number(AI_CHAT_BEHAVIOR.initialDelayMin)||1200),
-      Math.max(1100, Number(AI_CHAT_BEHAVIOR.initialDelayMax)||2200)
-    ));
-    aiChatTyping(false);
-  }else{
-    await aiChatSleep(350);
-  }
-
-  const liveWelcome=await liveWelcomePromise;
-  aiChatAppend("assistant",liveWelcome||aiChatPickWelcome());
-  // Chỉ đánh dấu sau khi câu chào đã render thành công.
-  aiChatWriteConversation({welcomed:true,sessionId:AI_CHAT_SESSION_ID});
+let request49=null, greeting49=null, generation49=0, follow49=true;
+const topics49=document.getElementById("topics49"), jump49=document.getElementById("jump49");
+function svg49(path){
+ return '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 }
-
+function icons49(){
+ for(const btn of aiChatSuggestions.querySelectorAll("button")){
+  const label=btn.textContent;
+  const path=[
+   [/bao hanh|\bbh\b/,"M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 11l2.5 2.5 5-5"],
+   [/tra gop|gia|trieu/,"M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2M2 10h20M6 15h4"],
+   [/thu cu/,"M4 10a8 8 0 0 1 14-3l2 2m0-5v5h-5M20 14a8 8 0 0 1-14 3l-2-2m0 5v-5h5"],
+   [/shop|cua hang|dia chi/,"M4 11v10h16V11M2 8l2-5h16l2 5q0 6-5 2-2 4-5 0-3 4-5 0-5 4-5-2M10 21v-6h4v6"],
+   [/pin/,"M2 6h18v12H2zM22 10v4M12 8l-3 4h4l-3 4"],
+   [/anh/,"M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"]
+  ].find(([re])=>re.test(normalizeSearchText(label)))?.[1]||"M6 2h12v20H6zM10 18h4M10 5h4";
+  btn.innerHTML=svg49(path);btn.append(document.createTextNode(label));
+ }
+}
+function resize49(){
+ aiChatInput.style.setProperty("height","44px","important");
+ aiChatInput.style.setProperty("height",Math.min(104,Math.max(44,aiChatInput.scrollHeight+2))+"px","important");
+ aiChatSend.disabled=!aiChatInput.value.trim();
+}
+function bottom49(){
+ follow49=true;jump49.hidden=true;
+ aiChatMessages.scrollTop=aiChatMessages.scrollHeight;
+}
+aiChatMessages.addEventListener("scroll",()=>{
+ follow49=aiChatMessages.scrollHeight-aiChatMessages.clientHeight-aiChatMessages.scrollTop<54;
+ if(follow49)jump49.hidden=true;
+},{passive:true});
+jump49.onclick=bottom49;
+aiChatInput.addEventListener("input",resize49);
+document.getElementById("shade49").onclick=aiChatHide;
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape"||aiChatPanel.hidden)return;
+ if(!aiChatEmojiPicker.hidden)aiChatCloseEmojiPicker();
+ else if(!aiChatMoreMenu.hidden)aiChatCloseMoreMenu();
+ else aiChatHide();
+});
+function aiChatShowWelcomeOnce(){
+ if(greeting49||aiChatMessages.querySelector(".ai-chat-message"))return;
+ const gen=generation49;
+ greeting49=(async()=>{
+  await Promise.race([aiChatLoadWelcome(),aiChatSleep(1300)]);
+  if(gen!==generation49||aiChatMessages.querySelector(".ai-chat-message"))return;
+  const name=aiChatApplyStaffFromConfig(AI_CHAT_STAFF_NAMES);
+  document.getElementById("chatStaffName").textContent=name;
+  aiChatTyping(true);
+  const message=await Promise.race([aiChatGenerateLiveWelcome(name),aiChatSleep(1800)]);
+  if(gen!==generation49||aiChatMessages.querySelector(".user"))return;
+  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||name;
+  aiChatTyping(false);
+  aiChatAppend("assistant",message||aiChatPickWelcome());
+  aiChatWriteConversation({welcomed:true});
+ })();
+}
 let aiChatBusy=false;
 const AI_CHAT_PENDING_QUESTIONS=[];
 
@@ -3756,43 +3741,28 @@ function aiChatOpen(){
   const isMobile=window.matchMedia("(max-width:720px)").matches;
 
   // V468: phiên chat mới phải ở trạng thái kết nối, chưa được hiện tên/online.
-  let hasWelcomed=false;
-  try{hasWelcomed=aiChatReadConversation()?.welcomed===true;}catch(_){}
-  if(!hasWelcomed){
-    const nameEl=document.getElementById("chatStaffName");
-    const statusEl=document.getElementById("chatStaffStatus") || nameEl?.parentElement?.querySelector("span");
-    if(nameEl) nameEl.textContent="Đang kết nối...";
-    if(statusEl) statusEl.style.visibility="hidden";
-  }
-
-  // Mobile: mở chatbox nhưng không tự gọi bàn phím.
-  if(isMobile){
-    try{ document.activeElement?.blur?.(); }catch(_){}
-    if(aiChatInput){
-      aiChatInput.blur();
-      aiChatInput.setAttribute("readonly","readonly");
-      setTimeout(()=>aiChatInput.removeAttribute("readonly"),250);
-    }
-  }
-
+  if(isMobile)document.activeElement?.blur?.();
   aiChatLoadWelcome();
-  aiChatSetHumanHandoff(false);
+  aiChatEnsureTodayDivider();
+  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
+  topics49.open=!aiChatMessages.querySelector(".user");
+  aiChatShowWelcomeOnce();
   aiChatPanel.hidden=false;
   document.body.classList.add("ai-chat-open");
-  requestAnimationFrame(aiChatAdjustForKeyboard);
+  aiChatAdjustForKeyboard();resize49();requestAnimationFrame(bottom49);
   setTimeout(aiChatAdjustForKeyboard,120);
   if(zaloConsultBtn) zaloConsultBtn.style.setProperty("display","none","important");
   if(aiChatFloatLabel) aiChatFloatLabel.style.display="none";
   sendAnalytics("ai_chat_open",{action:"ai_chat_open"});
 
   if(!isMobile){
-    setTimeout(()=>aiChatInput?.focus(),80);
+    if(!topics49.open)setTimeout(()=>{if(!aiChatPanel.hidden)aiChatInput.focus()},80);
   }
 }
 function aiChatHide(){
   if(!aiChatPanel) return;
   aiChatCloseEmojiPicker();
-  aiChatPanel.hidden=true;
+  aiChatInput.blur();aiChatCloseMoreMenu();document.body.classList.remove("ai-keyboard-open");aiChatPanel.hidden=true;
   document.body.classList.remove("ai-chat-open");
   if(zaloConsultBtn){
     zaloConsultBtn.style.removeProperty("display");
@@ -3850,7 +3820,7 @@ let AI_CHAT_RESTORING=false;
 function aiChatPersistMessages(){
   if(AI_CHAT_RESTORING||!aiChatMessages) return;
   const messages=[...aiChatMessages.querySelectorAll(".ai-chat-message")].filter(row=>row.id!=="aiChatTyping").map(row=>({
-    role:row.classList.contains("user")?"user":"assistant",
+    stamp:row.dataset.stamp,role:row.classList.contains("user")?"user":"assistant",
     text:String(row.querySelector(".ai-chat-bubble")?.textContent||"").trim()
   })).filter(x=>x.text).slice(-60);
   aiChatWriteConversation({messages,staffName:AI_CHAT_ASSIGNED_STAFF||aiChatReadConversation()?.staffName||"",sessionId:AI_CHAT_SESSION_ID});
@@ -3871,7 +3841,7 @@ function aiChatRestoreConversation(){
   if(messages.length && !aiChatMessages.querySelector(".ai-chat-message")){
     AI_CHAT_RESTORING=true;
     for(const item of messages){
-      aiChatAppend(item.role==="user"?"user":"assistant",item.text);
+      const row=aiChatAppend(item.role==="user"?"user":"assistant",item.text);row.dataset.stamp=item.stamp||"";row.querySelector(".ai-chat-message-meta").textContent=row.dataset.stamp;
       AI_CHAT_HISTORY.push({role:item.role==="user"?"user":"assistant",text:String(item.text||"")});
     }
     if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
@@ -3894,36 +3864,14 @@ function aiChatAppend(role,text){
   const hh=String(now.getHours()).padStart(2,"0");
   const mm=String(now.getMinutes()).padStart(2,"0");
   meta.textContent=hh+":"+mm;
-  if(role==="user"){
-    meta.classList.add("chat-status-sent");
-    meta.setAttribute("aria-label","Đã gửi");
-    // V840: mô phỏng nhịp ứng dụng chat: gửi -> nhận -> xem, với thời gian biến thiên.
-    const deliveredDelay=aiChatRandRange(350,1100);
-    const seenDelay=deliveredDelay+aiChatRandRange(550,2200);
-    setTimeout(()=>{
-      if(!meta.isConnected) return;
-      meta.classList.remove("chat-status-sent");
-      meta.classList.add("chat-status-delivered");
-      meta.setAttribute("aria-label","Đã nhận");
-    },deliveredDelay);
-    setTimeout(()=>{
-      if(!meta.isConnected) return;
-      meta.classList.remove("chat-status-sent","chat-status-delivered");
-      meta.classList.add("chat-status-seen");
-      meta.setAttribute("aria-label","Đã xem");
-    },seenDelay);
-  }
+  row.dataset.stamp=meta.textContent;
   row.appendChild(meta);
   aiChatMessages.appendChild(row);
 
   // V458: tin mới trượt nhẹ từ dưới lên + khung chat cuộn mượt như Messenger.
-  requestAnimationFrame(()=>{
-    try{
-      aiChatMessages.scrollTo({top:aiChatMessages.scrollHeight,behavior:"smooth"});
-    }catch(_){
-      aiChatMessages.scrollTop=aiChatMessages.scrollHeight;
-    }
-  });
+  if(!AI_CHAT_RESTORING){
+    if(role==="user"||follow49)bottom49();else jump49.hidden=false;
+  }
   setTimeout(()=>row.classList.remove("ai-chat-message-enter"),420);
   aiChatPersistMessages();
   return row;
@@ -3976,29 +3924,6 @@ function aiChatSleep(ms){
   return new Promise(resolve=>setTimeout(resolve,ms));
 }
 
-// V421: tạo nhịp trả lời tự nhiên hơn, tránh cảm giác bot phản hồi tức thì.
-function aiChatRandRange(min,max){
-  let a=Math.max(0,Number(min)||0), b=Math.max(0,Number(max)||a);
-  if(b<a) [a,b]=[b,a];
-  return Math.round(a+Math.random()*(b-a));
-}
-
-function aiChatNaturalInitialDelay(question="",reply=""){
-  const base=aiChatRandRange(AI_CHAT_BEHAVIOR.initialDelayMin,AI_CHAT_BEHAVIOR.initialDelayMax);
-  const len=String(reply||"").trim().length;
-  return Math.round(base+(len>180?500:len>90?250:0));
-}
-
-function aiChatNaturalBubbleDelay(message="",first=false){
-  const base=aiChatRandRange(AI_CHAT_BEHAVIOR.bubbleDelayMin,AI_CHAT_BEHAVIOR.bubbleDelayMax);
-  const len=String(message||"").trim().length;
-  return Math.round(base+(len>150?700:len>90?400:len>45?180:0)+(first?150:0));
-}
-
-function aiChatInterMessagePause(){
-  return aiChatRandRange(AI_CHAT_BEHAVIOR.interMessageMin,AI_CHAT_BEHAVIOR.interMessageMax);
-}
-
 function aiChatCurrentStaffName(){
   // V472: trạng thái đang soạn phải luôn dùng đúng nhân viên đang được phân công
   // trong header, không đọc lại key sessionStorage cũ từ các phiên trước.
@@ -4010,37 +3935,6 @@ function aiChatCurrentStaffName(){
   return "Nhân viên";
 }
 
-async function aiChatAppendAssistantMessages(text,data={}){
-  const supplied=Array.isArray(data?.messages)
-    ? data.messages.map(x=>String(x||"").trim()).filter(Boolean)
-    : [];
-  const messages=supplied.length ? supplied : aiChatSplitReply(text);
-  const list=messages.length ? messages : [String(text||"").trim()].filter(Boolean);
-
-  let renderedProductCard=data?.suppressProductCard===true;
-  for(let i=0;i<list.length;i++){
-    if(i>0) await aiChatSleep(aiChatInterMessagePause());
-    aiChatTyping(true);
-    await aiChatSleep(aiChatNaturalBubbleDelay(list[i],i===0));
-    aiChatTyping(false);
-    aiChatAppend("assistant",list[i]);
-
-    // V825: nếu chính bong bóng này đang nói tới một model cụ thể,
-    // đặt box sản phẩm ngay sau tin đó để khách thấy đúng ngữ cảnh.
-    // Chỉ hiện 1 box cho mỗi lượt trả lời, tránh spam card khi AI chia nhiều bong bóng.
-    if(!renderedProductCard){
-      renderedProductCard=aiChatMaybeRenderProductCard(String(list[i]||""))===true;
-    }
-  }
-  // Trường hợp tên model bị tách giữa các bong bóng hoặc chỉ xuất hiện trong text gốc,
-  // thử dò lại toàn bộ câu trả lời một lần cuối.
-  if(!renderedProductCard){
-    aiChatMaybeRenderProductCard(String(text||""));
-  }
-  return list;
-}
-
-// V823 - Live chat product card + polished messenger helpers
 function aiChatEscapeHtml(value=""){
   return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
@@ -4112,7 +4006,7 @@ function aiChatMaybeRenderProductCard(text=""){
   aiChatMessages.appendChild(wrap);
   requestAnimationFrame(()=>{
     wrap.classList.remove("ai-chat-message-enter");
-    try{aiChatMessages.scrollTo({top:aiChatMessages.scrollHeight,behavior:"smooth"});}catch(_){aiChatMessages.scrollTop=aiChatMessages.scrollHeight;}
+    if(follow49)bottom49();
   });
   return true;
 }
@@ -4136,7 +4030,7 @@ function aiChatDecorateShell(){
   if(status && !status.dataset.v823){
     status.dataset.v823='1';
     const textNode=[...status.childNodes].find(n=>n.nodeType===3);
-    if(textNode) textNode.textContent=' Đang trực tuyến';
+    if(textNode) textNode.textContent=' Trợ lý AI · Siêu Di Động';
   }
   if(aiChatSend && !aiChatSend.dataset.v823){
     aiChatSend.dataset.v823='1';
@@ -4200,7 +4094,7 @@ function aiChatTyping(show){
     const label=el.querySelector(".ai-chat-typing-label");
     if(label) label.textContent=staff+" đang soạn tin...";
     aiChatMessages.appendChild(el);
-    aiChatMessages.scrollTop=aiChatMessages.scrollHeight;
+    if(follow49)bottom49();
   }else{
     el?.remove();
   }
@@ -4300,147 +4194,82 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
   .map(({score,...x})=>x);
 }
 // V840: sau khi khách gửi, nhân viên chỉ bắt đầu soạn sau khi tin đã có thời gian được nhận/xem.
-function aiChatHumanReadPause(question=""){
-  const q=String(question||"").trim();
-  let min=1200,max=3000;
-  if(q.length>80){ min=1900; max=4200; }
-  else if(q.length>35){ min=1500; max=3500; }
-  // Câu cần tra cứu thường có nhịp đọc lâu hơn một chút.
-  if(/giá|gia|màu|mau|còn|con |bản|ban |bảo hành|bao hanh|trả góp|tra gop|so sánh|so sanh/i.test(q)){ min+=350; max+=900; }
-  return aiChatRandRange(min,max);
+function send49(){
+ const text=aiChatInput.value.trim();
+ if(!text)return;
+ aiChatInput.value="";resize49();
+ aiChatAsk(text);
 }
-
-async function aiChatAsk(question,options={}){
-  aiChatCloseEmojiPicker();
-  const text=String(question||"").trim();
-  const alreadyAppended=Boolean(options?.alreadyAppended);
-  if(!text) return;
-
-  // V457: khách vẫn có thể gõ và gửi thêm khi nhân viên đang soạn.
-  // Tin gửi thêm được hiện ngay trong khung chat và xếp hàng xử lý, không khóa ô nhập.
-  if(aiChatBusy){
-    if(!alreadyAppended){
-      aiChatAppend("user",text);
-
-    }
-    if(aiChatInput) aiChatInput.value="";
-    AI_CHAT_PENDING_QUESTIONS.push(text);
-    // Queued messages are counted when processed.
-    aiChatBusy=false;
-    const queued=AI_CHAT_PENDING_QUESTIONS.shift();
-    if(queued)void aiChatAsk(queued,{alreadyAppended:true});
-    return;
-  }
-
-  try{ await aiChatLoadWelcome(); }catch(_){}
-
-  if(aiChatCustomerRequestsHuman(text)){
-    if(!alreadyAppended) aiChatAppend("user",text);
-    // Xóa ngay nội dung đã gửi khỏi ô nhập, giống luồng chat AI bình thường.
-    // Trước đây nhánh chuyển sang nhân viên return sớm nên input vẫn giữ tin nhắn cũ.
-    if(aiChatInput) aiChatInput.value="";
-    aiChatTyping(true);
-    setTimeout(()=>{
-      aiChatTyping(false);
-      aiChatAppend("assistant","Oke bạn nha.");
-      setTimeout(()=>{
-        aiChatTyping(true);
-        setTimeout(()=>{
-          aiChatTyping(false);
-          aiChatAppend("assistant","Mình chuyển qua nhân viên hỗ trợ trực tiếp cho bạn nè.");
-        },1500+Math.random()*900);
-      },700+Math.random()*500);
-    },1700+Math.random()*900);
-    aiChatSaveHistory(text,"Oke bạn nha. Mình chuyển qua nhân viên hỗ trợ trực tiếp cho bạn nè.",{needsHuman:true,source:"human-request"});
-    aiChatSetHumanHandoff(true,"Bạn đang muốn gặp nhân viên tư vấn trực tiếp. Bấm Nhắn Zalo ngay để mở cuộc trò chuyện với shop.");
-    sendAnalytics("ai_chat_question",{action:"ai_chat_human_requested",question:text});
-    aiChatBusy=false;
-    const queued=AI_CHAT_PENDING_QUESTIONS.shift();
-    if(queued)void aiChatAsk(queued,{alreadyAppended:true});
-    return;
-  }
-
-  const aiReplyStartedAt=Date.now();
-
-  if(!alreadyAppended)aiChatAppend("user",text);
-  AI_CHAT_HISTORY.push({role:"user",text});
-  if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
-
-  if(aiChatInput) aiChatInput.value="";
-  sendAnalytics("ai_chat_question",{action:"ai_chat_question",question:text});
-
-  // V840: không hiện "đang soạn" ngay khi khách vừa bấm gửi.
-  // Cho tin nhắn đi qua nhịp đã gửi -> đã nhận -> đã xem trước.
-  const readPause=aiChatHumanReadPause(text);
-
+function aiChatAsk(question,options={}){
+ const text=String(question||"").trim();
+ if(!text)return;
+ aiChatCloseEmojiPicker();
+ topics49.open=false;
+ aiChatTyping(false);
+ const row=options.row||aiChatAppend("user",text);
+ const meta=row.querySelector(".ai-chat-message-meta");
+ meta.textContent=aiChatBusy?"Đang chờ":"Đang gửi…";
+ AI_CHAT_PENDING_QUESTIONS.push({text,row,meta});
+ if(aiChatBusy){aiChatTyping(true);return;}
+ void drain49();
+}
+async function drain49(){
+ const gen=generation49;
+ aiChatBusy=true;
+ while(gen===generation49&&AI_CHAT_PENDING_QUESTIONS.length){
+  const {text,row,meta}=AI_CHAT_PENDING_QUESTIONS.shift();
+  const controller=request49=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),35000);
+  const stamp=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
   try{
-    const r=await fetch("/api/ai-chat",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        message:text,
-        products:aiChatProductSnapshot(text,AI_CHAT_HISTORY),
-        history:AI_CHAT_HISTORY.slice(-12),
-        sessionId:AI_CHAT_SESSION_ID,
-        visitorId:analyticsVisitorId(),
-        page:location.pathname+location.search
-      })
-    });
-    const data=await r.json().catch(()=>({}));
-    if(!r.ok) throw new Error(data.error||"AI chưa thể trả lời.");
-
-    const reply=String(data.text||"").trim()||"AI chưa có câu trả lời phù hợp.";
-
-    // V840: chờ đủ nhịp đọc tin rồi mới hiện nhân viên đang soạn. Request API vẫn chạy song song.
-    const elapsedBeforeRead=Date.now()-aiReplyStartedAt;
-    const waitForRead=Math.max(0,readPause-elapsedBeforeRead);
-    if(waitForRead>0) await aiChatSleep(waitForRead);
-    aiChatTyping(true);
-
-    // Thời gian soạn thay đổi theo độ dài câu trả lời, không cố định mỗi lượt.
-    const naturalTarget=data.deterministic?500:aiChatNaturalInitialDelay(text,reply);
-    const typingTarget=Math.max(650,Math.round(naturalTarget*.55 + Math.min(1800,reply.length*8)));
-    await aiChatSleep(aiChatRandRange(Math.round(typingTarget*.72),Math.round(typingTarget*1.18)));
-
-    aiChatTyping(false);
-    await aiChatSleep(aiChatRandRange(180,520));
-    const replyMessages=await aiChatAppendAssistantMessages(reply,data);
-    const savedReply=replyMessages.join(" ")||reply;
-    AI_CHAT_HISTORY.push({role:"assistant",text:savedReply});
-    // V419: /api/ai-chat đã tự lưu question + answer trên server trong cùng request.
-    // Chỉ dùng endpoint lịch sử riêng làm fallback nếu server báo chưa lưu được.
-    if(data?.historySaved!==true) aiChatSaveHistory(text,savedReply,data);
-    if(aiChatNeedsHuman(data)){
-      aiChatSetHumanHandoff(true,String(data?.handoffReason||"Nội dung này cần nhân viên hỗ trợ trực tiếp. Bạn có thể nhắn Zalo cho shop."));
-    }else{
-      aiChatSetHumanHandoff(false);
-    }
-    if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
-  }catch(e){
-    const failText=e.message||"Shop chưa phản hồi kịp. B nhắn lại xíu nha.";
-    aiChatAppend("assistant",failText);
-    aiChatSaveHistory(text,failText,{needsHuman:true,source:"error"});
-    aiChatSetHumanHandoff(true,"AI đang chưa xử lý được câu này. Chuyển sang nhân viên tư vấn trực tiếp trên Zalo.");
-  }finally{
-    aiChatTyping(false);
-    aiChatBusy=false;
-
-    // Không blur/focus ô nhập ở đây: khách có thể đang gõ tin tiếp theo.
-    // Nếu đã gửi thêm trong lúc nhân viên đang soạn, xử lý lần lượt sau đó.
-    const nextQuestion=AI_CHAT_PENDING_QUESTIONS.shift();
-    if(nextQuestion){
-      void aiChatAsk(nextQuestion,{alreadyAppended:true});
-    }
-  }
+   meta.textContent="Đang gửi…";
+   aiChatTyping(true);
+   const human=aiChatCustomerRequestsHuman(text);
+   sendAnalytics("ai_chat_question",{action:human?"ai_chat_human_requested":"ai_chat_question",question:text});
+   const history=[...AI_CHAT_HISTORY,{role:"user",text}].slice(-12);
+   let data={text:"Bạn nhấn Nhắn Zalo để trò chuyện trực tiếp với nhân viên Siêu Di Động nhé.",needsHuman:true,source:"human_request",suppressProductCard:true};
+   if(!human){
+    const r=await fetch("/api/ai-chat",{method:"POST",signal:controller.signal,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:text,products:aiChatProductSnapshot(text,history),history,sessionId:AI_CHAT_SESSION_ID,visitorId:analyticsVisitorId(),page:location.pathname+location.search})});
+    if(!r.ok)throw Error("chat");
+    data=await r.json();
+   }
+   if(gen!==generation49)return;
+   const reply=String(data.text||"").trim();
+   const parts=Array.isArray(data.messages)?data.messages.map(x=>String(x||"").trim()).filter(Boolean):[];
+   if(!parts.length&&reply)parts.push(...aiChatSplitReply(reply).filter(Boolean));
+   if(!parts.length)throw Error("empty");
+   aiChatTyping(false);
+   meta.textContent=stamp+" · Đã gửi";
+   const answer=parts.join(" ");
+   AI_CHAT_HISTORY.push({role:"user",text},{role:"assistant",text:answer});
+   AI_CHAT_HISTORY.splice(0,Math.max(0,AI_CHAT_HISTORY.length-24));
+   if(!data.historySaved)aiChatSaveHistory(text,answer,data);
+   parts.forEach(part=>aiChatAppend("assistant",part));
+   if(!data.suppressProductCard)aiChatMaybeRenderProductCard(answer);
+   aiChatSetHumanHandoff(human||aiChatNeedsHuman(data),data.handoffReason);
+  }catch(err){
+   if(gen!==generation49)return;
+   aiChatTyping(false);
+   meta.textContent="Chưa có phản hồi · ";
+   const retry=document.createElement("button");
+   retry.className="retry49";retry.textContent="Gửi lại";retry.type="button";
+   retry.onclick=()=>aiChatAsk(text,{row});
+   meta.append(retry);
+  }finally{clearTimeout(timer)}
+ }
+ if(gen===generation49){aiChatBusy=false;request49=null}
 }
 
+icons49();
+document.querySelector("#contact49 a").insertAdjacentHTML("afterbegin",svg49("M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-3 1Q4 18 3 5q0-2 1-2"));
+document.querySelector("#contact49 a+a").insertAdjacentHTML("afterbegin",svg49("M21 11a9 9 0 0 1-12 9l-6 1 1-5a9 9 0 1 1 17-5M8 12h.1M12 12h.1M16 12h.1"));
 aiChatRestoreConversation();
 
 zaloConsultBtn?.addEventListener("click",()=>{
   if(zaloConsultBtn.dataset.dragJustEnded==="1") return;
   // V461: chỉ mở lại khung chat, không tự chèn thêm tin nhắn mỗi lần bật icon.
   aiChatOpen();
-  aiChatShowWelcomeOnce();
 });
 // V835: menu 3 chấm + xóa lịch sử chat
 function aiChatCloseMoreMenu(){
@@ -4458,6 +4287,8 @@ function aiChatToggleMoreMenu(e){
 function aiChatClearConversation(){
   const ok=window.confirm("Xóa toàn bộ lịch sử chat và bắt đầu cuộc trò chuyện mới?");
   if(!ok) return;
+  generation49++;request49?.abort();window.SDD_RESET_AI_CHAT_CONTEXT?.();greeting49=null;topics49.open=true;
+  aiChatInput.value="";resize49();
   try{
     localStorage.removeItem(AI_CHAT_CONVERSATION_KEY);
     localStorage.removeItem(AI_CHAT_SESSION_KEY);
@@ -4481,7 +4312,7 @@ function aiChatClearConversation(){
   if(statusEl) statusEl.style.visibility="hidden";
   // Tạo session mới và hiển thị lời chào như một cuộc chat mới.
   AI_CHAT_SESSION_ID=aiChatGetSessionId();
-  aiChatShowWelcomeOnce();
+  aiChatEnsureTodayDivider();aiChatShowWelcomeOnce();
   setTimeout(()=>{ if(aiChatMessages) aiChatMessages.scrollTop=aiChatMessages.scrollHeight; },60);
 }
 aiChatMore?.addEventListener("click",aiChatToggleMoreMenu);
@@ -4490,34 +4321,15 @@ document.addEventListener("click",e=>{if(!e.target.closest?.(".ai-chat-more-wrap
 aiChatClose?.addEventListener("click",()=>{aiChatCloseMoreMenu();aiChatHide();});
 aiChatForm?.addEventListener("submit",e=>{
   e.preventDefault();
-  const text=aiChatInput?.value||"";
-  if(text.trim()) aiChatAsk(text);
+  send49();
 });
-
-// V456: Android/iOS - nút Gửi phải bấm được ngay cả khi bàn phím đang mở.
-// pointerdown chạy trước lúc browser blur textarea / thay đổi visualViewport.
-let aiChatSendPointerHandled=false;
-aiChatSend?.addEventListener("pointerdown",e=>{
-  if(e.pointerType!=="touch" && e.pointerType!=="pen") return;
-  const text=aiChatInput?.value||"";
-  if(!text.trim()) return;
-  e.preventDefault();
-  aiChatSendPointerHandled=true;
-  aiChatAsk(text);
-  setTimeout(()=>{ aiChatSendPointerHandled=false; },450);
-});
-aiChatSend?.addEventListener("click",e=>{
-  if(aiChatSendPointerHandled){
-    e.preventDefault();
-    return;
-  }
-});
+aiChatSend?.addEventListener("pointerdown",e=>{if(document.activeElement===aiChatInput)e.preventDefault()});
 aiChatInput?.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.shiftKey){
-    e.preventDefault();
-    aiChatAsk(aiChatInput.value);
-  }
+ if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){
+   e.preventDefault();send49();
+ }
 });
+aiChatInput.addEventListener("focus",()=>{topics49.open=false});
 aiChatSuggestions?.addEventListener("click",e=>{
   const btn=e.target.closest("[data-ai-question]");
   if(btn) aiChatAsk(btn.dataset.aiQuestion||btn.textContent);
@@ -4548,7 +4360,7 @@ function aiChatAdjustForKeyboard(){
   document.documentElement.style.setProperty("--ai-vv-height",viewHeight+"px");
   document.documentElement.style.setProperty("--ai-vv-top",viewTop+"px");
   document.documentElement.style.setProperty("--ai-vv-center",(viewTop + viewHeight/2)+"px");
-  document.body.classList.toggle("ai-keyboard-open",Boolean(keyboardOpen));
+  document.body.classList.toggle("ai-keyboard-open",Boolean(keyboardOpen));if(follow49)requestAnimationFrame(bottom49);
 }
 window.visualViewport?.addEventListener("resize",aiChatAdjustForKeyboard);
 window.visualViewport?.addEventListener("scroll",aiChatAdjustForKeyboard);
@@ -4871,7 +4683,7 @@ document.querySelectorAll("[data-sdd-quick]").forEach(btn=>{
       try{ if(typeof aiChatOpen==="function") aiChatOpen(); }catch(_){}
       setTimeout(()=>{
         const input=document.getElementById("aiChatInput");
-        if(input){ input.value=questions[action]; input.focus(); }
+        if(input){ input.value=questions[action];resize49();input.focus(); }
       },80);
     }
   });
@@ -5257,7 +5069,7 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
 
     const status=document.getElementById('chatStaffStatus');
     if(status){
-      status.innerHTML='<i class="chat-online-dot" aria-hidden="true"></i> Đang trực tuyến';
+      status.innerHTML='<i class="chat-online-dot" aria-hidden="true"></i> Trợ lý AI · Siêu Di Động';
     }
 
     const foot=panel.querySelector('.ai-chat-foot');
