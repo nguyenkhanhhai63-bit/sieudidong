@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V82</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V84</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V82</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V84</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V84</b> Sửa chat nhầm giảm giá, thu máy và hồ sơ trả góp với giá bán. Nhớ phụ kiện khi khách hỏi tiếp về giá.</p>
+        <p><b>V83</b> Tách trình quản lý SEO theo tác vụ, xem trước thẻ chia sẻ và chọn phạm vi quét sitemap.</p>
         <p><b>V82</b> Hiện trực tiếp nút Bỏ qua, Mở lại và Xóa trong kho kiến thức để thao tác nhanh hơn.</p>
         <p><b>V81</b> Tăng cỡ chữ ô trả lời và nội dung kho kiến thức để dễ đọc trên máy tính và điện thoại.</p>
         <p><b>V80</b> Tổ chức lại Đào tạo AI, giữ bản nháp theo câu hỏi, soạn kiến thức từ hội thoại và chọn nhanh tiêu chí tư vấn.</p>
-        <p><b>V79</b> Ghi nhận câu hỏi thiếu dữ liệu vào kho kiến thức mà không hiện thông báo trong chat.</p>
-        <p><b>V78</b> Sửa lỗi xuống dòng trong tin nhắn mẫu và lịch sử chat.</p>
         
       </div>
     </details>
@@ -10058,11 +10058,17 @@ body.used-image-modal-open{overflow:hidden}
     <button id="refreshSeo" class="seo-btn seo-btn-light" type="button">↻ Kiểm tra lại</button>
   </div>
 
+  <nav class="seo-sections" aria-label="Chức năng SEO">
+    <button type="button" data-seo-view="content" aria-pressed="true">Nội dung tìm kiếm</button>
+    <button type="button" data-seo-view="social">Chia sẻ liên kết</button>
+    <button type="button" data-seo-view="google">Google &amp; sitemap</button>
+    <button type="button" data-seo-view="audit">Kiểm tra trang</button>
+  </nav>
   <div class="seo-v387-wrap">
     <section class="seo-box seo-config-box">
       <div class="seo-box-title">
         <div>
-          <h2>Cấu hình SEO tổng thể</h2>
+          <h2>Nội dung tìm kiếm</h2>
           <p>Thiết lập thông tin hiển thị trên Google và các nền tảng khác.</p>
         </div>
         <span class="seo-mini-badge">SEO</span>
@@ -10139,7 +10145,7 @@ body.used-image-modal-open{overflow:hidden}
       <div class="seo-console-row">
         <div class="seo-console-info">
           <div class="seo-console-icon">G</div>
-          <div><strong>Google Search Console</strong><span>Website: https://sieudidong.vn/</span><small>Tên miền đã xác minh</small></div>
+          <div><strong>Google Search Console</strong><span>Website: https://sieudidong.vn/</span><small>Xem trạng thái xác minh trong Search Console</small></div>
         </div>
         <div class="seo-console-actions">
           <a class="seo-btn seo-btn-light" href="https://search.google.com/search-console" target="_blank" rel="noopener">Mở Search Console ↗</a>
@@ -10175,7 +10181,7 @@ body.used-image-modal-open{overflow:hidden}
         <div class="seo-audit-panel">
           <h3>Quét các URL trong Sitemap</h3>
           <p>Kiểm tra một nhóm URL để phát hiện canonical thiếu/sai và nội dung SEO cơ bản.</p>
-          <div class="seo-audit-actions"><button id="seoAuditSitemap" class="seo-btn seo-btn-light" type="button">Quét Sitemap</button><span id="seoAuditStatus" style="font-size:11.5px;color:#667085">Chưa quét</span></div>
+          <div class="seo-audit-actions"><label>Số URL tối đa <select id="seoScanLimit"><option>25</option><option>100</option><option selected>500</option></select></label> <button id="seoAuditSitemap" class="seo-btn seo-btn-light" type="button">Quét Sitemap</button><span id="seoAuditStatus" style="font-size:11.5px;color:#667085">Chưa quét</span></div>
           <div class="seo-progress" id="seoAuditProgress"><i></i></div>
           <div class="seo-audit-summary"><div class="seo-audit-kpi"><span>Đã kiểm tra</span><strong id="seoAuditChecked">0</strong></div><div class="seo-audit-kpi"><span>Canonical OK</span><strong id="seoAuditCanonicalOk">0</strong></div><div class="seo-audit-kpi"><span>Cảnh báo</span><strong id="seoAuditWarnings">0</strong></div><div class="seo-audit-kpi"><span>Lỗi</span><strong id="seoAuditErrors">0</strong></div></div>
           <div id="seoAuditSitemapResult" class="seo-audit-list"></div>
@@ -12703,7 +12709,11 @@ async function seoAuditPage(url){
   const desc=(doc.querySelector('meta[name="description"]')?.getAttribute("content")||"").trim();
   const robots=(doc.querySelector('meta[name="robots"]')?.getAttribute("content")||"").trim();
   const canonicalRaw=(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")||"").trim();
-  const canonical=canonicalRaw?seoAbsUrl(canonicalRaw):"";
+  let canonical="";
+  try {
+    const base=new URL(doc.querySelector("base[href]")?.getAttribute("href")||page.finalUrl,page.finalUrl);
+    if(canonicalRaw) canonical=new URL(canonicalRaw,base).href;
+  } catch (_) {}
   const finalUrl=seoNormalizeUrl(page.finalUrl||requested), canonicalNorm=seoNormalizeUrl(canonical);
   const canonicalOk=!!canonical && canonicalNorm===finalUrl;
   const checks=[];
@@ -12758,7 +12768,7 @@ async function runSeoSitemapAudit(){
     const rawUrls=await seoReadSitemapUrls('/sitemap.xml');
     const urls=[...new Set(rawUrls.map(seoNormalizeUrl).filter(Boolean))];
     if(!urls.length) throw new Error('Không tìm thấy URL nào trong sitemap');
-    const MAX_URLS=500;
+    const MAX_URLS=Number(document.getElementById('seoScanLimit').value);
     const queue=urls.slice(0,MAX_URLS);
     const total=queue.length;
     const problems=[];
@@ -12806,7 +12816,7 @@ async function runSeoSitemapAudit(){
         x.error||`${x.bad} lỗi · ${x.warn} cảnh báo · HTTP ${x.status||'—'} · canonical ${x.canonicalOk?'OK':'cần kiểm tra'}`
       )).join('');
     }else{
-      seoAuditSitemapResult.innerHTML=seoAuditItem('ok','Toàn bộ URL trong sitemap đều đạt',`Đã kiểm tra đủ ${checked}/${total} URL. Không phát hiện lỗi hoặc cảnh báo SEO cơ bản.`);
+      seoAuditSitemapResult.innerHTML=seoAuditItem('ok','Các URL đã quét đều đạt',`Đã kiểm tra đủ ${checked}/${total} URL. Không phát hiện lỗi hoặc cảnh báo SEO cơ bản.`);
     }
     const limited=urls.length>MAX_URLS?` · giới hạn ${MAX_URLS}/${urls.length} URL`:'';
     seoAuditStatus.textContent=`Hoàn tất: ${checked}/${total} URL · ${ok} canonical OK · ${errors} lỗi · ${warns} cảnh báo${limited}`;
@@ -12831,10 +12841,8 @@ async function loadSeoStatus(){
   seoRobotsStatus.textContent="Đang kiểm tra...";
   seoUrlCount.textContent="—";
   try{
-    const sm=await fetch("/sitemap.xml",{cache:"no-store"});
-    if(!sm.ok) throw new Error("Sitemap HTTP "+sm.status);
-    const xml=new DOMParser().parseFromString(await sm.text(),"application/xml");
-    const count=xml.querySelectorAll("url > loc").length;
+    const count=new Set(await seoReadSitemapUrls()).size;
+    if(!count) throw new Error("Sitemap chưa có URL");
     seoSitemapStatus.textContent="✓ Hoạt động";
     seoSitemapStatus.style.color="#15803d";
     seoUrlCount.textContent=count.toLocaleString("vi-VN");
@@ -19724,3 +19732,54 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   #aiSettingsCard .knowledge-actions button { flex: 1; }
 }
 </style>
+
+<style>
+#seoCard .seo-sections{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px clamp(12px,2vw,26px) 0;padding:5px;background:#e5ebf3;border-radius:14px}
+#seoCard .seo-sections button{border:0;background:transparent;color:#354a62;border-radius:10px;padding:12px 8px;font:inherit;font-weight:650;cursor:pointer}
+#seoCard .seo-sections button[aria-pressed=true]{background:#193952;color:white}
+#seoCard [data-seo-pane][hidden]{display:none!important}
+#seoCard .seo-form-grid input,#seoCard .seo-form-grid textarea{font-size:16px!important}
+#seoCard .seo-social-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:20px;align-items:start}
+#seoCard .seo-social-layout textarea{width:100%;font:inherit;padding:12px}
+#seoCard .seo-social-preview{overflow:hidden;border:1px solid #dbe4ee;border-radius:14px;background:#f6f8fb}
+#seoCard .seo-social-preview img{width:100%;aspect-ratio:1.91;object-fit:cover;display:block}
+#seoCard .seo-social-preview div{padding:16px;overflow-wrap:anywhere}
+#seoCard .seo-social-preview p{margin:5px 0}
+#seoCard .seo-actions{flex-wrap:wrap}
+@media(max-width:760px){#seoCard .seo-sections{grid-template-columns:1fr 1fr}#seoCard .seo-social-layout{grid-template-columns:1fr}}
+</style>
+<script>
+(()=>{
+  const card=document.getElementById('seoCard');
+  const get=selector=>card.querySelector(selector);
+  const config=get('.seo-config-box'), banner=get('#shareBannerAdmin');
+  const social=document.createElement('section');
+  social.className='seo-box';
+  social.innerHTML='<div class="seo-box-title"><h2>Chia sẻ liên kết</h2></div><div class="seo-social-layout"><div class="social-fields"></div><aside class="seo-social-preview" aria-label="Xem trước khi chia sẻ"><img alt=""><div><strong></strong><p></p><small>sieudidong.vn</small></div></aside></div>';
+  config.after(social);
+  const fields=social.querySelector('.social-fields');
+  fields.append(banner,get('#seoOgDescription').closest('label'));
+  const preview=get('.seo-social-preview');
+  function previewSocial(){
+    preview.querySelector('img').src=get('#seoShareImagePreview').src;
+    preview.querySelector('strong').textContent=get('#seoTitleInput').value;
+    preview.querySelector('p').textContent=get('#seoOgDescription').value||get('#seoDescription').value;
+  }
+  new MutationObserver(previewSocial).observe(get('#seoShareImagePreview'),{attributes:true,attributeFilter:['src']});
+  card.addEventListener('input',previewSocial);
+  const actions=get('#saveSeoSettings').closest('.seo-actions');
+  const panes=[[config,'content'],[social,'social'],[get('.seo-google-box'),'google'],[get('.seo-tools-box'),'google'],[get('.seo-audit-box'),'audit']];
+  function select(view){
+    for(const [pane,key] of panes){pane.dataset.seoPane=key;pane.hidden=key!==view;}
+    card.querySelectorAll('[data-seo-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.seoView===view)));
+    if(view==='social'){social.append(actions);previewSocial();}
+    else config.querySelector('.seo-form-area').append(actions);
+  }
+  get('.seo-sections').addEventListener('click',event=>{
+    const button=event.target.closest('[data-seo-view]');
+    if(button) select(button.dataset.seoView);
+  });
+  get('#refreshSeo').addEventListener('click',()=>select('google'));
+  select('content');
+})();
+</script>
