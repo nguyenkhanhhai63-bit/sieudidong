@@ -3996,9 +3996,12 @@ function aiChatRestoreConversation(){
   if(messages.length && !aiChatMessages.querySelector(".ai-chat-message")){
     AI_CHAT_RESTORING=true;
     for(const item of messages){
-      const row=aiChatAppend(item.role==="user"?"user":"assistant",item.text);
+      const role=item.role==="user"?"user":"assistant";
+      const text=role==="assistant"?aiChatNormalizeReply(item.text):String(item.text||"");
+      if(!text.trim())continue;
+      const row=aiChatAppend(role,text);
       aiChatRenderReceipt(row,row.querySelector(".ai-chat-message-meta"),item.stamp,item.received===true);
-      AI_CHAT_HISTORY.push({role:item.role==="user"?"user":"assistant",text:String(item.text||"")});
+      AI_CHAT_HISTORY.push({role,text});
     }
     if(AI_CHAT_HISTORY.length>24) AI_CHAT_HISTORY.splice(0,AI_CHAT_HISTORY.length-24);
     AI_CHAT_RESTORING=false;
@@ -4006,7 +4009,8 @@ function aiChatRestoreConversation(){
   }
 }
 function aiChatNormalizeReply(text){
-  return String(text||"").replace(/\\r\\n|\\n/g,"\n");
+  return String(text||"").replace(/\\r\\n|\\n/g,"\n")
+    .replace(/(^|[\n.!?]\s+)Mình đã ghi lại để shop (?:kiểm tra|bổ sung)[^.!?\n]*(?:[.!?]+|$)/giu,"$1").trim();
 }
 function aiChatAppend(role,text){
   const row=document.createElement("div");
