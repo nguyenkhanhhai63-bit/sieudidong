@@ -3589,7 +3589,7 @@ function aiChatApplyStaffFromConfig(rawNames){
   if(hasWelcomed||!aiChatPanel.hidden){
     const el=document.getElementById("chatStaffName");
     const status=document.getElementById("chatStaffStatus") || el?.parentElement?.querySelector("span");
-    if(el) el.textContent="Siêu Di Động";
+    if(el) el.textContent=selected;
     if(status) status.style.visibility="";
   }
   return selected;
@@ -3721,14 +3721,14 @@ function aiChatShowWelcomeOnce(){
   await Promise.race([aiChatLoadWelcome(),aiChatSleep(1300)]);
   if(gen!==generation49||aiChatMessages.querySelector(".ai-chat-message"))return;
   const name=aiChatApplyStaffFromConfig(AI_CHAT_STAFF_NAMES);
-  document.getElementById("chatStaffName").textContent="Siêu Di Động";
+  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
   aiChatTyping(true);
   const [message]=await Promise.all([
    Promise.race([aiChatGenerateLiveWelcome(name),aiChatSleep(1800)]),
    aiChatSleep(delay51("bubbleDelay",1500,3000))
   ]);
   if(gen!==generation49||aiChatMessages.querySelector(".user"))return;
-  document.getElementById("chatStaffName").textContent="Siêu Di Động";
+  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
   aiChatTyping(false);
   aiChatAppend("assistant",message||aiChatPickWelcome());
   aiChatWriteConversation({welcomed:true});
@@ -3747,7 +3747,7 @@ function aiChatOpen(){
   if(isMobile)document.activeElement?.blur?.();
   aiChatLoadWelcome();
   aiChatEnsureTodayDivider();
-  document.getElementById("chatStaffName").textContent="Siêu Di Động";
+  document.getElementById("chatStaffName").textContent=AI_CHAT_ASSIGNED_STAFF||"Siêu Di Động";
   topics49.open=!aiChatMessages.querySelector(".user");
   aiChatShowWelcomeOnce();
   aiChatPanel.hidden=false;
@@ -3837,7 +3837,7 @@ function aiChatRestoreConversation(){
     AI_CHAT_ASSIGNED_STAFF=staff;
     const el=document.getElementById("chatStaffName");
     const status=document.getElementById("chatStaffStatus") || el?.parentElement?.querySelector("span");
-    if(el){ el.dataset.assignedName=staff; el.textContent="Siêu Di Động"; }
+    if(el){ el.dataset.assignedName=staff; el.textContent=staff; }
     if(status) status.style.visibility="";
   }
   const messages=Array.isArray(saved.messages)?saved.messages:[];
@@ -3930,7 +3930,7 @@ function delay51(key,minimum,maximum){
  return low+Math.random()*(high-low);
 }
 function compose51(part){
- return Math.min(8500,delay51("bubbleDelay",1500,3600)+Array.from(part.trim()).length*(36+Math.random()*18));
+ return Math.min(4800,delay51("bubbleDelay",900,1600)+Array.from(part.trim()).length*(21+Math.random()*12));
 }
 function aiChatSleep(ms){
   return new Promise(resolve=>setTimeout(resolve,ms));
@@ -4104,7 +4104,7 @@ function aiChatTyping(show){
     const staff=aiChatCurrentStaffName();
     el.innerHTML='<div class="ai-chat-typing-wrap"><div class="ai-chat-bubble ai-chat-typing"><span></span><span></span><span></span></div><div class="ai-chat-typing-label"></div></div>';
     const label=el.querySelector(".ai-chat-typing-label");
-    if(label) label.textContent="Đang soạn tin…";
+    if(label) label.textContent=staff+" đang soạn tin…";
     aiChatMessages.appendChild(el);
     if(follow49)bottom49();
   }else{
@@ -4220,8 +4220,31 @@ function aiChatAsk(question,options={}){
  if(!aiChatBusy)aiChatTyping(false);
  const row=options.row||aiChatAppend("user",text);
  const meta=row.querySelector(".ai-chat-message-meta");
- meta.textContent=aiChatBusy?"Đang chờ":"Đang gửi…";
- AI_CHAT_PENDING_QUESTIONS.push({text,row,meta});
+ const state={text,row,meta,active:false,done:false,received:0,typing:0};
+ meta.textContent="Đang gửi…";
+ const gen=generation49;
+ function begin(){
+  if(!state.active||!state.received||state.done||state.timer)return;
+  state.timer=setTimeout(()=>{
+   if(gen!==generation49||state.done)return;
+   state.typing=performance.now();
+   aiChatTyping(true);
+  },Math.max(0,state.received+state.pause-performance.now()));
+ }
+ state.begin=begin;
+ state.accept=()=>{
+  if(gen!==generation49||state.done||state.received)return;
+  state.received=performance.now();
+  state.pause=650+Math.random()*450;
+  meta.textContent=row.dataset.stamp=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" · ✓✓ Đã nhận";
+  aiChatPersistMessages();
+  begin();
+ };
+ const receipt=new AbortController();
+ const stop=setTimeout(()=>receipt.abort(),5000);
+ fetch("/api/chat-receipt",{method:"POST",signal:receipt.signal,headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})})
+  .then(r=>r.ok?r.json():null).then(d=>{if(d?.received===true)state.accept()}).catch(()=>{}).finally(()=>clearTimeout(stop));
+ AI_CHAT_PENDING_QUESTIONS.push(state);
  if(aiChatBusy){const typing=document.getElementById("aiChatTyping");if(typing)aiChatMessages.append(typing);return;}
  void drain49();
 }
@@ -4229,12 +4252,12 @@ async function drain49(){
  const gen=generation49;
  aiChatBusy=true;
  while(gen===generation49&&AI_CHAT_PENDING_QUESTIONS.length){
-  const {text,row,meta}=AI_CHAT_PENDING_QUESTIONS.shift();
+  const state=AI_CHAT_PENDING_QUESTIONS.shift();const {text,row,meta}=state;state.active=true;state.begin();
   const controller=request49=new AbortController();
   const timer=setTimeout(()=>controller.abort(),35000);
   const stamp=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"});
   try{
-   meta.textContent="Đang gửi…";
+
    const human=aiChatCustomerRequestsHuman(text);
    sendAnalytics("ai_chat_question",{action:human?"ai_chat_human_requested":"ai_chat_question",question:text});
    const history=[...AI_CHAT_HISTORY,{role:"user",text}].slice(-12);
@@ -4250,13 +4273,15 @@ async function drain49(){
    const parts=Array.isArray(data.messages)?data.messages.map(x=>String(x||"").trim()).filter(Boolean):[];
    if(!parts.length&&reply)parts.push(...aiChatSplitReply(reply).filter(Boolean));
    if(!parts.length)throw Error("empty");
-   aiChatTyping(false);
    clearTimeout(timer);
-   meta.textContent=stamp+" · Đã nhận";
-   row.dataset.stamp=meta.textContent;
-   aiChatPersistMessages();
-   await aiChatSleep(delay51("initialDelay",1600,4800));
-   if(gen!==generation49)return;
+   state.accept();
+   clearTimeout(state.timer);
+   if(!state.typing){
+    await aiChatSleep(Math.max(0,state.received+state.pause-performance.now()));
+    if(gen!==generation49)return;
+    state.typing=performance.now();
+    aiChatTyping(true);
+   }
    const answer=parts.join(" ");
    AI_CHAT_HISTORY.push({role:"user",text},{role:"assistant",text:answer});
    AI_CHAT_HISTORY.splice(0,Math.max(0,AI_CHAT_HISTORY.length-24));
@@ -4267,7 +4292,7 @@ async function drain49(){
      if(gen!==generation49)return;
     }
     aiChatTyping(true);
-    await aiChatSleep(compose51(part));
+    await aiChatSleep(Math.max(350,compose51(part)-(index?0:performance.now()-state.typing)));
     if(gen!==generation49)return;
     aiChatTyping(false);
     aiChatAppend("assistant",part);
@@ -4282,7 +4307,7 @@ async function drain49(){
    retry.className="retry49";retry.textContent="Gửi lại";retry.type="button";
    retry.onclick=()=>aiChatAsk(text,{row});
    meta.append(retry);
-  }finally{clearTimeout(timer)}
+  }finally{state.done=true;clearTimeout(state.timer);clearTimeout(timer)}
  }
  if(gen===generation49){aiChatBusy=false;request49=null}
 }

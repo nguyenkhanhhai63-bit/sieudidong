@@ -31,6 +31,13 @@ const handlers = {
 
 export default async function handler(req,res){
   const action=String(req.query?.action||"").trim();
+  if(action==="chat-receipt"){
+    res.setHeader("Cache-Control","no-store");
+    if(req.method!=="POST")return res.status(405).json({received:false});
+    const msg=req.body?.message;
+    if(typeof msg!=="string"||!msg.trim()||msg.length>1200)return res.status(400).json({received:false});
+    return res.status(200).json({received:true});
+  }
   const load=handlers[action];
   if(!load) return res.status(404).json({error:"API không tồn tại"});
   try{
