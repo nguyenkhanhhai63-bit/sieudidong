@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V79</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V80</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V79</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V80</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V80</b> Tổ chức lại Đào tạo AI, giữ bản nháp theo câu hỏi, soạn kiến thức từ hội thoại và chọn nhanh tiêu chí tư vấn.</p>
         <p><b>V79</b> Ghi nhận câu hỏi thiếu dữ liệu vào kho kiến thức mà không hiện thông báo trong chat.</p>
         <p><b>V78</b> Sửa lỗi xuống dòng trong tin nhắn mẫu và lịch sử chat.</p>
         <p><b>V77</b> Hiển thị nhãn Đã nhận gọn hơn cho tin mới và lịch sử chat.</p>
         <p><b>V76</b> Chỉnh trạng thái tin nhắn chat kiểu Zalo, bỏ dấu tích khỏi nội dung trạng thái và làm dịu màu thời gian.</p>
-        <p><b>V75</b> Thiết kế lại rõ các nhóm SEO và thêm bảng gợi ý độ dài tiêu đề, mô tả, nội dung chia sẻ theo thời gian thực.</p>
         
       </div>
     </details>
@@ -9584,17 +9584,17 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
     <div class="ai-v408-pagehead">
       <div>
         <h1>Đào tạo AI</h1>
-        <p>Quản lý kiến thức và cách AI tư vấn khách hàng.</p>
+        <p>Bổ sung câu trả lời, kiểm tra hội thoại và thiết lập cách AI tư vấn.</p>
       </div>
       <button id="aiTrainingHelpBtn" class="secondary ai-v410-help" type="button">ⓘ Hướng dẫn</button>
     </div>
 
 
     <div class="ai-v408-tabs" role="tablist" aria-label="Các mục đào tạo AI">
-      <button class="ai-v408-tab is-active" type="button" data-ai-v408-tab="missing">Kho kiến thức <b id="aiKnowledgePendingCount" aria-label="Câu cần bổ sung" hidden>0</b></button>
-      <button class="ai-v408-tab" type="button" data-ai-v408-tab="chat">Chat website</button>
-      <button class="ai-v408-tab" type="button" data-ai-v408-tab="history">Lịch sử hội thoại</button>
-      <button class="ai-v408-tab" type="button" data-ai-v408-tab="config">Tư vấn &amp; so sánh</button>
+      <button class="ai-v408-tab is-active" type="button" data-ai-v408-tab="missing"><span class="train-label">Kho kiến thức <b id="aiKnowledgePendingCount" aria-label="Câu cần bổ sung" hidden>0</b></span><small>Xử lý câu hỏi còn thiếu</small></button>
+      <button class="ai-v408-tab" type="button" data-ai-v408-tab="chat"><span class="train-label">Chat website</span><small>Lời chào và cách nhắn</small></button>
+      <button class="ai-v408-tab" type="button" data-ai-v408-tab="history"><span class="train-label">Lịch sử hội thoại</span><small>Đánh giá và sửa phản hồi</small></button>
+      <button class="ai-v408-tab" type="button" data-ai-v408-tab="config"><span class="train-label">Tư vấn &amp; so sánh</span><small>Tiêu chí đề xuất sản phẩm</small></button>
     </div>
 
     <dialog id="aiTrainingGuide" class="ai-training-dialog" aria-labelledby="aiTrainingGuideTitle">
@@ -9676,7 +9676,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
               <button type="button" id="ai-chat-tab-store" role="tab" aria-selected="false" tabindex="-1" aria-controls="ai-chat-store">Kiến thức Shop</button>
             </div>
             <div id="ai-chat-replies" class="ai-training-fields" role="tabpanel" aria-labelledby="ai-chat-tab-replies">
-            <div class="ai-field"><label for="aiChatInstructions">Cách AI tư vấn</label><textarea id="aiChatInstructions" maxlength="4000" rows="7" aria-describedby="ai-training-advice-hint"></textarea><small id="ai-training-advice-hint" class="ai-field-help">Cho AI biết cách tra cứu sản phẩm và xử lý câu hỏi chưa rõ.</small></div>
+            <div class="training-presets" id="trainingChatRules"><strong>Chèn quy tắc tư vấn</strong><button type="button" data-rule="accessory">Tra phụ kiện</button><button type="button" data-rule="unknown">Khi thiếu dữ liệu</button></div><div class="ai-field"><label for="aiChatInstructions">Cách AI tư vấn</label><textarea id="aiChatInstructions" maxlength="4000" rows="7" aria-describedby="ai-training-advice-hint"></textarea><small id="ai-training-advice-hint" class="ai-field-help">Cho AI biết cách tra cứu sản phẩm và xử lý câu hỏi chưa rõ.</small></div>
             <div class="ai-field"><label for="aiChatMessageStyle">Cách nhắn tin với khách</label><textarea id="aiChatMessageStyle" maxlength="3000" rows="5" placeholder="VD: câu ngắn, viết tắt nhẹ, dùng nha/nè/á vừa phải, không văn phong tổng đài..."></textarea><small class="ai-field-help">Ô này điều khiển giọng chat, cách viết tắt, Gen Z/địa phương và cách tách ý thành từng tin.</small></div>
 
             <div class="ai-field"><label for="aiChatHandoffRules">Khi nào chuyển sang nhân viên</label><textarea id="aiChatHandoffRules" maxlength="1500" style="min-height:105px"></textarea></div>
@@ -9769,6 +9769,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
           <div class="ai-v408-card ai-settings-box">
             <div class="ai-v408-title"><div><h2>Quy tắc tư vấn và so sánh sản phẩm</h2><p>Chọn cách AI phân tích giá, cấu hình và đưa ra kết luận.</p></div></div>
             <div class="ai-field"><label for="aiCustomInstructions">Nội dung muốn AI tuân theo</label><textarea id="aiCustomInstructions" maxlength="4000"></textarea></div>
+            <div class="training-presets"><strong>Chọn nhanh tiêu chí</strong><button type="button" data-training-preset="price">Ưu tiên ngân sách</button><button type="button" data-training-preset="spec">Ưu tiên cấu hình</button><button type="button" data-training-preset="balance">Cân bằng</button></div>
             <div class="ai-v408-select-grid">
               <div class="ai-field"><label for="aiRecommendationStyle">Cách kết luận</label><select id="aiRecommendationStyle"><option>Rõ ràng, chốt 1 máy</option><option>Cân bằng, nêu điều kiện chọn</option><option>Không ép chốt</option></select></div>
               <div class="ai-field"><label for="aiResponseLength">Độ dài phân tích</label><select id="aiResponseLength"><option>Ngắn gọn</option><option selected>Vừa phải</option><option>Chi tiết</option></select></div>
@@ -11678,15 +11679,19 @@ function aiKnowledgeTopicOf(x){
   if(/ship|giao hàng|giao hang|vận chuyển|van chuyen/.test(t)) return "Vận chuyển";
   return "Sản phẩm";
 }
+const trainingDrafts=new Map();
+function knowledgeSearchText(value){
+  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').trim();
+}
 function aiKnowledgeVisibleRows(){
-  const q=String(aiKnowledgeSearch?.value||"").toLowerCase().trim();
+  const q=knowledgeSearchText(aiKnowledgeSearch?.value);
   const f=String(aiKnowledgeFilter?.value||"all");
   const topic=String(document.getElementById("aiKnowledgeTopic")?.value||"all");
   const sort=String(document.getElementById("aiKnowledgeSort")?.value||"newest");
   let rows=aiKnowledgeItems.filter(x=>{
     const status=x.status||"pending";
     const statusOk=f==="all" || (f==="pending" ? status!=="answered"&&status!=="ignored" : status===f);
-    const text=`${x.question||""} ${x.missing||""} ${x.answer||""}`.toLowerCase();
+    const text=knowledgeSearchText([x.question,x.missing,x.answer].join(" "));
     return statusOk && (!q||text.includes(q)) && (topic==="all"||aiKnowledgeTopicOf(x)===topic);
   });
   rows.sort((a,b)=>sort==="asked"?(Number(b.count||1)-Number(a.count||1)):(new Date(b.lastAskedAt||b.updatedAt||0)-new Date(a.lastAskedAt||a.updatedAt||0)));
@@ -11725,7 +11730,9 @@ function renderAiKnowledgeDetail(){
   const trained=status==="answered";
   const ignored=status==="ignored";
   const statusLabel=trained?"Đã đào tạo":ignored?"Đã bỏ qua":"Cần bổ sung";
-  const answer=String(x.answer||"");
+  const key=String(x.id);
+  const saved=String(x.answer||"");
+  const answer=trainingDrafts.get(key)??saved;
   const topic=aiKnowledgeTopicOf(x);
   const date=fmtAiKnowledgeDate(x.lastAskedAt||x.updatedAt);
   const context=x.missing && x.missing!=="Kiến thức shop bổ sung thủ công"
@@ -11754,7 +11761,22 @@ function renderAiKnowledgeDetail(){
   </article>`;
   const editor=document.getElementById("aiKnowledgeDetailAnswer");
   const count=document.getElementById("aiKnowledgeCharCount");
-  editor.addEventListener("input",()=>{count.textContent=editor.value.length+"/1000";});
+  const save=box.querySelector('[data-k-detail-action="answer"]');
+  function updateEditor(){
+    if(editor.value===saved) trainingDrafts.delete(key);
+    else trainingDrafts.set(key,editor.value);
+    count.textContent=editor.value.length+"/1000";
+    save.disabled=!editor.value.trim() || (trained && editor.value===saved);
+    document.getElementById("aiKnowledgeDetailStatus").textContent=trainingDrafts.has(key)?"Bản nháp trong trang · Ctrl + Enter để lưu":"";
+  }
+  updateEditor();
+  editor.addEventListener("input",updateEditor);
+  editor.addEventListener("keydown",event=>{
+    if(event.key==="Enter" && (event.ctrlKey || event.metaKey)){
+      event.preventDefault();
+      if(!save.disabled) save.click();
+    }
+  });
 }
 function renderAiKnowledge(){
   if(!aiKnowledgeList) return;
@@ -11809,6 +11831,7 @@ async function mutateAiKnowledge(id,action,answer=""){
   const r=await adminTrainingFetch("/api/admin/ai-knowledge",{method,cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const data=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(data.error||"Không cập nhật được kiến thức AI");
+  if(action==="delete" || (action==="answer" && trainingDrafts.get(String(id))===answer)) trainingDrafts.delete(String(id));
   await loadAiKnowledgeAdmin();
 }
 if(aiKnowledgeList) aiKnowledgeList.addEventListener("click",e=>{
@@ -11845,11 +11868,13 @@ if(aiKnowledgeDetailBox) aiKnowledgeDetailBox.addEventListener("click",async e=>
     editor?.focus();
     return;
   }
+  if(action==="delete" && !confirm("Xóa câu hỏi này khỏi kho kiến thức?")) return;
   status.textContent="";
   btn.disabled=true;
+  if(editor) editor.readOnly=true;
   try{await mutateAiKnowledge(id,action,answer);try{showToast(action==="answer"?"Đã lưu & đào tạo AI":"Đã cập nhật");}catch(_){}}
   catch(err){status.textContent=err.message||"Không cập nhật được câu hỏi.";}
-  finally{btn.disabled=false;}
+  finally{btn.disabled=false;if(editor) editor.readOnly=false;}
 });
 if(aiKnowledgeSearch) aiKnowledgeSearch.addEventListener("input",()=>{aiKnowledgePage=1;renderAiKnowledge()});
 if(aiKnowledgeFilter) aiKnowledgeFilter.addEventListener("change",()=>{aiKnowledgePage=1;renderAiKnowledge()});
@@ -14724,12 +14749,25 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
  const status=x=>x.rating==='bad'?'bad':failed(x)?'failed':'ok';
  const filtered=()=>rows.filter(x=>filter==='all'||(filter==='bad'&&x.rating==='bad')||(filter==='failed'&&failed(x))||(filter==='converted'&&x.meta?.needsHuman===true));
  function counts(){document.getElementById('aiLogAllCount').textContent=rows.length;document.getElementById('aiLogBadCount').textContent=rows.filter(x=>x.rating==='bad').length;document.getElementById('aiLogFailedCount').textContent=rows.filter(failed).length;document.getElementById('aiLogConvertedCount').textContent=rows.filter(x=>x.meta?.needsHuman===true).length}
- function render(){counts();const data=filtered(),pages=Math.max(1,Math.ceil(data.length/pageSize));page=Math.min(page,pages);const slice=data.slice((page-1)*pageSize,page*pageSize);if(!slice.length){body.innerHTML='<tr><td colspan="8" class="ai-log-empty-v856">Chưa có dữ liệu phù hợp.</td></tr>'}else body.innerHTML=slice.map((x,i)=>{const q=firstUser(x),a=lastAi(x),st=status(x),vid=x.visitorId||x.meta?.visitorId||('Khách #'+String(x.sessionId||'').slice(-4).toUpperCase());return `<tr><td class="ai-log-time-v856">${esc(dt(x.updatedAt))}</td><td><b>${esc(vid)}</b><small>Web</small></td><td class="ai-log-question-v856">${esc(q)}</td><td><span class="ai-log-product-v856">${esc(product(x))}</span></td><td><span class="ai-log-status-v856 ${st}">${st==='bad'?'Trả lời chưa tốt':st==='failed'?'Không trả lời được':'Đã trả lời'}</span></td><td><div class="ai-log-rating-v856"><button data-rate="good" data-id="${esc(x.sessionId)}" class="${x.rating==='good'?'on':''}" title="Trả lời tốt">♡</button><button data-rate="bad" data-id="${esc(x.sessionId)}" class="bad ${x.rating==='bad'?'on':''}" title="Trả lời chưa tốt">♧</button></div></td><td><button class="ai-log-view-v856" data-view="${esc(x.sessionId)}">Xem</button></td></tr>`}).join('');
+ function render(){counts();const data=filtered(),pages=Math.max(1,Math.ceil(data.length/pageSize));page=Math.min(page,pages);const slice=data.slice((page-1)*pageSize,page*pageSize);if(!slice.length){body.innerHTML='<tr><td colspan="8" class="ai-log-empty-v856">Chưa có dữ liệu phù hợp.</td></tr>'}else body.innerHTML=slice.map((x,i)=>{const q=firstUser(x),a=lastAi(x),st=status(x),vid=x.visitorId||x.meta?.visitorId||('Khách #'+String(x.sessionId||'').slice(-4).toUpperCase());return `<tr><td class="ai-log-time-v856">${esc(dt(x.updatedAt))}</td><td><b>${esc(vid)}</b><small>Web</small></td><td class="ai-log-question-v856">${esc(q)}</td><td><span class="ai-log-product-v856">${esc(product(x))}</span></td><td><span class="ai-log-status-v856 ${st}">${st==='bad'?'Trả lời chưa tốt':st==='failed'?'Không trả lời được':'Đã trả lời'}</span></td><td><div class="ai-log-rating-v856"><button data-rate="good" data-id="${esc(x.sessionId)}" class="${x.rating==='good'?'on':''}" title="Trả lời tốt">♡</button><button data-rate="bad" data-id="${esc(x.sessionId)}" class="bad ${x.rating==='bad'?'on':''}" title="Trả lời chưa tốt">♧</button></div></td><td><button class="ai-log-view-v856" data-view="${esc(x.sessionId)}">Xem</button> <button type="button" class="ai-log-view-v856" data-train-question>Soạn câu trả lời</button></td></tr>`}).join('');
  pager.innerHTML=pages<=1?'':Array.from({length:pages},(_,i)=>`<button type="button" class="ai-history-page-btn-v533 ${i+1===page?'active':''}" data-p="${i+1}">${i+1}</button>`).join('')}
  function show(x){if(!x)return;const msgs=x.messages||[];modal.hidden=false;modal.innerHTML=`<div class="ai-log-modal-card-v856"><div class="ai-log-modal-head-v856"><div><h3>Nội dung hội thoại</h3><span>${esc(dt(x.startedAt))} · ${msgs.length} tin nhắn</span></div><button data-close>×</button></div><div class="ai-log-modal-msgs-v856">${msgs.map(m=>`<div class="ai-log-msg-v856 ${m.role==='user'?'user':'assistant'}"><b>${m.role==='user'?'Khách hàng':'AI trả lời'}</b><p>${esc(m.text||'')}</p><small>${esc(dt(m.at))}</small></div>`).join('')}</div></div>`}
  async function rate(id,rating){const resp=await fetch('/api/admin/ai-chat-history',{method:'PATCH',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({id,rating})});const d=await resp.json();if(!resp.ok)throw new Error(d.error||'Không lưu được đánh giá');const x=rows.find(r=>r.sessionId===id);if(x)x.rating=rating;render()}
  async function load(){body.innerHTML='<tr><td colspan="8" class="ai-log-empty-v856">Đang tải nhật ký...</td></tr>';try{const r=await fetch('/api/admin/ai-chat-history?limit='+(Number(limit?.value)||50)+'&q='+encodeURIComponent((search?.value||'').trim())+'&_='+Date.now(),{cache:'no-store',credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Không tải được');rows=Array.isArray(d.items)?d.items:[];page=1;render()}catch(e){body.innerHTML='<tr><td colspan="8" class="ai-log-empty-v856">'+esc(e.message||'Không tải được nhật ký')+'</td></tr>'}}
- body.addEventListener('click',async e=>{const v=e.target.closest('[data-view]');if(v){show(rows.find(x=>x.sessionId===v.dataset.view));return}const r=e.target.closest('[data-rate]');if(r){try{await rate(r.dataset.id,r.dataset.rate)}catch(err){alert(err.message)}}});
+ body.addEventListener('click',async e=>{
+   if(e.target.closest('[data-train-question]')){
+     const question=e.target.closest('tr').querySelector('.ai-log-question-v856').textContent;
+     const field=document.getElementById('aiKnowledgeManualQuestion');
+     const answer=document.getElementById('aiKnowledgeManualAnswer');
+     if((field.value || answer.value) && field.value!==question && !confirm('Thay bản nháp hiện tại bằng câu hỏi này?')) return;
+     if(field.value!==question) answer.value='';
+     field.value=question;
+     document.querySelector('[data-ai-v408-tab="missing"]').click();
+     document.getElementById('aiKnowledgeOpenManual').click();
+     answer.focus();
+     return;
+   }
+   const v=e.target.closest('[data-view]');if(v){show(rows.find(x=>x.sessionId===v.dataset.view));return}const r=e.target.closest('[data-rate]');if(r){try{await rate(r.dataset.id,r.dataset.rate)}catch(err){alert(err.message)}}});
  modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-close]'))modal.hidden=true});
  document.querySelectorAll('[data-ai-log-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ai-log-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.aiLogFilter;page=1;render()}));
  pager.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){page=Number(b.dataset.p)||1;render()}}); let t;search?.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(load,350)});limit?.addEventListener('change',load);reload?.addEventListener('click',load);
@@ -19580,3 +19618,51 @@ body > .wrap, .wrap, main{
 #seoCard .seo-google-box{border-top:3px solid #4285f4!important}
 #seoCard .seo-audit-box{border-top:3px solid #24a36a!important}
 </style>
+
+<style>
+#aiSettingsCard .ai-v408-pagehead {background:linear-gradient(110deg,#edf5ff,#fff 76%)!important;border:1px solid #d6e3f2!important;border-radius:18px!important;padding:clamp(16px,2vw,28px)!important;margin-bottom:14px!important}
+#aiSettingsCard .ai-v408-tabs[role="tablist"] {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;padding:0!important;border:0!important;overflow:visible!important;margin-bottom:18px!important}
+#aiSettingsCard .ai-v408-tabs .ai-v408-tab {display:grid!important;align-content:center!important;justify-content:start!important;gap:4px!important;text-align:left!important;background:white!important;border:1px solid #d6e0eb!important;border-radius:13px!important;padding:12px 16px!important;white-space:normal!important}
+#aiSettingsCard .ai-v408-tabs .ai-v408-tab.is-active {background:#18344e!important;border-color:#18344e!important;color:white!important}
+#aiSettingsCard .ai-v408-tab small {font-weight:400;font-size:12px;color:#516277}
+#aiSettingsCard .ai-v408-tab.is-active small {color:#dfecfb}
+#aiSettingsCard .knowledge-question h3 {font-size:clamp(19px,1.6vw,25px);line-height:1.36}
+#aiSettingsCard .knowledge-editor {background:#f5f8fb;border-radius:14px;padding:clamp(12px,2vw,20px)}
+#aiSettingsCard .knowledge-save-row button:disabled {opacity:.5;cursor:default}
+#aiSettingsCard .training-presets {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;background:#f1f6fb;border-radius:12px;margin:14px 0}
+#aiSettingsCard .training-presets button {border:1px solid #cbd9e6;border-radius:8px;padding:7px 11px;background:white;color:#244767;cursor:pointer}
+#aiSettingsCard .ai-training-preview,#aiSettingsCard [data-ai-v408-panel="config"] aside {border-top:4px solid #355c7d!important}
+@media(max-width:800px){#aiSettingsCard .ai-v408-tabs[role="tablist"]{grid-template-columns:repeat(2,minmax(0,1fr))}#aiSettingsCard .ai-v408-tabs .ai-v408-tab{padding:10px!important}}
+</style>
+<script>
+document.getElementById('trainingChatRules').addEventListener('click',event=>{
+  const rule=event.target.closest('[data-rule]')?.dataset.rule;
+  if(!rule) return;
+  const rules={
+    accessory:'Khi khách hỏi phụ kiện, kiểm tra danh mục phụ kiện theo tên, hãng và thông số trước khi báo giá hoặc tình trạng hàng.',
+    unknown:'Khi thiếu dữ liệu, hỏi lại chi tiết cần thiết hoặc cho khách biết thông tin nào chưa xác nhận. Ghi nhận câu hỏi nội bộ để Shop bổ sung.'
+  };
+  const field=document.getElementById('aiChatInstructions');
+  const next=[field.value.trimEnd(),rules[rule]].filter(Boolean).join('\n');
+  if(!field.value.includes(rules[rule])){
+    if(next.length>field.maxLength){
+      document.getElementById('aiChatSettingsStatus').textContent='Hướng dẫn đã đầy. Rút ngắn nội dung trước khi thêm quy tắc.';
+      field.focus();
+      return;
+    }
+    field.value=next;
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  field.focus();
+  document.getElementById('aiChatSettingsStatus').textContent='Bấm Lưu cài đặt chat để áp dụng hướng dẫn.';
+});
+document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEventListener('click',event=>{
+  const button=event.target.closest('[data-training-preset]');
+  if(!button) return;
+  const presets={price:['Ưu tiên giá tốt','Rõ ràng, chốt 1 máy'],spec:['Ưu tiên cấu hình','Rõ ràng, chốt 1 máy'],balance:['Cân bằng','Cân bằng, nêu điều kiện chọn']};
+  const [price,style]=presets[button.dataset.trainingPreset];
+  document.getElementById('aiPricePriority').value=price;
+  document.getElementById('aiRecommendationStyle').value=style;
+  document.getElementById('aiSettingsStatus').textContent='Đã chọn tiêu chí. Bấm Lưu cấu hình AI để áp dụng.';
+});
+</script>
