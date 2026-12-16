@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V74</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V75</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V74</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V75</b></strong><time datetime="2026-12-16">16/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V75</b> Thiết kế lại rõ các nhóm SEO và thêm bảng gợi ý độ dài tiêu đề, mô tả, nội dung chia sẻ theo thời gian thực.</p>
         <p><b>V74</b> Làm mới giao diện SEO & Google, tinh chỉnh khung xem trước và nhấn mạnh các công cụ kiểm tra.</p>
         <p><b>V73</b> Làm mới bố cục quản lý Footer: biểu mẫu thoáng hơn, xem trước gọn và nút lưu rõ ràng.</p>
         <p><b>V72</b> AI tra cứu danh sách phụ kiện và tồn kho trước khi trả lời khách.</p>
         <p><b>V71</b> Cải thiện câu trả lời AI và lưu câu hỏi chưa đủ thông tin vào kho kiến thức.</p>
-        <p><b>V70</b> Làm lại đoàn xe Noel: tuần lộc chuyển động mềm mại, xe quà đỏ và lời chúc riêng không chồng hình.</p>
         
       </div>
     </details>
@@ -10101,6 +10101,12 @@ body.used-image-modal-open{overflow:hidden}
             <label class="seo-wide"><span>Nội dung chia sẻ mạng xã hội</span><textarea id="seoOgDescription" maxlength="320" rows="2" placeholder="Nội dung khi chia sẻ link lên Facebook, Zalo..."></textarea></label>
             <label><span>Favicon / logo nhỏ Google</span><div class="seo-file-field"><input id="seoFavicon" placeholder="/assets/logo-square.jpg"><img id="seoFaviconMini" src="/assets/logo-square.jpg" alt=""></div></label>
             <label><span>Logo thương hiệu</span><div class="seo-file-field"><input id="seoLogo" placeholder="/assets/logo-square.jpg"><img id="seoLogoMini" src="/assets/logo-square.jpg" alt=""></div></label>
+          </div>
+
+          <div class="seo-live-check" id="seoLiveCheck" aria-live="polite">
+            <div class="seo-live-check-head"><strong>Chất lượng nội dung</strong><span id="seoLiveScore">0/3 đạt</span></div>
+            <div class="seo-live-check-items"><span id="seoLiveTitle">Tiêu đề Google: cần bổ sung</span><span id="seoLiveDesc">Mô tả Google: cần bổ sung</span><span id="seoLiveShare">Chia sẻ mạng xã hội: cần bổ sung</span></div>
+            <small>Gợi ý dựa trên độ dài nội dung; Google có thể tự viết lại kết quả tìm kiếm.</small>
           </div>
 
           <div class="seo-actions">
@@ -12610,6 +12616,13 @@ function updateSeoPreview(){
   if(share) share.textContent=seoOgDescription.value||desc||"Chuyên điện thoại Android giá tốt tại Quy Nhơn.";
   document.getElementById("seoTitleCount").textContent=`${title.length}/120`;
   document.getElementById("seoDescCount").textContent=`${desc.length}/320`;
+  const titleOk=title.trim().length>=30&&title.trim().length<=60;
+  const descOk=desc.trim().length>=70&&desc.trim().length<=160;
+  const shareOk=(seoOgDescription?.value||"").trim().length>=40;
+  const checks=[["seoLiveTitle",titleOk,title?`Tiêu đề Google: ${title.length} ký tự`:"Tiêu đề Google: cần bổ sung"],["seoLiveDesc",descOk,desc?`Mô tả Google: ${desc.length} ký tự`:"Mô tả Google: cần bổ sung"],["seoLiveShare",shareOk,shareOk?"Nội dung chia sẻ mạng xã hội: đã có":"Nội dung chia sẻ mạng xã hội: nên bổ sung"]];
+  let passed=0;
+  for(const [id,ok,label] of checks){const el=document.getElementById(id);if(el){el.textContent=(ok?"✓ ":"• ")+label;el.classList.toggle("is-good",ok);if(ok)passed++}}
+  const score=document.getElementById("seoLiveScore");if(score)score.textContent=`${passed}/3 đạt`;
 }
 async function loadSeoSettings(){
   seoSettingsStatus.textContent="Đang tải...";
@@ -19528,7 +19541,7 @@ body > .wrap, .wrap, main{
 @media(max-width:600px){#footerCard.active{border-radius:14px}#footerCard .footer-admin-head{padding:17px 15px}.footer-admin-actions{display:grid;grid-template-columns:1fr 1fr}.footer-admin-actions #saveFooterSettings{grid-column:1/-1;grid-row:1}.footer-admin-actions #footerAdminStatus{grid-column:1/-1}#footerCard .footer-admin-wrap{padding:10px;gap:12px}#footerCard .footer-admin-box{padding:16px;border-radius:14px}#footerCard .footer-form-grid{grid-template-columns:1fr}#footerCard .footer-field.wide{grid-column:auto}#footerCard .footer-repeat-row,#footerCard .footer-repeat-row.utility{grid-template-columns:minmax(0,1fr)}#footerCard .footer-remove-btn{justify-self:end}}
 </style>
 
-<style id="seo-admin-v74">
+<style id="seo-admin-v75">
 /* V74: giao diện SEO gọn, có phân cấp rõ và thao tác dễ thấy */
 #seoCard.seo-v387{max-width:1680px;margin:0 auto 28px!important;background:#f3f6fb!important;border-radius:20px!important;overflow:clip;box-shadow:0 10px 30px #16324a0a}
 #seoCard .seo-page-head{padding:22px 28px!important;background:linear-gradient(120deg,#fff,#fff8f2)!important;align-items:center!important}
@@ -19554,4 +19567,16 @@ body > .wrap, .wrap, main{
 #seoCard .seo-tool-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px #18324b10!important}
 @media(max-width:900px){#seoCard .seo-config-layout{grid-template-columns:1fr!important}#seoCard .seo-google-preview{position:relative;top:auto}}
 @media(max-width:620px){#seoCard.seo-v387{border-radius:14px!important}#seoCard .seo-page-head{padding:17px 15px!important}#seoCard .seo-v387-wrap{padding:12px!important;gap:12px!important}#seoCard .seo-box{padding:15px!important;border-radius:14px!important}#seoCard .seo-form-grid{grid-template-columns:1fr!important}#seoCard .seo-wide{grid-column:auto!important}#seoCard .seo-console-row{align-items:flex-start;flex-direction:column;gap:10px}}
+#seoCard .seo-page-head{background:linear-gradient(120deg,#fff,#fff7ef)!important;border-radius:0 0 16px 16px}
+#seoCard .seo-config-box{border-top:3px solid #ff6a1a!important}
+#seoCard #shareBannerAdmin{background:linear-gradient(145deg,#fffaf6,#fff)!important}
+#seoCard .seo-live-check{margin-top:16px;padding:15px 17px;border:1px solid #dce6f1;border-radius:14px;background:#f8faff}
+#seoCard .seo-live-check-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#172b45;font-size:13px}
+#seoCard #seoLiveScore{padding:5px 9px;border-radius:999px;background:#fff1e8;color:#c94e00;font-size:11px;font-weight:700}
+#seoCard .seo-live-check-items{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+#seoCard .seo-live-check-items span{padding:7px 10px;border:1px solid #dfe6ef;border-radius:9px;background:white;color:#64748b;font-size:11.5px}
+#seoCard .seo-live-check-items span.is-good{border-color:#b9e8ca;background:#f0fbf4;color:#167344}
+#seoCard .seo-live-check>small{display:block;margin-top:10px;color:#7b8798;font-size:11px}
+#seoCard .seo-google-box{border-top:3px solid #4285f4!important}
+#seoCard .seo-audit-box{border-top:3px solid #24a36a!important}
 </style>
