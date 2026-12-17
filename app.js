@@ -551,6 +551,12 @@ function sortGroups(groups){
     return list.sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"vi"));
   }
 
+  if(ACTIVE_NAV_KIND === "used" && ACTIVE_SORT === "default"){
+    const byModel = new Intl.Collator("vi", {numeric:true, sensitivity:"base"});
+    const price = group => Number(getDefaultVariantForGroup(group)?.price) || Infinity;
+    return list.sort((a,b)=>byModel.compare(a.name,b.name) || (price(a)-price(b)) || 0);
+  }
+
   // Mặc định: ưu tiên sản phẩm khớp các từ khóa khách tìm nhiều nhất.
   // Nếu hai máy cùng điểm thì giữ thứ tự dữ liệu gốc.
   if(ACTIVE_SORT === "default" && !String(searchInput?.value||"").trim()){
@@ -2122,6 +2128,10 @@ function render(){
 
   let groups=groupItems(items).filter(g=>g.items.some(sddIsActualPhoneOrTablet));
   groups=groups.filter(groupMatchesPrice);
+  const defaultSortOption=document.querySelector('#sortSelect option[value="default"]');
+  if(defaultSortOption){
+    defaultSortOption.textContent=ACTIVE_NAV_KIND==="used" ? "Theo mẫu máy" : "Tìm nhiều nhất";
+  }
   groups=sortGroups(groups);
 
 

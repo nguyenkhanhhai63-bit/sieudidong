@@ -1858,6 +1858,7 @@ html body #aiChatPanel.chat49 #aiChatForm{
     cards.forEach(function(card){grid.appendChild(card)});
   }
   function applySort(){
+    if(document.body.classList.contains("shop-used")) return;
     var mode=select.value;
     if(document.body.classList.contains('sdd-home-all-mode')){
       document.querySelectorAll('#sddHomeAllProducts .sdd-all-grid').forEach(function(grid){sortGrid(grid,mode)});
@@ -2416,7 +2417,7 @@ html body #aiChatPanel.chat49 #aiChatForm{
   background:#eaeff6; color:#425875; font-weight:600; line-height:1.4; white-space:nowrap;
 }
 </style>
-<script src="/app.js?v=feedback-v95"></script>
+<script src="/app.js?v=used-sort-v97"></script>
 <script id="v749-iphone-hard-category-guard">
 (function(){
   function normText(el){
