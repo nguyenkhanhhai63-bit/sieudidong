@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V91</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V92</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V91</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V92</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V92</b> Sửa nhận diện giờ mở cửa, quà tặng và mức trả góp. Hiện phiên bản API trong Chat website.</p>
         <p><b>V91</b> Chọn giọng chat và thời điểm AI viết lại phản hồi. Gỡ hai nút chèn quy tắc trùng với xử lý sẵn có.</p>
         <p><b>V90</b> AI diễn đạt câu trả lời theo hội thoại, kiểm tra giá và tình trạng hàng trước khi gửi.</p>
         <p><b>V89</b> Chat đọc Kiến thức Shop khi tư vấn, bám chính sách giao hàng và trả góp, đổi cách diễn đạt khi khách hỏi lại.</p>
         <p><b>V88</b> Kiểm tra lịch sử tín dụng trong câu hỏi trước khi tư vấn trả góp và chặn câu mẫu từ API cũ.</p>
-        <p><b>V87</b> Làm mới khung chat, tăng cỡ chữ và mở rộng ô nhập, tách nút gọi và nhắn Zalo.</p>
         
       </div>
     </details>
@@ -9678,6 +9678,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
             <div id="ai-chat-replies" class="ai-training-fields" role="tabpanel" aria-labelledby="ai-chat-tab-replies">
             <fieldset class="chat-personality">
               <legend>Trò chuyện tự nhiên</legend>
+              <small id="chatApiVersion" role="status"></small>
               <label for="chatRewriteMode">Khi nào AI diễn đạt lại câu trả lời?</label>
               <select id="chatRewriteMode">
                 <option value="always">Mỗi khi có câu trả lời từ dữ liệu shop</option>
@@ -12058,7 +12059,17 @@ async function adminTrainingFetch(url,options={}){
   return r;
 }
 
+async function checkChatVersion(){
+  const label=document.getElementById("chatApiVersion");
+  try{
+    const response=await fetch("/api/ai-chat",{cache:"no-store"});
+    if(!response.ok) throw new Error();
+    const {chatVersion}=await response.json();
+    label.textContent=chatVersion>=92 ? "API chat V"+chatVersion : "API chat "+(chatVersion?"V"+chatVersion:"chưa rõ phiên bản")+" · Kiểm tra file lib/public-api/ai-chat.js trên máy chủ.";
+  }catch{label.textContent="Chưa kiểm tra được phiên bản API chat.";}
+}
 async function loadAiChatTraining(){
+  checkChatVersion();
   const r=await adminTrainingFetch("/api/admin/ai-chat-training?ts="+Date.now(),{
     cache:"no-store",
     credentials:"same-origin"
