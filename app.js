@@ -1143,6 +1143,7 @@ function flattenProducts(raw){
       const rom = getRom(attrs, fullName);
       const quality = iphoneModel ? getIphoneQuality(attrs,fullName) : "";
       const sourceType = iphoneModel ? "kiot-iphone-used" : (p.sourceType || "");
+      const brand = iphoneModel ? "Apple" : resolveProductBrand(p, fullName);
 
       items.push({
         id:v.id || p.id,
@@ -1166,8 +1167,8 @@ function flattenProducts(raw){
         categoryName:iphoneModel ? "Máy cũ" : (p.categoryName || "Khác"),
         rootCategoryName:iphoneModel ? "Máy cũ" : (p.rootCategoryName || p.categoryName || "Khác"),
         kvCondition:sourceType==="kiot-iphone-used" || [p.categoryName,p.rootCategoryName,v.categoryName,v.rootCategoryName].some(c=>/^máy cũ$/i.test(String(c||"").trim())) ? "" : kvCondition34(p,v),
-        kvBrand:p.sourceType==='used'?'':String(v.brand||p.brand||'').trim(),
-        brand:iphoneModel ? "Apple" : resolveProductBrand(p, fullName),
+        kvBrand: sourceType === "used" || sourceType === "kiot-iphone-used" ? brand : String(v.brand||p.brand||"").trim(),
+        brand,
         sourceType,
         usedItemId:p.usedItemId || "",
         images:Array.isArray(v.images)&&v.images.length?v.images:(Array.isArray(p.images)?p.images:[]),
