@@ -406,7 +406,10 @@ function showReceipt(doc){
 async function requestReceipt(action,values){
  const response=await fetch("/api/admin/used-warranty",{method:"POST",credentials:"same-origin",
    headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...values})});
- const data=await response.json();
+ const data=await response.json().catch(()=>({}));
+ if(response.status===404&&(data.error==="API admin không tồn tại"||!data.error)){
+   throw new Error("Website chưa có API lưu phiếu máy cũ. Cần cập nhật bản V106 đầy đủ trước khi in.");
+ }
  if(!response.ok||!data.ok)throw new Error(data.error||"Không xử lý được phiếu.");
  return data.receipt;
 }
@@ -427,6 +430,11 @@ for(const button of issueButtons)button.onclick=()=>runInvoice(async()=>{
      if(!$(id).value.trim())throw new Error("Nhập họ tên, số điện thoại và tên máy trước khi lưu.");
    }
    const values=Object.fromEntries(Object.entries(receiptFields).map(([key,id])=>[key,$(id).value]));
+   const digits=values.phone.replace(/\D/g,"").replace(/^84(?=\d{9,10}$)/,"0");
+   if(!/^0\d{8,10}$/.test(digits)){
+     throw new Error("Số điện thoại cần bắt đầu bằng 0 hoặc +84 và đúng độ dài.");
+   }
+   values.phone=digits;
    values.price=Number(values.price.replace(/\D/g,""));
    receiptId ||= "mc-"+crypto.randomUUID().replaceAll("-","");
    showReceipt(await requestReceipt("save",{...values,id:receiptId}));
