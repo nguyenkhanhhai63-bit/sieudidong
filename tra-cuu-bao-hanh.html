@@ -740,20 +740,20 @@ html body.shop21 #aiChatPanel .ai-chat-messages{background:#fffbf5!important}
         return;
       }
       result.innerHTML=
-        '<div class="warranty-summary">Tìm thấy <strong>'+data.items.length+'</strong> sản phẩm đã mua</div><p class="refNote">Các mốc dưới đây được tính chung từ ngày mua và chỉ dùng để tham khảo. Hãy đối chiếu với phiếu bảo hành và chính sách từng hạng mục.</p>'+
+        '<div class="warranty-summary">Tìm thấy <strong>'+data.items.length+'</strong> sản phẩm đã mua</div><p class="refNote">Các mốc bên dưới dựa trên thông tin mua hàng và thời hạn bảo hành ghi nhận. Hãy đối chiếu với phiếu bảo hành và chính sách từng hạng mục.</p>'+
         '<div class="warranty-items">'+data.items.map(x=>`
           <article class="warranty-item">
             <div class="warranty-item-top">
               <div><h3>${esc(x.productName)}</h3>${x.productCode?`<small>Mã hàng: ${esc(x.productCode)}</small>`:""}</div>
-              <span class="warranty-state ${x.inWarranty?"active":"expired"}">${x.inWarranty?"Còn hạn theo hệ thống":"Hết hạn theo hệ thống"}</span>
+              <span class="warranty-state ${x.warrantyByAgreement?"":x.inWarranty?"active":"expired"}">${x.warrantyByAgreement?"Theo thỏa thuận":x.inWarranty?"Còn hạn theo hệ thống":"Hết hạn theo hệ thống"}</span>
             </div>
             <div class="warranty-grid">
               <div><span>Ngày mua</span><strong>${esc(x.purchaseDate)}</strong></div>
               <div><span>Hạn tham khảo</span><strong>${esc(x.warrantyEnd)}</strong></div>
               <div><span>Hóa đơn</span><strong>${esc(x.invoiceCode)}</strong></div>
-              <div><span>Thời gian còn lại</span><strong>${x.inWarranty?esc(x.remainingDays+" ngày"):"Đã hết hạn"}</strong></div>
+              <div><span>Thời gian còn lại</span><strong>${x.warrantyByAgreement?"Xem phiếu bảo hành":x.inWarranty?esc(x.remainingDays+" ngày"):"Đã hết hạn"}</strong></div>
             </div>
-            ${x.serialNumbers?`<div class="warranty-imei"><span>IMEI/Serial:</span> ${esc(x.serialNumbers)}</div>`:""}
+            ${(x.serialMasked||x.serialNumbers)?`<div class="warranty-imei"><span>IMEI/Serial:</span> ${esc((x.serialMasked||x.serialNumbers))}</div>`:""}
             ${x.exchangeEnd?`<div class="warranty-note">Mốc đổi máy tham khảo: <strong>${esc(x.exchangeEnd)}</strong></div>`:""}
           </article>`).join("")+'</div>';
     }catch(err){
