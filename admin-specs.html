@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V94</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V95</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V94</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V95</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V95</b> Nhận góp ý dưới tin nhắn và duyệt câu trả lời trực tiếp trong Kho kiến thức.</p>
         <p><b>V94</b> Chat phân biệt tư vấn theo ngân sách với chốt đơn, giữ chủ đề quà tặng và tiếp nhận góp ý.</p>
         <p><b>V93</b> Nhật ký AI xuất tối đa 1.000 bản ghi, tự dọn các dòng đã lưu CSV và giữ tin mới.</p>
         <p><b>V92</b> Sửa nhận diện giờ mở cửa, quà tặng và mức trả góp. Hiện phiên bản API trong Chat website.</p>
         <p><b>V91</b> Chọn giọng chat và thời điểm AI viết lại phản hồi. Gỡ hai nút chèn quy tắc trùng với xử lý sẵn có.</p>
-        <p><b>V90</b> AI diễn đạt câu trả lời theo hội thoại, kiểm tra giá và tình trạng hàng trước khi gửi.</p>
         
       </div>
     </details>
@@ -9615,6 +9615,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
           <div><h2>Kho kiến thức</h2><p>Câu hỏi của khách và câu trả lời từ Shop.</p></div>
           <button id="aiKnowledgeOpenManual" class="primary knowledge-add" type="button"><span aria-hidden="true">+</span> Thêm câu trả lời</button>
         </div>
+        <details id="shopFeedback"><summary>Góp ý của khách</summary><div></div></details>
         <div class="knowledge-workspace">
           <section class="knowledge-inbox" aria-label="Danh sách câu hỏi">
             <div class="knowledge-inbox-top">
@@ -11846,6 +11847,41 @@ function renderAiKnowledge(){
   renderAiKnowledgePager();
   renderAiKnowledgeDetail();
 }
+function showShopFeedback(items){
+  const box=document.getElementById("shopFeedback");
+  box.querySelector("summary").textContent="Góp ý của khách ("+items.length+")";
+  const list=box.querySelector("div");
+  list.replaceChildren();
+  if(!items.length) list.textContent="Chưa có góp ý chờ xử lý.";
+  for(const item of items){
+    const card=document.createElement("article");
+    card.innerHTML='<strong></strong><p></p><blockquote></blockquote><button type="button" class="primary">Soạn câu đúng</button> <button type="button" class="secondary">Đã xem</button><span role="status"></span>';
+    card.querySelector("strong").textContent=item.question;
+    card.querySelector("p").textContent="AI đã trả lời · "+item.answer;
+    card.querySelector("blockquote").textContent="Khách góp ý · "+item.note;
+    card.querySelector(".primary").onclick=()=>{
+      if(aiKnowledgeManualAnswer.value && !confirm("Thay bản nháp đang soạn?"))return;
+      aiKnowledgeManualQuestion.value=item.question;
+      aiKnowledgeManualAnswer.value="";
+      aiKnowledgeManualDialog.dataset.feedback=item.id;
+      document.getElementById("aiKnowledgeOpenManual").click();
+      aiKnowledgeManualAnswer.focus();
+    };
+    card.querySelector(".secondary").onclick=async event=>{
+      const button=event.currentTarget;
+      button.disabled=true;
+      try{
+        const response=await adminTrainingFetch("/api/admin/ai-knowledge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"dismissFeedback",id:item.id})});
+        if(!response.ok)throw new Error();
+        await loadAiKnowledgeAdmin();
+      }catch{
+        card.querySelector("span").textContent="Chưa cập nhật được. Hãy thử lại.";
+        button.disabled=false;
+      }
+    };
+    list.append(card);
+  }
+}
 async function loadAiKnowledgeAdmin(){
   if(!aiKnowledgeList) return;
   if(aiKnowledgeStatus) aiKnowledgeStatus.textContent="Đang tải những thông tin AI cần shop bổ sung...";
@@ -11854,6 +11890,7 @@ async function loadAiKnowledgeAdmin(){
     const data=await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(data.error||"Không tải được dữ liệu AI cần bổ sung");
     aiKnowledgeItems=Array.isArray(data.items)?data.items:[];
+    showShopFeedback(data.feedback||[]);
     renderAiKnowledge();
     if(aiKnowledgeStatus) aiKnowledgeStatus.textContent="";
   }catch(e){if(aiKnowledgeStatus) aiKnowledgeStatus.textContent=e.message||"Không tải được dữ liệu.";}
@@ -11930,6 +11967,7 @@ if(reloadAiKnowledge) reloadAiKnowledge.addEventListener("click",loadAiKnowledge
 const aiKnowledgeManualForm=document.getElementById("aiKnowledgeManualForm");
 const aiKnowledgeManualStatus=document.getElementById("aiKnowledgeManualStatus");
 const aiKnowledgeManualDialog=document.getElementById("aiKnowledgeManualDialog");
+aiKnowledgeManualDialog.addEventListener("close",()=>delete aiKnowledgeManualDialog.dataset.feedback);
 if(aiKnowledgeManualForm) aiKnowledgeManualForm.addEventListener("submit",async event=>{
   event.preventDefault();
   if(aiKnowledgeManualAdd.disabled) return;
@@ -11943,7 +11981,7 @@ if(aiKnowledgeManualForm) aiKnowledgeManualForm.addEventListener("submit",async 
   aiKnowledgeManualStatus.textContent="Đang lưu câu trả lời…";
   aiKnowledgeManualAdd.disabled=true;
   try{
-    const r=await adminTrainingFetch("/api/admin/ai-knowledge",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"manual",question,missing:"Kiến thức shop bổ sung thủ công",answer})});
+    const r=await adminTrainingFetch("/api/admin/ai-knowledge",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"manual",feedbackId:aiKnowledgeManualDialog.dataset.feedback,question,missing:"Kiến thức shop bổ sung thủ công",answer})});
     const data=await r.json().catch(()=>({})); if(!r.ok) throw new Error(data.error||"Không thêm được kiến thức");
     aiKnowledgeManualQuestion.value=""; aiKnowledgeManualAnswer.value=""; await loadAiKnowledgeAdmin();
     aiKnowledgeManualStatus.textContent="";
@@ -12065,7 +12103,7 @@ async function checkChatVersion(){
     const response=await fetch("/api/ai-chat",{cache:"no-store"});
     if(!response.ok) throw new Error();
     const {chatVersion}=await response.json();
-    label.textContent=chatVersion>=94 ? "API chat V"+chatVersion : "API chat "+(chatVersion?"V"+chatVersion:"chưa rõ phiên bản")+" · Kiểm tra file lib/public-api/ai-chat.js trên máy chủ.";
+    label.textContent=chatVersion>=95 ? "API chat V"+chatVersion : "API chat "+(chatVersion?"V"+chatVersion:"chưa rõ phiên bản")+" · Kiểm tra file lib/public-api/ai-chat.js trên máy chủ.";
   }catch{label.textContent="Chưa kiểm tra được phiên bản API chat.";}
 }
 async function loadAiChatTraining(){
@@ -19882,3 +19920,5 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #aiSettingsCard .chat-personality select {width:100%;min-width:0;max-width:100%;font-size:16px!important;min-height:46px;border:1px solid #cbd9e6;border-radius:9px;padding:8px;background:white;color:#17334f}
 #aiSettingsCard .chat-personality small {font-size:14px!important;line-height:1.5;color:#455e76}
 </style>
+
+<style>#shopFeedback{background:white;border:1px solid #dce5ed;padding:16px;margin-bottom:12px;border-radius:14px;overflow-wrap:anywhere}#shopFeedback summary{cursor:pointer;font-weight:700}#shopFeedback>div{max-height:420px;overflow:auto;padding-top:10px}#shopFeedback article{padding:14px;border-top:1px solid #eee}#shopFeedback blockquote{margin:12px 0;padding:12px;background:#fff4eb;border-left:3px solid #ea6100}</style>

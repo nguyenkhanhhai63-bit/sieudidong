@@ -4013,6 +4013,46 @@ function aiChatNormalizeReply(text){
   return String(text||"").replace(/\\r\\n|\\n/g,"\n")
     .replace(/(^|[\n.!?]\s+)Mình đã ghi lại để shop (?:kiểm tra|bổ sung)[^.!?\n]*(?:[.!?]+|$)/giu,"$1").trim();
 }
+function addFeedbackButton(row,token){
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.className="chat-feedback-link";
+  toggle.textContent="Góp ý";
+  const form=document.createElement("form");
+  form.className="chat-feedback-form";
+  form.hidden=true;
+  form.innerHTML='<textarea required maxlength="500" rows="2" aria-label="Góp ý câu trả lời" placeholder="Bạn muốn shop sửa điểm nào?"></textarea><button type="submit">Gửi góp ý</button><span role="status"></span>';
+  const input=form.querySelector("textarea");
+  const send=form.querySelector("button");
+  const status=form.querySelector("span");
+  toggle.setAttribute("aria-expanded","false");
+  toggle.onclick=()=>{
+    form.hidden=!form.hidden;
+    toggle.setAttribute("aria-expanded",String(!form.hidden));
+    toggle.textContent=form.hidden?"Góp ý":"Đóng";
+    if(!form.hidden) input.focus();
+  };
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(!input.value.trim()||send.disabled)return;
+    send.disabled=true;
+    try{
+      const response=await fetch("/api/ai-chat",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({feedbackToken:token,note:input.value.trim()})});
+      const data=await response.json();
+      if(!response.ok||!data.feedbackSaved)throw new Error(data.error||"Bạn thử lại nhé.");
+      form.remove();
+      toggle.disabled=true;
+      toggle.textContent="Đã gửi góp ý";
+    }catch(error){
+      status.textContent=error.message;
+      send.disabled=false;
+    }
+  };
+  row.querySelector(".ai-chat-message-meta").append(toggle);
+  row.append(form);
+}
+
 function aiChatAppend(role,text){
   const row=document.createElement("div");
   row.className="ai-chat-message "+(role==="user"?"user":"assistant")+" ai-chat-message-enter";
@@ -4396,7 +4436,8 @@ async function drain49(){
     await aiChatSleep(Math.max(350,compose51(part)-(index?0:performance.now()-state.typing)));
     if(gen!==generation49)return;
     aiChatTyping(false);
-    aiChatAppend("assistant",part);
+    const row=aiChatAppend("assistant",part);
+    if(index===parts.length-1 && data.feedbackToken) addFeedbackButton(row,data.feedbackToken);
    }
 
    aiChatSetHumanHandoff(human||aiChatNeedsHuman(data),data.handoffReason);
