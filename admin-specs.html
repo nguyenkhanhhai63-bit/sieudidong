@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V95</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V96</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V95</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V96</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V96</b> Tra cứu kiến thức đã duyệt theo câu hỏi, xác minh nguồn giá/tồn kho server, đọc cấu hình Admin và kết nối góp ý khách.</p>
         <p><b>V95</b> Nhận góp ý dưới tin nhắn và duyệt câu trả lời trực tiếp trong Kho kiến thức.</p>
         <p><b>V94</b> Chat phân biệt tư vấn theo ngân sách với chốt đơn, giữ chủ đề quà tặng và tiếp nhận góp ý.</p>
         <p><b>V93</b> Nhật ký AI xuất tối đa 1.000 bản ghi, tự dọn các dòng đã lưu CSV và giữ tin mới.</p>
         <p><b>V92</b> Sửa nhận diện giờ mở cửa, quà tặng và mức trả góp. Hiện phiên bản API trong Chat website.</p>
-        <p><b>V91</b> Chọn giọng chat và thời điểm AI viết lại phản hồi. Gỡ hai nút chèn quy tắc trùng với xử lý sẵn có.</p>
         
       </div>
     </details>
@@ -9615,6 +9615,16 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
           <div><h2>Kho kiến thức</h2><p>Câu hỏi của khách và câu trả lời từ Shop.</p></div>
           <button id="aiKnowledgeOpenManual" class="primary knowledge-add" type="button"><span aria-hidden="true">+</span> Thêm câu trả lời</button>
         </div>
+        <details id="knowledgePreview96">
+          <summary>Kiểm tra kiến thức AI &amp; nguồn dữ liệu</summary>
+          <form id="knowledgePreviewForm96">
+            <label for="knowledgePreviewQuestion96">Nhập thử câu hỏi của khách</label>
+            <div class="kp96-input"><input id="knowledgePreviewQuestion96" required maxlength="1200" placeholder="VD: Máy này có hỗ trợ tiếng Việt không?"><button type="submit" class="primary">Kiểm tra</button></div>
+          </form>
+          <p id="knowledgePreviewStatus96" role="status">Kết quả chỉ hiển thị kiến thức đã duyệt, không gửi tin nhắn tới khách.</p>
+          <div id="knowledgePreviewSources96" class="kp96-sources"></div>
+          <div id="knowledgePreviewResults96"></div>
+        </details>
         <details id="shopFeedback"><summary>Góp ý của khách</summary><div></div></details>
         <div class="knowledge-workspace">
           <section class="knowledge-inbox" aria-label="Danh sách câu hỏi">
@@ -19922,3 +19932,50 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 </style>
 
 <style>#shopFeedback{background:white;border:1px solid #dce5ed;padding:16px;margin-bottom:12px;border-radius:14px;overflow-wrap:anywhere}#shopFeedback summary{cursor:pointer;font-weight:700}#shopFeedback>div{max-height:420px;overflow:auto;padding-top:10px}#shopFeedback article{padding:14px;border-top:1px solid #eee}#shopFeedback blockquote{margin:12px 0;padding:12px;background:#fff4eb;border-left:3px solid #ea6100}</style>
+<style id="knowledgePreviewStyle96">
+#knowledgePreview96{background:#fff;border:1px solid #e2e8f0;border-radius:14px;margin:0 0 12px;padding:15px;color:#233447}
+#knowledgePreview96 summary{font-weight:700;cursor:pointer;color:#c4520b}
+#knowledgePreview96 form{margin:14px 0 8px}
+#knowledgePreview96 label{display:block;margin-bottom:7px;font-size:13px;font-weight:600}
+#knowledgePreview96 .kp96-input{display:flex;gap:8px;align-items:center}
+#knowledgePreview96 input{flex:1;min-width:0;padding:10px;border:1px solid #dce5ed;border-radius:8px}
+#knowledgePreview96 button{white-space:nowrap}
+#knowledgePreview96 p{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#knowledgePreview96 .kp96-sources{display:flex;gap:7px;flex-wrap:wrap}
+#knowledgePreview96 .kp96-sources span{font-size:12px;padding:6px 9px;border-radius:7px;background:#f0f3f7}
+#knowledgePreview96 .kp96-sources .ready{background:#e7f7ee;color:#16643a}
+#knowledgePreview96 .kp96-sources .waiting{background:#fff2e4;color:#965015}
+#knowledgePreviewResults96 article{border-top:1px solid #edf0f4;padding:11px 0;margin-top:8px}
+#knowledgePreviewResults96 article strong{display:block;overflow-wrap:anywhere}
+#knowledgePreviewResults96 article small{color:#67798a;display:block;margin-top:4px}
+@media(max-width:520px){#knowledgePreview96 .kp96-input{align-items:stretch;flex-direction:column}#knowledgePreview96 button{width:100%}}
+</style>
+<script id="knowledgePreviewScript96">
+(function(){
+  const form=document.getElementById("knowledgePreviewForm96");
+  if(!form)return;
+  const question=document.getElementById("knowledgePreviewQuestion96"),status=document.getElementById("knowledgePreviewStatus96"),
+    sources=document.getElementById("knowledgePreviewSources96"),results=document.getElementById("knowledgePreviewResults96"),button=form.querySelector("button");
+  const addSource=(label,ready)=>{const item=document.createElement("span");item.className=ready?"ready":"waiting";item.textContent=label;sources.append(item)};
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(button.disabled||!question.value.trim())return;
+    button.disabled=true;status.textContent="Đang tìm kiến thức phù hợp…";results.replaceChildren();sources.replaceChildren();
+    try{
+      const r=await adminTrainingFetch("/api/admin/ai-knowledge",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"preview",question:question.value.trim()})});
+      const d=await r.json();if(!r.ok)throw new Error(d.error||"Không kiểm tra được.");
+      const c=d.catalog||{};
+      addSource(c.kiotReady?"KiotViet: sẵn sàng":"KiotViet: chưa có dữ liệu mới",c.kiotReady);
+      addSource(c.usedReady?"Máy cũ: sẵn sàng":"Máy cũ: chưa có dữ liệu mới",c.usedReady);
+      addSource((c.count||0)+" nhóm sản phẩm xác minh",c.count>0);
+      const hits=d.matches||[];
+      status.textContent=hits.length?("Tìm thấy "+hits.length+" kiến thức phù hợp trong "+d.approved+" câu đã duyệt."):"Chưa tìm thấy kiến thức đủ liên quan. Có thể thêm câu trả lời đúng vào Kho kiến thức.";
+      for(const x of hits){
+        const card=document.createElement("article"),heading=document.createElement("strong"),meta=document.createElement("small"),answer=document.createElement("p");
+        heading.textContent=x.question;meta.textContent=x.exact?"Khớp câu hỏi đã duyệt":"Điểm liên quan: "+x.score+"/100 (không phải độ tin cậy AI)";answer.textContent=x.answer;card.append(heading,meta,answer);results.append(card);
+      }
+    }catch(err){status.textContent=err.message||"Không kiểm tra được kiến thức."}
+    finally{button.disabled=false;}
+  });
+})();
+</script>
