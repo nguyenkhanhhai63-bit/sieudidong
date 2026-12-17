@@ -4335,6 +4335,19 @@ function aiChatAsk(question,options={}){
  if(aiChatBusy){const typing=document.getElementById("aiChatTyping");if(typing)aiChatMessages.append(typing);return;}
  void drain49();
 }
+function checkCreditReply49(text,history,data){
+  if(data.creditReviewed===true) return data;
+  const credit=/\b(no ?xau|no nhom [1-5]|no chu y|no nhom|qua han|tre han|cham tra|tre tra|cic|lich su tin dung|dang no|no kho doi)\b/;
+  const q=normalizeSearchText(text);
+  const recent=history.filter(turn=>turn.role==="user").slice(-4,-1);
+  const follow=/\b(gop|duyet|duoc|dc|ho so|tat toan|tra het)\b/.test(q);
+  if(!credit.test(q) && !(follow && recent.some(turn=>credit.test(normalizeSearchText(turn.text))))) return data;
+  return {
+    source:"credit-handoff",needsHuman:true,historySaved:data.historySaved,suppressProductCard:true,
+    text:"Shop chưa thể xác nhận kết quả duyệt hồ sơ. Bạn liên hệ đơn vị tài chính để kiểm tra lịch sử tín dụng nhé."
+  };
+}
+
 async function drain49(){
  const gen=generation49;
  aiChatBusy=true;
@@ -4356,6 +4369,7 @@ async function drain49(){
     data=await r.json();
    }
    if(gen!==generation49)return;
+   if(!human) data=checkCreditReply49(text,history,data);
    const reply=aiChatNormalizeReply(data.text).trim();
    const parts=Array.isArray(data.messages)?data.messages.map(x=>aiChatNormalizeReply(x).trim()).filter(Boolean):[];
    if(!parts.length&&reply)parts.push(...aiChatSplitReply(reply).filter(Boolean));
