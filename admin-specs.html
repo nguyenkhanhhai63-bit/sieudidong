@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V92</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V93</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V92</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V93</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V93</b> Nhật ký AI xuất tối đa 1.000 bản ghi, tự dọn các dòng đã lưu CSV và giữ tin mới.</p>
         <p><b>V92</b> Sửa nhận diện giờ mở cửa, quà tặng và mức trả góp. Hiện phiên bản API trong Chat website.</p>
         <p><b>V91</b> Chọn giọng chat và thời điểm AI viết lại phản hồi. Gỡ hai nút chèn quy tắc trùng với xử lý sẵn có.</p>
         <p><b>V90</b> AI diễn đạt câu trả lời theo hội thoại, kiểm tra giá và tình trạng hàng trước khi gửi.</p>
         <p><b>V89</b> Chat đọc Kiến thức Shop khi tư vấn, bám chính sách giao hàng và trả góp, đổi cách diễn đạt khi khách hỏi lại.</p>
-        <p><b>V88</b> Kiểm tra lịch sử tín dụng trong câu hỏi trước khi tư vấn trả góp và chặn câu mẫu từ API cũ.</p>
         
       </div>
     </details>
@@ -16359,6 +16359,7 @@ async function clearManualSpecs(){
   const next = get("sddDiagNext");
   const reload = get("sddDiagReload");
   const exportButton = get("sddDiagExport");
+  let exporting=false;
   const pageSize = 15;
   let records = [];
   let matches = [];
@@ -16438,7 +16439,8 @@ async function clearManualSpecs(){
     get("sddDiagCount").textContent = matches.length ? `${start + 1}–${start + visible.length} / ${matches.length} bản ghi` : "0 bản ghi";
     previous.disabled = page === 0;
     next.disabled = start + pageSize >= matches.length;
-    exportButton.disabled = !matches.length;
+    exportButton.disabled = exporting || loading || !matches.length;
+    exportButton.textContent = exporting ? "Đang xuất…" : "Xuất CSV và dọn ("+matches.length+")";
     panel.querySelectorAll("[data-diag-filter]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.diagFilter === filter.value)));
     renderDetail();
   }
@@ -16453,14 +16455,16 @@ async function clearManualSpecs(){
     if ([...provider.options].some(option => option.value === selected)) provider.value = selected;
   }
 
-  async function load() {
+  async function load(afterExport=false) {
+    if(exporting && afterExport!==true) return;
     if (loading || !document.body.classList.contains("authenticated")) return;
     loading = true;
+    exportButton.disabled=true;
     reload.disabled = true;
     status.textContent = "Đang tải nhật ký…";
     if (!loaded) render();
     try {
-      const response = await adminTrainingFetch("/api/admin/ai-diagnostics?limit=200", { cache: "no-store" });
+      const response = await adminTrainingFetch("/api/admin/ai-diagnostics?limit=1000", { cache: "no-store" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !Array.isArray(data.items)) throw new Error(data.error || "Không tải được nhật ký AI.");
       records = data.items.filter(item => item && typeof item === "object").map(describe).sort((a,b) => (b.at || 0) - (a.at || 0));
@@ -16469,7 +16473,7 @@ async function clearManualSpecs(){
       active = null;
       page = 0;
       updateSummary();
-      status.textContent = `Đã tải ${records.length} bản ghi gần nhất, tối đa 200 bản ghi.`;
+      status.textContent = `Đã tải ${records.length} bản ghi gần nhất, tối đa 1.000 bản ghi.`;
     } catch (error) {
       loadError = error.message || "Không tải được nhật ký AI.";
       status.textContent = loaded ? loadError + " Đang hiển thị dữ liệu đã tải trước đó." : loadError;
@@ -16516,21 +16520,84 @@ async function clearManualSpecs(){
     selected?.focus({ preventScroll: true });
     selected?.scrollIntoView({ block: "center" });
   });
-  exportButton.addEventListener("click", () => {
-    if (!matches.length) return;
-    const columns = ["at","provider","event","status","durationMs","question","answer","detail","sessionId"];
-    const quote = value => {
-      let text = String(value ?? "");
-      if (/^(?:\s*[=+@-]|[\t\r\n])/.test(text)) text = "'" + text;
-      return '"' + text.replace(/"/g, '""') + '"';
-    };
-    const csv = "\ufeff" + [columns.join(","), ...matches.map(entry => columns.map(key => quote(key === "at" ? dateLabel(entry.at) : entry.raw[key])).join(","))].join("\r\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "nhat-ky-ai-sieudidong.csv";
+  async function saveCsv(csv,filename){
+    if(typeof window.showSaveFilePicker==="function" && window.top===window){
+      const handle=await window.showSaveFilePicker({
+        suggestedName:filename,
+        types:[{description:"Nhật ký CSV",accept:{"text/csv":[".csv"]}}]
+      });
+      const stream=await handle.createWritable();
+      await stream.write(csv);
+      await stream.close();
+      return true;
+    }
+    const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+    const link=document.createElement("a");
+    link.href=url;
+    link.download=filename;
     link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    return new Promise(resolve=>{
+      const confirmSaved=document.createElement("button");
+      const cancel=document.createElement("button");
+      confirmSaved.type=cancel.type="button";
+      confirmSaved.className=cancel.className="secondary";
+      confirmSaved.textContent="Đã lưu file, dọn nhật ký";
+      cancel.textContent="Giữ nhật ký";
+      status.textContent="Kiểm tra file "+filename+" trong thư mục tải xuống. ";
+      function finish(saved){
+        confirmSaved.remove();
+        cancel.remove();
+        resolve(saved);
+      }
+      confirmSaved.onclick=()=>finish(true);
+      cancel.onclick=()=>finish(false);
+      exportButton.parentElement.append(confirmSaved,cancel);
+    });
+  }
+
+  exportButton.addEventListener("click",async()=>{
+    if(exporting || loading || !matches.length) return;
+    const batch=matches.slice();
+    const tokens=batch.map(entry=>entry.raw.exportToken);
+    exporting=true;
+    exportButton.disabled=reload.disabled=true;
+    let saved=false;
+    try{
+      const filename="nhat-ky-ai-"+new Date().toISOString().replace(/[:.]/g,"-")+".csv";
+      const columns=["at","provider","event","status","durationMs","question","answer","detail","sessionId","intent","id","timestampMs"];
+      const quote=value=>{
+        let text=String(value??"");
+        if(/^(?:\s*[=+@-]|[\t\r\n])/.test(text)) text="'"+text;
+        return '"'+text.replace(/"/g,'""')+'"';
+      };
+      const lines=batch.map(entry=>{
+        const row={...entry.raw,at:dateLabel(entry.at),timestampMs:entry.at,id:entry.raw.id||entry.raw.exportToken};
+        return columns.map(key=>quote(row[key])).join(",");
+      });
+      const csv="\ufeff"+[columns.join(","),...lines].join("\r\n");
+      saved=await saveCsv(csv,filename);
+      if(!saved){status.textContent="Đã giữ lại nhật ký.";return;}
+      if(!tokens.every(Boolean)) throw new Error("Cần cập nhật API nhật ký để dọn dữ liệu.");
+      const response=await adminTrainingFetch("/api/admin/ai-diagnostics",{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({exported:tokens})
+      });
+      const data=await response.json();
+      if(!response.ok || !Number.isInteger(data.removed)) throw new Error(data.error||"Chưa xác nhận được kết quả dọn nhật ký.");
+      records=records.filter(entry=>!batch.includes(entry));
+      active=null;
+      page=0;
+      updateSummary();
+      await load(true);
+      status.textContent="Đã xuất "+batch.length+" bản ghi, đã dọn "+data.removed+". "+status.textContent;
+    }catch(error){
+      status.textContent=saved?"Đã lưu CSV. "+error.message:
+        error.name==="AbortError"?"Đã hủy lưu, giữ lại nhật ký.":"Lưu CSV thất bại. "+error.message;
+    }finally{
+      exporting=false;
+      reload.disabled=false;
+      render();
+    }
   });
   render();
   if (!panel.hidden) load();
