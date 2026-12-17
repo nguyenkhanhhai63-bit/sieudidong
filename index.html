@@ -1477,6 +1477,85 @@ html body.shop21.sdd-home-all-mode #sddHomeAllProducts .sdd-category-more {
   html body.shop21:is(.sdd-home-all-mode,.shop-list,.shop-used):not(.detail-view-active) .sdd-catalog-toolbar .shopTitle{font-size:18px!important;gap:6px}
 }
 </style>
+
+<style id="chat-v87">
+@media(min-width:721px){
+  html body.ai-chat-open #aiChatPanel.chat49:not([hidden]){
+    width:min(460px,calc(100vw - 44px))!important;
+    height:min(720px,calc(100dvh - 40px))!important;
+    border-radius:24px!important;
+    box-shadow:0 20px 65px #14274238!important;
+  }
+}
+html body #aiChatPanel.chat49 .ai-chat-head{
+  padding:12px 16px!important;
+  min-height:68px!important;
+  background:linear-gradient(112deg,#bd4000,#dd5000 65%,#ec670e)!important;
+}
+#aiChatPanel.chat49 .ai-chat-head:before{display:none!important}
+#aiChatPanel.chat49 .ai-chat-brand img{width:40px!important;height:40px!important;border-radius:50%!important}
+#aiChatPanel.chat49 #chatStaffStatus{font-size:12px!important;font-weight:500!important}
+#aiChatPanel.chat49 #aiChatClose,#aiChatPanel.chat49 #aiChatMore{
+  width:40px!important;height:40px!important;border-radius:50%!important;
+  background:#ffffff24!important;border:1px solid #ffffff36!important;
+}
+html body #aiChatPanel.chat49 #aiChatMessages{
+  background:#f3f6fa!important;padding:18px 14px!important;
+  scrollbar-color:#c3cedc transparent;scroll-padding-bottom:12px;
+}
+#aiChatPanel.chat49 #aiChatMessages .ai-chat-bubble{
+  font-size:16px!important;line-height:1.52!important;padding:11px 14px!important;
+  box-shadow:0 2px 4px #24374909!important;
+}
+#aiChatPanel.chat49 #aiChatMessages .assistant .ai-chat-bubble{
+  background:white!important;color:#192b40!important;border:1px solid #dee6ef!important;
+  border-radius:5px 17px 17px 17px!important;
+}
+#aiChatPanel.chat49 #aiChatMessages .user .ai-chat-bubble{
+  background:#c84500!important;color:white!important;border-radius:17px 5px 17px 17px!important;
+}
+#aiChatPanel.chat49 #aiChatMessages .ai-chat-message-meta{
+  font-size:12px!important;font-weight:500!important;color:#556880!important;
+}
+#aiChatPanel.chat49 .ai-chat-day-divider span{background:#e3eaf2!important;color:#425676!important}
+#aiChatPanel.chat49 #topics49{background:white;border-color:#dfe6ef;padding:0 16px}
+#aiChatPanel.chat49 #topics49 summary{min-height:44px;font-size:15px;color:#253950;font-weight:650}
+#aiChatPanel.chat49 #aiChatSuggestions{padding:0 0 12px!important;margin:0!important}
+#aiChatPanel.chat49 #aiChatSuggestions button{
+  border:1px solid #f1d6c0!important;background:#fff8f1!important;color:#873509!important;
+  border-radius:12px!important;min-height:42px!important;font-size:14px!important;white-space:normal!important;
+}
+#aiChatPanel.chat49 #aiChatSuggestions button:hover{background:#ffe9d7!important}
+html body #aiChatPanel.chat49 #aiChatForm{
+  margin:0 12px 8px!important;width:auto!important;align-self:stretch!important;
+  border:1px solid #d6e0ec!important;border-radius:24px!important;
+  background:#f7f9fc!important;padding:4px!important;gap:2px!important;
+}
+#aiChatPanel.chat49 #aiChatForm:focus-within{border-color:#ed742d!important;box-shadow:0 0 0 3px #ff76141c!important}
+#aiChatPanel.chat49 #aiChatForm #aiChatInput{
+  border:0!important;box-shadow:none!important;background:transparent!important;
+  color:#192b40!important;padding:11px 5px!important;resize:none;
+}
+#aiChatPanel.chat49 #aiChatInput::placeholder{color:#62748a!important;font-weight:400!important}
+#aiChatPanel.chat49 #aiChatEmojiToggle{width:40px!important}
+#aiChatPanel.chat49 #aiChatSend{border-radius:50%!important}
+#aiChatPanel.chat49 #aiChatSend:disabled{background:#e4eaf2!important}
+#aiChatPanel.chat49 #aiChatSend:disabled svg{fill:#61758e!important}
+#aiChatPanel.chat49 #contact49{gap:8px;padding:0 12px max(12px,env(safe-area-inset-bottom))}
+#aiChatPanel.chat49 #contact49 a{
+  flex:1;justify-content:center;min-height:40px;border-radius:12px;
+  font-size:14px;background:#fff2e7;color:#933606;
+}
+#aiChatPanel.chat49 #contact49 a+a{background:#eaf3ff;color:#1458ad}
+#aiChatPanel.chat49 :is(button,summary,a):focus-visible{outline:3px solid #3985d5;outline-offset:2px}
+@media(max-width:380px),(max-height:510px){
+  html body #aiChatPanel.chat49 .ai-chat-head{min-height:56px!important;padding:8px 10px!important}
+  #aiChatPanel.chat49 #chatStaffName{font-size:15px!important}
+  #aiChatPanel.chat49 .ai-chat-brand{gap:6px!important}
+  #aiChatPanel.chat49 #contact49 a{font-size:12px}
+  #aiChatPanel.chat49 #aiChatMessages .ai-chat-bubble{padding:9px 11px!important}
+}
+</style>
 </head>
 <body class="shop21  ">
 
@@ -2114,7 +2193,7 @@ html body.shop21.sdd-home-all-mode #sddHomeAllProducts .sdd-category-more {
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8.5 14.2c1 1.35 2.15 2 3.5 2s2.5-.65 3.5-2"/></svg>
     </button>
     <textarea id="aiChatInput" rows="1" maxlength="1200" placeholder="Nhập tin nhắn..." aria-label="Nội dung tin nhắn"></textarea>
-    <button id="aiChatSend" type="submit">Gửi</button>
+    <button id="aiChatSend" aria-label="Gửi tin nhắn" type="submit">Gửi</button>
     <div id="aiChatEmojiPicker" class="ai-chat-emoji-picker" hidden aria-label="Biểu tượng cảm xúc">
       <button type="button" data-chat-emoji="🙂">🙂</button><button type="button" data-chat-emoji="😄">😄</button><button type="button" data-chat-emoji="😂">😂</button><button type="button" data-chat-emoji="😅">😅</button>
       <button type="button" data-chat-emoji="😍">😍</button><button type="button" data-chat-emoji="🥰">🥰</button><button type="button" data-chat-emoji="👍">👍</button><button type="button" data-chat-emoji="❤️">❤️</button>
@@ -2123,7 +2202,7 @@ html body.shop21.sdd-home-all-mode #sddHomeAllProducts .sdd-category-more {
     </div>
   </form>
 
-  <div id="contact49"><a href="tel:0353105423">0353 105 423</a><a href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer">Gặp nhân viên qua Zalo</a></div></section>
+  <div id="contact49"><a href="tel:0353105423">0353 105 423</a><a href="https://zalo.me/0353105423" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></div></section>
 
 <button id="zaloConsultBtn" class="zalo-float ai-first-help ai-round-float ai-chat-launcher ai-chat-pill" type="button" aria-label="Mở tư vấn Siêu Di Động" title="Chạm để mở tư vấn">
       <span class="ai-round-logo ai-simple-chat-icon" aria-hidden="true">
