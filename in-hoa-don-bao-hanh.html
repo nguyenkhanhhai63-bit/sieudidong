@@ -248,7 +248,7 @@ body{--gap:10px}.block,.tools,.peek{padding:13px}.fields{gap:10px}.machine-row{f
 <div id="invoice-history-status" role="status"></div>
 <div id="invoice-history-list" style="max-height:260px;overflow:auto;display:grid;gap:6px"></div>
 </div></details>
-<div id="invoice-save-status" role="status" style="margin:8px 0;font-size:13px"></div>
+<button id="offline-print" type="button" hidden>Tải bản hóa đơn về máy &amp; in A4</button><div id="invoice-save-status" role="status" style="margin:8px 0;font-size:13px"></div>
 <details style="margin:8px 0 12px"><summary>Mở phiếu máy cũ đã lưu</summary>
 <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
 <input id="invoice-receipt-code" aria-label="Mã phiếu" placeholder="Mã phiếu MC-…">
@@ -394,6 +394,7 @@ function updateInvoiceControls(){
  }
 }
 function resetReceipt(){
+ $("offline-print").hidden=true;
  receipt=null;
  receiptId="";
  $("invoice-paper-code").hidden=true;
@@ -425,7 +426,7 @@ async function requestReceipt(action,values){
  if(result.status===404&&(!result.data.error||result.data.error==="API admin không tồn tại")){
    result=await post("/api/admin/used-products",{warrantyRequest:payload});
    if(result.data.error==="Vui lòng nhập tên máy"||result.status===404&&!result.data.error){
-     throw new Error("Máy chủ chưa triển khai API lưu phiếu V111. Hãy cập nhật các file API và triển khai lại.");
+     throw Object.assign(new Error("Máy chủ chưa có chức năng lưu phiếu."),{offlineAllowed:true});
    }
  }
  if(!result.ok||!result.data.ok)throw new Error(result.data.error||"Không xử lý được phiếu.");
@@ -442,6 +443,28 @@ async function runInvoice(task){
  }
  finally{invoiceBusy=false;updateInvoiceControls()}
 }
+const offlinePrint=$("offline-print");
+document.addEventListener("input",()=>{offlinePrint.hidden=true});
+offlinePrint.onclick=()=>{
+ const badge=$("invoice-paper-code");
+ badge.textContent="Mã phiếu "+receiptId.toUpperCase();
+ badge.hidden=false;
+ const printStyles=Array.from(document.querySelectorAll("style"),s=>s.textContent).join("\n");
+ const paper=document.querySelector("main.paper").cloneNode(true);
+ const standalone="<meta charset=utf-8><title>Phiếu bán hàng</title><style>"+printStyles+
+   "\nhtml,body{display:block!important;height:auto!important;overflow:visible!important;background:white!important}.paper.invoice-a4{position:static!important;transform:none!important;margin:auto!important}</style>";
+ const file=new Blob(["<!doctype html><html lang=vi><head>",standalone,"</head><body>",paper.outerHTML,"</body></html>"],{type:"text/html;charset=utf-8"});
+ const url=URL.createObjectURL(file);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download=receiptId+".html";
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+ invoiceNotice("Đã yêu cầu tải bản hóa đơn. Giữ file để mở hoặc in lại. Phiếu này chưa có trong tra cứu bảo hành online.");
+ window.print();
+};
 for(const button of issueButtons)button.onclick=()=>runInvoice(async()=>{
  if(!receipt&&$("source").value==="used"){
    for(const id of ["customer","phone","machineName"]){
@@ -455,7 +478,16 @@ for(const button of issueButtons)button.onclick=()=>runInvoice(async()=>{
    values.phone=digits;
    values.price=Number(values.price.replace(/\D/g,""));
    receiptId ||= "mc-"+crypto.randomUUID().replaceAll("-","");
-   showReceipt((await requestReceipt("save",{...values,id:receiptId})).receipt);
+   try{
+     showReceipt((await requestReceipt("save",{...values,id:receiptId})).receipt);
+     $("offline-print").hidden=true;
+   }catch(error){
+     if(!error.offlineAllowed)throw error;
+     $("offline-print").hidden=false;
+     if(document.body.classList.contains("zoomed"))zoom(false);
+     invoiceNotice("Chưa lưu trên web. Bấm Tải bản hóa đơn về máy & in A4 để giữ thông tin khách và in ngay.",true);
+     return;
+   }
    if(historyPanel.open)loadReceiptHistory();
  }
  window.print();
