@@ -412,14 +412,21 @@ function showReceipt(doc){
  invoiceNotice("Đã lưu phiếu "+doc.id.toUpperCase()+". Khách có thể tra bảo hành bằng SĐT.");
 }
 async function requestReceipt(action,values){
- const response=await fetch("/api/admin/used-warranty",{method:"POST",credentials:"same-origin",
-   headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...values})});
- const data=await response.json().catch(()=>({}));
- if(response.status===404&&(data.error==="API admin không tồn tại"||!data.error)){
-   throw new Error("Website chưa có API lưu phiếu máy cũ. Cần cập nhật bản cập nhật đầy đủ trước khi in.");
+ const payload={action,...values};
+ async function post(url,body){
+   const response=await fetch(url,{method:"POST",credentials:"same-origin",
+     headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+   return {status:response.status,ok:response.ok,data:await response.json().catch(()=>({}))};
  }
- if(!response.ok||!data.ok)throw new Error(data.error||"Không xử lý được phiếu.");
- return data.receipt;
+ let result=await post("/api/admin/used-warranty",payload);
+ if(result.status===404&&(!result.data.error||result.data.error==="API admin không tồn tại")){
+   result=await post("/api/admin/used-products",{warrantyRequest:payload});
+   if(result.data.error==="Vui lòng nhập tên máy"||result.status===404&&!result.data.error){
+     throw new Error("Máy chủ chưa triển khai API lưu phiếu V110. Hãy cập nhật các file API và triển khai lại.");
+   }
+ }
+ if(!result.ok||!result.data.ok)throw new Error(result.data.error||"Không xử lý được phiếu.");
+ return result.data;
 }
 async function runInvoice(task){
  if(invoiceBusy)return;
@@ -445,12 +452,12 @@ for(const button of issueButtons)button.onclick=()=>runInvoice(async()=>{
    values.phone=digits;
    values.price=Number(values.price.replace(/\D/g,""));
    receiptId ||= "mc-"+crypto.randomUUID().replaceAll("-","");
-   showReceipt(await requestReceipt("save",{...values,id:receiptId}));
+   showReceipt((await requestReceipt("save",{...values,id:receiptId})).receipt);
  }
  window.print();
 });
 $("invoice-open").onclick=()=>runInvoice(async()=>{
- showReceipt(await requestReceipt("get",{id:$("invoice-receipt-code").value.trim(),phone:$("phone").value}));
+ showReceipt((await requestReceipt("get",{id:$("invoice-receipt-code").value.trim(),phone:$("phone").value})).receipt);
 });
 $("invoice-void").onclick=()=>{
  if(!receipt||!confirm("Hủy phiếu và gỡ khỏi kết quả tra cứu bảo hành?"))return;
@@ -471,11 +478,7 @@ const sheetLink=$("invoice-sheet-url");
 const sheetMessage=$("invoice-sheet-message");
 let sheetLoaded=false;
 async function sheetConfig(action,values={}){
- const response=await fetch("/api/admin/used-warranty",{method:"POST",credentials:"same-origin",
-   headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...values})});
- const data=await response.json().catch(()=>({}));
- if(!response.ok||!data.ok)throw new Error(data.error||"Không kết nối được API lưu phiếu.");
- return data.sheetUrl;
+ return (await requestReceipt(action,values)).sheetUrl;
 }
 async function updateSheetLink(action){
  const button=sheetForm.querySelector("button");
