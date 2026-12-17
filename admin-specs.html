@@ -9374,7 +9374,7 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V90</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V91</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9461,14 +9461,14 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V90</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V91</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V91</b> Chọn giọng chat và thời điểm AI viết lại phản hồi. Gỡ hai nút chèn quy tắc trùng với xử lý sẵn có.</p>
         <p><b>V90</b> AI diễn đạt câu trả lời theo hội thoại, kiểm tra giá và tình trạng hàng trước khi gửi.</p>
         <p><b>V89</b> Chat đọc Kiến thức Shop khi tư vấn, bám chính sách giao hàng và trả góp, đổi cách diễn đạt khi khách hỏi lại.</p>
         <p><b>V88</b> Kiểm tra lịch sử tín dụng trong câu hỏi trước khi tư vấn trả góp và chặn câu mẫu từ API cũ.</p>
         <p><b>V87</b> Làm mới khung chat, tăng cỡ chữ và mở rộng ô nhập, tách nút gọi và nhắn Zalo.</p>
-        <p><b>V86</b> Sửa bộ lọc thương hiệu Máy cũ, nhận diện Redmi thuộc Xiaomi và hiển thị các hãng có trong danh sách.</p>
         
       </div>
     </details>
@@ -9676,8 +9676,25 @@ body.authenticated #adminSidebar{background:linear-gradient(168deg,#172e4a,#101e
               <button type="button" id="ai-chat-tab-store" role="tab" aria-selected="false" tabindex="-1" aria-controls="ai-chat-store">Kiến thức Shop</button>
             </div>
             <div id="ai-chat-replies" class="ai-training-fields" role="tabpanel" aria-labelledby="ai-chat-tab-replies">
-            <div class="training-presets" id="trainingChatRules"><strong>Chèn quy tắc tư vấn</strong><button type="button" data-rule="accessory">Tra phụ kiện</button><button type="button" data-rule="unknown">Khi thiếu dữ liệu</button></div><div class="ai-field"><label for="aiChatInstructions">Cách AI tư vấn</label><textarea id="aiChatInstructions" maxlength="4000" rows="7" aria-describedby="ai-training-advice-hint"></textarea><small id="ai-training-advice-hint" class="ai-field-help">Cho AI biết cách tra cứu sản phẩm và xử lý câu hỏi chưa rõ.</small></div>
-            <div class="ai-field"><label for="aiChatMessageStyle">Cách nhắn tin với khách</label><textarea id="aiChatMessageStyle" maxlength="3000" rows="5" placeholder="VD: câu ngắn, viết tắt nhẹ, dùng nha/nè/á vừa phải, không văn phong tổng đài..."></textarea><small class="ai-field-help">Ô này điều khiển giọng chat, cách viết tắt, Gen Z/địa phương và cách tách ý thành từng tin.</small></div>
+            <fieldset class="chat-personality">
+              <legend>Trò chuyện tự nhiên</legend>
+              <label for="chatRewriteMode">Khi nào AI diễn đạt lại câu trả lời?</label>
+              <select id="chatRewriteMode">
+                <option value="always">Mỗi khi có câu trả lời từ dữ liệu shop</option>
+                <option value="repeat">Chỉ khi phát hiện câu trả lời bị lặp</option>
+                <option value="off">Dùng trực tiếp kết quả tra cứu</option>
+              </select>
+              <small id="chatModeHelp" aria-live="polite"></small>
+              <label for="chatVoicePreset">Giọng trò chuyện</label>
+              <select id="chatVoicePreset">
+                <option value="casual">Gần gũi như chat mạng xã hội</option>
+                <option value="brief">Ngắn gọn, đi thẳng vào câu hỏi</option>
+                <option value="formal">Lịch sự, chuyên nghiệp</option>
+                <option value="custom">Theo hướng dẫn riêng của shop</option>
+              </select>
+            </fieldset>
+            <div class="ai-field"><label for="aiChatInstructions">Cách AI tư vấn</label><textarea id="aiChatInstructions" maxlength="4000" rows="7" aria-describedby="ai-training-advice-hint"></textarea><small id="ai-training-advice-hint" class="ai-field-help">Cho AI biết cách tra cứu sản phẩm và xử lý câu hỏi chưa rõ.</small></div>
+            <div class="ai-field"><label for="aiChatMessageStyle">Hướng dẫn riêng về cách nhắn</label><textarea id="aiChatMessageStyle" maxlength="3000" rows="5" placeholder="VD: câu ngắn, viết tắt nhẹ, dùng nha/nè/á vừa phải, không văn phong tổng đài..."></textarea><small class="ai-field-help">Ô này điều khiển giọng chat, cách viết tắt, Gen Z/địa phương và cách tách ý thành từng tin.</small></div>
 
             <div class="ai-field"><label for="aiChatHandoffRules">Khi nào chuyển sang nhân viên</label><textarea id="aiChatHandoffRules" maxlength="1500" style="min-height:105px"></textarea></div>
 
@@ -10279,6 +10296,18 @@ const resetAiSettings=document.getElementById("resetAiSettings");
 const reloadAiSettings=document.getElementById("reloadAiSettings");
 const aiSettingsStatus=document.getElementById("aiSettingsStatus");
 const aiChatInstructions=document.getElementById("aiChatInstructions");
+const chatRewriteMode=document.getElementById("chatRewriteMode");
+const chatVoicePreset=document.getElementById("chatVoicePreset");
+function explainChatMode(){
+  const descriptions={
+    always:"AI đọc các tin gần đây để soạn lời nhắn. Chế độ này có thể tăng chi phí API và thời gian chờ.",
+    repeat:"AI chỉ viết lại khi kết quả giống lời nhắn gần đây, kể cả khi khác từ đệm.",
+    off:"Bỏ bước viết lại. AI vẫn xử lý các câu cần tư vấn và kiểm tra chính sách."
+  };
+  document.getElementById("chatModeHelp").textContent=descriptions[chatRewriteMode.value];
+}
+chatRewriteMode.addEventListener("change",explainChatMode);
+explainChatMode();
 const aiChatMessageStyle=document.getElementById("aiChatMessageStyle");
 const aiChatStaffNames=document.getElementById("aiChatStaffNames");
 const badgeField55=document.getElementById("badge55"),onlineField55=document.getElementById("online55");
@@ -11946,6 +11975,8 @@ function readAiChatLocalBackup(){
 
 function currentAiChatTrainingPayload(){
   return {
+    chatRewriteMode:chatRewriteMode.value,
+    chatVoicePreset:chatVoicePreset.value,
     chatInstructions:aiChatInstructions.value,
     chatMessageStyle:aiChatMessageStyle?.value||"",
     chatStaffNames:aiChatStaffNames?.value||"",chatBadge:badgeField55.value.trim(),chatOnline:onlineField55.value.trim(),
@@ -11967,6 +11998,9 @@ function currentAiChatTrainingPayload(){
 }
 
 function fillAiChatTraining(s={}){
+  chatRewriteMode.value=s.chatRewriteMode||"always";
+  chatVoicePreset.value=s.chatVoicePreset||"casual";
+  explainChatMode();
   if("chatInstructions" in s) aiChatInstructions.value=s.chatInstructions||"";
   if(aiChatMessageStyle && "chatMessageStyle" in s) aiChatMessageStyle.value=s.chatMessageStyle||"";
   if(aiChatStaffNames && "chatStaffNames" in s) aiChatStaffNames.value=s.chatStaffNames||"";
@@ -12040,7 +12074,7 @@ async function loadAiChatTraining(){
 
 
 ["input","change"].forEach(evt=>{
-  [aiChatInstructions,aiChatMessageStyle,aiChatStaffNames,badgeField55,onlineField55,aiChatTypingEnabled,aiChatInitialDelayMin,aiChatInitialDelayMax,aiChatBubbleDelayMin,aiChatBubbleDelayMax,aiChatInterMessageMin,aiChatInterMessageMax,aiChatWelcomeMessages,aiChatWelcomePrompt,aiChatStoreFacts,aiChatTechnicalKnowledge,aiChatHandoffRules,aiChatSuggestionsInput]
+  [chatRewriteMode,chatVoicePreset,aiChatInstructions,aiChatMessageStyle,aiChatStaffNames,badgeField55,onlineField55,aiChatTypingEnabled,aiChatInitialDelayMin,aiChatInitialDelayMax,aiChatBubbleDelayMin,aiChatBubbleDelayMax,aiChatInterMessageMin,aiChatInterMessageMax,aiChatWelcomeMessages,aiChatWelcomePrompt,aiChatStoreFacts,aiChatTechnicalKnowledge,aiChatHandoffRules,aiChatSuggestionsInput]
     .filter(Boolean)
     .forEach(el=>el.addEventListener(evt,()=>{
       try{ saveAiChatLocalBackup(currentAiChatTrainingPayload()); }catch(_){}
@@ -12122,6 +12156,7 @@ async function persistAiChatSettings(){
     }
 
     const saved=data.settings||{};
+    if(saved.chatRewriteMode!==payload.chatRewriteMode || saved.chatVoicePreset!==payload.chatVoicePreset) throw new Error("Máy chủ chưa lưu tùy chỉnh trò chuyện. Kiểm tra phiên bản API đào tạo AI.");
     fillAiChatTraining(saved);
     saveAiChatLocalBackup(saved);
 
@@ -19640,27 +19675,6 @@ body > .wrap, .wrap, main{
 @media(max-width:800px){#aiSettingsCard .ai-v408-tabs[role="tablist"]{grid-template-columns:repeat(2,minmax(0,1fr))}#aiSettingsCard .ai-v408-tabs .ai-v408-tab{padding:10px!important}}
 </style>
 <script>
-document.getElementById('trainingChatRules').addEventListener('click',event=>{
-  const rule=event.target.closest('[data-rule]')?.dataset.rule;
-  if(!rule) return;
-  const rules={
-    accessory:'Khi khách hỏi phụ kiện, kiểm tra danh mục phụ kiện theo tên, hãng và thông số trước khi báo giá hoặc tình trạng hàng.',
-    unknown:'Khi thiếu dữ liệu, hỏi lại chi tiết cần thiết hoặc cho khách biết thông tin nào chưa xác nhận. Ghi nhận câu hỏi nội bộ để Shop bổ sung.'
-  };
-  const field=document.getElementById('aiChatInstructions');
-  const next=[field.value.trimEnd(),rules[rule]].filter(Boolean).join('\n');
-  if(!field.value.includes(rules[rule])){
-    if(next.length>field.maxLength){
-      document.getElementById('aiChatSettingsStatus').textContent='Hướng dẫn đã đầy. Rút ngắn nội dung trước khi thêm quy tắc.';
-      field.focus();
-      return;
-    }
-    field.value=next;
-    field.dispatchEvent(new Event('input',{bubbles:true}));
-  }
-  field.focus();
-  document.getElementById('aiChatSettingsStatus').textContent='Bấm Lưu cài đặt chat để áp dụng hướng dẫn.';
-});
 document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEventListener('click',event=>{
   const button=event.target.closest('[data-training-preset]');
   if(!button) return;
@@ -19783,3 +19797,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   select('content');
 })();
 </script>
+
+<style>
+#aiSettingsCard .chat-personality {display:grid;gap:10px;min-width:0;margin:0;border:1px solid #d1dfea;border-radius:14px;padding:16px;background:#f5f9fd;color:#193952}
+#aiSettingsCard .chat-personality legend {font-size:18px;font-weight:700;padding:0 6px}
+#aiSettingsCard .chat-personality select {width:100%;min-width:0;max-width:100%;font-size:16px!important;min-height:46px;border:1px solid #cbd9e6;border-radius:9px;padding:8px;background:white;color:#17334f}
+#aiSettingsCard .chat-personality small {font-size:14px!important;line-height:1.5;color:#455e76}
+</style>
