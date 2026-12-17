@@ -9312,7 +9312,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V102";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V103";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9433,7 +9433,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V102</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V103</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9443,7 +9443,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V102</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V103</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -9524,14 +9524,14 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       </div>
     </div>
     <details id="releaseInfo">
-      <summary><strong>Siêu Di Động Admin <b>V102</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
+      <summary><strong>Siêu Di Động Admin <b>V103</b></strong><time datetime="2026-12-17">17/12/2026</time><span>Cập nhật gần đây</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div>
+        <p><b>V103</b> Thêm bộ lọc máy cũ đã bán và chưa bán khi lập hóa đơn.</p>
         <p><b>V102</b> Dàn lại hóa đơn bán hàng kiêm phiếu bảo hành để in A4.</p>
         <p><b>V101</b> Bỏ trang in phiếu riêng. Nút in từ danh sách Máy cũ mở thẳng mục In hóa đơn bảo hành.</p>
         <p><b>V100</b> Lưu và quản lý phiếu bán máy cũ ngay trong mục In hóa đơn bảo hành.</p>
         <p><b>V99</b> Lưu phiếu bán máy cũ và tra cứu bảo hành theo số điện thoại cùng dữ liệu KiotViet.</p>
-        <p><b>V98</b> Cải thiện thông báo đăng nhập và hướng dẫn giữ phiên trên thiết bị cá nhân.</p>
 
         
       </div>
@@ -12561,7 +12561,7 @@ adminTabs.addEventListener("click",e=>{
   if(showLabelPrint&&labelFrame&&!labelFrame.getAttribute("src"))labelFrame.setAttribute("src","/in-tem.html?v=14");
   const invoicePanel=document.getElementById("invoicePrintCard"),invoiceFrame=document.getElementById("invoicePrintFrame");
   if(invoicePanel){invoicePanel.classList.toggle("active",showInvoicePrint);invoicePanel.style.display=showInvoicePrint?"block":"none";}
-  if(showInvoicePrint&&invoiceFrame&&!invoiceFrame.getAttribute("src"))invoiceFrame.setAttribute("src","/in-hoa-don-bao-hanh.html?v=102");
+  if(showInvoicePrint&&invoiceFrame&&!invoiceFrame.getAttribute("src"))invoiceFrame.setAttribute("src","/in-hoa-don-bao-hanh.html?v=103");
 
   if(showSpecs){
     loadSpecLinksForAdmin().catch(e=>{
@@ -13912,7 +13912,7 @@ document.addEventListener("DOMContentLoaded",function(){
         const item={name:x.name||'',memory:x.memory||'',color:x.color||'',rom:x.rom||'',condition:x.condition||'',battery:x.battery||'',imei:x.imei||'',price:x.price||0,warranty:x.warranty||'6 tháng',accessories:x.accessories||'',note:x.note||'',source:x.source||''};
         sessionStorage.setItem('sdd_invoice_prefill',JSON.stringify(item));
         const frame=document.getElementById('invoicePrintFrame');
-        frame.setAttribute('src','/in-hoa-don-bao-hanh.html?v=102');
+        frame.setAttribute('src','/in-hoa-don-bao-hanh.html?v=103');
         document.querySelector('[data-tab="invoicePrint"]').click();
       }catch(err){toast('Không mở được phiếu bảo hành.','error')}
       return;
