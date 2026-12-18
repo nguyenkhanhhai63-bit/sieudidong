@@ -443,6 +443,11 @@ body.a4-print-layout .sheet-heading { position:absolute; top:3mm; left:4mm; righ
 body.a4-print-layout .sheet-heading strong { font-size:15pt; }
 body.a4-print-layout .sheet-heading span { font-size:8pt; }
 body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .grid { top:14mm!important; }
+.sheet .tbl col.col-condition { width:14%; }
+.sheet .tbl th:nth-child(4) { font-size:.72em!important; }
+.sheet .tbl td.condition { text-align:center; color:#176348; }
+.sheet .tbl td.condition-used { color:#974309; }
+.sheet .tbl td.price .v896-fit-text { transform-origin:right center; }
 .sheet { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 </style>
 </head>
@@ -654,6 +659,11 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
   function classify(it){if(it.type==='tablet')return groups.find(g=>g.id==='tablet');return groups.find(g=>g.id!=='tablet'&&g.match(it.name))||dynamicBrandGroup(it.name)}
   function formatPrice(n){return n?n.toLocaleString('vi-VN'):'Liên hệ'}
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+  function priceCondition(it){
+    const label=it.condition||[it.rawName,it.name].filter(Boolean).join(' ');
+    if(/(?:^|[^\p{L}\p{N}])(?:like[\s-]*new|hàng\s+lướt|máy\s+cũ|đã\s+qua\s+sử\s+dụng|cũ)(?=$|[^\p{L}\p{N}])/iu.test(label))return 'Hàng lướt';
+    return 'Hàng mới';
+  }
   function pickLowestVariants(list){
     // v873: mỗi model + mỗi loại ROM là một dòng riêng.
     // Nếu model không có thuộc tính ROM thì vẫn chỉ hiện 1 dòng như cũ.
@@ -661,7 +671,7 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
     // Nếu model hết toàn bộ: vẫn hiển thị và lấy phiên bản có giá thấp nhất.
     const grouped=new Map();
     list.filter(it=>it&&it.price>0).forEach(it=>{
-      const key=modelKey(it);
+      const key=modelKey(it)+"|"+priceCondition(it);
       if(!grouped.has(key))grouped.set(key,[]);
       grouped.get(key).push(it);
     });
@@ -723,10 +733,10 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
     });
   }
   function panelHtml(g,arr){
-    const w=v894ColumnWidths(arr);
+    const w=v894ColumnWidths(arr).map(width=>width*.86);
     const vars='--col-name:'+w[0]+'%;--col-memory:'+w[1]+'%;--col-color:'+w[2]+'%;--col-price:'+w[3]+'%;';
-    const cols='<colgroup><col class="col-name"><col class="col-memory"><col class="col-color"><col class="col-price"></colgroup>';
-    return '<section class="panel" style="--accent:'+g.accent+';'+vars+'"><div class="panel-title">'+g.title+'</div><table class="tbl">'+cols+'<thead><tr><th>TÊN MÁY</th><th>BỘ NHỚ</th><th>MÀU</th><th>GIÁ BÁN</th></tr></thead><tbody>'+arr.map(it=>'<tr><td title="'+escapeHtml(displayName(it))+'"><span class="v896-fit-text">'+escapeHtml(displayName(it))+'</span></td><td><span class="v896-fit-text">'+escapeHtml(it.memory)+'</span></td><td title="'+escapeHtml(displayColor(it))+'"><span class="v896-fit-text">'+escapeHtml(displayColor(it))+'</span></td><td class="price"><span class="v896-fit-text">'+formatPrice(it.price)+'</span></td></tr>').join('')+'</tbody></table></section>'
+    const cols='<colgroup><col class="col-name"><col class="col-memory"><col class="col-color"><col class="col-condition"><col class="col-price"></colgroup>';
+    return '<section class="panel" style="--accent:'+g.accent+';'+vars+'"><div class="panel-title">'+g.title+'</div><table class="tbl">'+cols+'<thead><tr><th>TÊN MÁY</th><th>BỘ NHỚ</th><th>MÀU</th><th>TÌNH TRẠNG</th><th>GIÁ BÁN</th></tr></thead><tbody>'+arr.map(it=>{const condition=priceCondition(it);return '<tr><td title="'+escapeHtml(displayName(it))+'"><span class="v896-fit-text">'+escapeHtml(displayName(it))+'</span></td><td><span class="v896-fit-text">'+escapeHtml(it.memory)+'</span></td><td title="'+escapeHtml(displayColor(it))+'"><span class="v896-fit-text">'+escapeHtml(displayColor(it))+'</span></td><td class="condition'+(condition==='Hàng lướt'?' condition-used':'')+'"><span class="v896-fit-text">'+condition+'</span></td><td class="price"><span class="v896-fit-text">'+formatPrice(it.price)+'</span></td></tr>'}).join('')+'</tbody></table></section>'
   }
   function render(){
     const q=(search.value||'').trim().toLocaleLowerCase('vi'); left.innerHTML='';right.innerHTML='';
@@ -1060,6 +1070,7 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
         const mem=apiMemory(p,v),memory=mem?mem.label:'—',memoryRank=mem?mem.rank:999999;
         const safeColor=cleanColorForMemory(apiColor(p,v),memory);
         const rawName=[p?.name,v?.name].filter(Boolean).join(' ');
+        const condition=attrValue(v?.attributes||[],['tình trạng','condition'])||attrValue(p?.attributes||[],['tình trạng','condition']);
         let rom=romType({name:rawName});
         if(!rom){
           const attrs=[];
@@ -1068,7 +1079,7 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
           const rv=attrValue(attrs,['rom','rom / ngôn ngữ','rom/ngôn ngữ','ngôn ngữ','language']);
           rom=romType({name:String(rv||'')});
         }
-        out.push({name:model,rawName,rom,price,memory,memoryRank,color:safeColor,type,stock:onHand>0,onHand});
+        out.push({name:model,rawName,condition,rom,price,memory,memoryRank,color:safeColor,type,stock:onHand>0,onHand});
       });
     });
     return out;
