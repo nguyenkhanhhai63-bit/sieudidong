@@ -1,4 +1,5 @@
 const handlers = {
+  "used-warranty": () => import("../../lib/admin-api/used-warranty.js"),
   "r2-images": () => import("../../lib/admin-api/r2-images.js"),
   "kiot-serials": () => import("../../lib/admin-api/kiot-serials.js"),
   "ai-settings": () => import("../../lib/admin-api/ai-settings.js"),
