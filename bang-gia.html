@@ -424,6 +424,27 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
 /* Bỏ width cứng cũ; colgroup V894 là nguồn duy nhất quyết định độ rộng */
 .tbl th:nth-child(1),.tbl th:nth-child(2),.tbl th:nth-child(3),.tbl th:nth-child(4){width:auto!important;}
 </style>
+
+<style id="price-sheet-v114">
+.sheet { --sheet-rule: #dce3ed; color: #17243a; }
+.sheet-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; margin-bottom:5px; border-bottom:2px solid #e65304; flex:none; }
+.sheet-heading strong { font-size:clamp(15px,2vw,25px); line-height:1.1; }
+.sheet-heading span { font-size:clamp(9px,1vw,12px); font-weight:700; color:#9a360c; }
+.sheet .panel { border:1px solid var(--sheet-rule) !important; border-radius:5px; }
+.sheet .panel-title { background:#f0f4f9 !important; color:#17243a !important; border-left:4px solid var(--accent); text-align:left; justify-content:flex-start!important; }
+.sheet .tbl th { background:#fff!important; color:#46566c!important; }
+.sheet .tbl th,.sheet .tbl td { border:0!important; border-bottom:1px solid var(--sheet-rule)!important; }
+.sheet .tbl tbody tr:nth-child(odd) { background:#f6f8fb; }
+.sheet .tbl td:nth-child(2),.sheet .tbl td:nth-child(3) { font-weight:400!important; color:#37475d; }
+.sheet .tbl td.price,.sheet .tbl th:last-child { text-align:right; }
+.sheet .tbl td.price { color:#a33408; }
+.sheet .foot { background:#eef2f7!important; color:#29384d!important; border-radius:4px; }
+body.a4-print-layout .sheet-heading { position:absolute; top:3mm; left:4mm; right:4mm; height:9mm; padding:0 1mm; margin:0; }
+body.a4-print-layout .sheet-heading strong { font-size:15pt; }
+body.a4-print-layout .sheet-heading span { font-size:8pt; }
+body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .grid { top:14mm!important; }
+.sheet { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+</style>
 </head>
 <body>
 <script>
@@ -439,7 +460,8 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
     <p>Bảng giá tự động: hiển thị toàn bộ model đang bán, kể cả còn hàng hoặc hết hàng. Nếu model còn hàng sẽ ưu tiên phiên bản còn hàng có giá thấp nhất; nếu hết toàn bộ sẽ lấy phiên bản có giá thấp nhất.</p>
     <div class="toolbar"><input id="search" class="search" type="search" placeholder="Tìm tên máy..."><div id="syncStatus" class="status">Đang đồng bộ giá từ website...</div></div>
   </section>
-  <section class="sheet">
+  <section class="sheet" aria-label="Bảng giá theo hãng">
+    <header class="sheet-heading"><strong>Bảng giá điện thoại &amp; máy tính bảng</strong><span>SIÊU DI ĐỘNG · VNĐ</span></header>
     <div class="grid">
       <div class="col" id="leftCol"></div>
       <div class="col" id="rightCol"></div>
@@ -626,8 +648,8 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
   function displayColor(it){
     const m=customColors();
     const custom=cleanColorForMemory(String(m[modelKey(it)]||'').trim(),it.memory);
-    if(custom!=='—')return custom;
-    return cleanColorForMemory(it.color||'—',it.memory);
+    const colors=custom!=='—'?custom:cleanColorForMemory(it.color||'—',it.memory);
+    return colors.split('|').map(color=>color.trim()).join(' · ');
   }
   function classify(it){if(it.type==='tablet')return groups.find(g=>g.id==='tablet');return groups.find(g=>g.id!=='tablet'&&g.match(it.name))||dynamicBrandGroup(it.name)}
   function formatPrice(n){return n?n.toLocaleString('vi-VN'):'Liên hệ'}
@@ -759,7 +781,9 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
     const pad=parseFloat(sheetStyle.paddingTop||0)+parseFloat(sheetStyle.paddingBottom||0);
     const footH=foot?foot.getBoundingClientRect().height:0;
     const footMargin=foot?parseFloat(getComputedStyle(foot).marginTop||0):0;
-    const available=Math.max(0,sheet.clientHeight-pad-footH-footMargin-3);
+    const title=sheet.querySelector(".sheet-heading");
+    const titleHeight=title.offsetHeight+parseFloat(getComputedStyle(title).marginBottom);
+    const available=Math.max(0,sheet.clientHeight-pad-titleHeight-footH-footMargin-3);
     grid.style.height=available+'px';
 
     const applyLayout=(scale)=>{
@@ -819,7 +843,7 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
     void sheet.offsetHeight;
     const rect=sheet.getBoundingClientRect();
     const mmPx=rect.width/297;
-    const top=4*mmPx, footerReserve=10*mmPx, bottom=3*mmPx;
+    const top=14*mmPx, footerReserve=10*mmPx, bottom=3*mmPx;
     const available=Math.max(1,rect.height-top-footerReserve-bottom);
     const natural=Math.max(grid.scrollHeight,grid.getBoundingClientRect().height);
     let scale=natural>0?Math.min(1,available/natural):1;
