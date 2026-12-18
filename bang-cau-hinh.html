@@ -149,7 +149,40 @@ body>header,nav,.editor,.bar,details,.loading-mask{display:none!important}
 main,.proof,.paperArea,.page-wrap{display:block!important;position:static!important;visibility:visible!important;padding:0!important;margin:0!important;overflow:visible!important;height:auto!important;width:auto!important}
 .sheet{transform:none!important}
 }
-</style></head>
+</style>
+<style id="config-sheet-v116">
+.sheet { color:#15243a; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+.sheet .sheet-head {
+  min-height:14mm; grid-template-columns:minmax(0,1fr) auto;
+  background:#fff; color:#15243a; border-bottom:1mm solid #e95405;
+  border-radius:0; padding:0 0 1.6mm; margin-bottom:1.6mm;
+}
+.sheet-head::before,.sheet-head::after,.group-title::after { content:none; }
+.sheet-title { padding:0; text-transform:none; font-size:17pt; letter-spacing:0; }
+.sheet-brand { display:block; color:#9f3509; font-size:7pt; font-weight:700; margin-bottom:.8mm; }
+.sheet .updated { background:#fff3e9; color:#87340e; border:0; padding:1.1mm 2mm; }
+.sheet .group-title {
+  width:100%; padding:0 2mm; background:#edf2f8;
+  color:#1b304a; border-left:1mm solid var(--group-accent,#66778b);
+}
+.group.xiaomi { --group-accent:#ec560c; }
+.group.vivo { --group-accent:#2855bd; }
+.group.oneplus { --group-accent:#c52d35; }
+.group.oppo { --group-accent:#287539; }
+.group.honor { --group-accent:#b47713; }
+.sheet th,.sheet td { border:0; border-bottom:.2mm solid #dae2ed; }
+.sheet th { background:#fff; color:#43566d; }
+.sheet tbody tr:nth-child(odd) { background:#f5f7fa; }
+.sheet th:nth-child(-n+3),.sheet td:nth-child(-n+3) { text-align:left; overflow-wrap:anywhere; }
+.sheet .c-name { width:31%; }
+.sheet .c-screen { width:25%; }
+.sheet .c-chip { width:24%; }
+.sheet .c-battery { width:11%; }
+.sheet .c-charge { width:9%; }
+.sheet td:nth-child(n+4) { font-variant-numeric:tabular-nums; }
+.sheet .missing { color:#66778b; }
+</style>
+</head>
 <body>
 <script>
 (function(){
@@ -187,7 +220,7 @@ main,.proof,.paperArea,.page-wrap{display:block!important;position:static!import
 <div class="paperArea"><div class="page-wrap">
 <section class="sheet" id="sheet">
     <div class="sheet-head">
-      <div class="sheet-title">Danh sách cấu hình điện thoại</div>
+      <div class="sheet-title"><span class="sheet-brand">SIÊU DI ĐỘNG</span>Bảng cấu hình sản phẩm</div>
       <div class="updated" id="updated"></div>
     </div>
     <div class="groups" id="groups"></div>
