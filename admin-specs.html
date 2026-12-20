@@ -9312,7 +9312,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V119";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V120";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9412,14 +9412,14 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V119" title="Lịch sử cập nhật"><b>V119</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V120" title="Lịch sử cập nhật"><b>V120</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-17">17/12/2026</time>
+        <p><b>V120</b> Thu gọn bảng cấu hình A4 và thêm màu theo hãng.</p>
         <p><b>V119</b> Tối ưu diện tích và độ rõ chữ trên bảng cấu hình A4.</p>
         <p><b>V118</b> In đậm bảng giá và phân cách màu bằng dấu |.</p>
         <p><b>V117</b> Tăng cỡ chữ và bỏ dải tiêu đề trên bảng giá A4.</p>
         <p><b>V116</b> Thiết kế lại bảng cấu hình A4 dọc.</p>
-        <p><b>V115</b> Thêm cột tình trạng hàng trên bảng giá A4.</p>
         </div>
     </details></div>
       <p id="adminPageSubtitle">Theo dõi hoạt động website Siêu Di Động</p>
@@ -9455,7 +9455,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V119</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V120</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9465,7 +9465,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V119</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V120</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -12539,7 +12539,7 @@ adminTabs.addEventListener("click",e=>{
     const active=tab==='configTable';
     cfgPage.style.display=active?'block':'none';
     cfgPage.classList.toggle('active',active);
-    if(active&&!cfgFrame.getAttribute('src'))cfgFrame.src='/bang-cau-hinh.html?admin=1&embed=1&v=119';
+    if(active&&!cfgFrame.getAttribute('src'))cfgFrame.src='/bang-cau-hinh.html?admin=1&embed=1&v=120';
     cfgFrame.contentWindow?.postMessage({configActive:active},location.origin);
   }
   const showInvoicePrint = tab==="invoicePrint";

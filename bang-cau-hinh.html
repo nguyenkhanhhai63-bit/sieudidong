@@ -16,7 +16,6 @@
 .toolbar h1{font-size:18px;margin:0 12px 0 0}.toolbar .status{font-size:12px;color:var(--muted);margin-right:auto}.btn{height:38px;border:1px solid #d0d5dd;border-radius:9px;background:#fff;padding:0 14px;font-weight:700;cursor:pointer}.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}.search{height:38px;min-width:260px;border:1px solid #d0d5dd;border-radius:9px;padding:0 12px;font:inherit}
 .filters{width:100%;display:flex;gap:6px;overflow:auto;padding-top:2px}.chip{border:1px solid #d0d5dd;background:#fff;border-radius:999px;padding:7px 12px;white-space:nowrap;font-weight:700;font-size:12px;cursor:pointer}.chip.active{background:#fff1e8;border-color:#ffb786;color:#d94800}
 .page-wrap{padding:18px;display:flex;justify-content:center}.sheet{width:210mm;height:297mm;background:#fff;box-shadow:0 2px 16px rgba(15,23,42,.18);padding:4.5mm 4.5mm 5mm;position:relative;overflow:hidden}
-.sheet-head{min-height:18mm;display:grid;grid-template-columns:minmax(0,1fr) 34mm;align-items:center;gap:3mm;background:linear-gradient(105deg,#ff4f00 0%,#ff6200 62%,#f24a00 100%);color:#fff;padding:2.6mm 3.2mm;margin-bottom:1.8mm;border-radius:2mm;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet-head:before{content:"";position:absolute;left:0;right:0;bottom:0;height:1mm;background:rgba(255,255,255,.22)}.sheet-head:after{content:"";position:absolute;right:31mm;top:-14mm;width:42mm;height:42mm;border:1.2mm solid rgba(255,255,255,.13);border-radius:50%}.sheet-title{position:relative;z-index:1;text-align:left;font-size:15.2pt;line-height:1.12;font-weight:700;text-transform:uppercase;letter-spacing:.2px;padding:0 2mm}.updated{position:relative;z-index:1;justify-self:end;text-align:center;font-size:7.2pt;font-weight:700;line-height:1.25;white-space:nowrap;background:rgba(255,255,255,.16);border:.25mm solid rgba(255,255,255,.32);padding:1.4mm 2mm;border-radius:99px}
 .groups{display:flex;flex-direction:column;gap:var(--cfg-group-gap);transform-origin:top left;transform:scale(var(--cfg-scale));width:calc(100% / var(--cfg-scale))}.group{break-inside:avoid}.group-title{height:var(--cfg-title-h);width:max-content;min-width:0;max-width:none;padding-right:14mm;display:flex;align-items:center;color:#fff;font-size:var(--cfg-title-font);font-weight:700;padding:0 14mm 0 3mm;position:relative;overflow:hidden}.group-title:after{content:"";position:absolute;right:0;top:0;border-top:7mm solid rgba(255,255,255,.96);border-left:7mm solid transparent;width:0}.group.xiaomi .group-title{background:var(--orange)}.group.vivo .group-title{background:var(--blue)}.group.oneplus .group-title{background:var(--red)}.group.oppo .group-title{background:#61952e}.group.honor .group-title{background:var(--honor)}.group.tablet .group-title{background:#6b7280}.group.apple .group-title{background:#3f3f46}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--cfg-font)}th,td{border:1px solid #cfd4da;padding:var(--cfg-cell-y) var(--cfg-cell-x);line-height:1.1;vertical-align:middle}th{font-size:var(--cfg-head-font);font-weight:700;text-align:center;background:#fafafa}td:first-child{font-weight:700;text-align:center}td:not(:first-child){text-align:center}.c-name{width:26%}.c-screen{width:25%}.c-chip{width:22%}.c-battery{width:13%}.c-charge{width:14%}.missing{color:#9ca3af}.sheet-foot{position:absolute;left:4.5mm;right:4.5mm;bottom:3mm;display:flex;justify-content:space-between;color:#777;font-size:6.7pt;border-top:1px solid #e5e7eb;padding-top:1.4mm}.loading-mask{position:absolute;inset:0;background:rgba(255,255,255,.88);display:grid;place-items:center;font-weight:700;z-index:10}.loading-mask[hidden]{display:none}
 @media(max-width:900px){.page-wrap{padding:8px;overflow:auto;justify-content:flex-start}.sheet{transform-origin:top left}.search{min-width:180px;flex:1}}
@@ -150,27 +149,21 @@ main,.proof,.paperArea,.page-wrap{display:block!important;position:static!import
 .sheet{transform:none!important}
 }
 </style>
-<style id="config-sheet-v119">
+<style id="config-sheet-v120">
 .sheet { color:#15243a; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-.sheet .sheet-head {
-  min-height:9mm; grid-template-columns:minmax(0,1fr) auto;
-  background:#fff; color:#15243a; border-bottom:.45mm solid #e95405;
-  border-radius:0; padding:0 0 .8mm; margin-bottom:.8mm;
-}
-.sheet-head::before,.sheet-head::after,.group-title::after { content:none; }
-.sheet-title { padding:0; text-transform:none; font-size:13pt; letter-spacing:0; }
-.sheet .updated { background:#fff3e9; color:#87340e; border:0; padding:1.1mm 2mm; }
+.group-title::after { content:none; }
 .sheet .group-title {
-  width:100%; padding:0 2mm; background:#edf2f8!important;
-  color:#1b304a; border-left:1mm solid var(--group-accent,#66778b);
+  width:100%; padding:0 2mm; background:var(--group-accent,#46596e)!important;
+  color:#fff;
 }
-.group.xiaomi { --group-accent:#ec560c; }
+.group.xiaomi { --group-accent:#b8410b; }
 .group.vivo { --group-accent:#2855bd; }
 .group.oneplus { --group-accent:#c52d35; }
 .group.oppo { --group-accent:#287539; }
-.group.honor { --group-accent:#b47713; }
+.group.honor { --group-accent:#89580a; }
 .sheet th,.sheet td { font-weight:700; border:0; border-bottom:.2mm solid #dae2ed; }
-.sheet th { background:#fff; color:#43566d; }
+.sheet th { background:#eef4fb; color:#243b55; }
+.sheet .sheet-foot { padding-top:.55mm; color:#874018; border-color:#e8ccb9; font-weight:700; }
 .sheet tbody tr:nth-child(odd) { background:#f5f7fa; }
 .sheet th:nth-child(-n+3),.sheet td:nth-child(-n+3) { text-align:left; overflow-wrap:anywhere; }
 .sheet .c-name { width:31%; }
@@ -218,12 +211,8 @@ main,.proof,.paperArea,.page-wrap{display:block!important;position:static!import
       </div></details>
 <div class="paperArea"><div class="page-wrap">
 <section class="sheet" id="sheet">
-    <div class="sheet-head">
-      <div class="sheet-title">Bảng cấu hình sản phẩm</div>
-      <div class="updated" id="updated"></div>
-    </div>
     <div class="groups" id="groups"></div>
-    <div class="sheet-foot"><span>SIÊU DI ĐỘNG</span><span>Thông số được tổng hợp tự động từ dữ liệu sản phẩm trên website</span></div>
+    <div class="sheet-foot"><span>SIÊU DI ĐỘNG</span><span id="updated"></span></div>
     <div class="loading-mask" id="loading">Đang lấy cấu hình sản phẩm...</div>
   </section>
 </div></div></section></main>
@@ -369,7 +358,7 @@ function loadAdjust(){try{adjust=Object.assign(adjust,JSON.parse(localStorage.ge
 function saveAdjust(){try{localStorage.setItem(ADJUST_KEY,JSON.stringify(adjust))}catch{};scheduleCloudSave()}
 function syncAdjustUI(){const a=$('#autoFitA4');if(a)a.checked=!!adjust.auto;[['fontRange','fontVal','font'],['rowRange','rowVal','row'],['gapRange','gapVal','gap'],['scaleRange','scaleVal','scale']].forEach(([r,v,k])=>{if($('#'+r))$('#'+r).value=adjust[k];if($('#'+v))$('#'+v).textContent=Math.round(adjust[k])+'%'});const disabled=!!adjust.auto;document.querySelectorAll('#fontRange,#rowRange,#gapRange,#scaleRange').forEach(el=>el.disabled=disabled)}
 function applyAdjust(runFit=true){const st=$('#sheet')?.style;if(!st)return;st.setProperty('--cfg-font',(7.8*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-head-font',(6.8*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-cell-y',(.28*adjust.row/100).toFixed(3)+'mm');st.setProperty('--cfg-cell-x',(1.1*Math.max(.88,adjust.font/100)).toFixed(3)+'mm');st.setProperty('--cfg-group-gap',(.85*adjust.gap/100).toFixed(3)+'mm');st.setProperty('--cfg-title-h',(4*Math.max(.85,adjust.row/100)).toFixed(3)+'mm');st.setProperty('--cfg-title-font',(8.5*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-scale',(adjust.scale/100).toFixed(4));if(runFit&&adjust.auto)autoFitA4()}
-function a4Metrics(){const sheet=$('#sheet'),head=$('.sheet-head'),foot=$('.sheet-foot');if(!sheet||!head||!foot)return null;const cs=getComputedStyle(sheet);const pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;const max=sheet.clientHeight-pt-pb-head.offsetHeight-foot.offsetHeight-18;return{sheet,max,h:groupsEl.scrollHeight}}
+function a4Metrics(){const sheet=$('#sheet'),foot=$('.sheet-foot');if(!sheet||!foot)return null;const cs=getComputedStyle(sheet);const pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;const max=sheet.clientHeight-pt-pb-foot.offsetHeight-12;return{sheet,max,h:groupsEl.scrollHeight}}
 function setFitBadge(ok,msg){const b=$('#fitBadge');if(!b)return;b.textContent=msg|| (ok?'Vừa 1 trang A4':'Đang vượt A4');b.classList.toggle('warn',!ok)}
 const keys=['screen','chip','battery','charge'];
 const complete=x=>keys.every(k=>x[k]&&x[k]!=='—');
