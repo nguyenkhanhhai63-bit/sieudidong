@@ -173,8 +173,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
     line-height:1!important;
   }
   .sheet .tbl td{
-    font-size:calc(7.45pt * var(--print-density,1))!important;
-    padding:calc(.38mm * var(--print-density,1)) calc(.44mm * var(--print-density,1))!important;
+    font-size:calc(8.25pt * var(--print-density,1))!important;
+    padding:calc(.25mm * var(--print-density,1)) calc(.44mm * var(--print-density,1))!important;
     line-height:1.02!important;
   }
   .sheet .foot{padding:calc(.58mm * var(--print-density,1)) .9mm!important;}
@@ -196,7 +196,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   .sheet .col{gap:calc(.65mm * var(--print-density,1) * var(--manual-gap,1))!important;}
   .sheet .panel-title{font-size:calc(8.6pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.62mm * var(--print-density,1) * var(--manual-row,1)) calc(.82mm * var(--print-density,1))!important;}
   .sheet .tbl th{font-size:calc(6.65pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.30mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;}
-  .sheet .tbl td{font-size:calc(7.45pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.38mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;}
+  .sheet .tbl td{font-size:calc(8.25pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.25mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;}
 }
 
 
@@ -212,7 +212,7 @@ body.admin-a4-preview .sheet .tbl{height:auto!important;}
 body.admin-a4-preview .sheet .tbl tbody tr,body.admin-a4-preview .sheet .tbl thead tr{height:auto!important;min-height:0!important;}
 body.admin-a4-preview .sheet .panel-title{display:block!important;min-height:0!important;height:auto!important;font-size:calc(8.6pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.62mm * var(--print-density,1) * var(--manual-row,1)) calc(.82mm * var(--print-density,1))!important;line-height:1!important;}
 body.admin-a4-preview .sheet .tbl th{font-size:calc(6.65pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.30mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;line-height:1!important;}
-body.admin-a4-preview .sheet .tbl td{font-size:calc(7.45pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.38mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;line-height:1.02!important;}
+body.admin-a4-preview .sheet .tbl td{font-size:calc(8.25pt * var(--print-density,1) * var(--manual-font,1))!important;padding:calc(.25mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;line-height:1.02!important;}
 body.admin-a4-preview .sheet .foot{position:absolute!important;left:4mm!important;right:4mm!important;bottom:3mm!important;margin:0!important;padding:calc(.58mm * var(--print-density,1)) .9mm!important;z-index:3!important;}
 body.admin-a4-preview .sheet .foot b{font-size:calc(6.7pt * var(--print-density,1))!important;}
 body.admin-a4-preview .sheet .foot span{font-size:calc(6.25pt * var(--print-density,1))!important;}
@@ -321,8 +321,8 @@ body.admin-a4-preview.a4-print-layout .sheet .tbl th, body.a4-print-layout .shee
   padding:calc(.30mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;line-height:1!important;
 }
 body.admin-a4-preview.a4-print-layout .sheet .tbl td, body.a4-print-layout .sheet .tbl td{
-  font-size:calc(7.45pt * var(--print-density,1) * var(--manual-font,1))!important;
-  padding:calc(.38mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;line-height:1.02!important;
+  font-size:calc(8.25pt * var(--print-density,1) * var(--manual-font,1))!important;
+  padding:calc(.25mm * var(--print-density,1) * var(--manual-row,1)) calc(.44mm * var(--print-density,1))!important;line-height:1.02!important;
 }
 body.admin-a4-preview.a4-print-layout .sheet .foot, body.a4-print-layout .sheet .foot{
   position:absolute!important;left:4mm!important;right:4mm!important;bottom:3mm!important;width:auto!important;margin:0!important;
@@ -427,9 +427,6 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
 
 <style id="price-sheet-v114">
 .sheet { --sheet-rule: #dce3ed; color: #17243a; }
-.sheet-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; margin-bottom:5px; border-bottom:2px solid #e65304; flex:none; }
-.sheet-heading strong { font-size:clamp(15px,2vw,25px); line-height:1.1; }
-.sheet-heading span { font-size:clamp(9px,1vw,12px); font-weight:700; color:#9a360c; }
 .sheet .panel { border:1px solid var(--sheet-rule) !important; border-radius:5px; }
 .sheet .panel-title { background:#f0f4f9 !important; color:#17243a !important; border-left:4px solid var(--accent); text-align:left; justify-content:flex-start!important; }
 .sheet .tbl th { background:#fff!important; color:#46566c!important; }
@@ -439,10 +436,6 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
 .sheet .tbl td.price,.sheet .tbl th:last-child { text-align:right; }
 .sheet .tbl td.price { color:#a33408; }
 .sheet .foot { background:#eef2f7!important; color:#29384d!important; border-radius:4px; }
-body.a4-print-layout .sheet-heading { position:absolute; top:3mm; left:4mm; right:4mm; height:9mm; padding:0 1mm; margin:0; }
-body.a4-print-layout .sheet-heading strong { font-size:15pt; }
-body.a4-print-layout .sheet-heading span { font-size:8pt; }
-body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .grid { top:14mm!important; }
 .sheet .tbl col.col-condition { width:14%; }
 .sheet .tbl th:nth-child(4) { font-size:.72em!important; }
 .sheet .tbl td.condition { text-align:center; color:#176348; }
@@ -466,7 +459,6 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
     <div class="toolbar"><input id="search" class="search" type="search" placeholder="Tìm tên máy..."><div id="syncStatus" class="status">Đang đồng bộ giá từ website...</div></div>
   </section>
   <section class="sheet" aria-label="Bảng giá theo hãng">
-    <header class="sheet-heading"><strong>Bảng giá điện thoại &amp; máy tính bảng</strong><span>SIÊU DI ĐỘNG · VNĐ</span></header>
     <div class="grid">
       <div class="col" id="leftCol"></div>
       <div class="col" id="rightCol"></div>
@@ -660,7 +652,7 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
   function formatPrice(n){return n?n.toLocaleString('vi-VN'):'Liên hệ'}
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
   function priceCondition(it){
-    const label=it.condition||[it.rawName,it.name].filter(Boolean).join(' ');
+    const label=[it.condition,it.rawName,it.name].filter(Boolean).join(' ');
     if(/(?:^|[^\p{L}\p{N}])(?:like[\s-]*new|hàng\s+lướt|máy\s+cũ|đã\s+qua\s+sử\s+dụng|cũ)(?=$|[^\p{L}\p{N}])/iu.test(label))return 'Hàng lướt';
     return 'Hàng mới';
   }
@@ -791,9 +783,7 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
     const pad=parseFloat(sheetStyle.paddingTop||0)+parseFloat(sheetStyle.paddingBottom||0);
     const footH=foot?foot.getBoundingClientRect().height:0;
     const footMargin=foot?parseFloat(getComputedStyle(foot).marginTop||0):0;
-    const title=sheet.querySelector(".sheet-heading");
-    const titleHeight=title.offsetHeight+parseFloat(getComputedStyle(title).marginBottom);
-    const available=Math.max(0,sheet.clientHeight-pad-titleHeight-footH-footMargin-3);
+    const available=Math.max(0,sheet.clientHeight-pad-footH-footMargin-3);
     grid.style.height=available+'px';
 
     const applyLayout=(scale)=>{
@@ -853,7 +843,7 @@ body.a4-print-layout .sheet .grid,body.admin-a4-preview.a4-print-layout .sheet .
     void sheet.offsetHeight;
     const rect=sheet.getBoundingClientRect();
     const mmPx=rect.width/297;
-    const top=14*mmPx, footerReserve=10*mmPx, bottom=3*mmPx;
+    const top=4*mmPx, footerReserve=10*mmPx, bottom=3*mmPx;
     const available=Math.max(1,rect.height-top-footerReserve-bottom);
     const natural=Math.max(grid.scrollHeight,grid.getBoundingClientRect().height);
     let scale=natural>0?Math.min(1,available/natural):1;
