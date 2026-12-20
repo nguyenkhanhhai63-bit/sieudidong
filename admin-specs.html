@@ -9312,7 +9312,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V122";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V123";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9433,14 +9433,14 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V122" title="Lịch sử cập nhật"><b>V122</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V123" title="Lịch sử cập nhật"><b>V123</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-17">17/12/2026</time>
+        <p><b>V123</b> Chỉ báo hết hàng khi mọi biến thể đều hết.</p>
         <p><b>V122</b> Thêm thống kê tồn kho KiotViet trong Tổng quan.</p>
         <p><b>V120</b> Thu gọn bảng cấu hình A4 và thêm màu theo hãng.</p>
         <p><b>V119</b> Tối ưu diện tích và độ rõ chữ trên bảng cấu hình A4.</p>
         <p><b>V118</b> In đậm bảng giá và phân cách màu bằng dấu |.</p>
-        <p><b>V117</b> Tăng cỡ chữ và bỏ dải tiêu đề trên bảng giá A4.</p>
         </div>
     </details></div>
       <p id="adminPageSubtitle">Theo dõi hoạt động website Siêu Di Động</p>
@@ -9476,7 +9476,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V122</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V123</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9486,7 +9486,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V122</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V123</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -9611,7 +9611,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
             <button type="button" data-filter="all" aria-pressed="false">Tất cả <strong>—</strong></button>
           </div>
           <div class="inventory-tools"><input type="search" id="kiotInventorySearch" aria-label="Tìm sản phẩm hoặc mã SKU" placeholder="Tìm sản phẩm hoặc mã SKU"><span id="kiotInventoryStatus" role="status">Đang chờ dữ liệu tồn kho…</span></div>
-          <div class="inventory-table"><table><thead><tr><th scope="col">Sản phẩm / biến thể</th><th scope="col">Mã SKU</th><th scope="col">Tồn kho</th></tr></thead><tbody id="kiotInventoryRows"></tbody></table></div>
+          <div class="inventory-table"><table><thead><tr><th scope="col">Sản phẩm</th><th scope="col">Mã SKU</th><th scope="col">Tổng tồn</th></tr></thead><tbody id="kiotInventoryRows"></tbody></table></div>
           <div class="inventory-pages"><span id="kiotInventoryPage"></span><button type="button" class="secondary" id="kiotInventoryPrev">Trước</button><button type="button" class="secondary" id="kiotInventoryNext">Sau</button></div>
         </section>
         <!-- v514: hàng thứ 2 gồm 4 thống kê truy cập -->
@@ -11620,28 +11620,39 @@ const inventoryPageSize=8;
 const inventorySearchKey=value=>String(value??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim();
 
 function kiotInventoryRows(products){
-  const rows=new Map();
+  const groups=new Map();
   for(const product of products){
     if(!product)continue;
+    const name=String(product.name||product.code||"").trim();
+    if(!name)continue;
+    const code=String(product.code||"").trim();
+    const key=product.id!=null?"id:"+product.id:code?"sku:"+code.toLowerCase():Symbol();
+    const group=groups.get(key)||{name,code,variants:new Map()};
+    groups.set(key,group);
     const variants=Array.isArray(product.variants)&&product.variants.length?product.variants:[product];
     for(const variant of variants){
-      if(!variant || variant.onHand==null || String(variant.onHand).trim()==="")continue;
-      const quantity=Number(variant.onHand);
-      if(!Number.isFinite(quantity))continue;
-      const name=String(variant.name||product.name||variant.code||"").trim();
-      if(!name)continue;
-      const code=String(variant.code||"").trim();
-      const key=variant.id!=null?"id:"+variant.id:code?"sku:"+code.toLowerCase():null;
-      const status=quantity<=0?"out":quantity<=2?"low":"available";
-      rows.set(key??Symbol(),{name,code,quantity,status});
+      const code=String(variant?.code||"").trim();
+      const variantKey=variant?.id!=null?"id:"+variant.id:code?"sku:"+code.toLowerCase():Symbol();
+      const raw=variant?.onHand;
+      const value=(typeof raw==="number"||(typeof raw==="string"&&raw.trim()!==""))?Number(raw):NaN;
+      const quantity=Number.isFinite(value)?Math.max(0,value):null;
+      const previous=group.variants.get(variantKey);
+      const stock=quantity==null?previous?.quantity:Math.max(quantity,previous?.quantity??0);
+      group.variants.set(variantKey,{code,quantity:stock??null});
     }
   }
-  return [...rows.values()].sort((a,b)=>a.quantity-b.quantity||a.name.localeCompare(b.name,"vi"));
+  return [...groups.values()].map(({name,code,variants})=>{
+    const entries=[...variants.values()];
+    const quantity=entries.reduce((sum,row)=>sum+(row.quantity??0),0);
+    const incomplete=entries.some(row=>row.quantity==null);
+    const status=quantity>2?"available":incomplete?"unknown":quantity>0?"low":"out";
+    return {name,code,quantity,incomplete,status,variantCodes:entries.map(row=>row.code).join(" ")};
+  }).sort((a,b)=>a.quantity-b.quantity||a.name.localeCompare(b.name,"vi"));
 }
 
 function renderKiotInventory(){
   const rows=kiotStockRows||[];
-  const counts={low:0,available:0,out:0,all:rows.length};
+  const counts={low:0,available:0,out:0,unknown:0,all:rows.length};
   for(const row of rows)counts[row.status]++;
   for(const button of inventoryUI.Filters.querySelectorAll("button")){
     const key=button.dataset.filter;
@@ -11649,21 +11660,21 @@ function renderKiotInventory(){
     button.querySelector("strong").textContent=kiotStockRows?counts[key].toLocaleString("vi-VN"):"—";
   }
   const query=inventorySearchKey(inventoryUI.Search.value);
-  const filtered=rows.filter(row=>(inventoryFilter==="all"||row.status===inventoryFilter)&&inventorySearchKey(row.name+" "+row.code).includes(query));
+  const filtered=rows.filter(row=>(inventoryFilter==="all"||row.status===inventoryFilter)&&inventorySearchKey(row.name+" "+row.code+" "+row.variantCodes).includes(query));
   const last=Math.max(0,Math.ceil(filtered.length/inventoryPageSize)-1);
   inventoryPage=Math.min(inventoryPage,last);
   const start=inventoryPage*inventoryPageSize;
   const fragment=document.createDocumentFragment();
   for(const row of filtered.slice(start,start+inventoryPageSize)){
     const tr=document.createElement("tr");
-    for(const value of [row.name,row.code||"—",row.quantity.toLocaleString("vi-VN")]){
+    for(const value of [row.name,row.code||"—",row.incomplete?(row.quantity>0?"≥ "+row.quantity.toLocaleString("vi-VN"):"Chưa rõ"):row.quantity.toLocaleString("vi-VN")]){
       const cell=tr.insertCell();
       cell.textContent=value;
     }
     fragment.append(tr);
   }
   inventoryUI.Rows.replaceChildren(fragment);
-  inventoryUI.Page.textContent=filtered.length?(start+1)+"–"+Math.min(start+inventoryPageSize,filtered.length)+" / "+filtered.length+" biến thể":kiotStockRows?"Không có biến thể phù hợp":"";
+  inventoryUI.Page.textContent=filtered.length?(start+1)+"–"+Math.min(start+inventoryPageSize,filtered.length)+" / "+filtered.length+" sản phẩm":kiotStockRows?"Không có sản phẩm phù hợp":"";
   inventoryUI.Prev.disabled=inventoryPage===0;
   inventoryUI.Next.disabled=inventoryPage>=last;
 }
@@ -11684,7 +11695,7 @@ async function loadKiotInventory(refresh=false){
     inventoryLoadedAt=Date.now();
     const snapshot=Number(data.snapshotAt);
     const time=Number.isFinite(snapshot)&&snapshot>0?" · "+new Date(snapshot).toLocaleString("vi-VN"):"";
-    inventoryUI.Status.textContent=(data.stale?"Tồn kho từ lần đồng bộ trước":"Tồn hiện tại theo biến thể")+time;
+    inventoryUI.Status.textContent=(data.stale?"Tồn kho từ lần đồng bộ trước":"Tổng tồn theo sản phẩm")+time;
   }catch{
     inventoryUI.Status.textContent=kiotStockRows?"Làm mới thất bại · Đang hiển thị dữ liệu cũ":"Chưa tải được tồn kho. Bấm Làm mới tồn kho để thử lại.";
   }finally{
