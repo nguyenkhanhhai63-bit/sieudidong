@@ -9312,7 +9312,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V120";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V122";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9329,7 +9329,28 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
 .admin-heading-row #releaseInfo .release-popover {position:absolute;top:calc(100% + 8px);left:0;width:min(320px,calc(100vw - 36px));box-sizing:border-box;padding:14px;background:#fff;border:1px solid #dbe4ee;border-radius:12px;box-shadow:0 12px 30px #14223a26;z-index:100}
 .admin-heading-row #releaseInfo p {white-space:normal;font-size:13px}
 @media(max-width:760px) {.admin-heading-row #releaseInfo .release-popover {position:fixed;top:58px;left:12px}}
-</style></head>
+</style><style>
+#kiotInventory{margin:18px 0;background:#fff;border:1px solid #d8e3f0;border-radius:16px;padding:16px;color:#142943}
+#kiotInventory h2{margin:0;font-size:19px}
+#kiotInventory .inventory-header,#kiotInventory .inventory-tools,#kiotInventory .inventory-pages{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#kiotInventory .inventory-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+#kiotInventory .inventory-summary button{min-width:0;display:flex;justify-content:space-between;align-items:center;font-size:14px;background:#eef5fd;color:#183757;border:1px solid transparent;border-radius:10px}
+#kiotInventory .inventory-summary button[data-filter="low"]{background:#fff1de;color:#804000}
+#kiotInventory .inventory-summary button[data-filter="available"]{background:#e5f6ef;color:#126249}
+#kiotInventory .inventory-summary button[data-filter="out"]{background:#ffecef;color:#8a293b}
+#kiotInventory .inventory-summary button[aria-pressed="true"]{border-color:currentColor}
+#kiotInventory .inventory-tools input{width:min(100%,360px);padding:9px 12px;border:1px solid #cbd8e8;border-radius:9px;color:inherit}
+#kiotInventoryStatus{font-size:13px;color:#52677f}
+#kiotInventory .inventory-table{overflow-x:auto;margin:10px 0}
+#kiotInventory table{width:100%;border-collapse:collapse;min-width:490px;font-size:14px}
+#kiotInventory th,#kiotInventory td{text-align:left;border-bottom:1px solid #e4ebf4;padding:8px 10px}
+#kiotInventory th{background:#f2f6fb;color:#364d67}
+#kiotInventory td:last-child,#kiotInventory th:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+#kiotInventory .inventory-pages{font-size:13px}
+#kiotInventory .inventory-pages span{margin-right:auto}
+#kiotInventory button:disabled{opacity:.5;cursor:default}
+</style>
+</head>
 <body class="auth-pending">
 <div id="mobileAdminDrawerBackdrop" class="mobile-admin-drawer-backdrop"></div>
 
@@ -9412,14 +9433,14 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V120" title="Lịch sử cập nhật"><b>V120</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V122" title="Lịch sử cập nhật"><b>V122</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-17">17/12/2026</time>
+        <p><b>V122</b> Thêm thống kê tồn kho KiotViet trong Tổng quan.</p>
         <p><b>V120</b> Thu gọn bảng cấu hình A4 và thêm màu theo hãng.</p>
         <p><b>V119</b> Tối ưu diện tích và độ rõ chữ trên bảng cấu hình A4.</p>
         <p><b>V118</b> In đậm bảng giá và phân cách màu bằng dấu |.</p>
         <p><b>V117</b> Tăng cỡ chữ và bỏ dải tiêu đề trên bảng giá A4.</p>
-        <p><b>V116</b> Thiết kế lại bảng cấu hình A4 dọc.</p>
         </div>
     </details></div>
       <p id="adminPageSubtitle">Theo dõi hoạt động website Siêu Di Động</p>
@@ -9455,7 +9476,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V120</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V122</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9465,7 +9486,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V120</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V122</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -9581,6 +9602,18 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
           <div class="metric metric-ai"><small>Khách dùng AI</small><strong id="mAiUsers">0</strong><em id="mAiQuestionsPeriod">0 câu hỏi · Hôm nay</em></div>
           <div class="metric metric-total"><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg></span><small>Tổng lượt truy cập</small><strong id="mViews30">0</strong><em id="mTotalViews">Từ khi bật thống kê</em></div>
         </div>
+        <section id="kiotInventory" aria-labelledby="kiotInventoryTitle">
+          <div class="inventory-header"><h2 id="kiotInventoryTitle">Tồn kho KiotViet</h2><button type="button" class="secondary" id="kiotInventoryRefresh">Làm mới tồn kho</button></div>
+          <div class="inventory-summary" id="kiotInventoryFilters">
+            <button type="button" data-filter="low" aria-pressed="true">Sắp hết · 1–2 <strong>—</strong></button>
+            <button type="button" data-filter="available" aria-pressed="false">Còn hàng · 3+ <strong>—</strong></button>
+            <button type="button" data-filter="out" aria-pressed="false">Hết hàng <strong>—</strong></button>
+            <button type="button" data-filter="all" aria-pressed="false">Tất cả <strong>—</strong></button>
+          </div>
+          <div class="inventory-tools"><input type="search" id="kiotInventorySearch" aria-label="Tìm sản phẩm hoặc mã SKU" placeholder="Tìm sản phẩm hoặc mã SKU"><span id="kiotInventoryStatus" role="status">Đang chờ dữ liệu tồn kho…</span></div>
+          <div class="inventory-table"><table><thead><tr><th scope="col">Sản phẩm / biến thể</th><th scope="col">Mã SKU</th><th scope="col">Tồn kho</th></tr></thead><tbody id="kiotInventoryRows"></tbody></table></div>
+          <div class="inventory-pages"><span id="kiotInventoryPage"></span><button type="button" class="secondary" id="kiotInventoryPrev">Trước</button><button type="button" class="secondary" id="kiotInventoryNext">Sau</button></div>
+        </section>
         <!-- v514: hàng thứ 2 gồm 4 thống kê truy cập -->
         <div id="opsCharts"><strong>Phân tích truy cập</strong></div>
         <div class="traffic-insights-row traffic-insights-row-top traffic-insights-row-four">
@@ -11580,8 +11613,105 @@ function renderDeviceDonut(dev={}){
   });
 }
 
+const kiotInventory=document.getElementById("kiotInventory");
+const inventoryUI=Object.fromEntries(["Refresh","Filters","Search","Status","Rows","Page","Prev","Next"].map(key=>[key,document.getElementById("kiotInventory"+key)]));
+let kiotStockRows=null, inventoryFilter="low", inventoryPage=0, inventoryLoading=false, inventoryLoadedAt=0;
+const inventoryPageSize=8;
+const inventorySearchKey=value=>String(value??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim();
+
+function kiotInventoryRows(products){
+  const rows=new Map();
+  for(const product of products){
+    if(!product)continue;
+    const variants=Array.isArray(product.variants)&&product.variants.length?product.variants:[product];
+    for(const variant of variants){
+      if(!variant || variant.onHand==null || String(variant.onHand).trim()==="")continue;
+      const quantity=Number(variant.onHand);
+      if(!Number.isFinite(quantity))continue;
+      const name=String(variant.name||product.name||variant.code||"").trim();
+      if(!name)continue;
+      const code=String(variant.code||"").trim();
+      const key=variant.id!=null?"id:"+variant.id:code?"sku:"+code.toLowerCase():null;
+      const status=quantity<=0?"out":quantity<=2?"low":"available";
+      rows.set(key??Symbol(),{name,code,quantity,status});
+    }
+  }
+  return [...rows.values()].sort((a,b)=>a.quantity-b.quantity||a.name.localeCompare(b.name,"vi"));
+}
+
+function renderKiotInventory(){
+  const rows=kiotStockRows||[];
+  const counts={low:0,available:0,out:0,all:rows.length};
+  for(const row of rows)counts[row.status]++;
+  for(const button of inventoryUI.Filters.querySelectorAll("button")){
+    const key=button.dataset.filter;
+    button.setAttribute("aria-pressed",String(key===inventoryFilter));
+    button.querySelector("strong").textContent=kiotStockRows?counts[key].toLocaleString("vi-VN"):"—";
+  }
+  const query=inventorySearchKey(inventoryUI.Search.value);
+  const filtered=rows.filter(row=>(inventoryFilter==="all"||row.status===inventoryFilter)&&inventorySearchKey(row.name+" "+row.code).includes(query));
+  const last=Math.max(0,Math.ceil(filtered.length/inventoryPageSize)-1);
+  inventoryPage=Math.min(inventoryPage,last);
+  const start=inventoryPage*inventoryPageSize;
+  const fragment=document.createDocumentFragment();
+  for(const row of filtered.slice(start,start+inventoryPageSize)){
+    const tr=document.createElement("tr");
+    for(const value of [row.name,row.code||"—",row.quantity.toLocaleString("vi-VN")]){
+      const cell=tr.insertCell();
+      cell.textContent=value;
+    }
+    fragment.append(tr);
+  }
+  inventoryUI.Rows.replaceChildren(fragment);
+  inventoryUI.Page.textContent=filtered.length?(start+1)+"–"+Math.min(start+inventoryPageSize,filtered.length)+" / "+filtered.length+" biến thể":kiotStockRows?"Không có biến thể phù hợp":"";
+  inventoryUI.Prev.disabled=inventoryPage===0;
+  inventoryUI.Next.disabled=inventoryPage>=last;
+}
+
+async function loadKiotInventory(refresh=false){
+  if(inventoryLoading||(!refresh&&Date.now()-inventoryLoadedAt<60000))return;
+  inventoryLoading=true;
+  kiotInventory.setAttribute("aria-busy","true");
+  inventoryUI.Refresh.disabled=true;
+  inventoryUI.Status.textContent="Đang tải tồn kho…";
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),18000);
+  try{
+    const response=await fetch(refresh?"/api/products?refresh=1":"/api/products",{cache:"no-store",signal:controller.signal});
+    const data=await response.json();
+    if(!response.ok||!Array.isArray(data.products))throw new Error("Inventory unavailable");
+    kiotStockRows=kiotInventoryRows(data.products);
+    inventoryLoadedAt=Date.now();
+    const snapshot=Number(data.snapshotAt);
+    const time=Number.isFinite(snapshot)&&snapshot>0?" · "+new Date(snapshot).toLocaleString("vi-VN"):"";
+    inventoryUI.Status.textContent=(data.stale?"Tồn kho từ lần đồng bộ trước":"Tồn hiện tại theo biến thể")+time;
+  }catch{
+    inventoryUI.Status.textContent=kiotStockRows?"Làm mới thất bại · Đang hiển thị dữ liệu cũ":"Chưa tải được tồn kho. Bấm Làm mới tồn kho để thử lại.";
+  }finally{
+    clearTimeout(timeout);
+    inventoryLoading=false;
+    kiotInventory.removeAttribute("aria-busy");
+    inventoryUI.Refresh.disabled=false;
+    renderKiotInventory();
+  }
+}
+
+inventoryUI.Filters.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-filter]");
+  if(!button)return;
+  inventoryFilter=button.dataset.filter;
+  inventoryPage=0;
+  renderKiotInventory();
+});
+inventoryUI.Search.addEventListener("input",()=>{inventoryPage=0;renderKiotInventory()});
+inventoryUI.Prev.addEventListener("click",()=>{inventoryPage=Math.max(0,inventoryPage-1);renderKiotInventory()});
+inventoryUI.Next.addEventListener("click",()=>{inventoryPage++;renderKiotInventory()});
+inventoryUI.Refresh.addEventListener("click",()=>loadKiotInventory(true));
+renderKiotInventory();
+
 let analyticsRequest46;
 async function loadAnalytics(){
+  void loadKiotInventory();
   const loading=document.getElementById("analyticsLoading"), content=document.getElementById("analyticsContent");
   analyticsRequest46?.abort();
   const controller=analyticsRequest46=new AbortController();
