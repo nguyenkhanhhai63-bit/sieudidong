@@ -150,19 +150,18 @@ main,.proof,.paperArea,.page-wrap{display:block!important;position:static!import
 .sheet{transform:none!important}
 }
 </style>
-<style id="config-sheet-v116">
+<style id="config-sheet-v119">
 .sheet { color:#15243a; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 .sheet .sheet-head {
-  min-height:14mm; grid-template-columns:minmax(0,1fr) auto;
-  background:#fff; color:#15243a; border-bottom:1mm solid #e95405;
-  border-radius:0; padding:0 0 1.6mm; margin-bottom:1.6mm;
+  min-height:9mm; grid-template-columns:minmax(0,1fr) auto;
+  background:#fff; color:#15243a; border-bottom:.45mm solid #e95405;
+  border-radius:0; padding:0 0 .8mm; margin-bottom:.8mm;
 }
 .sheet-head::before,.sheet-head::after,.group-title::after { content:none; }
-.sheet-title { padding:0; text-transform:none; font-size:17pt; letter-spacing:0; }
-.sheet-brand { display:block; color:#9f3509; font-size:7pt; font-weight:700; margin-bottom:.8mm; }
+.sheet-title { padding:0; text-transform:none; font-size:13pt; letter-spacing:0; }
 .sheet .updated { background:#fff3e9; color:#87340e; border:0; padding:1.1mm 2mm; }
 .sheet .group-title {
-  width:100%; padding:0 2mm; background:#edf2f8;
+  width:100%; padding:0 2mm; background:#edf2f8!important;
   color:#1b304a; border-left:1mm solid var(--group-accent,#66778b);
 }
 .group.xiaomi { --group-accent:#ec560c; }
@@ -170,7 +169,7 @@ main,.proof,.paperArea,.page-wrap{display:block!important;position:static!import
 .group.oneplus { --group-accent:#c52d35; }
 .group.oppo { --group-accent:#287539; }
 .group.honor { --group-accent:#b47713; }
-.sheet th,.sheet td { border:0; border-bottom:.2mm solid #dae2ed; }
+.sheet th,.sheet td { font-weight:700; border:0; border-bottom:.2mm solid #dae2ed; }
 .sheet th { background:#fff; color:#43566d; }
 .sheet tbody tr:nth-child(odd) { background:#f5f7fa; }
 .sheet th:nth-child(-n+3),.sheet td:nth-child(-n+3) { text-align:left; overflow-wrap:anywhere; }
@@ -220,7 +219,7 @@ main,.proof,.paperArea,.page-wrap{display:block!important;position:static!import
 <div class="paperArea"><div class="page-wrap">
 <section class="sheet" id="sheet">
     <div class="sheet-head">
-      <div class="sheet-title"><span class="sheet-brand">SIÊU DI ĐỘNG</span>Bảng cấu hình sản phẩm</div>
+      <div class="sheet-title">Bảng cấu hình sản phẩm</div>
       <div class="updated" id="updated"></div>
     </div>
     <div class="groups" id="groups"></div>
@@ -369,7 +368,7 @@ async function pool(items,worker,n=6){let i=0;const jobs=Array.from({length:Math
 function loadAdjust(){try{adjust=Object.assign(adjust,JSON.parse(localStorage.getItem(ADJUST_KEY)||'{}')||{})}catch{};syncAdjustUI();applyAdjust(false)}
 function saveAdjust(){try{localStorage.setItem(ADJUST_KEY,JSON.stringify(adjust))}catch{};scheduleCloudSave()}
 function syncAdjustUI(){const a=$('#autoFitA4');if(a)a.checked=!!adjust.auto;[['fontRange','fontVal','font'],['rowRange','rowVal','row'],['gapRange','gapVal','gap'],['scaleRange','scaleVal','scale']].forEach(([r,v,k])=>{if($('#'+r))$('#'+r).value=adjust[k];if($('#'+v))$('#'+v).textContent=Math.round(adjust[k])+'%'});const disabled=!!adjust.auto;document.querySelectorAll('#fontRange,#rowRange,#gapRange,#scaleRange').forEach(el=>el.disabled=disabled)}
-function applyAdjust(runFit=true){const st=$('#sheet')?.style;if(!st)return;st.setProperty('--cfg-font',(7.1*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-head-font',(6.8*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-cell-y',(.7*adjust.row/100).toFixed(3)+'mm');st.setProperty('--cfg-cell-x',(1.1*Math.max(.88,adjust.font/100)).toFixed(3)+'mm');st.setProperty('--cfg-group-gap',(1.8*adjust.gap/100).toFixed(3)+'mm');st.setProperty('--cfg-title-h',(7*Math.max(.78,adjust.row/100)).toFixed(3)+'mm');st.setProperty('--cfg-title-font',(11.5*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-scale',(adjust.scale/100).toFixed(4));if(runFit&&adjust.auto)autoFitA4()}
+function applyAdjust(runFit=true){const st=$('#sheet')?.style;if(!st)return;st.setProperty('--cfg-font',(7.8*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-head-font',(6.8*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-cell-y',(.28*adjust.row/100).toFixed(3)+'mm');st.setProperty('--cfg-cell-x',(1.1*Math.max(.88,adjust.font/100)).toFixed(3)+'mm');st.setProperty('--cfg-group-gap',(.85*adjust.gap/100).toFixed(3)+'mm');st.setProperty('--cfg-title-h',(4*Math.max(.85,adjust.row/100)).toFixed(3)+'mm');st.setProperty('--cfg-title-font',(8.5*adjust.font/100).toFixed(2)+'pt');st.setProperty('--cfg-scale',(adjust.scale/100).toFixed(4));if(runFit&&adjust.auto)autoFitA4()}
 function a4Metrics(){const sheet=$('#sheet'),head=$('.sheet-head'),foot=$('.sheet-foot');if(!sheet||!head||!foot)return null;const cs=getComputedStyle(sheet);const pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;const max=sheet.clientHeight-pt-pb-head.offsetHeight-foot.offsetHeight-18;return{sheet,max,h:groupsEl.scrollHeight}}
 function setFitBadge(ok,msg){const b=$('#fitBadge');if(!b)return;b.textContent=msg|| (ok?'Vừa 1 trang A4':'Đang vượt A4');b.classList.toggle('warn',!ok)}
 const keys=['screen','chip','battery','charge'];
