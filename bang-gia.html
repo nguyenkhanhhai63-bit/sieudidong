@@ -432,7 +432,7 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
 .sheet .tbl th { background:#fff!important; color:#46566c!important; }
 .sheet .tbl th,.sheet .tbl td { border:0!important; border-bottom:1px solid var(--sheet-rule)!important; }
 .sheet .tbl tbody tr:nth-child(odd) { background:#f6f8fb; }
-.sheet .tbl td:nth-child(2),.sheet .tbl td:nth-child(3) { font-weight:400!important; color:#37475d; }
+.sheet .tbl td:nth-child(2),.sheet .tbl td:nth-child(3) { font-weight:700!important; color:#37475d; }
 .sheet .tbl td.price,.sheet .tbl th:last-child { text-align:right; }
 .sheet .tbl td.price { color:#a33408; }
 .sheet .foot { background:#eef2f7!important; color:#29384d!important; border-radius:4px; }
@@ -441,6 +441,7 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
 .sheet .tbl td.condition { text-align:center; color:#176348; }
 .sheet .tbl td.condition-used { color:#974309; }
 .sheet .tbl td.price .v896-fit-text { transform-origin:right center; }
+.sheet .foot,.sheet .foot * { font-weight:700!important; }
 .sheet { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
 </style>
 </head>
@@ -646,7 +647,7 @@ body.admin-a4-preview #updatedText{font-size:calc(8pt * var(--print-density,1))!
     const m=customColors();
     const custom=cleanColorForMemory(String(m[modelKey(it)]||'').trim(),it.memory);
     const colors=custom!=='—'?custom:cleanColorForMemory(it.color||'—',it.memory);
-    return colors.split('|').map(color=>color.trim()).join(' · ');
+    return colors.split('|').map(color=>color.trim()).join(' | ');
   }
   function classify(it){if(it.type==='tablet')return groups.find(g=>g.id==='tablet');return groups.find(g=>g.id!=='tablet'&&g.match(it.name))||dynamicBrandGroup(it.name)}
   function formatPrice(n){return n?n.toLocaleString('vi-VN'):'Liên hệ'}
