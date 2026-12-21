@@ -30,32 +30,147 @@
   <script id="seoOrganizationJsonLd" type="application/ld+json">
   {
     "@context":"https://schema.org",
-    "@type":"Store",
-    "name":"Siêu Di Động",
-    "url":"https://sieudidong.vn/",
-    "logo":"https://sieudidong.vn/assets/logo-square.jpg",
-    "areaServed":"Quy Nhơn"
+    "@graph":[
+      {
+        "@type":"MobilePhoneStore",
+        "@id":"https://sieudidong.vn/#store",
+        "name":"Siêu Di Động",
+        "url":"https://sieudidong.vn/",
+        "logo":"https://sieudidong.vn/assets/logo-square.jpg",
+        "image":"https://sieudidong.vn/api/share-image",
+        "telephone":"0353 105 423",
+        "priceRange":"$$",
+        "areaServed":"Quy Nhơn",
+        "address":{
+          "@type":"PostalAddress",
+          "streetAddress":"228 Nguyễn Thái Học, P. Quy Nhơn Nam",
+          "addressLocality":"Quy Nhơn",
+          "addressRegion":"Gia Lai",
+          "postalCode":"55000",
+          "addressCountry":"VN"
+        },
+        "openingHours":"Mo-Su 08:00-21:00",
+        "hasMap":"https://maps.app.goo.gl/UiCEUDngLYEmbTWT7",
+        "sameAs":[
+          "https://www.facebook.com/dienthoaisieudidong/",
+          "https://www.tiktok.com/@sieudidong",
+          "https://zalo.me/0353105423"
+        ]
+      },
+      {
+        "@type":"WebSite",
+        "@id":"https://sieudidong.vn/#website",
+        "name":"Siêu Di Động",
+        "url":"https://sieudidong.vn/",
+        "potentialAction":{
+          "@type":"SearchAction",
+          "target":"https://sieudidong.vn/?q={search_term_string}",
+          "query-input":"required name=search_term_string"
+        }
+      }
+    ]
   }
-  
-
-</script>
+  </script>
+  <script id="seoFaqJsonLd" type="application/ld+json"></script>
   <script id="seoProductJsonLd" type="application/ld+json"></script>
   <script>
-  // SEO settings editable from Admin > SEO. Static defaults remain as fallback for crawlers.
+  // SEO V131: sync full site/page SEO, verification tags, LocalBusiness & FAQ JSON-LD from Admin > SEO.
   (async()=>{try{
     const r=await fetch('/api/seo-settings'); if(!r.ok)return;
     const {settings:s}=await r.json(); if(!s)return;
-    const setMeta=(sel,val)=>{const e=document.querySelector(sel);if(e&&val)e.setAttribute('content',val)};
-    if(s.seoTitle) document.title=s.seoTitle;
-    setMeta('meta[name="description"]',s.description);
-    setMeta('meta[property="og:site_name"]',s.siteName);
-    setMeta('meta[property="og:title"]',s.seoTitle);
-    setMeta('meta[property="og:description"]',s.ogDescription||s.description);
-    // Ảnh chia sẻ dùng file riêng để Facebook/Zalo không lấy nhầm logo ngang hoặc ảnh cũ.
+    window.__SDD_SEO_SETTINGS=s;
+    const upsertMeta=(attr,key,val)=>{
+      if(!val)return;
+      let e=document.querySelector(`meta[${attr}="${key}"]`);
+      if(!e){e=document.createElement('meta');e.setAttribute(attr,key);document.head.appendChild(e);}
+      e.setAttribute('content',val);
+    };
+    const path=location.pathname.replace(/\/+$/,'')||'/';
+    const isProduct=path.startsWith('/san-pham/');
+    const pageCfg=s.pages&&(s.pages[path]||s.pages[path+'/'])||null;
+    const absUrl=u=>!u?'':/^https?:\/\//i.test(u)?u:`https://sieudidong.vn${u.startsWith('/')?'':'/'}${u}`;
+
+    if(s.googleVerification) upsertMeta('name','google-site-verification',s.googleVerification);
+    if(s.bingVerification) upsertMeta('name','msvalidate.01',s.bingVerification);
+
+    if(!isProduct){
+      const title=(pageCfg&&pageCfg.title)||s.seoTitle;
+      const desc=(pageCfg&&pageCfg.description)||s.description;
+      const ogTitle=(pageCfg&&pageCfg.title)||s.ogTitle||title;
+      const ogDesc=(pageCfg&&pageCfg.ogDescription)||s.ogDescription||desc;
+      const kw=(pageCfg&&pageCfg.keywords)||s.keywords;
+      const robots=pageCfg&&pageCfg.index===false?'noindex,follow':(s.robotsDirective||'index,follow,max-image-preview:large');
+      const canonUrl=path==='/'?'https://sieudidong.vn/':`https://sieudidong.vn${path}`;
+      if(title) document.title=title;
+      upsertMeta('name','description',desc);
+      upsertMeta('name','keywords',kw);
+      upsertMeta('name','robots',robots);
+      upsertMeta('property','og:site_name',s.siteName);
+      upsertMeta('property','og:title',ogTitle);
+      upsertMeta('property','og:description',ogDesc);
+      upsertMeta('property','og:url',canonUrl);
+      const canon=document.querySelector('link[rel="canonical"]');
+      if(canon) canon.href=canonUrl;
+    }
+
     const fav=document.getElementById('siteFavicon'); if(fav&&s.favicon) fav.href=s.favicon;
     const apple=document.querySelector('link[rel="apple-touch-icon"]'); if(apple&&s.favicon) apple.href=s.favicon;
+
     const org=document.getElementById('seoOrganizationJsonLd');
-    if(org){const j=JSON.parse(org.textContent||'{}');j.name=s.siteName||j.name;j.logo=s.logo||j.logo;j.areaServed=s.areaServed||j.areaServed;org.textContent=JSON.stringify(j)}
+    if(org){
+      const b=s.business||{};
+      const sameAs=[b.facebookUrl,b.tiktokUrl,b.zaloUrl].filter(Boolean);
+      const graph=[
+        {
+          "@type":"MobilePhoneStore",
+          "@id":"https://sieudidong.vn/#store",
+          "name":s.siteName||"Siêu Di Động",
+          "description":s.description||"",
+          "url":"https://sieudidong.vn/",
+          "logo":absUrl(s.logo||"/assets/logo-square.jpg"),
+          "image":absUrl(s.shareImage||"/api/share-image"),
+          "telephone":b.phone||"0353 105 423",
+          "priceRange":b.priceRange||"$$",
+          "areaServed":s.areaServed||"Quy Nhơn",
+          "address":{
+            "@type":"PostalAddress",
+            "streetAddress":b.streetAddress||"228 Nguyễn Thái Học, P. Quy Nhơn Nam",
+            "addressLocality":b.locality||s.areaServed||"Quy Nhơn",
+            "addressRegion":b.region||"Gia Lai",
+            "postalCode":b.postalCode||"55000",
+            "addressCountry":"VN"
+          },
+          ...(b.openingHours?{"openingHours":b.openingHours}:{}),
+          ...(b.mapsUrl?{"hasMap":b.mapsUrl}:{}),
+          ...(sameAs.length?{"sameAs":sameAs}:{})
+        },
+        {
+          "@type":"WebSite",
+          "@id":"https://sieudidong.vn/#website",
+          "name":s.siteName||"Siêu Di Động",
+          "url":"https://sieudidong.vn/",
+          "potentialAction":{
+            "@type":"SearchAction",
+            "target":"https://sieudidong.vn/?q={search_term_string}",
+            "query-input":"required name=search_term_string"
+          }
+        }
+      ];
+      org.textContent=JSON.stringify({"@context":"https://schema.org","@graph":graph});
+    }
+
+    const faqEl=document.getElementById('seoFaqJsonLd');
+    if(faqEl && Array.isArray(s.faqs) && s.faqs.length && !isProduct){
+      faqEl.textContent=JSON.stringify({
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        "mainEntity":s.faqs.map(item=>({
+          "@type":"Question",
+          "name":item.q,
+          "acceptedAnswer":{"@type":"Answer","text":item.a}
+        }))
+      });
+    }
   }catch(_){}})();
   </script>
 

@@ -234,43 +234,73 @@ function setMeta(selector,attr,value){
   el.setAttribute(attr,value);
 }
 function updateSeoForHome(){
-  document.title="Siêu Di Động | Điện thoại & sản phẩm công nghệ";
+  const s=window.__SDD_SEO_SETTINGS||{};
+  const path=location.pathname.replace(/\/+$/,"")||"/";
+  const pageCfg=s.pages&&(s.pages[path]||s.pages[path+"/"])||null;
+  const title=(pageCfg&&pageCfg.title)||s.seoTitle||"Siêu Di Động | Điện thoại & sản phẩm công nghệ";
+  const desc=(pageCfg&&pageCfg.description)||s.description||"Siêu Di Động Quy Nhơn - điện thoại, máy tính bảng và sản phẩm công nghệ. Giá và tình trạng hàng được cập nhật thường xuyên.";
+  const ogTitle=(pageCfg&&pageCfg.title)||s.ogTitle||title;
+  const ogDesc=(pageCfg&&pageCfg.ogDescription)||s.ogDescription||desc;
+  const canonUrl=path==="/"?"https://sieudidong.vn/":`https://sieudidong.vn${path}`;
+  document.title=title;
   const canonical=document.querySelector('link[rel="canonical"]');
-  if(canonical) canonical.href="https://sieudidong.vn/";
-  setMeta('meta[name="description"]',"content","Siêu Di Động Quy Nhơn - điện thoại, máy tính bảng và sản phẩm công nghệ. Giá và tình trạng hàng được cập nhật thường xuyên.");
-  setMeta('meta[property="og:title"]',"content",document.title);
-  setMeta('meta[property="og:url"]',"content","https://sieudidong.vn/");
+  if(canonical) canonical.href=canonUrl;
+  setMeta('meta[name="description"]',"content",desc);
+  if((pageCfg&&pageCfg.keywords)||s.keywords) setMeta('meta[name="keywords"]',"content",(pageCfg&&pageCfg.keywords)||s.keywords);
+  setMeta('meta[property="og:type"]',"content","website");
+  setMeta('meta[property="og:title"]',"content",ogTitle);
+  setMeta('meta[property="og:description"]',"content",ogDesc);
+  setMeta('meta[property="og:url"]',"content",canonUrl);
   const productLd=document.getElementById("seoProductJsonLd");
   if(productLd) productLd.textContent="";
 }
 function updateSeoForProduct(group,variant){
+  const s=window.__SDD_SEO_SETTINGS||{};
+  const siteName=s.siteName||"Siêu Di Động";
+  const area=s.areaServed||"Quy Nhơn";
   const name=String(group?.name||variant?.baseName||"Sản phẩm");
   const price=Number(variant?.price||0);
   const image=String(variant?.image||variant?.images?.[0]||"");
   const url="https://sieudidong.vn"+productUrl(name);
-  document.title=`${name} | Siêu Di Động`;
+  const priceText=price>0?` giá ${price.toLocaleString("vi-VN")}đ`:"";
+  document.title=`${name}${priceText} | ${siteName}`;
   const canonical=document.querySelector('link[rel="canonical"]');
   if(canonical) canonical.href=url;
-  const desc=`${name} tại Siêu Di Động Quy Nhơn. Xem giá, màu sắc, dung lượng và tình trạng hàng cập nhật.`;
+  const desc=`${name}${priceText} tại ${siteName} ${area}. Xem màu sắc, dung lượng, tình trạng hàng cập nhật và hỗ trợ trả góp, bảo hành uy tín.`;
   setMeta('meta[name="description"]',"content",desc);
+  setMeta('meta[property="og:type"]',"content","product");
   setMeta('meta[property="og:title"]',"content",document.title);
   setMeta('meta[property="og:description"]',"content",desc);
   setMeta('meta[property="og:url"]',"content",url);
   if(image) setMeta('meta[property="og:image"]',"content",image);
-  const ld={
-    "@context":"https://schema.org",
-    "@type":"Product",
-    "name":name,
-    "image":image ? [image] : undefined,
-    "brand":{"@type":"Brand","name":String(variant?.brand||"")},
-    "offers":{
-      "@type":"Offer",
-      "priceCurrency":"VND",
-      "price":price || undefined,
-      "availability":Number(variant?.onHand||0)>0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      "url":url
+  const ld=[
+    {
+      "@context":"https://schema.org",
+      "@type":"Product",
+      "name":name,
+      "description":desc,
+      "image":image ? [image] : undefined,
+      "brand":variant?.brand ? {"@type":"Brand","name":String(variant.brand)} : undefined,
+      "offers":{
+        "@type":"Offer",
+        "priceCurrency":"VND",
+        "price":price || undefined,
+        "availability":Number(variant?.onHand||0)>0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        "itemCondition":/cũ|like new/i.test(name) ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
+        "url":url,
+        "seller":{"@type":"Organization","name":siteName}
+      }
+    },
+    {
+      "@context":"https://schema.org",
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://sieudidong.vn/"},
+        {"@type":"ListItem","position":2,"name":"Sản phẩm","item":"https://sieudidong.vn/dien-thoai"},
+        {"@type":"ListItem","position":3,"name":name,"item":url}
+      ]
     }
-  };
+  ];
   const el=document.getElementById("seoProductJsonLd");
   if(el) el.textContent=JSON.stringify(ld);
 }

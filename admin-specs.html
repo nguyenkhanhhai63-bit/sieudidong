@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V130";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V131";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9547,14 +9547,14 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V130" title="Lịch sử cập nhật"><b>V130</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V131" title="Lịch sử cập nhật"><b>V131</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-21">21/12/2026</time>
+        <p><b>V131</b> Đập đi xây lại SEO &amp; Google Studio 6 tab: AI viết SEO, SEO từng trang, Schema Cửa hàng + FAQ, SSR sản phẩm, IndexNow và kiểm tra SEO chuyên sâu.</p>
         <p><b>V130</b> Đập đi xây lại toàn bộ trang Thống kê (Tổng quan) theo bố cục Bento 2 tầng, biểu đồ mượt và bảng xếp hạng dạng tab.</p>
         <p><b>V129</b> Đập đi xây lại trang Quản lý Footer theo dạng Studio 6 tab kèm bản xem trước trực tiếp Desktop/Mobile.</p>
         <p><b>V128</b> Sửa lỗi nhận nhầm câu hỏi quà tặng, khuyến mãi, giảm giá thành chốt đơn/báo giá/tồn kho.</p>
         <p><b>V127</b> Sửa AI bám sát mạch hội thoại đa lượt thực sự, không tự nhảy sang giới thiệu máy ở câu hỏi nối tiếp.</p>
-        <p><b>V126</b> Nâng cấp Đào tạo AI tự suy luận theo kiến thức đào tạo, bỏ trả lời mẫu máy móc và thêm Phòng thử nghiệm AI.</p>
         </div>
     </details></div>
       <p id="adminPageSubtitle">Theo dõi hoạt động website Siêu Di Động</p>
@@ -9590,7 +9590,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V130</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V131</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9600,7 +9600,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V130</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V131</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -10835,157 +10835,544 @@ body.used-image-modal-open{overflow:hidden}
 </section>
 
 
-<section id="seoCard" class="card panel seo-v387" data-panel="seo" style="display:none">
-  <div class="seo-page-head">
-    <div>
-      <h1>SEO & Google</h1>
-      <p>Quản lý cấu hình SEO tổng thể, nội dung hiển thị trên Google và các công cụ kiểm tra.</p>
+<section id="seoCard" class="card panel seo-v131" data-panel="seo" style="display:none">
+  <div class="seo131-shell">
+    <!-- 4 Executive KPI Cards -->
+    <div class="seo131-kpis">
+      <article class="seo131-kpi is-score" id="seoKpiScoreCard">
+        <span class="seo131-kpi-ico is-orange" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
+        <div class="seo131-kpi-copy">
+          <span>Điểm sức khỏe SEO</span>
+          <strong id="seoHealthScoreNum">0/100</strong>
+          <small id="seoHealthScoreNote">Đang đánh giá cấu hình...</small>
+        </div>
+      </article>
+      <article class="seo131-kpi">
+        <span class="seo131-kpi-ico is-blue" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+        <div class="seo131-kpi-copy">
+          <span>URL trong Sitemap</span>
+          <strong id="seoKpiUrlMirror">—</strong>
+          <small id="seoKpiSitemapMirror">Đang kiểm tra...</small>
+        </div>
+      </article>
+      <article class="seo131-kpi">
+        <span class="seo131-kpi-ico is-green" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3Z"/><path d="m9.2 12.2 2 2 4-4.2"/></svg></span>
+        <div class="seo131-kpi-copy">
+          <span>Schema &amp; Xác minh</span>
+          <strong id="seoKpiSchemaCount">Store + FAQ</strong>
+          <small id="seoKpiVerifyNote">Chưa gắn mã GSC</small>
+        </div>
+      </article>
+      <article class="seo131-kpi is-synced" id="seoKpiSyncCard">
+        <span class="seo131-kpi-ico is-sync" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <div class="seo131-kpi-copy">
+          <span>Trạng thái đồng bộ</span>
+          <strong id="seoSyncStateText">Đã đồng bộ</strong>
+          <small id="seoSyncSubNote">Áp dụng trực tiếp ra web</small>
+        </div>
+      </article>
     </div>
-    <button id="refreshSeo" class="seo-btn seo-btn-light" type="button">↻ Kiểm tra lại</button>
-  </div>
 
-  <nav class="seo-sections" aria-label="Chức năng SEO">
-    <button type="button" data-seo-view="content" aria-pressed="true">Nội dung tìm kiếm</button>
-    <button type="button" data-seo-view="social">Chia sẻ liên kết</button>
-    <button type="button" data-seo-view="google">Google &amp; sitemap</button>
-    <button type="button" data-seo-view="audit">Kiểm tra trang</button>
-  </nav>
-  <div class="seo-v387-wrap">
-    <section class="seo-box seo-config-box">
-      <div class="seo-box-title">
-        <div>
-          <h2>Nội dung tìm kiếm</h2>
-          <p>Thiết lập thông tin hiển thị trên Google và các nền tảng khác.</p>
+    <!-- Sticky 6-Tab Studio Toolbar -->
+    <div class="seo131-toolbar">
+      <div class="seo131-toolbar-top">
+        <nav class="seo131-tabs" id="seoStudioTabs" role="tablist" aria-label="Chức năng SEO Studio">
+          <button type="button" class="seo131-tab active" role="tab" aria-selected="true" data-seo-tab="search">Tìm kiếm Google</button>
+          <button type="button" class="seo131-tab" role="tab" aria-selected="false" data-seo-tab="pages">SEO từng trang</button>
+          <button type="button" class="seo131-tab" role="tab" aria-selected="false" data-seo-tab="social">Chia sẻ MXH (OG)</button>
+          <button type="button" class="seo131-tab" role="tab" aria-selected="false" data-seo-tab="schema">Schema &amp; FAQ</button>
+          <button type="button" class="seo131-tab" role="tab" aria-selected="false" data-seo-tab="google">Google &amp; IndexNow</button>
+          <button type="button" class="seo131-tab" role="tab" aria-selected="false" data-seo-tab="audit">Kiểm tra SEO</button>
+        </nav>
+        <div class="seo131-actions">
+          <button id="refreshSeo" class="seo131-btn" type="button" title="Kiểm tra lại Sitemap & Robots">↻ Kiểm tra lại</button>
+          <button id="reloadSeoSettings" class="seo131-btn" type="button">Tải lại</button>
+          <button id="resetSeoSettings" class="seo131-btn seo131-btn-danger" type="button">Mặc định</button>
+          <button id="saveSeoSettings" class="seo131-btn seo131-btn-primary" type="button"><span class="seo131-dirty-dot"></span>Lưu thay đổi SEO</button>
         </div>
-        <span class="seo-mini-badge">SEO</span>
       </div>
+      <div class="seo131-toolbar-sub">
+        <span class="seo131-hint">Thay đổi áp dụng trực tiếp cho Trang chủ, danh mục, SSR sản phẩm, Sitemap XML &amp; JSON-LD.</span>
+        <span id="seoSettingsStatus" role="status">Đã sẵn sàng.</span>
+      </div>
+    </div>
 
-      <div id="shareBannerAdmin" style="margin:0 0 16px;padding:16px;border:1px solid #e5e9f0;border-radius:14px;background:#fff">
-        <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
-          <div><h2 style="margin:0 0 5px;font-size:18px">Ảnh banner khi gửi link</h2>
-          <p style="margin:0;color:#667085;font-size:12px">Đổi ảnh hiển thị khi gửi sieudidong.vn qua Facebook, Messenger, Zalo và các nền tảng hỗ trợ Open Graph.</p></div>
-          <span class="seo-mini-badge">BANNER LINK</span>
-        </div>
-        <div style="display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;margin-top:14px;align-items:start" class="share-banner-grid">
-          <div>
-            <label style="display:block;font-size:12px;font-weight:700;color:#344054;margin-bottom:6px">Link ảnh banner</label>
-            <input id="seoShareImage" style="width:100%;height:42px;border:1px solid #dfe3e8;border-radius:10px;padding:0 11px" placeholder="/assets/banner-link.png hoặc https://...">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <label for="seoShareImageFile" class="seo-btn seo-btn-primary" style="cursor:pointer;display:inline-flex;align-items:center">＋ Chọn ảnh mới</label>
-              <input id="seoShareImageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-              <button id="seoShareImageClear" class="seo-btn seo-btn-light" type="button">Dùng ảnh mặc định</button>
+    <!-- TAB 1: TÌM KIẾM GOOGLE -->
+    <div class="seo131-panel active" data-seo-panel="search">
+      <div class="seo131-split">
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Nội dung tìm kiếm trang chủ</h2>
+              <p>Thiết lập tiêu đề, mô tả, từ khóa trọng tâm và quyền thu thập cho Google Search.</p>
             </div>
-            <div id="seoShareImageStatus" style="margin-top:8px;font-size:12px;color:#667085">Nên dùng ảnh ngang, tối thiểu 1200 × 630px.</div>
+            <button type="button" id="seoAiGenSite" class="seo131-btn seo131-btn-ai">✨ AI viết SEO chuẩn Google</button>
           </div>
-          <div style="border:1px solid #e5e9f0;border-radius:12px;overflow:hidden;background:#f8fafc;aspect-ratio:1.91/1">
-            <img id="seoShareImagePreview" src="/assets/share-logo-v265.jpg" alt="Banner link" style="width:100%;height:100%;object-fit:cover;display:block">
+
+          <div id="seoAiSiteSuggestions" class="seo131-ai-box" hidden></div>
+
+          <div class="seo131-fields">
+            <div class="seo131-field">
+              <label for="seoSiteName">Tên thương hiệu (Site Name)</label>
+              <input id="seoSiteName" maxlength="80" placeholder="Siêu Di Động">
+            </div>
+            <div class="seo131-field">
+              <label for="seoAreaServed">Khu vực kinh doanh (Local SEO)</label>
+              <input id="seoAreaServed" maxlength="100" placeholder="Quy Nhơn">
+            </div>
+            <div class="seo131-field wide">
+              <div class="seo131-label-row">
+                <label for="seoTitleInput">Tiêu đề Google (Title Tag)</label>
+                <small id="seoTitleCount" class="seo131-counter">0/120 · Tối ưu 45–60</small>
+              </div>
+              <input id="seoTitleInput" maxlength="120" placeholder="Siêu Di Động | Chuyên điện thoại Android & iPhone giá tốt Quy Nhơn">
+              <div class="seo131-meter"><i id="seoTitleMeter"></i></div>
+            </div>
+            <div class="seo131-field wide">
+              <div class="seo131-label-row">
+                <label for="seoDescription">Mô tả Google (Meta Description)</label>
+                <small id="seoDescCount" class="seo131-counter">0/320 · Tối ưu 120–160</small>
+              </div>
+              <textarea id="seoDescription" maxlength="320" rows="3" placeholder="Mô tả rõ sản phẩm, lợi ích bảo hành, trả góp và khu vực..."></textarea>
+              <div class="seo131-meter"><i id="seoDescMeter"></i></div>
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoKeywords">Từ khóa trọng tâm (ngăn cách bởi dấu phẩy)</label>
+              <input id="seoKeywords" maxlength="300" placeholder="điện thoại Quy Nhơn, Xiaomi, Redmi, OPPO, Vivo, máy cũ like new...">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoRobotsDirective">Chỉ thị lập chỉ mục (Meta Robots)</label>
+              <select id="seoRobotsDirective">
+                <option value="index,follow,max-image-preview:large">Cho phép Google lập chỉ mục + ảnh lớn (Khuyên dùng)</option>
+                <option value="index,follow">Cho phép lập chỉ mục tiêu chuẩn (index, follow)</option>
+                <option value="noindex,follow">Tạm ẩn khỏi Google nhưng giữ link (noindex, follow)</option>
+                <option value="noindex,nofollow">Chặn hoàn toàn bot tìm kiếm (noindex, nofollow)</option>
+              </select>
+            </div>
+            <div class="seo131-field">
+              <label for="seoFavicon">Favicon / logo nhỏ trên Google</label>
+              <div class="seo131-thumb-input">
+                <input id="seoFavicon" placeholder="/assets/logo-square.jpg">
+                <img id="seoFaviconMini" src="/assets/logo-square.jpg" alt="Favicon">
+              </div>
+            </div>
+            <div class="seo131-field">
+              <label for="seoLogo">Logo thương hiệu (Schema)</label>
+              <div class="seo131-thumb-input">
+                <input id="seoLogo" placeholder="/assets/logo-square.jpg">
+                <img id="seoLogoMini" src="/assets/logo-square.jpg" alt="Logo">
+              </div>
+            </div>
+          </div>
+
+          <div class="seo131-checklist" id="seoLiveCheck" aria-live="polite">
+            <div class="seo131-checklist-head">
+              <strong>Đánh giá chuẩn SEO trực tiếp</strong>
+              <span id="seoLiveScore" class="seo131-score-pill">0/6 đạt</span>
+            </div>
+            <div class="seo131-checklist-items">
+              <span id="seoLiveTitle">Tiêu đề Google: cần bổ sung</span>
+              <span id="seoLiveDesc">Mô tả Google: cần bổ sung</span>
+              <span id="seoLiveShare">Mô tả MXH: cần bổ sung</span>
+              <span id="seoLiveKeywords">Từ khóa trọng tâm: cần bổ sung</span>
+              <span id="seoLiveBusiness">Schema Cửa hàng: chưa đủ</span>
+              <span id="seoLiveFaq">FAQ Rich Snippet: chưa có</span>
+            </div>
           </div>
         </div>
-      </div>
-      <style>@media(max-width:760px){#shareBannerAdmin .share-banner-grid{grid-template-columns:1fr!important}}</style>
 
-      <div class="seo-config-layout">
-        <div class="seo-form-area">
-          <div class="seo-form-grid">
-            <label><span>Tên website</span><input id="seoSiteName" maxlength="80" placeholder="Siêu Di Động"></label>
-            <label><span>Khu vực</span><input id="seoAreaServed" maxlength="100" placeholder="Quy Nhơn"></label>
-            <label class="seo-wide"><span>Tiêu đề Google</span><div class="seo-input-wrap"><input id="seoTitleInput" maxlength="120" placeholder="Siêu Di Động | Chuyên điện thoại Android giá tốt"><small id="seoTitleCount">0/120</small></div></label>
-            <label class="seo-wide"><span>Mô tả Google</span><div class="seo-input-wrap"><textarea id="seoDescription" maxlength="320" rows="3" placeholder="Mô tả ngắn gọn nội dung website..."></textarea><small id="seoDescCount">0/320</small></div></label>
-            <label class="seo-wide"><span>Nội dung chia sẻ mạng xã hội</span><textarea id="seoOgDescription" maxlength="320" rows="2" placeholder="Nội dung khi chia sẻ link lên Facebook, Zalo..."></textarea></label>
-            <label><span>Favicon / logo nhỏ Google</span><div class="seo-file-field"><input id="seoFavicon" placeholder="/assets/logo-square.jpg"><img id="seoFaviconMini" src="/assets/logo-square.jpg" alt=""></div></label>
-            <label><span>Logo thương hiệu</span><div class="seo-file-field"><input id="seoLogo" placeholder="/assets/logo-square.jpg"><img id="seoLogoMini" src="/assets/logo-square.jpg" alt=""></div></label>
+        <!-- Live Google SERP Preview (Desktop / Mobile) -->
+        <aside class="seo131-card seo131-preview-sticky">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Xem trước trên Google</h2>
+              <p>Mô phỏng hiển thị thực tế khi khách tìm kiếm.</p>
+            </div>
+            <div class="seo131-seg" id="seoSerpModeToggle">
+              <button type="button" class="active" data-serp-mode="desktop">Desktop</button>
+              <button type="button" data-serp-mode="mobile">Mobile</button>
+            </div>
           </div>
 
-          <div class="seo-live-check" id="seoLiveCheck" aria-live="polite">
-            <div class="seo-live-check-head"><strong>Chất lượng nội dung</strong><span id="seoLiveScore">0/3 đạt</span></div>
-            <div class="seo-live-check-items"><span id="seoLiveTitle">Tiêu đề Google: cần bổ sung</span><span id="seoLiveDesc">Mô tả Google: cần bổ sung</span><span id="seoLiveShare">Chia sẻ mạng xã hội: cần bổ sung</span></div>
-            <small>Gợi ý dựa trên độ dài nội dung; Google có thể tự viết lại kết quả tìm kiếm.</small>
+          <div class="seo131-serp-stage" id="seoSerpStage" data-mode="desktop">
+            <div class="seo131-serp-card">
+              <div class="seo131-serp-site">
+                <img id="seoPreviewIcon" src="/assets/logo-square.jpg" alt="">
+                <div>
+                  <strong id="seoPreviewName">Siêu Di Động</strong>
+                  <span>https://sieudidong.vn</span>
+                </div>
+              </div>
+              <div id="seoPreviewTitle" class="seo131-serp-title">Siêu Di Động | Chuyên điện thoại Android &amp; iPhone giá tốt Quy Nhơn</div>
+              <div id="seoPreviewDesc" class="seo131-serp-desc"></div>
+              <div id="seoPreviewFaqs" class="seo131-serp-faqs"></div>
+            </div>
           </div>
 
-          <div class="seo-actions">
-            <button id="saveSeoSettings" class="seo-btn seo-btn-primary" type="button">Lưu thay đổi SEO</button>
-            <button id="reloadSeoSettings" class="seo-btn seo-btn-light" type="button">Tải lại</button>
-            <button id="resetSeoSettings" class="seo-btn seo-btn-light" type="button">Khôi phục mặc định</button>
-            <span id="seoSettingsStatus"></span>
+          <div class="seo131-preview-sub">
+            <small>Đoạn mô tả chia sẻ nhanh:</small>
+            <p id="seoPreviewShare"></p>
           </div>
-        </div>
-
-        <aside class="seo-google-preview">
-          <div class="seo-preview-head">Xem trước trên Google <span>ⓘ</span></div>
-          <div class="seo-preview-card">
-            <div class="seo-preview-site"><img id="seoPreviewIcon" src="/assets/logo-square.jpg" alt=""><div><strong id="seoPreviewName">Siêu Di Động</strong><span>https://sieudidong.vn</span></div></div>
-            <div id="seoPreviewTitle" class="seo-preview-title">Siêu Di Động | Chuyên điện thoại Android giá tốt</div>
-            <div id="seoPreviewDesc" class="seo-preview-desc"></div>
-            <div class="seo-preview-share" id="seoPreviewShare">Chuyên điện thoại Android giá tốt tại Quy Nhơn.</div>
-          </div>
-          <div class="seo-note-box">ⓘ <span>Dữ liệu xem trước chỉ mang tính tham khảo. Kết quả thực tế có thể khác nhau tùy Google.</span></div>
         </aside>
       </div>
-    </section>
+    </div>
 
-    <section class="seo-box seo-google-box">
-      <div class="seo-box-title">
-        <div><h2>Kết nối & kiểm tra với Google</h2><p>Theo dõi sitemap, robots.txt và mở nhanh Google Search Console.</p></div>
-      </div>
-
-      <div class="seo-console-row">
-        <div class="seo-console-info">
-          <div class="seo-console-icon">G</div>
-          <div><strong>Google Search Console</strong><span>Website: https://sieudidong.vn/</span><small>Xem trạng thái xác minh trong Search Console</small></div>
-        </div>
-        <div class="seo-console-actions">
-          <a class="seo-btn seo-btn-light" href="https://search.google.com/search-console" target="_blank" rel="noopener">Mở Search Console ↗</a>
-          <button class="seo-btn seo-btn-light" id="seoQuickCheck" type="button">Kiểm tra Sitemap</button>
-        </div>
-      </div>
-
-      <div class="seo-status-grid">
-        <div class="seo-status-card"><div class="seo-status-icon ok">✓</div><div><span>Sitemap</span><strong id="seoSitemapStatus">Đang kiểm tra...</strong><small>https://sieudidong.vn/sitemap.xml</small></div></div>
-        <div class="seo-status-card"><div class="seo-status-icon count">#</div><div><span>URL trong Sitemap</span><strong id="seoUrlCount">—</strong><small>Trang chủ + sản phẩm</small></div></div>
-        <div class="seo-status-card"><div class="seo-status-icon ok">✓</div><div><span>Robots.txt</span><strong id="seoRobotsStatus">Đang kiểm tra...</strong><small>https://sieudidong.vn/robots.txt</small></div></div>
-        <div class="seo-status-card"><div class="seo-status-icon time">◷</div><div><span>Lần kiểm tra gần nhất</span><strong id="seoLastCheck">—</strong><small>Kiểm tra từ trang quản trị</small></div></div>
-      </div>
-    </section>
-
-
-
-    <section class="seo-box seo-audit-box">
-      <div class="seo-box-title">
-        <div><h2>Kiểm tra SEO tự động</h2><p>Quét nhanh title, mô tả, canonical, sitemap và robots.txt để phát hiện lỗi trước khi Google thu thập.</p></div>
-        <span class="seo-mini-badge">Mới</span>
-      </div>
-      <div class="seo-audit-grid">
-        <div class="seo-audit-panel">
-          <h3>Kiểm tra một URL</h3>
-          <p>Dùng cho trang sản phẩm mới hoặc URL đang gặp vấn đề lập chỉ mục.</p>
-          <div class="seo-audit-actions">
-            <input id="seoAuditUrl" class="seo-url-input" type="url" value="https://sieudidong.vn/" placeholder="https://sieudidong.vn/san-pham/..."><button id="seoAuditOne" class="seo-btn seo-btn-primary" type="button">Kiểm tra URL</button>
+    <!-- TAB 2: SEO TỪNG TRANG -->
+    <div class="seo131-panel" data-seo-panel="pages">
+      <div class="seo131-pages-grid">
+        <aside class="seo131-card seo131-page-nav-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Danh sách trang đích</h2>
+              <p>Tối ưu tiêu đề &amp; mô tả riêng để lên top từng nhóm từ khóa.</p>
+            </div>
           </div>
-          <div id="seoAuditOneCanonical" class="seo-canonical-pill">Canonical: chưa kiểm tra</div>
-          <div id="seoAuditOneResult" class="seo-audit-list"><div class="seo-audit-item"><span class="seo-audit-dot warn">!</span><div><strong>Chưa có kết quả</strong><small>Nhập URL rồi bấm Kiểm tra URL.</small></div></div></div>
-        </div>
-        <div class="seo-audit-panel">
-          <h3>Quét các URL trong Sitemap</h3>
-          <p>Kiểm tra một nhóm URL để phát hiện canonical thiếu/sai và nội dung SEO cơ bản.</p>
-          <div class="seo-audit-actions"><label>Số URL tối đa <select id="seoScanLimit"><option>25</option><option>100</option><option selected>500</option></select></label> <button id="seoAuditSitemap" class="seo-btn seo-btn-light" type="button">Quét Sitemap</button><span id="seoAuditStatus" style="font-size:11.5px;color:#667085">Chưa quét</span></div>
-          <div class="seo-progress" id="seoAuditProgress"><i></i></div>
-          <div class="seo-audit-summary"><div class="seo-audit-kpi"><span>Đã kiểm tra</span><strong id="seoAuditChecked">0</strong></div><div class="seo-audit-kpi"><span>Canonical OK</span><strong id="seoAuditCanonicalOk">0</strong></div><div class="seo-audit-kpi"><span>Cảnh báo</span><strong id="seoAuditWarnings">0</strong></div><div class="seo-audit-kpi"><span>Lỗi</span><strong id="seoAuditErrors">0</strong></div></div>
-          <div id="seoAuditSitemapResult" class="seo-audit-list"></div>
-        </div>
-      </div>
-    </section>
+          <div id="seoPageList" class="seo131-page-list"></div>
+        </aside>
 
-    <section class="seo-box seo-tools-box">
-      <div class="seo-box-title"><div><h2>Công cụ SEO</h2><p>Các công cụ hỗ trợ tối ưu và kiểm tra nhanh website.</p></div></div>
-      <div class="seo-tools-grid">
-        <a class="seo-tool-card" href="/sitemap.xml" target="_blank" rel="noopener"><span class="seo-tool-icon blue">➤</span><strong>Mở Sitemap</strong><small>Xem danh sách URL Google có thể thu thập</small><b>Xem ngay</b></a>
-        <a class="seo-tool-card" href="https://search.google.com/search-console/inspect" target="_blank" rel="noopener"><span class="seo-tool-icon purple">⌕</span><strong>Kiểm tra URL</strong><small>Kiểm tra trạng thái lập chỉ mục một URL</small><b>Kiểm tra</b></a>
-        <a class="seo-tool-card" href="https://search.google.com/search-console/index" target="_blank" rel="noopener"><span class="seo-tool-icon green">☷</span><strong>Trang đã lập chỉ mục</strong><small>Xem báo cáo lập chỉ mục trong Search Console</small><b>Xem ngay</b></a>
-        <a class="seo-tool-card" href="/robots.txt" target="_blank" rel="noopener"><span class="seo-tool-icon amber">⚙</span><strong>Kiểm tra Robots.txt</strong><small>Xem quyền thu thập dữ liệu của công cụ tìm kiếm</small><b>Kiểm tra</b></a>
-        <a class="seo-tool-card" href="https://pagespeed.web.dev/?url=https%3A%2F%2Fsieudidong.vn%2F" target="_blank" rel="noopener"><span class="seo-tool-icon red">▯</span><strong>Kiểm tra hiệu suất</strong><small>Đánh giá tốc độ và trải nghiệm trên thiết bị di động</small><b>Kiểm tra</b></a>
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2 id="seoActivePageHeading">Điện thoại (/dien-thoai)</h2>
+              <p id="seoActivePageUrl">https://sieudidong.vn/dien-thoai</p>
+            </div>
+            <button type="button" id="seoAiGenPage" class="seo131-btn seo131-btn-ai">✨ AI viết SEO trang này</button>
+          </div>
+
+          <div id="seoAiPageSuggestions" class="seo131-ai-box" hidden></div>
+
+          <div class="seo131-fields">
+            <div class="seo131-field wide">
+              <label class="seo131-switch">
+                <input type="checkbox" id="seoPageIndexToggle" checked>
+                <span class="seo131-switch-track"></span>
+                <span><strong>Cho phép Google lập chỉ mục trang này</strong><small>Tắt nếu bạn muốn loại trang khỏi Sitemap và gắn noindex.</small></span>
+              </label>
+            </div>
+            <div class="seo131-field wide">
+              <div class="seo131-label-row">
+                <label for="seoPageTitle">Tiêu đề Google riêng của trang</label>
+                <small id="seoPageTitleCount" class="seo131-counter">0/120</small>
+              </div>
+              <input id="seoPageTitle" maxlength="120" placeholder="Tiêu đề riêng cho trang này...">
+            </div>
+            <div class="seo131-field wide">
+              <div class="seo131-label-row">
+                <label for="seoPageDesc">Mô tả Google riêng của trang</label>
+                <small id="seoPageDescCount" class="seo131-counter">0/320</small>
+              </div>
+              <textarea id="seoPageDesc" maxlength="320" rows="3" placeholder="Mô tả SEO riêng của trang..."></textarea>
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoPageOgDesc">Mô tả khi chia sẻ trang này lên Facebook / Zalo</label>
+              <textarea id="seoPageOgDesc" maxlength="320" rows="2"></textarea>
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoPageKeywords">Từ khóa riêng của trang</label>
+              <input id="seoPageKeywords" maxlength="260">
+            </div>
+          </div>
+
+          <div class="seo131-mini-serp">
+            <small>Xem trước Google cho trang đang chọn</small>
+            <div class="seo131-serp-card compact">
+              <div class="seo131-serp-url" id="seoPageSerpUrl">https://sieudidong.vn/dien-thoai</div>
+              <div class="seo131-serp-title" id="seoPageSerpTitle"></div>
+              <div class="seo131-serp-desc" id="seoPageSerpDesc"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="seoMessage" class="seo-bottom-message">Sitemap được tạo tự động khi dữ liệu sản phẩm thay đổi.</div>
-    </section>
+    </div>
+
+    <!-- TAB 3: CHIA SẺ MXH (OG) -->
+    <div class="seo131-panel" data-seo-panel="social">
+      <div class="seo131-split">
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Ảnh &amp; nội dung chia sẻ link (Open Graph)</h2>
+              <p>Tối ưu thẻ hiển thị khi gửi link sieudidong.vn qua Facebook, Messenger và Zalo.</p>
+            </div>
+          </div>
+
+          <div id="shareBannerAdmin" class="seo131-banner-box">
+            <div class="seo131-field wide">
+              <label for="seoShareImage">Đường dẫn ảnh banner chia sẻ (khuyên dùng 1200 × 630px, tỉ lệ 1.91:1)</label>
+              <input id="seoShareImage" placeholder="/assets/share-logo-v265.jpg hoặc https://...">
+            </div>
+            <div class="seo131-banner-btns">
+              <label for="seoShareImageFile" class="seo131-btn seo131-btn-primary" style="cursor:pointer">＋ Tải ảnh banner mới</label>
+              <input id="seoShareImageFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button id="seoShareImageClear" class="seo131-btn" type="button">Dùng ảnh mặc định</button>
+              <button id="seoCheckShareImageBtn" class="seo131-btn" type="button">Kiểm tra ảnh thực tế</button>
+            </div>
+            <div id="seoShareImageStatus" class="seo131-note-line">Nên dùng ảnh ngang, tối thiểu 1200 × 630px.</div>
+            <div id="seoShareImageMeta" class="seo131-img-meta">Đang đọc kích thước ảnh...</div>
+          </div>
+
+          <div class="seo131-fields" style="margin-top:14px">
+            <div class="seo131-field wide">
+              <label for="seoOgTitle">Tiêu đề chia sẻ MXH riêng (để trống sẽ tự dùng Tiêu đề Google)</label>
+              <input id="seoOgTitle" maxlength="120" placeholder="VD: Siêu Di Động Quy Nhơn — Bảng giá điện thoại cập nhật hôm nay">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoOgDescription">Nội dung mô tả khi chia sẻ Facebook / Zalo</label>
+              <textarea id="seoOgDescription" maxlength="320" rows="3" placeholder="Nội dung hấp dẫn khi gửi link lên Facebook, Messenger, Zalo..."></textarea>
+            </div>
+          </div>
+
+          <div class="seo131-debug-links">
+            <span>Làm mới bộ nhớ đệm (cache) sau khi đổi ảnh:</span>
+            <a class="seo131-btn" href="https://developers.facebook.com/tools/debug/?q=https%3A%2F%2Fsieudidong.vn%2F" target="_blank" rel="noopener">Facebook Debugger ↗</a>
+            <a class="seo131-btn" href="https://developers.zalo.me/tools/debug-sharing" target="_blank" rel="noopener">Zalo Share Debugger ↗</a>
+          </div>
+        </div>
+
+        <aside class="seo131-card seo131-preview-sticky">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Xem trước thẻ chia sẻ</h2>
+              <p>Mô phỏng thẻ link gửi cho khách hàng.</p>
+            </div>
+            <div class="seo131-seg" id="seoSocialModeToggle">
+              <button type="button" class="active" data-social-mode="facebook">Facebook</button>
+              <button type="button" data-social-mode="zalo">Zalo</button>
+            </div>
+          </div>
+
+          <div class="seo131-social-stage" id="seoSocialStage" data-mode="facebook">
+            <div class="seo131-social-card">
+              <div class="seo131-social-img-wrap">
+                <img id="seoShareImagePreview" src="/assets/share-logo-v265.jpg" alt="Banner link">
+              </div>
+              <div class="seo131-social-body">
+                <small>SIEUDIDONG.VN</small>
+                <strong id="seoSocialPreviewTitle">Siêu Di Động | Chuyên điện thoại Android &amp; iPhone giá tốt Quy Nhơn</strong>
+                <p id="seoSocialPreviewDesc"></p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 4: SCHEMA & DOANH NGHIỆP + FAQ -->
+    <div class="seo131-panel" data-seo-panel="schema">
+      <div class="seo131-grid-2">
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Schema Cửa hàng (LocalBusiness / MobilePhoneStore)</h2>
+              <p>Giúp Google Maps &amp; Google Search nhận diện chính xác cửa hàng tại Quy Nhơn.</p>
+            </div>
+            <button type="button" id="seoSyncFromFooter" class="seo131-btn">↻ Lấy từ Footer</button>
+          </div>
+          <div class="seo131-fields">
+            <div class="seo131-field">
+              <label for="seoBizPhone">Số điện thoại / Hotline</label>
+              <input id="seoBizPhone" placeholder="0353 105 423">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizHours">Giờ mở cửa (chuẩn Schema)</label>
+              <input id="seoBizHours" placeholder="Mo-Su 08:00-21:00">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoBizStreet">Địa chỉ đường &amp; phường</label>
+              <input id="seoBizStreet" placeholder="228 Nguyễn Thái Học, P. Quy Nhơn Nam">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizLocality">Thành phố / Thị xã</label>
+              <input id="seoBizLocality" placeholder="Quy Nhơn">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizRegion">Tỉnh</label>
+              <input id="seoBizRegion" placeholder="Gia Lai">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizPostal">Mã bưu chính</label>
+              <input id="seoBizPostal" placeholder="55000">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizPrice">Mức giá (priceRange)</label>
+              <input id="seoBizPrice" placeholder="$$">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoBizMaps">Link Google Maps cửa hàng</label>
+              <input id="seoBizMaps" placeholder="https://maps.app.goo.gl/...">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizFacebook">Fanpage Facebook (sameAs)</label>
+              <input id="seoBizFacebook" placeholder="https://www.facebook.com/...">
+            </div>
+            <div class="seo131-field">
+              <label for="seoBizTiktok">Kênh TikTok (sameAs)</label>
+              <input id="seoBizTiktok" placeholder="https://www.tiktok.com/@...">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoBizZalo">Link Zalo OA / Cá nhân (sameAs)</label>
+              <input id="seoBizZalo" placeholder="https://zalo.me/...">
+            </div>
+          </div>
+        </div>
+
+        <div class="seo131-stack">
+          <div class="seo131-card">
+            <div class="seo131-card-head">
+              <div>
+                <h2>Câu hỏi thường gặp (FAQ Rich Snippets)</h2>
+                <p>Tự động xuất chuẩn <code>FAQPage</code> JSON-LD giúp tăng diện tích hiển thị trên Google.</p>
+              </div>
+              <button type="button" id="seoAddFaqBtn" class="seo131-btn seo131-btn-soft">＋ Thêm câu hỏi</button>
+            </div>
+            <div id="seoFaqList" class="seo131-faq-list"></div>
+          </div>
+
+          <div class="seo131-card">
+            <div class="seo131-card-head">
+              <div>
+                <h2>Mã JSON-LD đang xuất ra website</h2>
+                <p>Cập nhật tự động theo thông tin bạn nhập.</p>
+              </div>
+              <button type="button" id="seoCopyJsonLd" class="seo131-btn">Sao chép JSON-LD</button>
+            </div>
+            <pre id="seoJsonLdPreview" class="seo131-code"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: GOOGLE, SITEMAP & INDEXNOW -->
+    <div class="seo131-panel" data-seo-panel="google">
+      <div class="seo131-grid-2">
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Xác minh sở hữu &amp; IndexNow</h2>
+              <p>Gắn thẻ meta xác minh trực tiếp vào <code>&lt;head&gt;</code> không cần sửa code HTML.</p>
+            </div>
+          </div>
+          <div class="seo131-fields">
+            <div class="seo131-field wide">
+              <label for="seoGoogleVerify">Mã xác minh Google Search Console (<code>google-site-verification</code>)</label>
+              <input id="seoGoogleVerify" placeholder="Dán mã content hoặc nguyên thẻ <meta name=&quot;google-site-verification&quot; ...>">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoBingVerify">Mã xác minh Bing Webmaster (<code>msvalidate.01</code>)</label>
+              <input id="seoBingVerify" placeholder="Dán mã content từ Bing Webmaster Tools">
+            </div>
+            <div class="seo131-field wide">
+              <label for="seoIndexNowKey">Mã IndexNow Key (để đẩy URL mới lên Bing / Yandex / DuckDuckGo tức thì)</label>
+              <input id="seoIndexNowKey" placeholder="VD: sdd2026indexnowkey (cần đặt file <key>.txt ở thư mục gốc)">
+            </div>
+          </div>
+
+          <div class="seo131-indexnow-box">
+            <div class="seo131-label-row">
+              <label for="seoIndexNowUrls"><strong>Gửi nhanh URL mới / vừa cập nhật lên IndexNow</strong></label>
+              <button type="button" id="seoFillCoreUrls" class="seo131-btn seo131-btn-soft">Điền sẵn 9 trang chính</button>
+            </div>
+            <textarea id="seoIndexNowUrls" rows="4" placeholder="Mỗi dòng 1 URL, VD:&#10;https://sieudidong.vn/&#10;https://sieudidong.vn/dien-thoai&#10;https://sieudidong.vn/may-cu"></textarea>
+            <div class="seo131-inline-acts">
+              <button type="button" id="seoSendIndexNow" class="seo131-btn seo131-btn-primary">⚡ Gửi IndexNow ngay</button>
+              <span id="seoIndexNowStatus" class="seo131-note-line"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="seo131-stack">
+          <div class="seo131-card">
+            <div class="seo131-card-head">
+              <div>
+                <h2>Trạng thái Sitemap &amp; Robots.txt</h2>
+                <p>Theo dõi khả năng thu thập dữ liệu của Googlebot theo thời gian thực.</p>
+              </div>
+              <button class="seo131-btn" id="seoQuickCheck" type="button">↻ Kiểm tra Sitemap</button>
+            </div>
+            <div class="seo131-status-grid">
+              <div class="seo131-stat-mini"><span>Sitemap XML</span><strong id="seoSitemapStatus">Đang kiểm tra...</strong><small>/sitemap.xml</small></div>
+              <div class="seo131-stat-mini"><span>Tổng URL lập chỉ mục</span><strong id="seoUrlCount">—</strong><small>Trang chủ + Danh mục + Sản phẩm</small></div>
+              <div class="seo131-stat-mini"><span>Robots.txt</span><strong id="seoRobotsStatus">Đang kiểm tra...</strong><small>/robots.txt</small></div>
+              <div class="seo131-stat-mini"><span>Lần kiểm tra gần nhất</span><strong id="seoLastCheck">—</strong><small>Từ trang quản trị</small></div>
+            </div>
+            <div id="seoMessage" class="seo131-bottom-msg">Sitemap tự động gom trang chủ, các trang bán hàng, dịch vụ và toàn bộ sản phẩm kèm ảnh.</div>
+          </div>
+
+          <div class="seo131-card">
+            <div class="seo131-card-head">
+              <div><h2>Công cụ Google &amp; Kiểm tra nhanh</h2></div>
+            </div>
+            <div class="seo131-tools-grid">
+              <a class="seo131-tool" href="https://search.google.com/search-console" target="_blank" rel="noopener"><strong>Search Console</strong><small>Theo dõi từ khóa &amp; lượt nhấp</small></a>
+              <a class="seo131-tool" href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fsieudidong.vn%2F" target="_blank" rel="noopener"><strong>Rich Results Test</strong><small>Kiểm tra Schema Store/Product/FAQ</small></a>
+              <a class="seo131-tool" href="https://pagespeed.web.dev/?url=https%3A%2F%2Fsieudidong.vn%2F" target="_blank" rel="noopener"><strong>PageSpeed Insights</strong><small>Đo tốc độ Mobile &amp; Core Web Vitals</small></a>
+              <a class="seo131-tool" href="/sitemap.xml" target="_blank" rel="noopener"><strong>Mở Sitemap XML</strong><small>Xem toàn bộ URL gửi Google</small></a>
+              <a class="seo131-tool" href="/robots.txt" target="_blank" rel="noopener"><strong>Mở Robots.txt</strong><small>Kiểm tra quyền bot thu thập</small></a>
+              <a class="seo131-tool" href="https://validator.schema.org/#url=https%3A%2F%2Fsieudidong.vn%2F" target="_blank" rel="noopener"><strong>Schema Validator</strong><small>Xác thực JSON-LD chuẩn quốc tế</small></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: KIỂM TRA SEO CHUYÊN SÂU (AUDIT) -->
+    <div class="seo131-panel" data-seo-panel="audit">
+      <div class="seo131-grid-2">
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Kiểm tra chuyên sâu 1 URL (10 tiêu chí)</h2>
+              <p>Chấm điểm HTTP, Title, Description, Canonical, Robots, H1, Open Graph, Schema JSON-LD, Viewport &amp; Alt ảnh.</p>
+            </div>
+            <span id="seoAuditOneScore" class="seo131-score-pill">Chưa chấm</span>
+          </div>
+          <div class="seo131-audit-bar">
+            <input id="seoAuditUrl" type="url" value="https://sieudidong.vn/" placeholder="https://sieudidong.vn/san-pham/...">
+            <button id="seoAuditOne" class="seo131-btn seo131-btn-primary" type="button">Kiểm tra URL</button>
+          </div>
+          <div class="seo131-quick-urls">
+            <button type="button" data-audit-quick="/">Trang chủ</button>
+            <button type="button" data-audit-quick="/dien-thoai">Điện thoại</button>
+            <button type="button" data-audit-quick="/may-cu">Máy cũ</button>
+            <button type="button" data-audit-quick="/dich-vu/">Dịch vụ</button>
+            <button type="button" data-audit-quick="/tra-gop/">Trả góp</button>
+          </div>
+          <div id="seoAuditOneCanonical" class="seo131-canon-pill">Canonical: chưa kiểm tra</div>
+          <div id="seoAuditOneResult" class="seo131-audit-list">
+            <div class="seo-audit-item"><span class="seo-audit-dot warn">!</span><div><strong>Sẵn sàng kiểm tra</strong><small>Chọn nhanh trang ở trên hoặc dán URL bất kỳ thuộc sieudidong.vn rồi bấm Kiểm tra URL.</small></div></div>
+          </div>
+        </div>
+
+        <div class="seo131-card">
+          <div class="seo131-card-head">
+            <div>
+              <h2>Quét toàn bộ Sitemap &amp; Phát hiện trùng lặp</h2>
+              <p>Tìm URL lỗi HTTP, sai canonical, thiếu thẻ OG/Schema và các trang bị trùng Title/Description.</p>
+            </div>
+            <button id="seoAuditExportCsv" class="seo131-btn" type="button" disabled>⬇ Xuất CSV</button>
+          </div>
+          <div class="seo131-audit-bar">
+            <label class="seo131-inline-label">Tối đa <select id="seoScanLimit"><option>25</option><option>100</option><option selected>300</option><option>500</option></select> URL</label>
+            <button id="seoAuditSitemap" class="seo131-btn seo131-btn-primary" type="button">Quét Sitemap</button>
+            <span id="seoAuditStatus" class="seo131-note-line">Chưa quét</span>
+          </div>
+          <div class="seo-progress" id="seoAuditProgress"><i></i></div>
+          <div class="seo131-audit-kpis">
+            <div><span>Đã quét</span><strong id="seoAuditChecked">0</strong></div>
+            <div><span>Canonical OK</span><strong id="seoAuditCanonicalOk">0</strong></div>
+            <div><span>Cảnh báo</span><strong id="seoAuditWarnings">0</strong></div>
+            <div><span>Lỗi</span><strong id="seoAuditErrors">0</strong></div>
+          </div>
+          <div class="seo131-filter-pills" id="seoAuditFilterBar">
+            <button type="button" class="active" data-audit-filter="all">Tất cả vấn đề</button>
+            <button type="button" data-audit-filter="bad">Chỉ lỗi nặng</button>
+            <button type="button" data-audit-filter="warn">Chỉ cảnh báo</button>
+            <button type="button" data-audit-filter="dup">Trùng Title/Desc</button>
+          </div>
+          <div id="seoAuditSitemapResult" class="seo131-audit-list"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -13556,243 +13943,953 @@ function showLoginSuccess(){
 }
 
 
-function updateSeoPreview(){
-  const name=seoSiteName.value||"Siêu Di Động", title=seoTitleInput.value||"", desc=seoDescription.value||"";
-  document.getElementById("seoPreviewName").textContent=name;
-  document.getElementById("seoPreviewTitle").textContent=title;
-  document.getElementById("seoPreviewDesc").textContent=desc;
-  document.getElementById("seoPreviewIcon").src=seoFavicon.value||"/assets/logo-square.jpg";
-  const favMini=document.getElementById("seoFaviconMini"), logoMini=document.getElementById("seoLogoMini"), share=document.getElementById("seoPreviewShare");
-  if(favMini) favMini.src=seoFavicon.value||"/assets/logo-square.jpg";
-  if(logoMini) logoMini.src=seoLogo.value||"/assets/logo-square.jpg";
-  if(share) share.textContent=seoOgDescription.value||desc||"Chuyên điện thoại Android giá tốt tại Quy Nhơn.";
-  document.getElementById("seoTitleCount").textContent=`${title.length}/120`;
-  document.getElementById("seoDescCount").textContent=`${desc.length}/320`;
-  const titleOk=title.trim().length>=30&&title.trim().length<=60;
-  const descOk=desc.trim().length>=70&&desc.trim().length<=160;
-  const shareOk=(seoOgDescription?.value||"").trim().length>=40;
-  const checks=[["seoLiveTitle",titleOk,title?`Tiêu đề Google: ${title.length} ký tự`:"Tiêu đề Google: cần bổ sung"],["seoLiveDesc",descOk,desc?`Mô tả Google: ${desc.length} ký tự`:"Mô tả Google: cần bổ sung"],["seoLiveShare",shareOk,shareOk?"Nội dung chia sẻ mạng xã hội: đã có":"Nội dung chia sẻ mạng xã hội: nên bổ sung"]];
-  let passed=0;
-  for(const [id,ok,label] of checks){const el=document.getElementById(id);if(el){el.textContent=(ok?"✓ ":"• ")+label;el.classList.toggle("is-good",ok);if(ok)passed++}}
-  const score=document.getElementById("seoLiveScore");if(score)score.textContent=`${passed}/3 đạt`;
-}
-async function loadSeoSettings(){
-  seoSettingsStatus.textContent="Đang tải...";
-  try{const r=await fetch("/api/admin/seo-settings",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json(),x=d.settings||{};
-    seoSiteName.value=x.siteName||"";seoAreaServed.value=x.areaServed||"";seoTitleInput.value=x.seoTitle||"";seoDescription.value=x.description||"";seoOgDescription.value=x.ogDescription||"";seoFavicon.value=x.favicon||"";seoLogo.value=x.logo||"";if(seoShareImage)seoShareImage.value=x.shareImage||"/assets/share-logo-v265.jpg";if(seoShareImagePreview)seoShareImagePreview.src=seoShareImage.value||"/assets/share-logo-v265.jpg";updateSeoPreview();seoSettingsStatus.textContent="Đã tải.";
-  }catch(e){seoSettingsStatus.textContent="Không tải được SEO: "+e.message}
-}
-async function persistSeoSettings(){
-  seoSettingsStatus.textContent="Đang lưu...";
-  const body={siteName:seoSiteName.value,areaServed:seoAreaServed.value,seoTitle:seoTitleInput.value,description:seoDescription.value,ogDescription:seoOgDescription.value,favicon:seoFavicon.value,logo:seoLogo.value,shareImage:seoShareImage?.value||"/assets/share-logo-v265.jpg"};
-  try{const r=await fetch("/api/admin/seo-settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error("HTTP "+r.status);seoSettingsStatus.textContent="✓ Đã lưu. Website sẽ dùng nội dung mới.";try{showToast("Đã lưu SEO");}catch(_){ }}
-  catch(e){seoSettingsStatus.textContent="Lưu thất bại: "+e.message}
+// V131 SEO & GOOGLE STUDIO CONTROLLER
+const SEO131_DEFAULT_PAGES = {
+  "/dien-thoai": { label: "Điện thoại", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/may-cu": { label: "Máy cũ Like New", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/may-tinh-bang": { label: "Máy tính bảng", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/phu-kien": { label: "Phụ kiện", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/dich-vu/": { label: "Dịch vụ Unlock & Up ROM", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/tra-gop/": { label: "Chính sách Trả góp", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/order-may/": { label: "Đặt máy theo yêu cầu", title: "", description: "", ogDescription: "", keywords: "", index: true },
+  "/tra-cuu-bao-hanh/": { label: "Tra cứu bảo hành", title: "", description: "", ogDescription: "", keywords: "", index: true }
+};
+
+let seo131State = {
+  pages: JSON.parse(JSON.stringify(SEO131_DEFAULT_PAGES)),
+  faqs: [],
+  activePage: "/dien-thoai",
+  dirty: false,
+  auditRows: [],
+  auditFilter: "all"
+};
+
+function seo131El(id) { return document.getElementById(id); }
+
+function seo131SetDirty(flag) {
+  seo131State.dirty = Boolean(flag);
+  const card = seo131El("seoKpiSyncCard");
+  const txt = seo131El("seoSyncStateText");
+  const sub = seo131El("seoSyncSubNote");
+  if (card) {
+    card.classList.toggle("is-dirty", seo131State.dirty);
+    card.classList.toggle("is-synced", !seo131State.dirty);
+  }
+  if (saveSeoSettings) saveSeoSettings.classList.toggle("has-dirty", seo131State.dirty);
+  if (txt) txt.textContent = seo131State.dirty ? "Chưa lưu" : "Đã đồng bộ";
+  if (sub) sub.textContent = seo131State.dirty ? "Bấm Lưu thay đổi SEO để đẩy ra web" : "Áp dụng trực tiếp ra web";
 }
 
-async function uploadSeoShareBanner(file){
-  if(!file?.type?.startsWith("image/")) throw new Error("File đã chọn không phải ảnh.");
-  seoShareImageStatus.textContent="Đang upload ảnh...";
-  const d=await window.sddR2Upload(file);
-  seoShareImage.value=d.secure_url;
-  seoShareImagePreview.src=d.secure_url;
-  seoShareImageStatus.textContent="✓ Đã upload. Bấm “Lưu thay đổi SEO” để áp dụng.";
-  seoShareImageStatus.style.color="#15803d";
+function seo131CollectPayload() {
+  return {
+    siteName: seoSiteName?.value || "",
+    areaServed: seoAreaServed?.value || "",
+    seoTitle: seoTitleInput?.value || "",
+    description: seoDescription?.value || "",
+    ogTitle: seo131El("seoOgTitle")?.value || "",
+    ogDescription: seoOgDescription?.value || "",
+    keywords: seo131El("seoKeywords")?.value || "",
+    robotsDirective: seo131El("seoRobotsDirective")?.value || "index,follow,max-image-preview:large",
+    favicon: seoFavicon?.value || "",
+    logo: seoLogo?.value || "",
+    shareImage: seoShareImage?.value || "/assets/share-logo-v265.jpg",
+    googleVerification: seo131El("seoGoogleVerify")?.value || "",
+    bingVerification: seo131El("seoBingVerify")?.value || "",
+    indexNowKey: seo131El("seoIndexNowKey")?.value || "",
+    business: {
+      phone: seo131El("seoBizPhone")?.value || "",
+      streetAddress: seo131El("seoBizStreet")?.value || "",
+      locality: seo131El("seoBizLocality")?.value || "",
+      region: seo131El("seoBizRegion")?.value || "",
+      postalCode: seo131El("seoBizPostal")?.value || "",
+      openingHours: seo131El("seoBizHours")?.value || "",
+      priceRange: seo131El("seoBizPrice")?.value || "",
+      mapsUrl: seo131El("seoBizMaps")?.value || "",
+      facebookUrl: seo131El("seoBizFacebook")?.value || "",
+      tiktokUrl: seo131El("seoBizTiktok")?.value || "",
+      zaloUrl: seo131El("seoBizZalo")?.value || ""
+    },
+    pages: seo131State.pages,
+    faqs: seo131State.faqs
+  };
 }
-seoShareImage?.addEventListener("input",()=>{seoShareImagePreview.src=seoShareImage.value||"/assets/share-logo-v265.jpg"});
-seoShareImageFile?.addEventListener("change",async()=>{try{const f=seoShareImageFile.files?.[0];if(f)await uploadSeoShareBanner(f)}catch(e){seoShareImageStatus.textContent=e.message;seoShareImageStatus.style.color="#b42318"}finally{seoShareImageFile.value=""}});
-seoShareImageClear?.addEventListener("click",()=>{seoShareImage.value="/assets/share-logo-v265.jpg";seoShareImagePreview.src=seoShareImage.value;seoShareImageStatus.textContent="Đã chọn ảnh mặc định. Bấm Lưu thay đổi SEO.";seoShareImageStatus.style.color="#667085"});
 
-[seoSiteName,seoAreaServed,seoTitleInput,seoDescription,seoOgDescription,seoFavicon,seoLogo].forEach(el=>el&&el.addEventListener("input",updateSeoPreview));
-if(saveSeoSettings)saveSeoSettings.addEventListener("click",persistSeoSettings);
-if(reloadSeoSettings)reloadSeoSettings.addEventListener("click",loadSeoSettings);
-if(resetSeoSettings)resetSeoSettings.addEventListener("click",async()=>{if(!confirm("Khôi phục nội dung SEO mặc định?"))return;await fetch("/api/admin/seo-settings",{method:"DELETE"});loadSeoSettings();});
-
-
-function seoAuditItem(type,title,detail){
-  const icon=type==="ok"?"✓":type==="bad"?"×":"!";
-  return `<div class="seo-audit-item"><span class="seo-audit-dot ${type}">${icon}</span><div><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail||"")}</small></div></div>`;
-}
-function seoAbsUrl(raw){
-  try{return new URL(String(raw||"/").trim(),location.origin).href}catch(_){return ""}
-}
-function seoNormalizeUrl(raw){
-  try{const u=new URL(raw);u.hash="";if(u.pathname!=="/")u.pathname=u.pathname.replace(/\/+$/,'');return u.href}catch(_){return raw||""}
-}
-async function seoFetchHtml(url){
-  const u=new URL(url,location.origin);
-  if(u.origin!==location.origin) throw new Error("Chỉ kiểm tra URL thuộc sieudidong.vn");
-  const r=await fetch(u.href,{cache:"no-store",redirect:"follow"});
-  const text=await r.text();
-  return {ok:r.ok,status:r.status,finalUrl:r.url||u.href,text,contentType:r.headers.get("content-type")||""};
-}
-async function seoAuditPage(url){
-  const requested=seoAbsUrl(url); if(!requested) throw new Error("URL không hợp lệ");
-  const page=await seoFetchHtml(requested);
-  const doc=new DOMParser().parseFromString(page.text,"text/html");
-  const title=(doc.querySelector("title")?.textContent||"").trim();
-  const desc=(doc.querySelector('meta[name="description"]')?.getAttribute("content")||"").trim();
-  const robots=(doc.querySelector('meta[name="robots"]')?.getAttribute("content")||"").trim();
-  const canonicalRaw=(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")||"").trim();
-  let canonical="";
-  try {
-    const base=new URL(doc.querySelector("base[href]")?.getAttribute("href")||page.finalUrl,page.finalUrl);
-    if(canonicalRaw) canonical=new URL(canonicalRaw,base).href;
-  } catch (_) {}
-  const finalUrl=seoNormalizeUrl(page.finalUrl||requested), canonicalNorm=seoNormalizeUrl(canonical);
-  const canonicalOk=!!canonical && canonicalNorm===finalUrl;
-  const checks=[];
-  checks.push(page.ok?{type:"ok",title:`HTTP ${page.status}`,detail:"Trang truy cập bình thường."}:{type:"bad",title:`HTTP ${page.status}`,detail:"Trang trả về mã lỗi."});
-  if(title) checks.push({type:title.length>=25&&title.length<=65?"ok":"warn",title:`Title: ${title.length} ký tự`,detail:title}); else checks.push({type:"bad",title:"Thiếu thẻ title",detail:"Nên có tiêu đề riêng cho trang."});
-  if(desc) checks.push({type:desc.length>=70&&desc.length<=180?"ok":"warn",title:`Meta description: ${desc.length} ký tự`,detail:desc}); else checks.push({type:"warn",title:"Thiếu meta description",detail:"Google có thể tự tạo mô tả từ nội dung trang."});
-  if(canonical) checks.push({type:canonicalOk?"ok":"bad",title:canonicalOk?"Canonical đúng":"Canonical không khớp URL cuối",detail:`Canonical: ${canonical} | URL cuối: ${page.finalUrl}`}); else checks.push({type:"bad",title:"Thiếu canonical",detail:"Trang nên khai báo một URL chính tắc."});
-  if(/noindex/i.test(robots)) checks.push({type:"bad",title:"Trang đang noindex",detail:`meta robots: ${robots}`});
-  return {requested,page,title,desc,canonical,canonicalOk,checks};
-}
-async function runSeoAuditOne(){
-  if(!seoAuditOne||!seoAuditOneResult)return;
-  seoAuditOne.disabled=true;seoAuditOne.textContent="Đang kiểm tra...";seoAuditOneResult.innerHTML=seoAuditItem("warn","Đang tải URL","Vui lòng chờ...");
-  try{
-    const result=await seoAuditPage(seoAuditUrl.value);
-    seoAuditOneResult.innerHTML=result.checks.map(x=>seoAuditItem(x.type,x.title,x.detail)).join("");
-    seoAuditOneCanonical.textContent=result.canonical?`Canonical: ${result.canonicalOk?"OK":"Cần kiểm tra"}`:"Canonical: Thiếu";
-    seoAuditOneCanonical.className="seo-canonical-pill "+(result.canonicalOk?"ok":"bad");
-  }catch(e){seoAuditOneResult.innerHTML=seoAuditItem("bad","Không kiểm tra được",e.message||String(e));seoAuditOneCanonical.textContent="Canonical: chưa xác định";seoAuditOneCanonical.className="seo-canonical-pill bad"}
-  finally{seoAuditOne.disabled=false;seoAuditOne.textContent="Kiểm tra URL"}
-}
-async function seoReadSitemapUrls(url='/sitemap.xml',seen=new Set(),depth=0){
-  if(depth>3) return [];
-  const abs=seoAbsUrl(url);
-  if(!abs||seen.has(abs)) return [];
-  seen.add(abs);
-  const sm=await fetch(abs+(abs.includes('?')?'&':'?')+'audit='+Date.now(),{cache:'no-store'});
-  if(!sm.ok) throw new Error('Sitemap HTTP '+sm.status+' · '+abs);
-  const xml=new DOMParser().parseFromString(await sm.text(),'application/xml');
-  if(xml.querySelector('parsererror')) throw new Error('Sitemap XML không hợp lệ · '+abs);
-  const nested=[...xml.querySelectorAll('sitemap > loc')].map(x=>x.textContent.trim()).filter(Boolean);
-  if(nested.length){
-    const all=[];
-    for(const child of nested){
-      const rows=await seoReadSitemapUrls(child,seen,depth+1);
-      all.push(...rows);
+function seo131RenderJsonLdPreview(p) {
+  const pre = seo131El("seoJsonLdPreview");
+  if (!pre) return;
+  const abs = u => !u ? "" : /^https?:\/\//i.test(u) ? u : `https://sieudidong.vn${u.startsWith("/") ? "" : "/"}${u}`;
+  const b = p.business || {};
+  const sameAs = [b.facebookUrl, b.tiktokUrl, b.zaloUrl].filter(Boolean);
+  const graph = [
+    {
+      "@type": "MobilePhoneStore",
+      "@id": "https://sieudidong.vn/#store",
+      name: p.siteName || "Siêu Di Động",
+      url: "https://sieudidong.vn/",
+      logo: abs(p.logo || "/assets/logo-square.jpg"),
+      image: abs(p.shareImage || "/api/share-image"),
+      telephone: b.phone || "0353 105 423",
+      priceRange: b.priceRange || "$$",
+      areaServed: p.areaServed || "Quy Nhơn",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: b.streetAddress || "",
+        addressLocality: b.locality || p.areaServed || "Quy Nhơn",
+        addressRegion: b.region || "Gia Lai",
+        postalCode: b.postalCode || "55000",
+        addressCountry: "VN"
+      },
+      ...(b.openingHours ? { openingHours: b.openingHours } : {}),
+      ...(b.mapsUrl ? { hasMap: b.mapsUrl } : {}),
+      ...(sameAs.length ? { sameAs } : {})
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sieudidong.vn/#website",
+      name: p.siteName || "Siêu Di Động",
+      url: "https://sieudidong.vn/"
     }
+  ];
+  const validFaqs = (p.faqs || []).filter(f => f.q?.trim() && f.a?.trim());
+  if (validFaqs.length) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: validFaqs.map(f => ({
+        "@type": "Question",
+        name: f.q.trim(),
+        acceptedAnswer: { "@type": "Answer", text: f.a.trim() }
+      }))
+    });
+  }
+  pre.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
+}
+
+function updateSeoPreview() {
+  const p = seo131CollectPayload();
+  const name = p.siteName || "Siêu Di Động";
+  const title = p.seoTitle || "";
+  const desc = p.description || "";
+  const ogTitle = p.ogTitle || title;
+  const ogDesc = p.ogDescription || desc;
+
+  if (seo131El("seoPreviewName")) seo131El("seoPreviewName").textContent = name;
+  if (seo131El("seoPreviewTitle")) seo131El("seoPreviewTitle").textContent = title || "Siêu Di Động | Chuyên điện thoại giá tốt";
+  if (seo131El("seoPreviewDesc")) seo131El("seoPreviewDesc").textContent = desc;
+  if (seo131El("seoPreviewIcon")) seo131El("seoPreviewIcon").src = p.favicon || "/assets/logo-square.jpg";
+  if (seo131El("seoFaviconMini")) seo131El("seoFaviconMini").src = p.favicon || "/assets/logo-square.jpg";
+  if (seo131El("seoLogoMini")) seo131El("seoLogoMini").src = p.logo || "/assets/logo-square.jpg";
+  if (seo131El("seoPreviewShare")) seo131El("seoPreviewShare").textContent = ogDesc || "Chuyên điện thoại Android & iPhone giá tốt tại Quy Nhơn.";
+  if (seo131El("seoSocialPreviewTitle")) seo131El("seoSocialPreviewTitle").textContent = ogTitle || name;
+  if (seo131El("seoSocialPreviewDesc")) seo131El("seoSocialPreviewDesc").textContent = ogDesc;
+
+  // FAQ snippet preview inside Google SERP card
+  const faqPreview = seo131El("seoPreviewFaqs");
+  if (faqPreview) {
+    const validFaqs = (p.faqs || []).filter(f => f.q?.trim() && f.a?.trim()).slice(0, 2);
+    faqPreview.innerHTML = validFaqs.map(f => `<div><span>▸</span>${escapeHtml(f.q)}</div>`).join("");
+  }
+
+  // Length counters & progress bars
+  const tLen = title.trim().length, dLen = desc.trim().length;
+  const titleOk = tLen >= 35 && tLen <= 65;
+  const descOk = dLen >= 100 && dLen <= 165;
+  const shareOk = (p.ogDescription || "").trim().length >= 40;
+  const kwOk = (p.keywords || "").split(",").map(x => x.trim()).filter(Boolean).length >= 3;
+  const bizOk = Boolean(p.business?.phone && p.business?.streetAddress);
+  const faqCount = (p.faqs || []).filter(f => f.q?.trim() && f.a?.trim()).length;
+  const faqOk = faqCount >= 2;
+  const gscOk = Boolean(p.googleVerification);
+  const indexOk = !/noindex/i.test(p.robotsDirective || "");
+
+  if (seo131El("seoTitleCount")) seo131El("seoTitleCount").textContent = `${tLen}/120 · Tối ưu 45–60`;
+  if (seo131El("seoDescCount")) seo131El("seoDescCount").textContent = `${dLen}/320 · Tối ưu 120–160`;
+  const tMeter = seo131El("seoTitleMeter");
+  if (tMeter) {
+    tMeter.style.width = `${Math.min(100, Math.round(tLen / 65 * 100))}%`;
+    tMeter.className = tLen === 0 ? "" : titleOk ? "is-good" : tLen > 65 ? "is-bad" : "is-warn";
+  }
+  const dMeter = seo131El("seoDescMeter");
+  if (dMeter) {
+    dMeter.style.width = `${Math.min(100, Math.round(dLen / 165 * 100))}%`;
+    dMeter.className = dLen === 0 ? "" : descOk ? "is-good" : dLen > 165 ? "is-bad" : "is-warn";
+  }
+
+  const checks = [
+    ["seoLiveTitle", titleOk, tLen ? `Tiêu đề: ${tLen} ký tự` : "Tiêu đề Google: cần bổ sung"],
+    ["seoLiveDesc", descOk, dLen ? `Mô tả: ${dLen} ký tự` : "Mô tả Google: cần bổ sung"],
+    ["seoLiveShare", shareOk, shareOk ? "Mô tả MXH: chuẩn" : "Mô tả MXH: nên bổ sung"],
+    ["seoLiveKeywords", kwOk, kwOk ? "Từ khóa trọng tâm: đã có" : "Từ khóa: nên có >= 3 từ"],
+    ["seoLiveBusiness", bizOk, bizOk ? "Schema Cửa hàng: đầy đủ" : "Schema Cửa hàng: thiếu địa chỉ/SĐT"],
+    ["seoLiveFaq", faqOk, faqOk ? `FAQ Schema: ${faqCount} câu` : "FAQ Schema: nên có >= 2 câu"]
+  ];
+  let passed = 0;
+  for (const [id, ok, label] of checks) {
+    const el = seo131El(id);
+    if (el) { el.textContent = (ok ? "✓ " : "• ") + label; el.classList.toggle("is-good", ok); }
+    if (ok) passed++;
+  }
+  if (seo131El("seoLiveScore")) seo131El("seoLiveScore").textContent = `${passed}/${checks.length} đạt`;
+
+  // 0-100 overall health score
+  let score = 0;
+  if (titleOk) score += 20; else if (tLen > 10) score += 10;
+  if (descOk) score += 20; else if (dLen > 30) score += 10;
+  if (shareOk) score += 10;
+  if (kwOk) score += 10;
+  if (bizOk) score += 15;
+  if (faqOk) score += 10;
+  if (indexOk) score += 10;
+  if (gscOk) score += 5;
+
+  if (seo131El("seoHealthScoreNum")) seo131El("seoHealthScoreNum").textContent = `${score}/100`;
+  if (seo131El("seoHealthScoreNote")) {
+    seo131El("seoHealthScoreNote").textContent = score >= 85 ? "Chuẩn SEO tốt · Sẵn sàng lên top" : score >= 65 ? "Khá tốt · Bổ sung thêm vài mục" : "Cần hoàn thiện cấu hình SEO";
+  }
+  if (seo131El("seoKpiSchemaCount")) {
+    seo131El("seoKpiSchemaCount").textContent = `Store + ${faqCount} FAQ`;
+  }
+  if (seo131El("seoKpiVerifyNote")) {
+    seo131El("seoKpiVerifyNote").textContent = gscOk ? "✓ Đã gắn mã Google Search Console" : "Chưa gắn mã GSC (tùy chọn)";
+  }
+
+  seo131RenderJsonLdPreview(p);
+}
+
+function seo131RenderPageList() {
+  const host = seo131El("seoPageList");
+  if (!host) return;
+  host.innerHTML = Object.entries(seo131State.pages).map(([pathKey, cfg]) => {
+    const active = pathKey === seo131State.activePage;
+    const ok = (cfg.title || "").length >= 30 && (cfg.description || "").length >= 70;
+    return `<button type="button" class="seo131-page-item ${active ? "active" : ""}" data-page-path="${escapeHtml(pathKey)}">
+      <div><strong>${escapeHtml(cfg.label || pathKey)}</strong><small>${escapeHtml(pathKey)}</small></div>
+      <span class="seo131-page-dot ${cfg.index === false ? "is-off" : ok ? "is-ok" : "is-warn"}">${cfg.index === false ? "Ẩn" : ok ? "Đạt" : "Cần sửa"}</span>
+    </button>`;
+  }).join("");
+}
+
+function seo131RenderActivePage() {
+  const key = seo131State.activePage;
+  const cfg = seo131State.pages[key] || { label: key, title: "", description: "", ogDescription: "", keywords: "", index: true };
+  if (seo131El("seoActivePageHeading")) seo131El("seoActivePageHeading").textContent = `${cfg.label || key} (${key})`;
+  if (seo131El("seoActivePageUrl")) seo131El("seoActivePageUrl").textContent = `https://sieudidong.vn${key}`;
+  if (seo131El("seoPageIndexToggle")) seo131El("seoPageIndexToggle").checked = cfg.index !== false;
+  if (seo131El("seoPageTitle")) seo131El("seoPageTitle").value = cfg.title || "";
+  if (seo131El("seoPageDesc")) seo131El("seoPageDesc").value = cfg.description || "";
+  if (seo131El("seoPageOgDesc")) seo131El("seoPageOgDesc").value = cfg.ogDescription || "";
+  if (seo131El("seoPageKeywords")) seo131El("seoPageKeywords").value = cfg.keywords || "";
+  seo131UpdatePageSerp();
+  seo131RenderPageList();
+}
+
+function seo131UpdatePageSerp() {
+  const key = seo131State.activePage;
+  const cfg = seo131State.pages[key];
+  if (!cfg) return;
+  const t = cfg.title || "", d = cfg.description || "";
+  if (seo131El("seoPageTitleCount")) seo131El("seoPageTitleCount").textContent = `${t.length}/120 · Tối ưu 45–60`;
+  if (seo131El("seoPageDescCount")) seo131El("seoPageDescCount").textContent = `${d.length}/320 · Tối ưu 120–160`;
+  if (seo131El("seoPageSerpUrl")) seo131El("seoPageSerpUrl").textContent = `https://sieudidong.vn${key}`;
+  if (seo131El("seoPageSerpTitle")) seo131El("seoPageSerpTitle").textContent = t || "(Chưa nhập tiêu đề)";
+  if (seo131El("seoPageSerpDesc")) seo131El("seoPageSerpDesc").textContent = d || "(Chưa nhập mô tả)";
+}
+
+function seo131RenderFaqs() {
+  const host = seo131El("seoFaqList");
+  if (!host) return;
+  if (!seo131State.faqs.length) {
+    host.innerHTML = '<p class="seo131-empty">Chưa có câu hỏi FAQ nào. Bấm "+ Thêm câu hỏi" để tạo Rich Snippet trên Google.</p>';
+    return;
+  }
+  host.innerHTML = seo131State.faqs.map((item, idx) => `
+    <div class="seo131-faq-item" data-faq-idx="${idx}">
+      <div class="seo131-faq-top">
+        <strong>Câu hỏi #${idx + 1}</strong>
+        <button type="button" class="seo131-mini-del" data-faq-del="${idx}" title="Xóa câu hỏi">✕ Xóa</button>
+      </div>
+      <input type="text" data-faq-field="q" value="${escapeHtml(item.q || "")}" placeholder="VD: Siêu Di Động bảo hành máy như thế nào?">
+      <textarea rows="2" data-faq-field="a" placeholder="Nhập câu trả lời rõ ràng, ngắn gọn...">${escapeHtml(item.a || "")}</textarea>
+    </div>
+  `).join("");
+}
+
+function seo131FillForm(x = {}) {
+  if (seoSiteName) seoSiteName.value = x.siteName || "";
+  if (seoAreaServed) seoAreaServed.value = x.areaServed || "";
+  if (seoTitleInput) seoTitleInput.value = x.seoTitle || "";
+  if (seoDescription) seoDescription.value = x.description || "";
+  if (seo131El("seoOgTitle")) seo131El("seoOgTitle").value = x.ogTitle || "";
+  if (seoOgDescription) seoOgDescription.value = x.ogDescription || "";
+  if (seo131El("seoKeywords")) seo131El("seoKeywords").value = x.keywords || "";
+  if (seo131El("seoRobotsDirective")) seo131El("seoRobotsDirective").value = x.robotsDirective || "index,follow,max-image-preview:large";
+  if (seoFavicon) seoFavicon.value = x.favicon || "/assets/logo-square.jpg";
+  if (seoLogo) seoLogo.value = x.logo || "/assets/logo-square.jpg";
+  if (seoShareImage) seoShareImage.value = x.shareImage || "/assets/share-logo-v265.jpg";
+  if (seoShareImagePreview) seoShareImagePreview.src = seoShareImage?.value || "/assets/share-logo-v265.jpg";
+  if (seo131El("seoGoogleVerify")) seo131El("seoGoogleVerify").value = x.googleVerification || "";
+  if (seo131El("seoBingVerify")) seo131El("seoBingVerify").value = x.bingVerification || "";
+  if (seo131El("seoIndexNowKey")) seo131El("seoIndexNowKey").value = x.indexNowKey || "";
+
+  const b = x.business || {};
+  if (seo131El("seoBizPhone")) seo131El("seoBizPhone").value = b.phone || "";
+  if (seo131El("seoBizHours")) seo131El("seoBizHours").value = b.openingHours || "";
+  if (seo131El("seoBizStreet")) seo131El("seoBizStreet").value = b.streetAddress || "";
+  if (seo131El("seoBizLocality")) seo131El("seoBizLocality").value = b.locality || "";
+  if (seo131El("seoBizRegion")) seo131El("seoBizRegion").value = b.region || "";
+  if (seo131El("seoBizPostal")) seo131El("seoBizPostal").value = b.postalCode || "";
+  if (seo131El("seoBizPrice")) seo131El("seoBizPrice").value = b.priceRange || "$$";
+  if (seo131El("seoBizMaps")) seo131El("seoBizMaps").value = b.mapsUrl || "";
+  if (seo131El("seoBizFacebook")) seo131El("seoBizFacebook").value = b.facebookUrl || "";
+  if (seo131El("seoBizTiktok")) seo131El("seoBizTiktok").value = b.tiktokUrl || "";
+  if (seo131El("seoBizZalo")) seo131El("seoBizZalo").value = b.zaloUrl || "";
+
+  seo131State.pages = JSON.parse(JSON.stringify(SEO131_DEFAULT_PAGES));
+  if (x.pages && typeof x.pages === "object") {
+    for (const [k, v] of Object.entries(x.pages)) {
+      if (seo131State.pages[k]) seo131State.pages[k] = { ...seo131State.pages[k], ...v };
+    }
+  }
+  seo131State.faqs = Array.isArray(x.faqs) ? x.faqs.map(f => ({ q: f?.q || "", a: f?.a || "" })) : [];
+
+  seo131RenderActivePage();
+  seo131RenderFaqs();
+  updateSeoPreview();
+  seo131SetDirty(false);
+}
+
+async function loadSeoSettings() {
+  if (seoSettingsStatus) seoSettingsStatus.textContent = "Đang tải cấu hình SEO...";
+  try {
+    const r = await fetch("/api/admin/seo-settings", { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    seo131FillForm(d.settings || {});
+    if (seoSettingsStatus) { seoSettingsStatus.textContent = "✓ Đã tải cấu hình SEO mới nhất."; seoSettingsStatus.className = "ok"; }
+  } catch (e) {
+    if (seoSettingsStatus) { seoSettingsStatus.textContent = "Không tải được SEO: " + e.message; seoSettingsStatus.className = "err"; }
+  }
+}
+
+async function persistSeoSettings() {
+  if (seoSettingsStatus) { seoSettingsStatus.textContent = "Đang lưu cấu hình SEO..."; seoSettingsStatus.className = ""; }
+  if (saveSeoSettings) saveSeoSettings.disabled = true;
+  try {
+    const r = await fetch("/api/admin/seo-settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(seo131CollectPayload())
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+    if (d.settings) seo131FillForm(d.settings);
+    if (seoSettingsStatus) { seoSettingsStatus.textContent = "✓ Đã lưu. Website, Sitemap & Schema đã đồng bộ."; seoSettingsStatus.className = "ok"; }
+    try { showToast("Đã lưu cấu hình SEO & Google"); } catch (_) {}
+  } catch (e) {
+    if (seoSettingsStatus) { seoSettingsStatus.textContent = "Lưu thất bại: " + e.message; seoSettingsStatus.className = "err"; }
+  } finally {
+    if (saveSeoSettings) saveSeoSettings.disabled = false;
+  }
+}
+
+async function uploadSeoShareBanner(file) {
+  if (!file?.type?.startsWith("image/")) throw new Error("File đã chọn không phải ảnh.");
+  seoShareImageStatus.textContent = "Đang upload ảnh...";
+  const d = await window.sddR2Upload(file);
+  seoShareImage.value = d.secure_url;
+  seoShareImagePreview.src = d.secure_url;
+  seoShareImageStatus.textContent = "✓ Đã upload. Bấm “Lưu thay đổi SEO” để áp dụng.";
+  seoShareImageStatus.style.color = "#0b875b";
+  seo131SetDirty(true);
+}
+
+seoShareImage?.addEventListener("input", () => {
+  seoShareImagePreview.src = seoShareImage.value || "/assets/share-logo-v265.jpg";
+  seo131SetDirty(true);
+  updateSeoPreview();
+});
+seoShareImagePreview?.addEventListener("load", () => {
+  const meta = seo131El("seoShareImageMeta");
+  if (!meta) return;
+  const w = seoShareImagePreview.naturalWidth || 0;
+  const h = seoShareImagePreview.naturalHeight || 0;
+  if (!w || !h) { meta.textContent = "Chưa đọc được kích thước ảnh."; return; }
+  const ratio = w / h;
+  const ratioOk = ratio >= 1.6 && ratio <= 2.15;
+  const sizeOk = w >= 1200 && h >= 600;
+  meta.className = "seo131-img-meta " + (sizeOk && ratioOk ? "is-ok" : "is-warn");
+  meta.textContent = sizeOk && ratioOk
+    ? `✓ Kích thước thực: ${w} × ${h}px (tỉ lệ ${ratio.toFixed(2)}:1 — chuẩn Facebook & Zalo)`
+    : `⚠ Kích thước thực: ${w} × ${h}px (tỉ lệ ${ratio.toFixed(2)}:1 — khuyên dùng >= 1200 × 630px, tỉ lệ ~1.91:1)`;
+});
+seoShareImagePreview?.addEventListener("error", () => {
+  const meta = seo131El("seoShareImageMeta");
+  if (meta) { meta.className = "seo131-img-meta is-bad"; meta.textContent = "✕ Không tải được ảnh từ đường dẫn này."; }
+});
+seoShareImageFile?.addEventListener("change", async () => {
+  try { const f = seoShareImageFile.files?.[0]; if (f) await uploadSeoShareBanner(f); }
+  catch (e) { seoShareImageStatus.textContent = e.message; seoShareImageStatus.style.color = "#c73942"; }
+  finally { seoShareImageFile.value = ""; }
+});
+seoShareImageClear?.addEventListener("click", () => {
+  seoShareImage.value = "/assets/share-logo-v265.jpg";
+  seoShareImagePreview.src = seoShareImage.value;
+  seoShareImageStatus.textContent = "Đã chọn ảnh mặc định. Bấm Lưu thay đổi SEO.";
+  seoShareImageStatus.style.color = "#64748b";
+  seo131SetDirty(true);
+});
+
+// Wire all main & schema inputs to live preview + dirty state
+[
+  "seoSiteName","seoAreaServed","seoTitleInput","seoDescription","seoOgTitle","seoOgDescription",
+  "seoKeywords","seoRobotsDirective","seoFavicon","seoLogo","seoGoogleVerify","seoBingVerify","seoIndexNowKey",
+  "seoBizPhone","seoBizHours","seoBizStreet","seoBizLocality","seoBizRegion","seoBizPostal","seoBizPrice",
+  "seoBizMaps","seoBizFacebook","seoBizTiktok","seoBizZalo"
+].forEach(id => {
+  const el = seo131El(id);
+  if (!el) return;
+  el.addEventListener("input", () => { seo131SetDirty(true); updateSeoPreview(); });
+  el.addEventListener("change", () => { seo131SetDirty(true); updateSeoPreview(); });
+});
+
+// Tab switcher
+seo131El("seoStudioTabs")?.addEventListener("click", e => {
+  const btn = e.target.closest("[data-seo-tab]");
+  if (!btn) return;
+  const target = btn.dataset.seoTab;
+  document.querySelectorAll("#seoStudioTabs .seo131-tab").forEach(t => {
+    const on = t.dataset.seoTab === target;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+  });
+  document.querySelectorAll("#seoCard [data-seo-panel]").forEach(p => {
+    p.classList.toggle("active", p.dataset.seoPanel === target);
+  });
+});
+
+// Desktop/Mobile SERP & Facebook/Zalo Preview toggles
+seo131El("seoSerpModeToggle")?.addEventListener("click", e => {
+  const btn = e.target.closest("[data-serp-mode]");
+  if (!btn) return;
+  seo131El("seoSerpStage").dataset.mode = btn.dataset.serpMode;
+  seo131El("seoSerpModeToggle").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+});
+seo131El("seoSocialModeToggle")?.addEventListener("click", e => {
+  const btn = e.target.closest("[data-social-mode]");
+  if (!btn) return;
+  seo131El("seoSocialStage").dataset.mode = btn.dataset.socialMode;
+  seo131El("seoSocialModeToggle").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+});
+
+// Per-page SEO selector & inputs
+seo131El("seoPageList")?.addEventListener("click", e => {
+  const btn = e.target.closest("[data-page-path]");
+  if (!btn) return;
+  seo131State.activePage = btn.dataset.pagePath;
+  const box = seo131El("seoAiPageSuggestions");
+  if (box) box.hidden = true;
+  seo131RenderActivePage();
+});
+const syncActivePageField = () => {
+  const cfg = seo131State.pages[seo131State.activePage];
+  if (!cfg) return;
+  cfg.index = Boolean(seo131El("seoPageIndexToggle")?.checked);
+  cfg.title = seo131El("seoPageTitle")?.value || "";
+  cfg.description = seo131El("seoPageDesc")?.value || "";
+  cfg.ogDescription = seo131El("seoPageOgDesc")?.value || "";
+  cfg.keywords = seo131El("seoPageKeywords")?.value || "";
+  seo131UpdatePageSerp();
+  seo131RenderPageList();
+  seo131SetDirty(true);
+};
+["seoPageIndexToggle","seoPageTitle","seoPageDesc","seoPageOgDesc","seoPageKeywords"].forEach(id => {
+  const el = seo131El(id);
+  el?.addEventListener("input", syncActivePageField);
+  el?.addEventListener("change", syncActivePageField);
+});
+
+// FAQ builder
+seo131El("seoAddFaqBtn")?.addEventListener("click", () => {
+  if (seo131State.faqs.length >= 12) return;
+  seo131State.faqs.push({ q: "", a: "" });
+  seo131RenderFaqs();
+  seo131SetDirty(true);
+  updateSeoPreview();
+});
+seo131El("seoFaqList")?.addEventListener("input", e => {
+  const item = e.target.closest("[data-faq-idx]");
+  const field = e.target.dataset.faqField;
+  if (!item || !field) return;
+  const idx = Number(item.dataset.faqIdx);
+  if (seo131State.faqs[idx]) {
+    seo131State.faqs[idx][field] = e.target.value;
+    seo131SetDirty(true);
+    updateSeoPreview();
+  }
+});
+seo131El("seoFaqList")?.addEventListener("click", e => {
+  const del = e.target.closest("[data-faq-del]");
+  if (!del) return;
+  seo131State.faqs.splice(Number(del.dataset.faqDel), 1);
+  seo131RenderFaqs();
+  seo131SetDirty(true);
+  updateSeoPreview();
+});
+
+// Sync Business Schema from Footer settings
+seo131El("seoSyncFromFooter")?.addEventListener("click", async () => {
+  const btn = seo131El("seoSyncFromFooter");
+  btn.disabled = true; btn.textContent = "Đang lấy...";
+  try {
+    const r = await fetch("/api/admin/footer-settings", { cache: "no-store" });
+    const d = await r.json();
+    const f = d.settings || {};
+    if (f.phone) seo131El("seoBizPhone").value = f.phone;
+    if (f.address) seo131El("seoBizStreet").value = f.address;
+    if (f.mapsUrl) seo131El("seoBizMaps").value = f.mapsUrl;
+    if (f.zaloUrl) seo131El("seoBizZalo").value = f.zaloUrl;
+    const socials = Array.isArray(f.socials) ? f.socials : [];
+    const fb = socials.find(s => /facebook/i.test(s?.key || s?.url || ""));
+    const tt = socials.find(s => /tiktok/i.test(s?.key || s?.url || ""));
+    if (fb?.url) seo131El("seoBizFacebook").value = fb.url;
+    if (tt?.url) seo131El("seoBizTiktok").value = tt.url;
+    seo131SetDirty(true);
+    updateSeoPreview();
+    try { showToast("Đã đồng bộ địa chỉ & MXH từ Footer"); } catch (_) {}
+  } catch (e) {
+    alert("Không lấy được dữ liệu Footer: " + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "↻ Lấy từ Footer";
+  }
+});
+
+// Copy JSON-LD
+seo131El("seoCopyJsonLd")?.addEventListener("click", async () => {
+  const text = seo131El("seoJsonLdPreview")?.textContent || "";
+  try { await navigator.clipboard.writeText(text); showToast("Đã sao chép JSON-LD"); } catch (_) {}
+});
+
+// AI SEO Generator (Site & Per-Page)
+async function seo131RunAiGenerate(mode) {
+  const isPage = mode === "page";
+  const btn = seo131El(isPage ? "seoAiGenPage" : "seoAiGenSite");
+  const box = seo131El(isPage ? "seoAiPageSuggestions" : "seoAiSiteSuggestions");
+  if (!btn || !box) return;
+  const oldLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = "✨ AI đang tạo 3 phương án...";
+  box.hidden = false;
+  box.innerHTML = '<div class="seo131-ai-loading">AI đang phân tích từ khóa và tạo 3 phương án chuẩn độ dài Google...</div>';
+  try {
+    const pageCfg = isPage ? seo131State.pages[seo131State.activePage] : null;
+    const r = await fetch("/api/admin/seo-ai-generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode,
+        siteName: seoSiteName?.value || "Siêu Di Động",
+        areaServed: seoAreaServed?.value || "Quy Nhơn",
+        pagePath: isPage ? seo131State.activePage : "/",
+        pageLabel: pageCfg?.label || "",
+        currentTitle: isPage ? (pageCfg?.title || "") : (seoTitleInput?.value || ""),
+        currentDescription: isPage ? (pageCfg?.description || "") : (seoDescription?.value || ""),
+        keywords: isPage ? (pageCfg?.keywords || "") : (seo131El("seoKeywords")?.value || "")
+      })
+    });
+    const d = await r.json();
+    if (!r.ok || !Array.isArray(d.options)) throw new Error(d.error || "Không tạo được gợi ý");
+    box.innerHTML = `<div class="seo131-ai-head"><strong>Chọn 1 phương án để điền tự động (${d.source === "ai" ? "Gemini AI" : "Mẫu chuẩn SEO"})</strong><button type="button" class="seo131-ai-close">Đóng</button></div>
+      <div class="seo131-ai-cards">${d.options.map((o, i) => `
+        <article class="seo131-ai-card">
+          <div class="seo131-ai-card-top"><span>${escapeHtml(o.label || `Phương án ${i + 1}`)}</span><small>${o.title.length} / ${o.description.length} ký tự</small></div>
+          <strong>${escapeHtml(o.title)}</strong>
+          <p>${escapeHtml(o.description)}</p>
+          <button type="button" class="seo131-btn seo131-btn-soft" data-apply-ai="${i}">Áp dụng phương án này</button>
+        </article>`).join("")}</div>`;
+    box.querySelector(".seo131-ai-close")?.addEventListener("click", () => { box.hidden = true; });
+    box.querySelectorAll("[data-apply-ai]").forEach(ab => {
+      ab.addEventListener("click", () => {
+        const picked = d.options[Number(ab.dataset.applyAi)];
+        if (!picked) return;
+        if (isPage) {
+          if (seo131El("seoPageTitle")) seo131El("seoPageTitle").value = picked.title;
+          if (seo131El("seoPageDesc")) seo131El("seoPageDesc").value = picked.description;
+          if (seo131El("seoPageOgDesc")) seo131El("seoPageOgDesc").value = picked.ogDescription || picked.description;
+          if (seo131El("seoPageKeywords") && picked.keywords) seo131El("seoPageKeywords").value = picked.keywords;
+          syncActivePageField();
+        } else {
+          if (seoTitleInput) seoTitleInput.value = picked.title;
+          if (seoDescription) seoDescription.value = picked.description;
+          if (seoOgDescription) seoOgDescription.value = picked.ogDescription || picked.description;
+          if (seo131El("seoKeywords") && picked.keywords) seo131El("seoKeywords").value = picked.keywords;
+          seo131SetDirty(true);
+          updateSeoPreview();
+        }
+        box.hidden = true;
+        try { showToast("Đã điền gợi ý SEO — bấm Lưu để áp dụng"); } catch (_) {}
+      });
+    });
+  } catch (e) {
+    box.innerHTML = `<div class="seo131-ai-loading" style="color:#c73942">Lỗi tạo gợi ý: ${escapeHtml(e.message)}</div>`;
+  } finally {
+    btn.disabled = false; btn.textContent = oldLabel;
+  }
+}
+seo131El("seoAiGenSite")?.addEventListener("click", () => seo131RunAiGenerate("site"));
+seo131El("seoAiGenPage")?.addEventListener("click", () => seo131RunAiGenerate("page"));
+
+// Check real share image HTTP reachability
+seo131El("seoCheckShareImageBtn")?.addEventListener("click", async () => {
+  const btn = seo131El("seoCheckShareImageBtn");
+  btn.disabled = true; btn.textContent = "Đang kiểm tra...";
+  try {
+    const r = await fetch("/api/admin/seo-ping", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "check-share-image", url: seoShareImage?.value || "/api/share-image" })
+    });
+    const d = await r.json();
+    seoShareImageStatus.textContent = d.ok
+      ? `✓ Ảnh phản hồi tốt (HTTP ${d.status} · ${d.contentType || "image"} · ${d.contentLength ? Math.round(d.contentLength / 1024) + " KB" : "OK"})`
+      : `✕ Ảnh trả về lỗi (HTTP ${d.status || 0}): ${d.error || "Kiểm tra lại URL"}`;
+    seoShareImageStatus.style.color = d.ok ? "#0b875b" : "#c73942";
+  } catch (e) {
+    seoShareImageStatus.textContent = "Lỗi kiểm tra ảnh: " + e.message;
+    seoShareImageStatus.style.color = "#c73942";
+  } finally {
+    btn.disabled = false; btn.textContent = "Kiểm tra ảnh thực tế";
+  }
+});
+
+// IndexNow controls
+seo131El("seoFillCoreUrls")?.addEventListener("click", () => {
+  const area = seo131El("seoIndexNowUrls");
+  if (!area) return;
+  area.value = [
+    "https://sieudidong.vn/",
+    ...Object.keys(SEO131_DEFAULT_PAGES).map(p => `https://sieudidong.vn${p}`)
+  ].join("\n");
+});
+seo131El("seoSendIndexNow")?.addEventListener("click", async () => {
+  const btn = seo131El("seoSendIndexNow");
+  const st = seo131El("seoIndexNowStatus");
+  const urls = (seo131El("seoIndexNowUrls")?.value || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  btn.disabled = true; btn.textContent = "Đang gửi...";
+  st.textContent = "";
+  try {
+    const r = await fetch("/api/admin/seo-ping", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "indexnow", key: seo131El("seoIndexNowKey")?.value || "", urls })
+    });
+    const d = await r.json();
+    st.textContent = d.detail || d.error || "Đã xử lý.";
+    st.style.color = d.ok ? "#0b875b" : "#c73942";
+  } catch (e) {
+    st.textContent = "Lỗi gửi IndexNow: " + e.message;
+    st.style.color = "#c73942";
+  } finally {
+    btn.disabled = false; btn.textContent = "⚡ Gửi IndexNow ngay";
+  }
+});
+
+if (saveSeoSettings) saveSeoSettings.addEventListener("click", persistSeoSettings);
+if (reloadSeoSettings) reloadSeoSettings.addEventListener("click", loadSeoSettings);
+if (resetSeoSettings) resetSeoSettings.addEventListener("click", async () => {
+  if (!confirm("Khôi phục toàn bộ nội dung SEO, trang con và Schema về mặc định?")) return;
+  await fetch("/api/admin/seo-settings", { method: "DELETE" });
+  loadSeoSettings();
+});
+
+// Deep 10-Point SEO Audit Engine
+function seoAuditItem(type, title, detail) {
+  const icon = type === "ok" ? "✓" : type === "bad" ? "×" : "!";
+  return `<div class="seo-audit-item"><span class="seo-audit-dot ${type}">${icon}</span><div><strong>${escapeHtml(title)}</strong><small>${escapeHtml(detail || "")}</small></div></div>`;
+}
+function seoAbsUrl(raw) { try { return new URL(String(raw || "/").trim(), location.origin).href; } catch (_) { return ""; } }
+function seoNormalizeUrl(raw) {
+  try { const u = new URL(raw); u.hash = ""; if (u.pathname !== "/") u.pathname = u.pathname.replace(/\/+$/, ""); return u.href; }
+  catch (_) { return raw || ""; }
+}
+async function seoFetchHtml(url) {
+  const u = new URL(url, location.origin);
+  if (u.origin !== location.origin) throw new Error("Chỉ kiểm tra URL thuộc cùng tên miền website");
+  const r = await fetch(u.href, { cache: "no-store", redirect: "follow" });
+  const text = await r.text();
+  return { ok: r.ok, status: r.status, finalUrl: r.url || u.href, text, contentType: r.headers.get("content-type") || "" };
+}
+async function seoAuditPage(url) {
+  const requested = seoAbsUrl(url); if (!requested) throw new Error("URL không hợp lệ");
+  const page = await seoFetchHtml(requested);
+  const doc = new DOMParser().parseFromString(page.text, "text/html");
+  const title = (doc.querySelector("title")?.textContent || "").trim();
+  const desc = (doc.querySelector('meta[name="description"]')?.getAttribute("content") || "").trim();
+  const robots = (doc.querySelector('meta[name="robots"]')?.getAttribute("content") || "").trim();
+  const viewport = (doc.querySelector('meta[name="viewport"]')?.getAttribute("content") || "").trim();
+  const ogTitle = (doc.querySelector('meta[property="og:title"]')?.getAttribute("content") || "").trim();
+  const ogDesc = (doc.querySelector('meta[property="og:description"]')?.getAttribute("content") || "").trim();
+  const ogImage = (doc.querySelector('meta[property="og:image"]')?.getAttribute("content") || "").trim();
+  const h1Count = doc.querySelectorAll("h1").length;
+  const imgs = [...doc.querySelectorAll("img")];
+  const imgAltMissing = imgs.filter(img => !img.hasAttribute("alt")).length;
+  const ldScripts = [...doc.querySelectorAll('script[type="application/ld+json"]')];
+  const ldTypes = [];
+  let ldErrors = 0;
+  for (const s of ldScripts) {
+    const raw = (s.textContent || "").trim();
+    if (!raw) continue;
+    try {
+      const parsed = JSON.parse(raw);
+      const collect = node => {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) node.forEach(collect);
+        else {
+          if (node["@type"]) ldTypes.push(String(node["@type"]));
+          if (Array.isArray(node["@graph"])) node["@graph"].forEach(collect);
+        }
+      };
+      collect(parsed);
+    } catch (_) { ldErrors++; }
+  }
+
+  const canonicalRaw = (doc.querySelector('link[rel="canonical"]')?.getAttribute("href") || "").trim();
+  let canonical = "";
+  try {
+    const base = new URL(doc.querySelector("base[href]")?.getAttribute("href") || page.finalUrl, page.finalUrl);
+    if (canonicalRaw) canonical = new URL(canonicalRaw, base).href;
+  } catch (_) {}
+  const finalUrl = seoNormalizeUrl(page.finalUrl || requested);
+  const canonicalNorm = seoNormalizeUrl(canonical);
+  const canonicalOk = !!canonical && (canonicalNorm === finalUrl || new URL(canonical).pathname.replace(/\/+$/, "") === new URL(finalUrl).pathname.replace(/\/+$/, ""));
+
+  const checks = [];
+  checks.push(page.ok ? { type: "ok", title: `HTTP ${page.status}`, detail: "Trang phản hồi bình thường." } : { type: "bad", title: `HTTP ${page.status}`, detail: "Trang trả về mã lỗi, Google sẽ không lập chỉ mục." });
+  if (title) checks.push({ type: title.length >= 25 && title.length <= 68 ? "ok" : "warn", title: `Title: ${title.length} ký tự`, detail: title });
+  else checks.push({ type: "bad", title: "Thiếu thẻ <title>", detail: "Bắt buộc có tiêu đề riêng cho mỗi trang." });
+  if (desc) checks.push({ type: desc.length >= 70 && desc.length <= 180 ? "ok" : "warn", title: `Meta Description: ${desc.length} ký tự`, detail: desc });
+  else checks.push({ type: "warn", title: "Thiếu Meta Description", detail: "Nên bổ sung mô tả 120–160 ký tự để tăng tỷ lệ nhấp trên Google." });
+  if (canonical) checks.push({ type: canonicalOk ? "ok" : "bad", title: canonicalOk ? "Canonical khớp chuẩn" : "Canonical không khớp URL cuối", detail: `Canonical: ${canonical}` });
+  else checks.push({ type: "bad", title: "Thiếu thẻ Canonical", detail: "Cần khai báo canonical để tránh Google phạt trùng lặp nội dung." });
+  if (/noindex/i.test(robots)) checks.push({ type: "bad", title: "Trang đang bật noindex", detail: `meta robots: ${robots}` });
+  else checks.push({ type: "ok", title: "Cho phép lập chỉ mục", detail: robots || "Mặc định index, follow" });
+  checks.push(h1Count === 1 ? { type: "ok", title: "Thẻ H1 chuẩn (1 thẻ)", detail: (doc.querySelector("h1")?.textContent || "").trim().slice(0, 90) } : { type: "warn", title: h1Count === 0 ? "Thiếu thẻ H1" : `Có ${h1Count} thẻ H1`, detail: "Mỗi trang nên có đúng 1 thẻ H1 chứa từ khóa chính." });
+  const ogCount = [ogTitle, ogDesc, ogImage].filter(Boolean).length;
+  checks.push(ogCount === 3 ? { type: "ok", title: "Open Graph đầy đủ (3/3)", detail: "Có đủ og:title, og:description, og:image cho Facebook/Zalo." } : { type: "warn", title: `Open Graph thiếu (${ogCount}/3)`, detail: "Nên bổ sung đủ og:title, og:description và og:image." });
+  if (ldErrors) checks.push({ type: "bad", title: `JSON-LD bị lỗi cú pháp (${ldErrors})`, detail: "Kiểm tra lại mã Structured Data trên trang." });
+  else if (ldTypes.length) checks.push({ type: "ok", title: `Schema JSON-LD (${ldTypes.length})`, detail: [...new Set(ldTypes)].join(", ") });
+  else checks.push({ type: "warn", title: "Chưa có Schema JSON-LD", detail: "Thêm dữ liệu có cấu trúc giúp hiển thị nổi bật trên Google." });
+  checks.push(viewport ? { type: "ok", title: "Tương thích Mobile Viewport", detail: viewport } : { type: "bad", title: "Thiếu meta viewport", detail: "Ảnh hưởng điểm thân thiện di động của Google." });
+  checks.push(imgAltMissing === 0 ? { type: "ok", title: `Thuộc tính alt ảnh (${imgs.length} ảnh)`, detail: "Tất cả ảnh có thuộc tính alt." } : { type: "warn", title: `${imgAltMissing}/${imgs.length} ảnh thiếu thuộc tính alt`, detail: "Bổ sung alt giúp lên top Google Hình ảnh." });
+
+  const okCount = checks.filter(c => c.type === "ok").length;
+  const warnCount = checks.filter(c => c.type === "warn").length;
+  const score = Math.max(0, Math.min(100, Math.round((okCount * 10 + warnCount * 5) / checks.length * 10)));
+  return { requested, page, title, desc, canonical, canonicalOk, checks, score };
+}
+
+async function runSeoAuditOne() {
+  if (!seoAuditOne || !seoAuditOneResult) return;
+  seoAuditOne.disabled = true; seoAuditOne.textContent = "Đang kiểm tra...";
+  seoAuditOneResult.innerHTML = seoAuditItem("warn", "Đang quét 10 tiêu chí SEO", "Vui lòng chờ...");
+  try {
+    const result = await seoAuditPage(seoAuditUrl.value);
+    seoAuditOneResult.innerHTML = result.checks.map(x => seoAuditItem(x.type, x.title, x.detail)).join("");
+    seoAuditOneCanonical.textContent = result.canonical ? `Canonical: ${result.canonicalOk ? "OK · " + result.canonical : "Cần kiểm tra · " + result.canonical}` : "Canonical: Thiếu";
+    seoAuditOneCanonical.className = "seo131-canon-pill " + (result.canonicalOk ? "ok" : "bad");
+    const sc = seo131El("seoAuditOneScore");
+    if (sc) {
+      sc.textContent = `${result.score}/100 điểm`;
+      sc.className = "seo131-score-pill " + (result.score >= 85 ? "is-good" : result.score >= 60 ? "is-warn" : "is-bad");
+    }
+  } catch (e) {
+    seoAuditOneResult.innerHTML = seoAuditItem("bad", "Không kiểm tra được", e.message || String(e));
+    seoAuditOneCanonical.textContent = "Canonical: chưa xác định";
+    seoAuditOneCanonical.className = "seo131-canon-pill bad";
+  } finally {
+    seoAuditOne.disabled = false; seoAuditOne.textContent = "Kiểm tra URL";
+  }
+}
+
+document.querySelectorAll("[data-audit-quick]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (seoAuditUrl) seoAuditUrl.value = location.origin + btn.dataset.auditQuick;
+    runSeoAuditOne();
+  });
+});
+
+async function seoReadSitemapUrls(url = "/sitemap.xml", seen = new Set(), depth = 0) {
+  if (depth > 3) return [];
+  const abs = seoAbsUrl(url);
+  if (!abs || seen.has(abs)) return [];
+  seen.add(abs);
+  const sm = await fetch(abs + (abs.includes("?") ? "&" : "?") + "audit=" + Date.now(), { cache: "no-store" });
+  if (!sm.ok) throw new Error("Sitemap HTTP " + sm.status + " · " + abs);
+  const xml = new DOMParser().parseFromString(await sm.text(), "application/xml");
+  if (xml.querySelector("parsererror")) throw new Error("Sitemap XML không hợp lệ · " + abs);
+  const nested = [...xml.querySelectorAll("sitemap > loc")].map(x => x.textContent.trim()).filter(Boolean);
+  if (nested.length) {
+    const all = [];
+    for (const child of nested) all.push(...await seoReadSitemapUrls(child, seen, depth + 1));
     return all;
   }
-  return [...xml.querySelectorAll('url > loc')].map(x=>x.textContent.trim()).filter(Boolean);
+  return [...xml.querySelectorAll("url > loc")].map(x => x.textContent.trim()).filter(Boolean);
 }
-async function runSeoSitemapAudit(){
-  if(!seoAuditSitemap)return;
-  seoAuditSitemap.disabled=true;
-  seoAuditSitemap.textContent='Đang quét...';
-  seoAuditStatus.textContent='Đang đọc toàn bộ sitemap...';
-  seoAuditSitemapResult.innerHTML='';
-  seoAuditProgress.style.display='block';
-  seoAuditProgress.querySelector('i').style.width='2%';
-  let checked=0,ok=0,warns=0,errors=0;
-  try{
-    const rawUrls=await seoReadSitemapUrls('/sitemap.xml');
-    const urls=[...new Set(rawUrls.map(seoNormalizeUrl).filter(Boolean))];
-    if(!urls.length) throw new Error('Không tìm thấy URL nào trong sitemap');
-    const MAX_URLS=Number(document.getElementById('seoScanLimit').value);
-    const queue=urls.slice(0,MAX_URLS);
-    const total=queue.length;
-    const problems=[];
-    seoAuditStatus.textContent=`Đang quét 0/${total} URL...`;
-    const updateUi=()=>{
-      document.getElementById('seoAuditChecked').textContent=checked;
-      document.getElementById('seoAuditCanonicalOk').textContent=ok;
-      document.getElementById('seoAuditWarnings').textContent=warns;
-      document.getElementById('seoAuditErrors').textContent=errors;
-      seoAuditStatus.textContent=`Đang quét ${checked}/${total} URL...`;
-      seoAuditProgress.querySelector('i').style.width=`${Math.max(3,Math.round(checked/total*100))}%`;
+
+function seo131RenderBulkAuditResults() {
+  const rows = seo131State.auditRows || [];
+  const f = seo131State.auditFilter || "all";
+  let list = rows;
+  if (f === "bad") list = rows.filter(x => x.bad > 0);
+  else if (f === "warn") list = rows.filter(x => x.warn > 0 && x.bad === 0);
+  else if (f === "dup") list = rows.filter(x => x.dup);
+  else list = rows.filter(x => x.bad > 0 || x.warn > 0 || x.dup);
+
+  if (!rows.length) { seoAuditSitemapResult.innerHTML = ""; return; }
+  if (!list.length) {
+    seoAuditSitemapResult.innerHTML = seoAuditItem("ok", "Không có vấn đề ở bộ lọc này", `Đã quét tổng ${rows.length} URL.`);
+    return;
+  }
+  seoAuditSitemapResult.innerHTML = list.slice(0, 120).map(x => seoAuditItem(
+    x.bad > 0 ? "bad" : "warn",
+    (() => { try { return new URL(x.url).pathname; } catch (_) { return x.url; } })(),
+    x.error || `${x.score}/100 điểm · ${x.bad} lỗi · ${x.warn} cảnh báo · HTTP ${x.status || "—"} · canonical ${x.canonicalOk ? "OK" : "sai"}${x.dup ? " · ⚠ Trùng Title/Desc" : ""}`
+  )).join("");
+}
+
+seo131El("seoAuditFilterBar")?.addEventListener("click", e => {
+  const btn = e.target.closest("[data-audit-filter]");
+  if (!btn) return;
+  seo131State.auditFilter = btn.dataset.auditFilter;
+  seo131El("seoAuditFilterBar").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+  seo131RenderBulkAuditResults();
+});
+
+seo131El("seoAuditExportCsv")?.addEventListener("click", () => {
+  const rows = seo131State.auditRows || [];
+  if (!rows.length) return;
+  const q = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const lines = [
+    ["URL","HTTP","Score","CanonicalOK","Errors","Warnings","Duplicate","Title"].map(q).join(","),
+    ...rows.map(r => [r.url, r.status, r.score, r.canonicalOk ? "OK" : "FAIL", r.bad, r.warn, r.dup ? "YES" : "NO", r.title || ""].map(q).join(","))
+  ];
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `seo-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+});
+
+async function runSeoSitemapAudit() {
+  if (!seoAuditSitemap) return;
+  seoAuditSitemap.disabled = true;
+  seoAuditSitemap.textContent = "Đang quét...";
+  seoAuditStatus.textContent = "Đang đọc toàn bộ sitemap...";
+  seoAuditSitemapResult.innerHTML = "";
+  seoAuditProgress.style.display = "block";
+  seoAuditProgress.querySelector("i").style.width = "2%";
+  seo131State.auditRows = [];
+  if (seo131El("seoAuditExportCsv")) seo131El("seoAuditExportCsv").disabled = true;
+
+  let checked = 0, ok = 0, warns = 0, errors = 0;
+  try {
+    const rawUrls = await seoReadSitemapUrls("/sitemap.xml");
+    const urls = [...new Set(rawUrls.map(seoNormalizeUrl).filter(Boolean))];
+    if (!urls.length) throw new Error("Không tìm thấy URL nào trong sitemap");
+    const MAX_URLS = Number(document.getElementById("seoScanLimit").value) || 300;
+    const queue = urls.slice(0, MAX_URLS);
+    const total = queue.length;
+    const results = [];
+    const updateUi = () => {
+      document.getElementById("seoAuditChecked").textContent = checked;
+      document.getElementById("seoAuditCanonicalOk").textContent = ok;
+      document.getElementById("seoAuditWarnings").textContent = warns;
+      document.getElementById("seoAuditErrors").textContent = errors;
+      seoAuditStatus.textContent = `Đang quét ${checked}/${total} URL...`;
+      seoAuditProgress.querySelector("i").style.width = `${Math.max(3, Math.round(checked / total * 100))}%`;
     };
-    let cursor=0;
-    const worker=async()=>{
-      while(true){
-        const i=cursor++;
-        if(i>=total) break;
-        const url=queue[i];
-        try{
-          const r=await seoAuditPage(url);
-          const bad=r.checks.filter(x=>x.type==='bad').length;
-          const warn=r.checks.filter(x=>x.type==='warn').length;
-          if(r.canonicalOk)ok++;
-          warns+=warn;errors+=bad;
-          if(bad||warn){
-            problems.push({type:bad?'bad':'warn',url,bad,warn,canonicalOk:r.canonicalOk,status:r.page?.status||0});
-          }
-        }catch(e){
+    let cursor = 0;
+    const worker = async () => {
+      while (true) {
+        const i = cursor++;
+        if (i >= total) break;
+        const url = queue[i];
+        try {
+          const r = await seoAuditPage(url);
+          const bad = r.checks.filter(x => x.type === "bad").length;
+          const warn = r.checks.filter(x => x.type === "warn").length;
+          if (r.canonicalOk) ok++;
+          warns += warn; errors += bad;
+          results.push({ url, bad, warn, canonicalOk: r.canonicalOk, status: r.page?.status || 0, score: r.score, title: r.title, desc: r.desc, dup: false });
+        } catch (e) {
           errors++;
-          problems.push({type:'bad',url,bad:1,warn:0,canonicalOk:false,status:0,error:e.message||String(e)});
-        }finally{
-          checked++;
-          updateUi();
-        }
+          results.push({ url, bad: 1, warn: 0, canonicalOk: false, status: 0, score: 0, title: "", desc: "", dup: false, error: e.message || String(e) });
+        } finally { checked++; updateUi(); }
       }
     };
-    // Quét song song vừa phải để nhanh nhưng không làm quá tải website.
-    const concurrency=Math.min(5,total);
-    await Promise.all(Array.from({length:concurrency},worker));
-    problems.sort((a,b)=>(a.type==='bad'?0:1)-(b.type==='bad'?0:1)||a.url.localeCompare(b.url));
-    if(problems.length){
-      seoAuditSitemapResult.innerHTML=problems.map(x=>seoAuditItem(
-        x.type,
-        (()=>{try{return new URL(x.url).pathname}catch(_){return x.url}})(),
-        x.error||`${x.bad} lỗi · ${x.warn} cảnh báo · HTTP ${x.status||'—'} · canonical ${x.canonicalOk?'OK':'cần kiểm tra'}`
-      )).join('');
-    }else{
-      seoAuditSitemapResult.innerHTML=seoAuditItem('ok','Các URL đã quét đều đạt',`Đã kiểm tra đủ ${checked}/${total} URL. Không phát hiện lỗi hoặc cảnh báo SEO cơ bản.`);
-    }
-    const limited=urls.length>MAX_URLS?` · giới hạn ${MAX_URLS}/${urls.length} URL`:'';
-    seoAuditStatus.textContent=`Hoàn tất: ${checked}/${total} URL · ${ok} canonical OK · ${errors} lỗi · ${warns} cảnh báo${limited}`;
-    seoAuditProgress.querySelector('i').style.width='100%';
-  }catch(e){
-    seoAuditStatus.textContent='Quét thất bại';
-    seoAuditSitemapResult.innerHTML=seoAuditItem('bad','Không quét được sitemap',e.message||String(e));
-  }finally{
-    seoAuditSitemap.disabled=false;
-    seoAuditSitemap.textContent='Quét Sitemap';
-    setTimeout(()=>{seoAuditProgress.style.display='none'},1000);
+    await Promise.all(Array.from({ length: Math.min(5, total) }, worker));
+
+    // Detect duplicate Titles / Descriptions across scanned URLs
+    const titleCounts = new Map();
+    results.forEach(r => { if (r.title) titleCounts.set(r.title, (titleCounts.get(r.title) || 0) + 1); });
+    results.forEach(r => { if (r.title && titleCounts.get(r.title) > 1) r.dup = true; });
+    results.sort((a, b) => (b.bad - a.bad) || (b.warn - a.warn) || a.url.localeCompare(b.url));
+
+    seo131State.auditRows = results;
+    if (seo131El("seoAuditExportCsv")) seo131El("seoAuditExportCsv").disabled = !results.length;
+    seo131RenderBulkAuditResults();
+    const dupCount = results.filter(r => r.dup).length;
+    seoAuditStatus.textContent = `Hoàn tất ${checked}/${total} URL · ${ok} canonical OK · ${errors} lỗi · ${warns} cảnh báo${dupCount ? ` · ${dupCount} trùng Title` : ""}`;
+    seoAuditProgress.querySelector("i").style.width = "100%";
+  } catch (e) {
+    seoAuditStatus.textContent = "Quét thất bại";
+    seoAuditSitemapResult.innerHTML = seoAuditItem("bad", "Không quét được sitemap", e.message || String(e));
+  } finally {
+    seoAuditSitemap.disabled = false;
+    seoAuditSitemap.textContent = "Quét Sitemap";
+    setTimeout(() => { seoAuditProgress.style.display = "none"; }, 900);
   }
 }
-if(seoAuditOne)seoAuditOne.addEventListener('click',runSeoAuditOne);
-if(seoAuditUrl)seoAuditUrl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runSeoAuditOne()}});
-if(seoAuditSitemap)seoAuditSitemap.addEventListener('click',runSeoSitemapAudit);
+if (seoAuditOne) seoAuditOne.addEventListener("click", runSeoAuditOne);
+if (seoAuditUrl) seoAuditUrl.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); runSeoAuditOne(); } });
+if (seoAuditSitemap) seoAuditSitemap.addEventListener("click", runSeoSitemapAudit);
 
-async function loadSeoStatus(){
-  const lastCheckEl=document.getElementById("seoLastCheck");
-  if(lastCheckEl) lastCheckEl.textContent=new Date().toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit",year:"numeric"});
-  seoSitemapStatus.textContent="Đang kiểm tra...";
-  seoRobotsStatus.textContent="Đang kiểm tra...";
-  seoUrlCount.textContent="—";
-  try{
-    const count=new Set(await seoReadSitemapUrls()).size;
-    if(!count) throw new Error("Sitemap chưa có URL");
-    seoSitemapStatus.textContent="✓ Hoạt động";
-    seoSitemapStatus.style.color="#15803d";
-    seoUrlCount.textContent=count.toLocaleString("vi-VN");
+async function loadSeoStatus() {
+  const lastCheckEl = document.getElementById("seoLastCheck");
+  if (lastCheckEl) lastCheckEl.textContent = new Date().toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" });
+  seoSitemapStatus.textContent = "Đang kiểm tra...";
+  seoRobotsStatus.textContent = "Đang kiểm tra...";
+  seoUrlCount.textContent = "—";
+  try {
+    const count = new Set(await seoReadSitemapUrls()).size;
+    if (!count) throw new Error("Sitemap chưa có URL");
+    seoSitemapStatus.textContent = "✓ Hoạt động";
+    seoSitemapStatus.style.color = "#0b875b";
+    const fmtCount = count.toLocaleString("vi-VN");
+    seoUrlCount.textContent = fmtCount;
+    if (seo131El("seoKpiUrlMirror")) seo131El("seoKpiUrlMirror").textContent = fmtCount;
+    if (seo131El("seoKpiSitemapMirror")) seo131El("seoKpiSitemapMirror").textContent = "✓ Sitemap XML hoạt động";
 
-    const rb=await fetch("/robots.txt",{cache:"no-store"});
-    if(rb.ok){
-      const txt=await rb.text();
-      const blocked=/User-agent:\s*\*[\s\S]*?Disallow:\s*\/\s*(?:\r?\n|$)/i.test(txt);
-      seoRobotsStatus.textContent=blocked?"⚠ Đang chặn":"✓ Hoạt động";
-      seoRobotsStatus.style.color=blocked?"#c2410c":"#15803d";
-      seoMessage.textContent=blocked
-        ?"robots.txt có dấu hiệu chặn toàn bộ website. Cần kiểm tra lại."
-        :`SEO cơ bản đang hoạt động. Sitemap hiện có ${count.toLocaleString("vi-VN")} URL.`;
-    }else{
-      seoRobotsStatus.textContent="Không tìm thấy";
-      seoRobotsStatus.style.color="#c2410c";
-      seoMessage.textContent="Sitemap hoạt động nhưng robots.txt chưa tải được.";
+    const rb = await fetch("/robots.txt", { cache: "no-store" });
+    if (rb.ok) {
+      const txt = await rb.text();
+      const blocked = /User-agent:\s*\*[\s\S]*?Disallow:\s*\/\s*(?:\r?\n|$)/i.test(txt);
+      seoRobotsStatus.textContent = blocked ? "⚠ Đang chặn" : "✓ Hoạt động";
+      seoRobotsStatus.style.color = blocked ? "#c2410c" : "#0b875b";
+      seoMessage.textContent = blocked
+        ? "robots.txt có dấu hiệu chặn toàn bộ website. Cần kiểm tra lại ngay."
+        : `✓ Hệ thống SEO hoạt động ổn định. Sitemap hiện có ${fmtCount} URL (bao gồm trang chủ, trang bán hàng, dịch vụ & sản phẩm).`;
+    } else {
+      seoRobotsStatus.textContent = "Không tìm thấy";
+      seoRobotsStatus.style.color = "#c2410c";
+      seoMessage.textContent = "Sitemap hoạt động nhưng robots.txt chưa tải được.";
     }
-  }catch(e){
-    seoSitemapStatus.textContent="✕ Có lỗi";
-    seoSitemapStatus.style.color="#b91c1c";
-    seoRobotsStatus.textContent="—";
-    seoMessage.textContent="Không kiểm tra được SEO: "+(e.message||"Lỗi không xác định");
+  } catch (e) {
+    seoSitemapStatus.textContent = "✕ Có lỗi";
+    seoSitemapStatus.style.color = "#c73942";
+    seoRobotsStatus.textContent = "—";
+    if (seo131El("seoKpiSitemapMirror")) seo131El("seoKpiSitemapMirror").textContent = "✕ Sitemap cần kiểm tra";
+    seoMessage.textContent = "Không kiểm tra được SEO: " + (e.message || "Lỗi không xác định");
   }
 }
-if(refreshSeo) refreshSeo.addEventListener("click",loadSeoStatus);
+if (refreshSeo) refreshSeo.addEventListener("click", loadSeoStatus);
 
 
 /* =========================================================
@@ -21931,56 +23028,274 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 }
 </style>
 
-<style>
-#seoCard .seo-sections{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px clamp(12px,2vw,26px) 0;padding:5px;background:#e5ebf3;border-radius:14px}
-#seoCard .seo-sections button{border:0;background:transparent;color:#354a62;border-radius:10px;padding:12px 8px;font:inherit;font-weight:650;cursor:pointer}
-#seoCard .seo-sections button[aria-pressed=true]{background:#193952;color:white}
-#seoCard [data-seo-pane][hidden]{display:none!important}
-#seoCard .seo-form-grid input,#seoCard .seo-form-grid textarea{font-size:16px!important}
-#seoCard .seo-social-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:20px;align-items:start}
-#seoCard .seo-social-layout textarea{width:100%;font:inherit;padding:12px}
-#seoCard .seo-social-preview{overflow:hidden;border:1px solid #dbe4ee;border-radius:14px;background:#f6f8fb}
-#seoCard .seo-social-preview img{width:100%;aspect-ratio:1.91;object-fit:cover;display:block}
-#seoCard .seo-social-preview div{padding:16px;overflow-wrap:anywhere}
-#seoCard .seo-social-preview p{margin:5px 0}
-#seoCard .seo-actions{flex-wrap:wrap}
-@media(max-width:760px){#seoCard .seo-sections{grid-template-columns:1fr 1fr}#seoCard .seo-social-layout{grid-template-columns:1fr}}
+<style id="v131-seo-studio-css">
+@layer sddAdmin {
+@media screen {
+  #seoCard.seo-v131{
+    --seo-edge:#e2e8f0;
+    --seo-navy:#13294b;
+    --seo-ink:#162b45;
+    --seo-muted:#64748b;
+    --seo-orange:#f46109;
+    --seo-blue:#2563eb;
+    --seo-green:#0b9669;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+    margin:0 auto!important;
+    max-width:1680px!important;
+    width:100%!important;
+    overflow:visible!important;
+    container:seo131 / inline-size;
+    color:var(--seo-ink);
+  }
+  #seoCard.seo-v131 *{box-sizing:border-box}
+  #seoCard.seo-v131 :is(button,input,select,textarea){font-family:inherit}
+  .seo131-shell{display:grid;gap:14px}
+
+  /* Buttons */
+  #seoCard.seo-v131 .seo131-btn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+    min-height:37px!important;padding:0 13px!important;border-radius:10px!important;
+    border:1px solid #dce4ee!important;background:#fff!important;color:#233c58!important;
+    font-size:13px!important;font-weight:700!important;white-space:nowrap!important;text-decoration:none!important;
+    cursor:pointer!important;box-shadow:0 1px 2px rgba(15,23,42,.03)!important;
+    transition:background .14s,border-color .14s,color .14s!important;
+  }
+  #seoCard.seo-v131 .seo131-btn:hover{background:#f3f7fc!important;border-color:#bfcfdf!important}
+  #seoCard.seo-v131 .seo131-btn:disabled{opacity:.45!important;cursor:default!important}
+  #seoCard.seo-v131 .seo131-btn-primary{background:var(--seo-orange)!important;border-color:var(--seo-orange)!important;color:#fff!important;box-shadow:0 2px 8px rgba(244,97,9,.26)!important}
+  #seoCard.seo-v131 .seo131-btn-primary:hover{background:#df5203!important;border-color:#df5203!important}
+  #seoCard.seo-v131 .seo131-btn-ai{background:linear-gradient(115deg,#13294b,#1e4478)!important;border-color:#13294b!important;color:#fff!important}
+  #seoCard.seo-v131 .seo131-btn-ai:hover{background:linear-gradient(115deg,#193663,#255394)!important}
+  #seoCard.seo-v131 .seo131-btn-soft{background:#fff6ed!important;border-color:#ffd7b8!important;color:#c24700!important;min-height:33px!important;padding:0 11px!important;font-size:12.5px!important}
+  #seoCard.seo-v131 .seo131-btn-soft:hover{background:#ffebd8!important;border-color:#ffbc89!important}
+  #seoCard.seo-v131 .seo131-btn-danger{color:#c73942!important;border-color:#f2d2d4!important}
+  #seoCard.seo-v131 .seo131-btn-danger:hover{background:#fff5f5!important;border-color:#e5a9ad!important}
+
+  /* 4 KPI Cards */
+  .seo131-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .seo131-kpi{display:flex;align-items:center;gap:13px;padding:15px 18px;border:1px solid var(--seo-edge);border-radius:16px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.03);min-width:0}
+  .seo131-kpi.is-score{background:linear-gradient(132deg,#122747,#1c3c6a);border-color:#153159;color:#fff}
+  .seo131-kpi.is-score .seo131-kpi-copy span{color:#c8dbf2}
+  .seo131-kpi.is-score .seo131-kpi-copy strong{color:#fff}
+  .seo131-kpi.is-score .seo131-kpi-copy small{color:#a8c3e4}
+  .seo131-kpi-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;flex-shrink:0}
+  .seo131-kpi-ico.is-orange{background:rgba(255,255,255,.14);color:#ff9e5e}
+  .seo131-kpi-ico.is-blue{background:#eaf2ff;color:#2563eb}
+  .seo131-kpi-ico.is-green{background:#e3f7ef;color:#0b9669}
+  .seo131-kpi-ico.is-sync{background:#e3f7ef;color:#0b9669}
+  .seo131-kpi.is-dirty .seo131-kpi-ico.is-sync{background:#fff4d8;color:#c07b05}
+  .seo131-kpi-copy{min-width:0}
+  .seo131-kpi-copy span{display:block;font-size:12px;color:var(--seo-muted);font-weight:600}
+  .seo131-kpi-copy strong{display:block;font-size:20px;line-height:1.2;margin-top:2px;color:var(--seo-navy);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seo131-kpi.is-dirty .seo131-kpi-copy strong{color:#c24700;font-size:16px}
+  .seo131-kpi.is-synced .seo131-kpi-copy strong{color:#0b875b;font-size:16px}
+  .seo131-kpi-copy small{display:block;font-size:11.5px;color:#7a8aa0;margin-top:2px}
+
+  /* Sticky 6-Tab Toolbar */
+  .seo131-toolbar{position:sticky;top:72px;z-index:18;background:#fff;border:1px solid var(--seo-edge);border-radius:16px;box-shadow:0 6px 20px rgba(15,23,42,.05);padding:12px 15px;display:grid;gap:10px}
+  .seo131-toolbar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .seo131-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  #seoCard.seo-v131 .seo131-tab{min-height:34px!important;padding:0 12px!important;border-radius:9px!important;border:1px solid transparent!important;background:#f4f7fb!important;color:#41556e!important;font-size:12.5px!important;font-weight:700!important;cursor:pointer!important;transition:background .14s,color .14s!important}
+  #seoCard.seo-v131 .seo131-tab:hover{background:#e9eff7!important;color:var(--seo-navy)!important}
+  #seoCard.seo-v131 .seo131-tab.active{background:var(--seo-navy)!important;border-color:var(--seo-navy)!important;color:#fff!important}
+  .seo131-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+  .seo131-dirty-dot{width:8px;height:8px;border-radius:50%;background:#ffe082;display:none}
+  #saveSeoSettings.has-dirty .seo131-dirty-dot{display:inline-block}
+  .seo131-toolbar-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #edf1f6}
+  .seo131-hint{font-size:12px;color:var(--seo-muted)}
+  #seoSettingsStatus{font-size:12.5px;font-weight:700;color:#475569}
+  #seoSettingsStatus.ok{color:#0b875b}
+  #seoSettingsStatus.err{color:#c73942}
+
+  /* Panels & Cards */
+  .seo131-panel{display:none}
+  .seo131-panel.active{display:block}
+  .seo131-split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,.95fr);gap:14px;align-items:start}
+  .seo131-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  .seo131-pages-grid{display:grid;grid-template-columns:minmax(250px,310px) minmax(0,1fr);gap:14px;align-items:start}
+  .seo131-stack{display:grid;gap:14px}
+  .seo131-card{background:#fff;border:1px solid var(--seo-edge);border-radius:16px;padding:18px 20px;box-shadow:0 2px 6px rgba(15,23,42,.03);min-width:0}
+  .seo131-preview-sticky{position:sticky;top:174px}
+  .seo131-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .seo131-card-head h2{margin:0;font-size:16.5px;color:var(--seo-navy);letter-spacing:-.2px}
+  .seo131-card-head p{margin:3px 0 0;font-size:12.5px;color:var(--seo-muted);line-height:1.45}
+
+  /* Fields & Meters */
+  .seo131-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .seo131-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .seo131-field.wide{grid-column:1/-1}
+  .seo131-field label{font-size:12.5px;font-weight:700;color:#334155}
+  .seo131-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .seo131-counter{font-size:11.5px;color:#64748b;font-weight:600;font-variant-numeric:tabular-nums}
+  #seoCard.seo-v131 :is(input:not([type="checkbox"]):not([type="file"]),textarea,select){
+    width:100%!important;min-height:40px!important;border:1px solid #d9e2ed!important;border-radius:10px!important;
+    padding:8px 11px!important;background:#fcfdff!important;color:var(--seo-navy)!important;font-size:13.5px!important;outline:none!important;
+    transition:border-color .14s,box-shadow .14s,background .14s!important;
+  }
+  #seoCard.seo-v131 textarea{min-height:78px!important;resize:vertical!important;line-height:1.5!important}
+  #seoCard.seo-v131 :is(input,textarea,select):focus{border-color:#ff9c57!important;background:#fff!important;box-shadow:0 0 0 3px rgba(244,97,9,.12)!important}
+  .seo131-meter{height:5px;border-radius:999px;background:#edf2f7;overflow:hidden}
+  .seo131-meter i{display:block;height:100%;width:0;border-radius:999px;background:#94a3b8;transition:width .2s,background .2s}
+  .seo131-meter i.is-good{background:#10b981}
+  .seo131-meter i.is-warn{background:#f59e0b}
+  .seo131-meter i.is-bad{background:#ef4444}
+  .seo131-thumb-input{display:flex;align-items:center;gap:8px}
+  .seo131-thumb-input img{width:40px;height:40px;border-radius:9px;border:1px solid #e2e8f0;object-fit:cover;flex-shrink:0}
+
+  /* AI Suggestion Box */
+  .seo131-ai-box{margin-bottom:14px;padding:14px;border:1px solid #d5e3f7;border-radius:14px;background:linear-gradient(135deg,#f4f8ff,#fffaf6)}
+  .seo131-ai-box[hidden]{display:none!important}
+  .seo131-ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:13px;color:var(--seo-navy)}
+  #seoCard.seo-v131 .seo131-ai-close{min-height:28px!important;padding:0 10px!important;border-radius:8px!important;border:1px solid #d5e0ec!important;background:#fff!important;font-size:12px!important;cursor:pointer!important}
+  .seo131-ai-cards{display:grid;gap:10px}
+  .seo131-ai-card{padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;display:grid;gap:5px}
+  .seo131-ai-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#2563eb;font-weight:700}
+  .seo131-ai-card-top small{color:#64748b;font-weight:600}
+  .seo131-ai-card strong{font-size:14px;color:var(--seo-navy)}
+  .seo131-ai-card p{margin:0;font-size:12.5px;color:#475569;line-height:1.45}
+  .seo131-ai-card button{justify-self:start;margin-top:4px}
+  .seo131-ai-loading{font-size:13px;color:#334155;font-weight:600}
+
+  /* Checklist */
+  .seo131-checklist{margin-top:16px;padding:14px 16px;border:1px solid #dce6f1;border-radius:13px;background:#f8faff}
+  .seo131-checklist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px;color:var(--seo-navy)}
+  .seo131-score-pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fff1e8;color:#c94e00;font-size:11.5px;font-weight:700}
+  .seo131-score-pill.is-good{background:#e3f7ef;color:#087854}
+  .seo131-score-pill.is-warn{background:#fff4db;color:#a86800}
+  .seo131-score-pill.is-bad{background:#fee2e2;color:#b91c1c}
+  .seo131-checklist-items{display:flex;flex-wrap:wrap;gap:7px}
+  .seo131-checklist-items span{padding:6px 10px;border:1px solid #dfe6ef;border-radius:8px;background:#fff;color:#64748b;font-size:12px;font-weight:600}
+  .seo131-checklist-items span.is-good{border-color:#b9e8ca;background:#f0fbf4;color:#0e7a48}
+
+  /* Segmented Toggles & SERP Preview */
+  .seo131-seg{display:inline-flex;background:#edf1f6;padding:3px;border-radius:9px;gap:3px}
+  #seoCard.seo-v131 .seo131-seg button{min-height:29px!important;padding:0 11px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#475569!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important}
+  #seoCard.seo-v131 .seo131-seg button.active{background:#fff!important;color:var(--seo-navy)!important;box-shadow:0 1px 3px rgba(15,23,42,.12)!important}
+  .seo131-serp-stage{padding:16px;border-radius:14px;background:#f4f7fb;border:1px solid #e5ecf4}
+  .seo131-serp-stage[data-mode="mobile"] .seo131-serp-card{max-width:360px;margin:0 auto}
+  .seo131-serp-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .seo131-serp-card.compact{margin-top:8px}
+  .seo131-serp-site{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .seo131-serp-site img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #e5e7eb}
+  .seo131-serp-site strong{display:block;font-size:13px;color:#202124;line-height:1.2}
+  .seo131-serp-site span,.seo131-serp-url{display:block;font-size:11.5px;color:#4d5156}
+  .seo131-serp-title{font-size:18px;line-height:1.3;color:#1a0dab;font-weight:500;margin-bottom:5px;overflow-wrap:anywhere}
+  .seo131-serp-desc{font-size:13px;line-height:1.5;color:#4d5156;overflow-wrap:anywhere}
+  .seo131-serp-faqs{margin-top:10px;padding-top:8px;border-top:1px solid #eef2f7;display:grid;gap:5px}
+  .seo131-serp-faqs:empty{display:none}
+  .seo131-serp-faqs div{font-size:12px;color:#202124;display:flex;gap:6px;align-items:baseline}
+  .seo131-serp-faqs span{color:#5f6368}
+  .seo131-preview-sub{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e8eef6}
+  .seo131-preview-sub small{display:block;font-size:11px;color:#64748b;font-weight:700;margin-bottom:3px}
+  .seo131-preview-sub p{margin:0;font-size:12.5px;color:#334155;line-height:1.45}
+
+  /* Per-page list & switch */
+  .seo131-page-list{display:grid;gap:6px}
+  #seoCard.seo-v131 .seo131-page-item{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;padding:10px 12px!important;border-radius:11px!important;border:1px solid #e6ecf3!important;background:#fff!important;text-align:left!important;cursor:pointer!important}
+  #seoCard.seo-v131 .seo131-page-item:hover{background:#f7faff!important;border-color:#cbd5e1!important}
+  #seoCard.seo-v131 .seo131-page-item.active{background:#fff6ef!important;border-color:#ffb686!important}
+  .seo131-page-item strong{display:block;font-size:13px;color:var(--seo-navy)}
+  .seo131-page-item small{display:block;font-size:11.5px;color:#64748b}
+  .seo131-page-dot{padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+  .seo131-page-dot.is-ok{background:#e3f7ef;color:#087854}
+  .seo131-page-dot.is-warn{background:#fff4db;color:#a86800}
+  .seo131-page-dot.is-off{background:#f1f5f9;color:#64748b}
+  .seo131-switch{display:flex!important;align-items:center!important;gap:11px!important;cursor:pointer!important;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;background:#f8fafc}
+  .seo131-switch input{position:absolute;opacity:0;width:0;height:0}
+  .seo131-switch-track{position:relative;width:42px;height:24px;border-radius:999px;background:#cbd5e1;flex-shrink:0;transition:background .16s}
+  .seo131-switch-track:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .16s}
+  .seo131-switch input:checked + .seo131-switch-track{background:#0ea16e}
+  .seo131-switch input:checked + .seo131-switch-track:after{transform:translateX(18px)}
+  .seo131-switch strong{display:block;font-size:13px;color:var(--seo-navy)}
+  .seo131-switch small{display:block;font-size:11.5px;color:#64748b;font-weight:400}
+  .seo131-mini-serp{margin-top:16px;padding-top:14px;border-top:1px solid #edf2f7}
+  .seo131-mini-serp > small{font-size:12px;font-weight:700;color:#475569}
+
+  /* Social OG Banner & Preview */
+  .seo131-banner-box{padding:14px;border:1px solid #e5ecf4;border-radius:13px;background:#f9fbfe;display:grid;gap:10px}
+  .seo131-banner-btns,.seo131-debug-links,.seo131-inline-acts,.seo131-quick-urls,.seo131-filter-pills{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .seo131-debug-links{margin-top:14px;padding-top:12px;border-top:1px solid #edf2f7;font-size:12px;color:#64748b}
+  .seo131-note-line{font-size:12px;color:#64748b;font-weight:600}
+  .seo131-img-meta{padding:8px 11px;border-radius:9px;font-size:12px;font-weight:700;background:#f1f5f9;color:#475569}
+  .seo131-img-meta.is-ok{background:#e3f7ef;color:#087854}
+  .seo131-img-meta.is-warn{background:#fff4db;color:#9a5b00}
+  .seo131-img-meta.is-bad{background:#fee2e2;color:#b91c1c}
+  .seo131-social-stage{padding:16px;border-radius:14px;background:#eef2f7}
+  .seo131-social-card{overflow:hidden;border:1px solid #d8e1ec;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.07)}
+  .seo131-social-stage[data-mode="zalo"] .seo131-social-card{max-width:340px;margin:0 auto;border-radius:16px}
+  .seo131-social-img-wrap{aspect-ratio:1.91/1;background:#f1f5f9;overflow:hidden}
+  .seo131-social-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .seo131-social-body{padding:13px 15px;background:#f8fafc;border-top:1px solid #e5ecf4}
+  .seo131-social-body small{display:block;font-size:11px;color:#64748b;font-weight:700;letter-spacing:.3px}
+  .seo131-social-body strong{display:block;font-size:14.5px;color:var(--seo-navy);margin:4px 0;line-height:1.35}
+  .seo131-social-body p{margin:0;font-size:12.5px;color:#475569;line-height:1.45}
+
+  /* FAQ & JSON-LD */
+  .seo131-faq-list{display:grid;gap:10px}
+  .seo131-faq-item{padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#fafcff;display:grid;gap:7px}
+  .seo131-faq-top{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--seo-navy)}
+  #seoCard.seo-v131 .seo131-mini-del{min-height:26px!important;padding:0 8px!important;border-radius:7px!important;border:1px solid #f2d2d4!important;background:#fff!important;color:#c73942!important;font-size:11.5px!important;font-weight:700!important;cursor:pointer!important}
+  .seo131-empty{margin:0;padding:16px;text-align:center;color:#64748b;font-size:13px;border:1px dashed #cbd5e1;border-radius:10px}
+  .seo131-code{margin:0;padding:12px;border-radius:11px;background:#0f172a;color:#e2e8f0;font-size:11.5px;line-height:1.5;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+
+  /* IndexNow, Status & Tools */
+  .seo131-indexnow-box{margin-top:16px;padding-top:14px;border-top:1px solid #edf2f7;display:grid;gap:9px}
+  .seo131-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .seo131-stat-mini{padding:12px 14px;border:1px solid #e6ecf3;border-radius:12px;background:#f9fbfe}
+  .seo131-stat-mini span{display:block;font-size:11.5px;color:#64748b;font-weight:600}
+  .seo131-stat-mini strong{display:block;font-size:16px;color:var(--seo-navy);margin:3px 0 2px}
+  .seo131-stat-mini small{display:block;font-size:11px;color:#7a8aa0}
+  .seo131-bottom-msg{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f4f8ff;border:1px solid #dbe8fc;color:#1e3a5f;font-size:12.5px;line-height:1.45}
+  .seo131-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .seo131-tool{display:block;padding:12px 14px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;text-decoration:none;transition:border-color .14s,transform .14s}
+  .seo131-tool:hover{border-color:#ffb686;background:#fffaf6;transform:translateY(-1px)}
+  .seo131-tool strong{display:block;font-size:13px;color:var(--seo-navy)}
+  .seo131-tool small{display:block;font-size:11.5px;color:#64748b;margin-top:3px}
+
+  /* Audit Panel */
+  .seo131-audit-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .seo131-audit-bar input{flex:1 1 220px}
+  .seo131-inline-label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#334155}
+  .seo131-inline-label select{width:auto!important;min-height:36px!important}
+  .seo131-quick-urls{margin-bottom:10px}
+  #seoCard.seo-v131 .seo131-quick-urls button,#seoCard.seo-v131 .seo131-filter-pills button{min-height:29px!important;padding:0 10px!important;border-radius:999px!important;border:1px solid #dce4ee!important;background:#f8fafc!important;color:#475569!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important}
+  #seoCard.seo-v131 .seo131-quick-urls button:hover{background:#fff2e8!important;border-color:#ffc49d!important;color:#c24700!important}
+  #seoCard.seo-v131 .seo131-filter-pills button.active{background:var(--seo-navy)!important;border-color:var(--seo-navy)!important;color:#fff!important}
+  .seo131-canon-pill{margin-bottom:10px;padding:8px 12px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+  .seo131-canon-pill.ok{background:#e3f7ef;color:#087854}
+  .seo131-canon-pill.bad{background:#fee2e2;color:#b91c1c}
+  .seo131-audit-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+  .seo131-audit-kpis > div{padding:10px;border-radius:11px;border:1px solid #e6ecf3;background:#f8fafc;text-align:center}
+  .seo131-audit-kpis span{display:block;font-size:11px;color:#64748b;font-weight:600}
+  .seo131-audit-kpis strong{display:block;font-size:19px;color:var(--seo-navy);margin-top:2px;font-variant-numeric:tabular-nums}
+  .seo131-audit-list{display:grid;gap:7px;max-height:420px;overflow:auto;margin-top:10px}
+
+  /* Responsive Container Queries */
+  @container seo131 (max-width:1060px){
+    .seo131-toolbar{position:static}
+    .seo131-preview-sticky{position:static}
+    .seo131-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .seo131-split,.seo131-grid-2,.seo131-pages-grid{grid-template-columns:1fr}
+  }
+  @container seo131 (max-width:600px){
+    .seo131-fields,.seo131-status-grid,.seo131-tools-grid{grid-template-columns:1fr}
+    .seo131-audit-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .seo131-actions{width:100%}
+    #seoCard.seo-v131 .seo131-actions > *{flex:1 1 auto}
+    #seoCard.seo-v131 :is(input:not([type="checkbox"]):not([type="file"]),textarea,select){font-size:16px!important}
+  }
+  @container seo131 (max-width:460px){
+    .seo131-kpis{gap:8px}
+    .seo131-kpi{padding:11px;gap:9px}
+    .seo131-kpi-ico{width:34px;height:34px;border-radius:9px}
+    .seo131-kpi-copy strong{font-size:15px;white-space:normal}
+  }
+}
+}
 </style>
-<script>
-(()=>{
-  const card=document.getElementById('seoCard');
-  const get=selector=>card.querySelector(selector);
-  const config=get('.seo-config-box'), banner=get('#shareBannerAdmin');
-  const social=document.createElement('section');
-  social.className='seo-box';
-  social.innerHTML='<div class="seo-box-title"><h2>Chia sẻ liên kết</h2></div><div class="seo-social-layout"><div class="social-fields"></div><aside class="seo-social-preview" aria-label="Xem trước khi chia sẻ"><img alt=""><div><strong></strong><p></p><small>sieudidong.vn</small></div></aside></div>';
-  config.after(social);
-  const fields=social.querySelector('.social-fields');
-  fields.append(banner,get('#seoOgDescription').closest('label'));
-  const preview=get('.seo-social-preview');
-  function previewSocial(){
-    preview.querySelector('img').src=get('#seoShareImagePreview').src;
-    preview.querySelector('strong').textContent=get('#seoTitleInput').value;
-    preview.querySelector('p').textContent=get('#seoOgDescription').value||get('#seoDescription').value;
-  }
-  new MutationObserver(previewSocial).observe(get('#seoShareImagePreview'),{attributes:true,attributeFilter:['src']});
-  card.addEventListener('input',previewSocial);
-  const actions=get('#saveSeoSettings').closest('.seo-actions');
-  const panes=[[config,'content'],[social,'social'],[get('.seo-google-box'),'google'],[get('.seo-tools-box'),'google'],[get('.seo-audit-box'),'audit']];
-  function select(view){
-    for(const [pane,key] of panes){pane.dataset.seoPane=key;pane.hidden=key!==view;}
-    card.querySelectorAll('[data-seo-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.seoView===view)));
-    if(view==='social'){social.append(actions);previewSocial();}
-    else config.querySelector('.seo-form-area').append(actions);
-  }
-  get('.seo-sections').addEventListener('click',event=>{
-    const button=event.target.closest('[data-seo-view]');
-    if(button) select(button.dataset.seoView);
-  });
-  get('#refreshSeo').addEventListener('click',()=>select('google'));
-  select('content');
-})();
-</script>
 
 <style>
 #aiSettingsCard .chat-personality {display:grid;gap:10px;min-width:0;margin:0;border:1px solid #d1dfea;border-radius:14px;padding:16px;background:#f5f9fd;color:#193952}
