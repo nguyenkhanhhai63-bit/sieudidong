@@ -18,19 +18,19 @@
     },
     {
       "source": "/dien-thoai",
-      "destination": "/"
+      "destination": "/api/product-page?page=dien-thoai"
     },
     {
       "source": "/may-tinh-bang",
-      "destination": "/"
+      "destination": "/api/product-page?page=may-tinh-bang"
     },
     {
       "source": "/may-cu",
-      "destination": "/"
+      "destination": "/api/product-page?page=may-cu"
     },
     {
       "source": "/phu-kien",
-      "destination": "/"
+      "destination": "/api/product-page?page=phu-kien"
     },
     {
       "source": "/sitemap.xml",
@@ -147,7 +147,7 @@
         },
         {
           "key": "X-Content-Type-Options",
-          "value": "nosn"
+          "value": "nosniff"
         }
       ]
     },
