@@ -39,6 +39,41 @@ function fmtVnd(price) {
   return n > 0 ? n.toLocaleString("vi-VN") + "đ" : "";
 }
 
+function trimWords(text = "", max = 158) {
+  const s = String(text || "").replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > max * 0.65 ? cut.slice(0, lastSpace) : cut).replace(/[,.;:\-–\s]+$/, "") + "…";
+}
+
+function buildProductTitle(fullName, priceLabel, siteName) {
+  const suffix = ` | ${siteName}`;
+  const fullWithPrice = `${fullName}${priceLabel}${suffix}`;
+  if (fullWithPrice.length <= 64) return fullWithPrice;
+
+  // Strip parenthetical spec text like "(Snapdragon 8 Elite - Pin 10.000mAh)" for clean Google SERP title
+  const shortName = String(fullName || "").replace(/\s*\([^)]*\)/g, "").replace(/\s+/g, " ").trim() || fullName;
+  const shortWithPrice = `${shortName}${priceLabel}${suffix}`;
+  if (shortWithPrice.length <= 64) return shortWithPrice;
+
+  const shortOnly = `${shortName}${suffix}`;
+  if (shortOnly.length <= 64) return shortOnly;
+
+  return trimWords(shortName, Math.max(28, 64 - suffix.length)) + suffix;
+}
+
+function buildProductDesc(fullName, priceLabel, siteName, area, product) {
+  const stockText = product
+    ? (product.inStock ? "Còn hàng sẵn." : "Liên hệ kiểm tra hàng.")
+    : "Cập nhật giá hàng ngày.";
+  const full = `${fullName}${priceLabel} tại ${siteName} ${area}. ${stockText} Hỗ trợ trả góp, 1 đổi 1 30 ngày, bảo hành uy tín.`;
+  if (full.length <= 158) return full;
+  const shorter = `${fullName}${priceLabel} tại ${siteName} ${area}. ${stockText} Trả góp nhanh, bảo hành uy tín.`;
+  if (shorter.length <= 158) return shorter;
+  return trimWords(shorter, 158);
+}
+
 function findMatchingProduct(products, slug) {
   const target = slugify(decodeURIComponent(slug));
   let matched = null;
@@ -77,12 +112,94 @@ function findMatchingProduct(products, slug) {
   };
 }
 
+const CATEGORY_PAGES = {
+  "dien-thoai": {
+    path: "/dien-thoai",
+    name: "Điện thoại",
+    title: "Điện thoại Android & iPhone giá tốt | Siêu Di Động",
+    description: "Mua điện thoại Xiaomi, Redmi, OPPO, Vivo, OnePlus, iPhone chính hãng và xách tay giá tốt tại Siêu Di Động Quy Nhơn. Bảo hành uy tín, trả góp nhanh."
+  },
+  "may-cu": {
+    path: "/may-cu",
+    name: "Máy cũ Like New",
+    title: "Điện thoại cũ Like New giá tốt, bảo hành rõ ràng | Siêu Di Động",
+    description: "Kho điện thoại cũ đẹp keng, máy lướt Like New kiểm tra kỹ từng chức năng, bao test 1 đổi 1 30 ngày và bảo hành dài hạn tại Siêu Di Động Quy Nhơn."
+  },
+  "may-tinh-bang": {
+    path: "/may-tinh-bang",
+    name: "Máy tính bảng",
+    title: "Máy tính bảng Xiaomi Pad, Redmi Pad, iPad | Siêu Di Động",
+    description: "Chuyên máy tính bảng Android và iPad cấu hình mạnh, pin trâu, màn hình đẹp phục vụ học tập, giải trí và làm việc tại Siêu Di Động Quy Nhơn."
+  },
+  "phu-kien": {
+    path: "/phu-kien",
+    name: "Phụ kiện",
+    title: "Phụ kiện điện thoại chính hãng: Sạc nhanh, cáp, ốp | Siêu Di Động",
+    description: "Phụ kiện điện thoại chính hãng: củ sạc nhanh, cáp sạc, cường lực, ốp lưng, tai nghe chuẩn công suất cho Xiaomi, OPPO, Vivo, iPhone tại Siêu Di Động."
+  }
+};
+
 export default async function handler(req, res) {
   try {
-    const slug = String(req.query.slug || "").replace(/^\/+|\/+$/g, "");
-    if (!slug) return res.redirect(301, "/");
     const proto = req.headers["x-forwarded-proto"] || "https";
     const host = req.headers.host;
+    const pageKey = String(req.query.page || "").replace(/^\/+|\/+$/g, "").toLowerCase();
+
+    // V131.3: Server-rendered SEO for the 4 SPA category pages (/dien-thoai, /may-cu, /may-tinh-bang, /phu-kien)
+    if (pageKey && CATEGORY_PAGES[pageKey]) {
+      const cat = CATEGORY_PAGES[pageKey];
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      const [htmlRes, seo] = await Promise.all([
+        fetch(`${proto}://${host}/`, { signal: controller.signal }),
+        readSeoSettings().catch(() => ({}))
+      ]).finally(() => clearTimeout(timer));
+
+      let html = await htmlRes.text();
+      const cfg = seo?.pages?.[cat.path] || {};
+      const canonical = `${BASE}${cat.path}`;
+      const pageTitle = trimWords(cfg.title || cat.title, 65);
+      const pageDesc = trimWords(cfg.description || cat.description, 160);
+      const ogDesc = trimWords(cfg.ogDescription || pageDesc, 160);
+      const robots = cfg.index === false ? "noindex,follow" : (seo?.robotsDirective || "index,follow,max-image-preview:large");
+      const graph = [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: cfg.label || cat.name,
+          description: pageDesc,
+          url: canonical
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Trang chủ", item: `${BASE}/` },
+            { "@type": "ListItem", position: 2, name: cfg.label || cat.name, item: canonical }
+          ]
+        }
+      ];
+
+      html = html
+        .replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${esc(canonical)}">`)
+        .replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(pageTitle)}</title>`)
+        .replace(/<meta name="description"[^>]*>/i, `<meta name="description" content="${esc(pageDesc)}">`)
+        .replace(/<meta name="robots"[^>]*>/i, `<meta name="robots" content="${esc(robots)}">`)
+        .replace(/<meta property="og:url"[^>]*>/i, `<meta property="og:url" content="${esc(canonical)}">`)
+        .replace(/<meta property="og:title"[^>]*>/i, `<meta property="og:title" content="${esc(pageTitle)}">`)
+        .replace(/<meta property="og:description"[^>]*>/i, `<meta property="og:description" content="${esc(ogDesc)}">`)
+        .replace(
+          /<script id="seoProductJsonLd" type="application\/ld\+json"><\/script>/i,
+          `<script id="seoProductJsonLd" type="application/ld+json">${JSON.stringify(graph).replace(/<\//g, "<\\/")}</script>`
+        );
+
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=3600");
+      return res.status(200).send(html);
+    }
+
+    const slug = String(req.query.slug || "").replace(/^\/+|\/+$/g, "");
+    if (!slug) return res.redirect(301, "/");
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -99,9 +216,8 @@ export default async function handler(req, res) {
     const area = seo?.areaServed || "Quy Nhơn";
     const name = product?.name || titleFromSlug(slug);
     const priceLabel = product?.minPrice ? ` giá ${fmtVnd(product.minPrice)}` : "";
-    const stockText = product ? (product.inStock ? "Còn hàng sẵn tại shop." : "Liên hệ kiểm tra hàng.") : "Cập nhật giá & tình trạng hàng mỗi ngày.";
-    const pageTitle = `${name}${priceLabel} | ${siteName}`;
-    const pageDesc = `${name}${priceLabel} tại ${siteName} ${area}. ${stockText} Hỗ trợ trả góp, bao test 1 đổi 1 30 ngày, bảo hành uy tín.`;
+    const pageTitle = buildProductTitle(name, priceLabel, siteName);
+    const pageDesc = buildProductDesc(name, priceLabel, siteName, area, product);
     const ogImg = product?.image || `${BASE}/api/share-image`;
 
     const graph = [
