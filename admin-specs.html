@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V133";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V133.1";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9553,14 +9553,15 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V133" title="Lịch sử cập nhật"><b>V133</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V133.1" title="Lịch sử cập nhật"><b>V133.1</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-22">22/12/2026</time>
-        <p><b>V133</b> Xây dựng hệ thống Quản lý Hàng hóa độc lập chuẩn giao diện KiotViet 2026: bộ lọc trái đầy đủ (Nhóm hàng, Tồn kho, Thuộc tính MÀU/DUNG LƯỢNG/TÌNH TRẠNG, NCC, Thương hiệu, Vị trí, Bảo hành, Bán trực tiếp), gom hàng cùng loại (N) Mã hàng, Thẻ kho, Serial/IMEI, Import từ KiotViet/CSV và công tắc tách hẳn khỏi KiotViet.</p>
+        <p><b>V133.1</b> Gỡ bỏ hoàn toàn liên kết KiotViet trong module Hàng hóa: chạy 100% kho riêng độc lập, giữ Import/Xuất CSV, biến thể, thẻ kho và Serial/IMEI.</p>
+        <p><b>V133</b> Xây dựng hệ thống Quản lý Hàng hóa độc lập: bộ lọc trái đầy đủ (Nhóm hàng, Tồn kho, Thuộc tính MÀU/DUNG LƯỢNG/TÌNH TRẠNG, NCC, Thương hiệu, Vị trí, Bảo hành, Bán trực tiếp), gom hàng cùng loại (N) Mã hàng, Thẻ kho, Serial/IMEI.</p>
         <p><b>V132</b> Khởi tạo module Quản lý hàng hóa và lớp tùy chỉnh riêng trên Web (ẩn/hiện web, giá ưu đãi, nhãn nổi bật, ảnh R2, ghi chú).</p>
         <p><b>V131.3</b> Fix sạch 9 lỗi canonical, 5 trang trùng Title và ~180 cảnh báo SEO: SSR cho 4 trang danh mục, rút gọn chuẩn độ dài Title/Desc sản phẩm, bổ sung Canonical + OG + Schema cho toàn bộ 15 trang con &amp; pháp lý.</p>
         <p><b>V131.2</b> Sửa lỗi lưu SEO 500 trên Vercel: bổ sung tự động thử lại Redis, parse body an toàn và hiển thị chi tiết lỗi rõ ràng.</p>
-        <p><b>V131.1</b> Gộp AI viết SEO, kiểm tra ảnh OG và IndexNow vào thẳng endpoint /api/admin/seo-settings và sửa lỗi escapeHtml.</p>
+
         </div>
     </details></div>
       <p id="adminPageSubtitle">Theo dõi hoạt động website Siêu Di Động</p>
@@ -9596,7 +9597,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V133</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V133.1</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9606,7 +9607,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V133</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V133.1</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -15560,7 +15561,7 @@ const ADMIN_PAGE_META={
   footer:["Quản lý Footer","Tùy chỉnh nội dung, icon và màu sắc footer website"],
   accessories:["Quản lý Phụ kiện","Danh sách phụ kiện riêng, giá bán và tồn kho"],
   used:["Danh sách máy cũ","Quản lý tồn kho, hình ảnh và in phiếu bảo hành"],
-  inventory:["Hàng hóa","Hệ thống quản lý hàng hóa độc lập chuẩn KiotViet · Chuyển đổi & tách riêng khỏi KiotViet"],
+  inventory:["Hàng hóa","Quản lý danh mục hàng hóa, biến thể, tồn kho, thẻ kho và Serial/IMEI"],
   labelPrint:["In tem điện thoại","Tạo và xuất tem 35 × 22 mm cho Label Expert"],
   configTable:["Bảng cấu hình","Quản lý thông số điện thoại và in bảng A4 dọc"],
   priceEditor:["Tùy chỉnh bảng giá","Chỉnh tên, màu sắc và thứ tự máy trên bảng giá A4"],
@@ -24800,9 +24801,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     loading: false,
     products: [],
     meta: { categories: [], trademarks: [], suppliers: [], locations: [], stockLogs: [] },
-    storefrontSource: "kiotviet",
-    hasKiotConfig: false,
-    // Filters (exact match to KiotViet screenshot)
+    // Filters
     search: "",
     categoryId: "all",
     stockCriteria: "all", // all | in | out | low | over
@@ -24938,7 +24937,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       <div class="kv3-topbar">
         <div class="kv3-title-wrap">
           <h2 class="kv3-title">Hàng hóa</h2>
-          <button type="button" class="kv3-source-pill" id="kv3SourcePill" title="Bấm để cấu hình nguồn dữ liệu Website & tách khỏi KiotViet"></button>
         </div>
 
         <div class="kv3-search-box">
@@ -24954,19 +24952,18 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             <div class="kv3-menu" id="kv3CreateMenu">
               <button type="button" data-create-mode="single">📦 Thêm hàng hóa</button>
               <button type="button" data-create-mode="variants">🧩 Thêm hàng hóa có biến thể (Màu / Dung lượng)</button>
-              <button type="button" data-open-import="kiot">⬇ Chuyển toàn bộ từ KiotViet sang Kho riêng</button>
             </div>
           </div>
           <button type="button" class="kv3-btn" id="kv3ImportBtn">📥 Import file</button>
           <button type="button" class="kv3-btn" id="kv3ExportBtn">📤 Xuất file</button>
           <button type="button" class="kv3-icon-btn" id="kv3CompactBtn" title="Thu gọn / Mở rộng dòng bảng">☰</button>
-          <button type="button" class="kv3-icon-btn" id="kv3SettingsBtn" title="Tùy chỉnh cột & Công tắc tách KiotViet">⚙</button>
-          <button type="button" class="kv3-icon-btn" id="kv3HelpBtn" title="Hướng dẫn tách khỏi KiotViet">?</button>
+          <button type="button" class="kv3-icon-btn" id="kv3SettingsBtn" title="Tùy chỉnh cột hiển thị">⚙</button>
+          <button type="button" class="kv3-icon-btn" id="kv3HelpBtn" title="Hướng dẫn quản lý hàng hóa">?</button>
         </div>
       </div>
 
       <div class="kv3-layout">
-        <!-- Left KiotViet Filter Sidebar -->
+        <!-- Left Filter Sidebar -->
         <aside class="kv3-sidebar" id="kv3Sidebar">
           <div class="kv3-fgroup">
             <div class="kv3-fhead">
@@ -25103,7 +25100,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           <button type="button" class="kv3-btn" id="kv3ResetFilters" style="width:100%">↺ Đặt lại bộ lọc</button>
         </aside>
 
-        <!-- Right KiotViet Data Table Board -->
+        <!-- Right Data Table Board -->
         <div class="kv3-board">
           <div class="kv3-bulkbar" id="kv3BulkBar">
             <strong id="kv3BulkCount">Đã chọn 0 hàng hóa</strong>
@@ -25169,16 +25166,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         </div>
       </div>
 
-      <!-- Modal 3: Import (KiotViet Migration + CSV) -->
+      <!-- Modal 3: Import CSV / Excel -->
       <div class="kv3-backdrop" id="kv3ImportModal" role="dialog" aria-modal="true">
         <div class="kv3-modal sm">
           <div class="kv3-mhead">
-            <h3>Import hàng hóa vào Kho riêng</h3>
+            <h3>Import hàng hóa từ file CSV / Excel</h3>
             <button type="button" class="kv3-mclose" data-close="kv3ImportModal">×</button>
-          </div>
-          <div class="kv3-mtabs">
-            <button type="button" class="kv3-dtab active" data-imtab="kiot">Chuyển từ KiotViet</button>
-            <button type="button" class="kv3-dtab" data-imtab="csv">Import file CSV / Excel</button>
           </div>
           <div class="kv3-mbody" id="kv3ImportModalBody"></div>
           <div class="kv3-mfoot">
@@ -25188,16 +25181,16 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         </div>
       </div>
 
-      <!-- Modal 4: Settings & Decouple KiotViet Switch -->
+      <!-- Modal 4: Column Settings -->
       <div class="kv3-backdrop" id="kv3SettingsModal" role="dialog" aria-modal="true">
         <div class="kv3-modal sm">
           <div class="kv3-mhead">
-            <h3>Cài đặt Kho hàng &amp; Tách khỏi KiotViet</h3>
+            <h3>Tùy chỉnh cột hiển thị</h3>
             <button type="button" class="kv3-mclose" data-close="kv3SettingsModal">×</button>
           </div>
           <div class="kv3-mbody" id="kv3SettingsBody"></div>
           <div class="kv3-mfoot">
-            <span style="font-size:12px;color:#64748b">Thay đổi có hiệu lực ngay lập tức</span>
+            <span style="font-size:12px;color:#64748b">Tự động lưu theo trình duyệt</span>
             <button type="button" class="kv3-btn kv3-btn-primary" data-close="kv3SettingsModal">Xong</button>
           </div>
         </div>
@@ -25257,14 +25250,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     setDl("kv3ColorList", colors);
     setDl("kv3CapList", caps);
     setDl("kv3CondList", conds);
-
-    // Update storefront source pill
-    const pill = root.querySelector("#kv3SourcePill");
-    if (pill) {
-      const isNative = state.storefrontSource === "native";
-      pill.classList.toggle("is-native", isNative);
-      pill.textContent = isNative ? "✓ Độc lập · Kho hàng riêng" : "🔗 Web đang lấy từ KiotViet";
-    }
   }
 
   function getFiltered() {
@@ -25382,16 +25367,16 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     if (!state.loading && !state.products.length) {
       tbody.innerHTML = `<tr><td colspan="${colCount}">
         <div class="kv3-welcome">
-          <h3>Kho Hàng Riêng Siêu Di Động đã sẵn sàng!</h3>
-          <p>Đây là hệ thống quản lý hàng hóa <b>độc lập 100%</b> theo chuẩn giao diện KiotViet (hỗ trợ gom hàng cùng loại, biến thể Màu/Dung lượng/Tình trạng, Thẻ kho, Serial/IMEI). Anh có thể chuyển toàn bộ hàng từ KiotViet sang đây chỉ bằng 1 chạm rồi sau này tách hẳn không cần KiotViet nữa.</p>
+          <h3>Chưa có hàng hóa nào trong kho</h3>
+          <p>Hệ thống quản lý hàng hóa độc lập của Siêu Di Động (hỗ trợ gom hàng cùng loại <b>(N) Mã hàng</b>, biến thể Màu / Dung lượng / Tình trạng, Thẻ kho và Serial/IMEI). Bắt đầu bằng cách tạo hàng hóa mới hoặc nhập từ file CSV/Excel.</p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-            ${state.hasKiotConfig ? '<button type="button" class="kv3-btn kv3-btn-primary" id="kv3QuickImportKiotBtn">⬇ Chuyển toàn bộ hàng từ KiotViet sang Kho riêng</button>' : ""}
-            <button type="button" class="kv3-btn kv3-btn-green" id="kv3WelcomeCreateBtn">＋ Tạo hàng hóa đầu tiên</button>
+            <button type="button" class="kv3-btn kv3-btn-primary" id="kv3WelcomeCreateBtn">＋ Tạo hàng hóa đầu tiên</button>
+            <button type="button" class="kv3-btn" id="kv3WelcomeImportBtn">📥 Import file CSV / Excel</button>
           </div>
         </div>
       </td></tr>`;
-      root.querySelector("#kv3QuickImportKiotBtn")?.addEventListener("click", () => runKiotImport("merge"));
       root.querySelector("#kv3WelcomeCreateBtn")?.addEventListener("click", () => openProductModal("create", null, false));
+      root.querySelector("#kv3WelcomeImportBtn")?.addEventListener("click", () => openImportModal());
       root.querySelector("#kv3Pager").innerHTML = "";
       return;
     }
@@ -25402,7 +25387,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     }
 
     const rowsHtml = [];
-    // KiotViet Summary Row right under thead
+    // Summary Row right under thead
     rowsHtml.push(`<tr class="kv3-sum-row">
       <td></td><td></td>
       ${c.image ? "<td></td>" : ""}
@@ -25744,8 +25729,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       const data = await apiGet({ op: "native-list", refresh: force ? "1" : "0" });
       state.products = Array.isArray(data.products) ? data.products : [];
       state.meta = data.meta || state.meta;
-      state.storefrontSource = data.storefrontSource || "kiotviet";
-      state.hasKiotConfig = Boolean(data.hasKiotConfig);
       state.loaded = true;
     } catch (err) {
       toast(err.message || "Không tải được kho hàng.", "error");
@@ -25753,25 +25736,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       state.loading = false;
       refreshFilterOptions();
       renderTable();
-    }
-  }
-
-  async function runKiotImport(mode = "merge") {
-    const st = root.querySelector("#kv3ImportStatus");
-    if (st) st.textContent = "Đang đọc toàn bộ hàng hóa từ KiotViet...";
-    toast("Đang chuyển dữ liệu từ KiotViet sang Kho riêng...", "info");
-    try {
-      const res = await apiPost("native-import-kiot", { mode });
-      state.products = res.products || [];
-      state.meta = res.meta || state.meta;
-      state.storefrontSource = res.storefrontSource || state.storefrontSource;
-      root.querySelector("#kv3ImportModal")?.classList.remove("open");
-      toast(`✓ Đã chuyển ${res.importedCount} hàng hóa từ KiotViet vào Kho riêng!`);
-      refreshFilterOptions();
-      renderTable();
-    } catch (err) {
-      if (st) st.textContent = err.message;
-      toast(err.message, "error");
     }
   }
 
@@ -25883,7 +25847,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 
       <div data-pmpanel="variants" style="display:none">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-          <span style="font-size:12.5px;color:#475569">Mỗi dòng là 1 mã hàng cùng loại (VD: 12/256 Trắng, 16/512 Đen...). Hệ thống tự gom thành <b>(N) Mã hàng</b> giống KiotViet!</span>
+          <span style="font-size:12.5px;color:#475569">Mỗi dòng là 1 mã hàng cùng loại (VD: 12/256 Trắng, 16/512 Đen...). Hệ thống tự gom thành <b>(N) Mã hàng</b>!</span>
           <button type="button" class="kv3-btn kv3-btn-create" id="pm_addVar">＋ Thêm phiên bản</button>
         </div>
         <div id="pm_varList"></div>
@@ -26168,34 +26132,20 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     } finally { btn.disabled = false; }
   }
 
-  // ===== IMPORT MODAL (KIOTVIET + CSV) =====
-  function openImportModal(tab = "kiot") {
+  // ===== IMPORT MODAL (CSV / EXCEL) =====
+  function openImportModal() {
     const modal = root.querySelector("#kv3ImportModal");
     root.querySelector("#kv3ImportStatus").textContent = "";
     root.querySelector("#kv3ImportModalBody").innerHTML = `
-      <div data-impanel="kiot">
-        <p style="margin:0 0 12px;font-size:13px;color:#334155;line-height:1.55">
-          Kéo toàn bộ danh mục hàng hóa, nhóm hàng, thương hiệu, biến thể <b>(N) Mã hàng</b>, giá bán, giá vốn, tồn kho và ảnh từ KiotViet sang <b>Kho Hàng Riêng</b> của Siêu Di Động để dùng độc lập lâu dài.
-        </p>
-        <div style="display:flex;flex-direction:column;gap:9px">
-          <button type="button" class="kv3-btn kv3-btn-primary" id="kv3DoKiotMerge">⬇ Nhập từ KiotViet (Gộp thông minh — giữ nguyên dữ liệu đã chỉnh sửa)</button>
-          <button type="button" class="kv3-btn" id="kv3DoKiotReplace">↻ Đồng bộ thay thế toàn bộ Kho riêng theo KiotViet</button>
-        </div>
-        ${state.meta?.lastImportedFromKiotAt ? `<div style="margin-top:12px;font-size:12px;color:#64748b">Lần chuyển gần nhất: <b>${fmtDateTime(state.meta.lastImportedFromKiotAt)}</b></div>` : ""}
+      <p style="margin:0 0 12px;font-size:13px;color:#334155;line-height:1.55">
+        Chọn file <b>.CSV</b> (UTF-8) từ Excel để nhập hàng loạt vào hệ thống. Các cột hỗ trợ: <b>Mã hàng, Tên hàng, Nhóm hàng, Thương hiệu, Giá bán, Giá vốn, Tồn kho, Màu, Dung lượng, Tình trạng, Nhà cung cấp</b>.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <label class="kv3-btn kv3-btn-primary" style="cursor:pointer">📂 Chọn file CSV<input type="file" accept=".csv,text/csv" id="kv3CsvInput" style="display:none"></label>
+        <button type="button" class="kv3-btn" id="kv3DownloadSampleCsv">↓ Tải file mẫu CSV</button>
       </div>
-      <div data-impanel="csv" style="display:none">
-        <p style="margin:0 0 10px;font-size:13px;color:#334155">Chọn file <b>.CSV</b> (UTF-8) xuất từ KiotViet hoặc Excel để nhập hàng loạt vào Kho riêng.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-          <label class="kv3-btn kv3-btn-primary" style="cursor:pointer">📂 Chọn file CSV<input type="file" accept=".csv,text/csv" id="kv3CsvInput" style="display:none"></label>
-          <button type="button" class="kv3-btn" id="kv3DownloadSampleCsv">↓ Tải file mẫu CSV</button>
-        </div>
-        <div id="kv3CsvPreview" style="font-size:12px;color:#64748b"></div>
-      </div>
+      <div id="kv3CsvPreview" style="font-size:12px;color:#64748b"></div>
     `;
-    root.querySelector("#kv3DoKiotMerge")?.addEventListener("click", () => runKiotImport("merge"));
-    root.querySelector("#kv3DoKiotReplace")?.addEventListener("click", () => {
-      if (confirm("Thay thế toàn bộ Kho riêng bằng dữ liệu hiện tại từ KiotViet?")) runKiotImport("replace");
-    });
     root.querySelector("#kv3DownloadSampleCsv")?.addEventListener("click", () => {
       const sample = "\uFEFFMa hang,Ten hang,Nhom hang,Thuong hieu,Gia ban,Gia von,Ton kho,Mau,Dung luong,Tinh trang,Nha cung cap\r\nXIAOMI-18PM-16-512,Xiaomi 18 Pro Max 16/512,Điện thoại,Xiaomi,24990000,22500000,3,Trắng,16/512,New,Kho TQ\r\n";
       const blob = new Blob([sample], { type: "text/csv;charset=utf-8;" });
@@ -26219,9 +26169,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         refreshFilterOptions(); renderTable();
       } catch (err) { st.textContent = err.message; toast(err.message, "error"); }
     });
-
-    modal.querySelectorAll("[data-imtab]").forEach((b) => b.classList.toggle("active", b.dataset.imtab === tab));
-    modal.querySelectorAll("[data-impanel]").forEach((p) => { p.style.display = p.dataset.impanel === tab ? "" : "none"; });
     modal.classList.add("open");
   }
 
@@ -26267,26 +26214,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     return rows;
   }
 
-  // ===== SETTINGS & DECOUPLE KIOTVIET MODAL =====
+  // ===== COLUMN SETTINGS MODAL =====
   function openSettingsModal() {
-    const isNative = state.storefrontSource === "native";
     root.querySelector("#kv3SettingsBody").innerHTML = `
-      <div style="padding:14px;border-radius:11px;border:1px solid ${isNative ? "#a7f3d0" : "#bfdbfe"};background:${isNative ? "#ecfdf5" : "#eff6ff"};margin-bottom:16px">
-        <strong style="font-size:14px;color:#111827;display:block;margin-bottom:4px">Nguồn dữ liệu hiển thị ngoài Website (sieudidong.vn)</strong>
-        <p style="margin:0 0 12px;font-size:12.5px;color:#334155;line-height:1.5">
-          ${isNative
-            ? "✅ Website đang chạy <b>độc lập 100% bằng Kho Hàng Riêng</b> — đã tách hoàn toàn khỏi KiotViet."
-            : "🔗 Website hiện vẫn đang đọc từ <b>KiotViet</b> để anh dùng thử & hoàn thiện Kho Hàng Riêng an toàn. Khi sẵn sàng, bấm nút bên dưới để tách hẳn khỏi KiotViet."}
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="kv3-btn ${isNative ? "kv3-btn-green" : "kv3-btn-primary"}" data-set-source="native" ${isNative ? "disabled" : ""}>🚀 Dùng Kho Hàng Riêng (Tách khỏi KiotViet)</button>
-          <button type="button" class="kv3-btn" data-set-source="kiotviet" ${!isNative ? "disabled" : ""}>🔗 Quay lại đọc từ KiotViet</button>
-        </div>
-      </div>
-
       <div>
-        <strong style="font-size:13px;color:#111827;display:block;margin-bottom:8px">Cột hiển thị trong bảng Hàng hóa</strong>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <strong style="font-size:13px;color:#111827;display:block;margin-bottom:10px">Chọn các cột hiển thị trong bảng Hàng hóa</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           ${Object.entries(COL_LABELS).map(([k, label]) => `
             <label style="display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer">
               <input type="checkbox" data-col-chk="${k}" ${state.cols[k] ? "checked" : ""}> ${esc(label)}
@@ -26353,13 +26286,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       }
     });
 
-    root.querySelector("#kv3ImportBtn")?.addEventListener("click", () => openImportModal("kiot"));
+    root.querySelector("#kv3ImportBtn")?.addEventListener("click", () => openImportModal());
     root.querySelector("#kv3ExportBtn")?.addEventListener("click", exportCsv);
     root.querySelector("#kv3CompactBtn")?.addEventListener("click", () => { state.compact = !state.compact; renderTable(); });
     root.querySelector("#kv3SettingsBtn")?.addEventListener("click", openSettingsModal);
-    root.querySelector("#kv3SourcePill")?.addEventListener("click", openSettingsModal);
     root.querySelector("#kv3HelpBtn")?.addEventListener("click", () => {
-      alert("Hướng dẫn tách dần khỏi KiotViet:\n1. Bấm 'Import file' → 'Chuyển từ KiotViet' để kéo toàn bộ hàng hóa sang Kho riêng.\n2. Quản lý trực tiếp tại đây: thêm/sửa hàng, biến thể Màu/Dung lượng, nhập kho, thẻ kho, Serial/IMEI.\n3. Khi sẵn sàng bỏ KiotViet, bấm nút bánh răng (⚙) → chọn 'Dùng Kho Hàng Riêng (Tách khỏi KiotViet)'.");
+      alert("Hướng dẫn quản lý Hàng hóa:\n1. Bấm '+ Tạo mới' để thêm hàng đơn hoặc hàng nhiều phiên bản (Màu / Dung lượng / Tình trạng).\n2. Bấm vào từng dòng để xem Thông tin, Hàng cùng loại, Thẻ kho (lịch sử nhập/xuất), quản lý Serial/IMEI và Hiển thị Website.\n3. Dùng 'Import file' / 'Xuất file' để nhập hoặc xuất dữ liệu bằng Excel CSV.");
     });
     root.querySelector("#kv3MobFilterBtn")?.addEventListener("click", () => {
       root.querySelector("#kv3Sidebar")?.classList.toggle("mob-open");
@@ -26450,25 +26382,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         m.querySelectorAll("[data-pmtab]").forEach((b) => b.classList.toggle("active", b.dataset.pmtab === pmtab));
         m.querySelectorAll("[data-pmpanel]").forEach((p) => { p.style.display = p.dataset.pmpanel === pmtab ? "" : "none"; });
         return;
-      }
-      const imtab = e.target.closest("[data-imtab]")?.dataset.imtab;
-      if (imtab) {
-        const m = root.querySelector("#kv3ImportModal");
-        m.querySelectorAll("[data-imtab]").forEach((b) => b.classList.toggle("active", b.dataset.imtab === imtab));
-        m.querySelectorAll("[data-impanel]").forEach((p) => { p.style.display = p.dataset.impanel === imtab ? "" : "none"; });
-        return;
-      }
-
-      const setSrc = e.target.closest("[data-set-source]")?.dataset.setSource;
-      if (setSrc) {
-        try {
-          const res = await apiPost("set-storefront-source", { source: setSrc });
-          state.storefrontSource = res.storefrontSource;
-          state.meta = res.meta || state.meta;
-          refreshFilterOptions();
-          openSettingsModal();
-          toast(setSrc === "native" ? "🚀 Website đã tách khỏi KiotViet — chạy độc lập 100% bằng Kho Hàng Riêng!" : "🔗 Đã chuyển website quay lại nguồn KiotViet.");
-        } catch (err) { toast(err.message, "error"); }
       }
     });
 
