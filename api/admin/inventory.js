@@ -318,6 +318,15 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, deleted: ids.length, summary: computeSummary(next) });
     }
 
+    // 6b. CLEAR ALL STANDALONE INVENTORY DATA
+    if (op === "native-clear-all") {
+      const [savedProd, savedMeta] = await Promise.all([
+        saveInventoryProducts([]),
+        saveInventoryMeta({ stockLogs: [] })
+      ]);
+      return res.status(200).json({ ok: true, products: savedProd.items, meta: savedMeta, summary: computeSummary([]) });
+    }
+
     // 7. ADD CATEGORY / BRAND / SUPPLIER / LOCATION
     if (op === "native-meta-add") {
       const kind = String(body.kind || "category");

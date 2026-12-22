@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V133.2";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V133.3";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9553,14 +9553,15 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V133.2" title="Lịch sử cập nhật"><b>V133.2</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V133.3" title="Lịch sử cập nhật"><b>V133.3</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-22">22/12/2026</time>
+        <p><b>V133.3</b> Khởi tạo kho dữ liệu Redis hoàn toàn mới &amp; trống sạch (tách khỏi dữ liệu cũ đã import trước đó), thêm nút làm sạch kho trong Cài đặt và sửa nền nút đánh dấu sao.</p>
         <p><b>V133.2</b> Tách hẳn API Quản lý Hàng hóa sang endpoint độc lập /api/admin/inventory và kho dữ liệu riêng lib/inventory-store.js — không dùng chung, không liên kết KiotViet.</p>
         <p><b>V133.1</b> Gỡ bỏ hoàn toàn liên kết KiotViet trong module Hàng hóa: chạy 100% kho riêng độc lập, giữ Import/Xuất CSV, biến thể, thẻ kho và Serial/IMEI.</p>
         <p><b>V133</b> Xây dựng hệ thống Quản lý Hàng hóa độc lập: bộ lọc trái đầy đủ (Nhóm hàng, Tồn kho, Thuộc tính MÀU/DUNG LƯỢNG/TÌNH TRẠNG, NCC, Thương hiệu, Vị trí, Bảo hành, Bán trực tiếp), gom hàng cùng loại (N) Mã hàng, Thẻ kho, Serial/IMEI.</p>
         <p><b>V132</b> Khởi tạo module Quản lý hàng hóa và lớp tùy chỉnh riêng trên Web (ẩn/hiện web, giá ưu đãi, nhãn nổi bật, ảnh R2, ghi chú).</p>
-        <p><b>V131.3</b> Fix sạch 9 lỗi canonical, 5 trang trùng Title và ~180 cảnh báo SEO: SSR cho 4 trang danh mục, rút gọn chuẩn độ dài Title/Desc sản phẩm, bổ sung Canonical + OG + Schema cho toàn bộ 15 trang con &amp; pháp lý.</p>
+
 
 
         </div>
@@ -9598,7 +9599,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V133.2</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V133.3</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9608,7 +9609,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V133.2</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V133.3</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -24522,10 +24523,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #inventoryCard.is-compact table.kv3-table tbody td{padding:7px 8px}
 
 #inventoryCard .kv3-star{
-  border:0;background:transparent;padding:0;cursor:pointer;
-  font-size:17px;line-height:1;color:#94a3b8;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  padding:0!important;min-height:0!important;width:24px!important;height:24px!important;
+  display:inline-grid!important;place-items:center!important;cursor:pointer;
+  font-size:17px!important;line-height:1!important;color:#94a3b8!important;
 }
-#inventoryCard .kv3-star.on{color:#f59e0b}
+#inventoryCard .kv3-star:hover{color:#f59e0b!important;background:#fffbeb!important;border-radius:6px!important}
+#inventoryCard .kv3-star.on{color:#f59e0b!important}
 #inventoryCard .kv3-thumb{
   width:34px;height:34px;
   border-radius:6px;
@@ -26218,7 +26222,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   // ===== COLUMN SETTINGS MODAL =====
   function openSettingsModal() {
     root.querySelector("#kv3SettingsBody").innerHTML = `
-      <div>
+      <div style="margin-bottom:16px">
         <strong style="font-size:13px;color:#111827;display:block;margin-bottom:10px">Chọn các cột hiển thị trong bảng Hàng hóa</strong>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           ${Object.entries(COL_LABELS).map(([k, label]) => `
@@ -26228,7 +26232,25 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           `).join("")}
         </div>
       </div>
+      <div style="padding-top:12px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span style="font-size:12px;color:#64748b">Xóa toàn bộ hàng hóa trong kho riêng để nhập lại từ đầu</span>
+        <button type="button" class="kv3-btn kv3-btn-danger" id="kv3ClearAllBtn">🗑 Xóa toàn bộ kho</button>
+      </div>
     `;
+    root.querySelector("#kv3ClearAllBtn")?.addEventListener("click", async () => {
+      if (!confirm("Xóa toàn bộ danh sách hàng hóa trong kho riêng? Thao tác này không thể hoàn tác.")) return;
+      try {
+        const res = await apiPost("native-clear-all", {});
+        state.products = [];
+        state.meta = res.meta || state.meta;
+        state.selectedIds.clear();
+        state.expandedId = null;
+        root.querySelector("#kv3SettingsModal").classList.remove("open");
+        toast("✓ Đã làm sạch kho hàng hóa.");
+        refreshFilterOptions();
+        renderTable();
+      } catch (err) { toast(err.message, "error"); }
+    });
     root.querySelector("#kv3SettingsModal").classList.add("open");
   }
 
