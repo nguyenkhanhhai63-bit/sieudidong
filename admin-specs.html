@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V131.3";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V132";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9487,6 +9487,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button class="admin-tab routing-tab" data-tab="seo" type="button" aria-hidden="true" tabindex="-1"><span>SEO & Google</span></button>
     <button class="admin-tab routing-tab" data-tab="configTable" type="button" aria-hidden="true" tabindex="-1"><span>Bảng cấu hình</span></button><button class="admin-tab routing-tab" data-tab="priceEditor" type="button" aria-hidden="true" tabindex="-1"><span>Tùy chỉnh bảng giá</span></button><button class="admin-tab routing-tab" data-tab="invoicePrint" type="button" aria-hidden="true" tabindex="-1"><span>In hóa đơn bảo hành</span></button>
     <button class="admin-tab routing-tab" data-tab="labelPrint" type="button" aria-hidden="true" tabindex="-1"><span>In tem điện thoại</span></button>
+    <button class="admin-tab routing-tab" data-tab="inventory" type="button" aria-hidden="true" tabindex="-1"><span>Quản lý hàng hóa</span></button>
     <button class="admin-tab routing-tab" data-tab="used" type="button" aria-hidden="true" tabindex="-1"><span>Máy cũ</span></button>
     <button class="admin-tab routing-tab" data-tab="orderVisibility" type="button" aria-hidden="true" tabindex="-1"><span>Sản phẩm theo yêu cầu</span></button>
     <button class="admin-tab routing-tab" data-tab="footer" type="button" aria-hidden="true" tabindex="-1"><span>Footer</span></button>
@@ -9494,6 +9495,11 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
 
   <div class="sidebar-section-title">SẢN PHẨM</div>
   <div class="sidebar-shortcuts used-sidebar-shortcuts">
+    <button type="button" class="sidebar-shortcut" data-go-tab="inventory">
+      <span class="shortcut-icon">📦</span>
+      <span>Quản lý hàng hóa</span>
+      <b>KiotViet</b>
+    </button>
     <button type="button" class="sidebar-shortcut used-sidebar-entry" data-go-tab="used">
       <span class="shortcut-icon">▣</span>
       <span>Danh sách máy cũ</span>
@@ -9547,14 +9553,14 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V131.3" title="Lịch sử cập nhật"><b>V131.3</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V132" title="Lịch sử cập nhật"><b>V132</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
-      <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-21">21/12/2026</time>
+      <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-22">22/12/2026</time>
+        <p><b>V132</b> Ra mắt module Quản lý hàng hóa chuẩn KiotViet: bộ lọc trái đa tiêu chí, bảng hàng mở rộng chi tiết 4 tab, đồng bộ 2 chiều thêm/sửa/ngừng kinh doanh/xóa lên KiotViet và lớp tùy chỉnh riêng trên Web (ẩn/hiện web, giá ưu đãi, nhãn nổi bật, ảnh R2, ghi chú).</p>
         <p><b>V131.3</b> Fix sạch 9 lỗi canonical, 5 trang trùng Title và ~180 cảnh báo SEO: SSR cho 4 trang danh mục, rút gọn chuẩn độ dài Title/Desc sản phẩm, bổ sung Canonical + OG + Schema cho toàn bộ 15 trang con &amp; pháp lý.</p>
         <p><b>V131.2</b> Sửa lỗi lưu SEO 500 trên Vercel: bổ sung tự động thử lại Redis, parse body an toàn và hiển thị chi tiết lỗi rõ ràng.</p>
         <p><b>V131.1</b> Gộp AI viết SEO, kiểm tra ảnh OG và IndexNow vào thẳng endpoint /api/admin/seo-settings và sửa lỗi escapeHtml.</p>
         <p><b>V131</b> Đập đi xây lại SEO &amp; Google Studio 6 tab: AI viết SEO, SEO từng trang, Schema Cửa hàng + FAQ, SSR sản phẩm, IndexNow và kiểm tra SEO chuyên sâu.</p>
-        <p><b>V130</b> Đập đi xây lại toàn bộ trang Thống kê (Tổng quan) theo bố cục Bento 2 tầng, biểu đồ mượt và bảng xếp hạng dạng tab.</p>
         </div>
     </details></div>
       <p id="adminPageSubtitle">Theo dõi hoạt động website Siêu Di Động</p>
@@ -9590,7 +9596,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V131.3</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V132</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9600,7 +9606,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V131.3</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V132</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -11411,6 +11417,7 @@ body.used-image-modal-open{overflow:hidden}
 <section id="labelPrintCard" class="panel" data-panel="labelPrint" style="display:none; padding:0; background:transparent; border:0">
   <iframe id="labelPrintFrame" title="In tem điện thoại" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:calc(100dvh - 126px);border:0;border-radius:14px;background:transparent;display:block" referrerpolicy="same-origin"></iframe>
 </section>
+<section id="inventoryCard" class="panel kv132-studio" data-panel="inventory" style="display:none"></section>
 </main>
 
 
@@ -11604,6 +11611,7 @@ const ADMIN_DEEP_LINK_TABS={
   "tra-gop":"installment",
   "dich-vu":"services",
   "may-cu":"used",
+  "hang-hoa":"inventory",
   "in-tem":"labelPrint",
   "san-pham-theo-yeu-cau":"orderVisibility",
   "dao-tao-ai":"ai",
@@ -11663,6 +11671,7 @@ function setLoggedIn(value){
     const orderVisibilityCard=document.getElementById("orderVisibilityCard");
     if(orderVisibilityCard) orderVisibilityCard.style.display="none";
     const footerCard=document.getElementById("footerCard"); if(footerCard) footerCard.style.display="none";
+    const inventoryCard=document.getElementById("inventoryCard"); if(inventoryCard){ inventoryCard.style.display="none"; inventoryCard.classList.remove("active"); }
 
     adminCard.classList.remove("active");
     analyticsCard.classList.add("active");
@@ -11688,6 +11697,7 @@ function setLoggedIn(value){
     const orderVisibilityCard=document.getElementById("orderVisibilityCard");
     if(orderVisibilityCard) orderVisibilityCard.style.display="none";
     const footerCard=document.getElementById("footerCard"); if(footerCard) footerCard.style.display="none";
+    const inventoryCard=document.getElementById("inventoryCard"); if(inventoryCard){ inventoryCard.style.display="none"; inventoryCard.classList.remove("active"); }
     loginCard.classList.remove("hidden");
   }
 }
@@ -13675,6 +13685,13 @@ adminTabs.addEventListener("click",e=>{
   const showServices = tab==="services";
   const showUsed = tab==="used";
   const showLabelPrint = tab==="labelPrint";
+  const invPage=document.getElementById('inventoryCard');
+  if(invPage){
+    const active=tab==='inventory';
+    invPage.style.display=active?'block':'none';
+    invPage.classList.toggle('active',active);
+    if(active) invPage.dispatchEvent(new Event('open-inventory'));
+  }
   const pricePage=document.getElementById('priceEditorCard');
   if(pricePage){
     const active=tab==='priceEditor';
@@ -15543,6 +15560,7 @@ const ADMIN_PAGE_META={
   footer:["Quản lý Footer","Tùy chỉnh nội dung, icon và màu sắc footer website"],
   accessories:["Quản lý Phụ kiện","Danh sách phụ kiện riêng, giá bán và tồn kho"],
   used:["Danh sách máy cũ","Quản lý tồn kho, hình ảnh và in phiếu bảo hành"],
+  inventory:["Quản lý hàng hóa","Đồng bộ KiotViet 2 chiều & tùy chỉnh hiển thị riêng trên website"],
   labelPrint:["In tem điện thoại","Tạo và xuất tem 35 × 22 mm cho Label Expert"],
   configTable:["Bảng cấu hình","Quản lý thông số điện thoại và in bảng A4 dọc"],
   priceEditor:["Tùy chỉnh bảng giá","Chỉnh tên, màu sắc và thứ tự máy trên bảng giá A4"],
@@ -17420,6 +17438,7 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     installment:'tra-gop',
     services:'dich-vu',
     used:'may-cu',
+    inventory:'hang-hoa',
     orderVisibility:'san-pham-theo-yeu-cau',
     ai:'dao-tao-ai',
     aiDiagnostics:'nhat-ky-ai',
@@ -19428,6 +19447,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
  const id=x=>document.getElementById(x);
  const glyph={
   used:'M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M10 18h4',
+  inventory:'M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M12 13v9',
   labelPrint:'M3 3h9l9 9-9 9-9-9zM8 8h.1',
   invoicePrint:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1',
   specs:'M9 15l6-6M13 6l2-2a4 4 0 016 6l-3 3a4 4 0 01-5 1M11 18l-2 2a4 4 0 01-6-6l3-3a4 4 0 015-1',
@@ -19446,7 +19466,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
  };
  const icon=k=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+(glyph[k]||glyph.services)+'"/></svg>';
  const registry=new Map();
- const labels={configTable:'Bảng cấu hình',priceEditor:'Bảng giá',invoicePrint:'In bảo hành',labelPrint:'In tem',used:'Máy cũ',sddPriceAdminMenuOpen:'Bảng giá',specs:'Link thông số'};
+ const labels={inventory:'Hàng hóa',configTable:'Bảng cấu hình',priceEditor:'Bảng giá',invoicePrint:'In bảo hành',labelPrint:'In tem',used:'Máy cũ',sddPriceAdminMenuOpen:'Bảng giá',specs:'Link thông số'};
  const defaults=['used','labelPrint','invoicePrint','specs'];
  const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sdd.ops.'+k))??d}catch{return d}};
  const save=(k,v)=>{try{localStorage.setItem('sdd.ops.'+k,JSON.stringify(v));return true}catch{return false}};
@@ -24086,5 +24106,2816 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     sync();
   });
   sync();
+})();
+</script>
+
+
+<!-- V132 KIOTVIET HYBRID INVENTORY MANAGEMENT STUDIO -->
+<style id="v132-inventory-styles">
+#inventoryCard.kv132-studio{
+  --kv-navy:#0f2440;
+  --kv-green:#00a651;
+  --kv-green-dark:#008a43;
+  --kv-blue:#0070f4;
+  --kv-orange:#f46109;
+  --kv-red:#dc2626;
+  --kv-border:#e2e8f0;
+  --kv-soft:#f8fafc;
+  --kv-muted:#64748b;
+  --kv-text:#0f172a;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  color:var(--kv-text);
+  font-family:inherit;
+}
+#inventoryCard.kv132-studio *{box-sizing:border-box}
+
+/* KPI Strip */
+#inventoryCard .kv132-kpis{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+#inventoryCard .kv132-kpi{
+  background:#fff;
+  border:1px solid var(--kv-border);
+  border-radius:14px;
+  padding:12px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+#inventoryCard .kv132-kpi:hover{
+  border-color:#cbd5e1;
+  box-shadow:0 6px 18px rgba(15,36,64,.06);
+  transform:translateY(-1px);
+}
+#inventoryCard .kv132-kpi.is-active{
+  border-color:var(--kv-orange);
+  background:#fffaf6;
+  box-shadow:0 0 0 2px rgba(244,97,9,.12);
+}
+#inventoryCard .kv132-kpi-label{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--kv-muted);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+#inventoryCard .kv132-kpi-val{
+  font-size:21px;
+  font-weight:800;
+  color:var(--kv-navy);
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+#inventoryCard .kv132-kpi-sub{
+  font-size:11.5px;
+  color:#64748b;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#inventoryCard .kv132-kpi-sync{
+  background:linear-gradient(135deg,#0f2440,#1a375e);
+  border-color:#0f2440;
+  color:#fff;
+}
+#inventoryCard .kv132-kpi-sync .kv132-kpi-label{color:#cbd5e1}
+#inventoryCard .kv132-kpi-sync .kv132-kpi-val{color:#fff;font-size:15px}
+#inventoryCard .kv132-kpi-sync .kv132-kpi-sub{color:#93c5fd}
+
+/* Main 2-column KiotViet Shell */
+#inventoryCard .kv132-shell{
+  display:grid;
+  grid-template-columns:258px minmax(0,1fr);
+  gap:14px;
+  align-items:start;
+}
+
+/* Left Filter Sidebar */
+#inventoryCard .kv132-filters{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:sticky;
+  top:12px;
+}
+#inventoryCard .kv132-fbox{
+  background:#fff;
+  border:1px solid var(--kv-border);
+  border-radius:13px;
+  padding:12px;
+  box-shadow:0 2px 8px rgba(15,23,42,.03);
+}
+#inventoryCard .kv132-fhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+}
+#inventoryCard .kv132-fhead strong{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--kv-navy);
+}
+#inventoryCard .kv132-fhead-btn{
+  width:24px;height:24px;
+  border-radius:7px;
+  border:1px solid #d5e0ec;
+  background:#f8fafc;
+  color:var(--kv-navy);
+  font-size:15px;font-weight:700;
+  display:grid;place-items:center;
+  cursor:pointer;padding:0;line-height:1;
+}
+#inventoryCard .kv132-fhead-btn:hover{background:#eef4fb;border-color:#94a3b8}
+#inventoryCard .kv132-cat-search{
+  width:100%;
+  min-height:33px;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid #d5e0ec;
+  background:#f8fafc;
+  font-size:12.5px;
+  margin-bottom:8px;
+  outline:0;
+}
+#inventoryCard .kv132-cat-search:focus{border-color:var(--kv-blue);background:#fff}
+#inventoryCard .kv132-cat-list{
+  max-height:230px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  scrollbar-width:thin;
+}
+#inventoryCard .kv132-cat-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  width:100%;
+  border:0;
+  background:transparent;
+  border-radius:8px;
+  padding:6px 8px;
+  font-size:12.5px;
+  font-weight:600;
+  color:#334155;
+  text-align:left;
+  cursor:pointer;
+}
+#inventoryCard .kv132-cat-item:hover{background:#f1f5f9;color:var(--kv-navy)}
+#inventoryCard .kv132-cat-item.active{
+  background:#e8f3ff;
+  color:#005cc8;
+  font-weight:800;
+}
+#inventoryCard .kv132-cat-item small{
+  font-size:11px;
+  color:#94a3b8;
+  font-weight:700;
+  flex:none;
+}
+#inventoryCard .kv132-cat-item.active small{color:#005cc8}
+#inventoryCard .kv132-cat-item.is-child{padding-left:20px;font-weight:500}
+
+#inventoryCard .kv132-radio-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+#inventoryCard .kv132-radio-opt{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:#334155;
+  cursor:pointer;
+  padding:2px 0;
+  font-weight:600;
+}
+#inventoryCard .kv132-radio-opt input{
+  accent-color:var(--kv-blue);
+  width:15px;height:15px;margin:0;cursor:pointer;
+}
+#inventoryCard .kv132-select{
+  width:100%;
+  min-height:35px;
+  padding:6px 10px;
+  border-radius:8px;
+  border:1px solid #d5e0ec;
+  background:#fff;
+  font-size:12.5px;
+  color:#1e293b;
+  outline:0;
+}
+#inventoryCard .kv132-reset-btn{
+  width:100%;
+  min-height:34px;
+  border-radius:10px;
+  border:1px solid #dce4ee;
+  background:#fff;
+  color:#475569;
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+}
+#inventoryCard .kv132-reset-btn:hover{background:#f1f5f9;color:var(--kv-navy)}
+
+/* Right Main Panel */
+#inventoryCard .kv132-main{
+  background:#fff;
+  border:1px solid var(--kv-border);
+  border-radius:16px;
+  box-shadow:0 6px 24px rgba(15,23,42,.04);
+  overflow:visible;
+  min-width:0;
+}
+#inventoryCard .kv132-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:13px 15px;
+  border-bottom:1px solid #edf2f7;
+}
+#inventoryCard .kv132-search-wrap{
+  flex:1 1 280px;
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+#inventoryCard .kv132-search-wrap svg{
+  position:absolute;
+  left:11px;
+  width:16px;height:16px;
+  color:#94a3b8;
+  pointer-events:none;
+}
+#inventoryCard .kv132-search-input{
+  width:100%;
+  min-height:38px;
+  padding:7px 32px 7px 34px;
+  border-radius:10px;
+  border:1px solid #d5e0ec;
+  background:#f8fafc;
+  font-size:13px;
+  color:var(--kv-text);
+  outline:0;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+#inventoryCard .kv132-search-input:focus{
+  border-color:var(--kv-blue);
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(0,112,244,.11);
+}
+#inventoryCard .kv132-search-clear{
+  position:absolute;
+  right:7px;
+  border:0;
+  background:transparent;
+  color:#94a3b8;
+  font-size:16px;
+  cursor:pointer;
+  padding:2px 6px;
+  display:none;
+}
+#inventoryCard .kv132-search-clear.show{display:block}
+#inventoryCard .kv132-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  position:relative;
+}
+#inventoryCard .kv132-btn{
+  min-height:37px;
+  padding:0 13px;
+  border-radius:10px;
+  border:1px solid #d5e0ec;
+  background:#fff;
+  color:#1e293b;
+  font-size:12.5px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .14s,border-color .14s,transform .12s;
+}
+#inventoryCard .kv132-btn:hover{background:#f8fafc;border-color:#94a3b8}
+#inventoryCard .kv132-btn:disabled{opacity:.55;cursor:not-allowed}
+#inventoryCard .kv132-btn-green{
+  background:var(--kv-green);
+  border-color:var(--kv-green);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(0,166,81,.22);
+}
+#inventoryCard .kv132-btn-green:hover{background:var(--kv-green-dark);border-color:var(--kv-green-dark)}
+#inventoryCard .kv132-btn-orange{
+  background:var(--kv-orange);
+  border-color:var(--kv-orange);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(244,97,9,.22);
+}
+#inventoryCard .kv132-btn-orange:hover{background:#dc5404;border-color:#dc5404}
+#inventoryCard .kv132-btn-blue{
+  background:var(--kv-blue);
+  border-color:var(--kv-blue);
+  color:#fff;
+}
+#inventoryCard .kv132-btn-blue:hover{background:#005ad0}
+#inventoryCard .kv132-btn-danger{
+  background:#fff;
+  border-color:#fecaca;
+  color:var(--kv-red);
+}
+#inventoryCard .kv132-btn-danger:hover{background:#fef2f2;border-color:#f87171}
+#inventoryCard .kv132-mobile-filter-btn{display:none}
+
+/* Column chooser popover */
+#inventoryCard .kv132-col-pop{
+  position:absolute;
+  top:44px;
+  right:0;
+  z-index:30;
+  width:228px;
+  background:#fff;
+  border:1px solid #d5e0ec;
+  border-radius:12px;
+  box-shadow:0 14px 36px rgba(15,23,42,.15);
+  padding:10px 12px;
+  display:none;
+}
+#inventoryCard .kv132-col-pop.open{display:block}
+#inventoryCard .kv132-col-pop label{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 2px;font-size:12.5px;font-weight:600;color:#334155;cursor:pointer;
+}
+
+/* Bulk Action Bar */
+#inventoryCard .kv132-bulkbar{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 15px;
+  background:#eff6ff;
+  border-bottom:1px solid #bfdbfe;
+}
+#inventoryCard .kv132-bulkbar.show{display:flex}
+#inventoryCard .kv132-bulkbar strong{font-size:13px;color:#1d4ed8}
+#inventoryCard .kv132-bulk-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
+/* Status Banner */
+#inventoryCard .kv132-banner{
+  padding:10px 15px;
+  font-size:12.5px;
+  font-weight:600;
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+#inventoryCard .kv132-banner.show{display:flex}
+#inventoryCard .kv132-banner.is-err{background:#fef2f2;color:#b91c1c;border-bottom:1px solid #fecaca}
+#inventoryCard .kv132-banner.is-info{background:#f0f9ff;color:#0369a1;border-bottom:1px solid #bae6fd}
+
+/* Table */
+#inventoryCard .kv132-table-wrap{
+  width:100%;
+  overflow-x:auto;
+}
+#inventoryCard table.kv132-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+#inventoryCard table.kv132-table thead th{
+  background:#edf4fc;
+  color:var(--kv-navy);
+  font-size:12px;
+  font-weight:800;
+  padding:11px 10px;
+  text-align:left;
+  border-bottom:1px solid #d7e4f3;
+  white-space:nowrap;
+  user-select:none;
+}
+#inventoryCard table.kv132-table thead th.is-num,
+#inventoryCard table.kv132-table tbody td.is-num{text-align:right}
+#inventoryCard table.kv132-table thead th.is-center,
+#inventoryCard table.kv132-table tbody td.is-center{text-align:center}
+#inventoryCard table.kv132-table thead th.sortable{cursor:pointer}
+#inventoryCard table.kv132-table thead th.sortable:hover{background:#e1ecf9}
+#inventoryCard table.kv132-table tbody tr.kv132-row{
+  border-bottom:1px solid #eef2f6;
+  cursor:pointer;
+  transition:background .12s;
+}
+#inventoryCard table.kv132-table tbody tr.kv132-row:hover{background:#f8fbff}
+#inventoryCard table.kv132-table tbody tr.kv132-row.is-expanded{
+  background:#eff6ff;
+  border-bottom-color:#93c5fd;
+}
+#inventoryCard table.kv132-table tbody tr.kv132-row.is-inactive{opacity:.66}
+#inventoryCard table.kv132-table tbody td{
+  padding:9px 10px;
+  vertical-align:middle;
+}
+#inventoryCard .kv132-thumb{
+  width:42px;height:42px;
+  border-radius:9px;
+  object-fit:cover;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  display:block;
+}
+#inventoryCard .kv132-thumb-empty{
+  width:42px;height:42px;
+  border-radius:9px;
+  border:1px dashed #cbd5e1;
+  background:#f8fafc;
+  color:#94a3b8;
+  font-size:10px;font-weight:700;
+  display:grid;place-items:center;
+}
+#inventoryCard .kv132-code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-size:12px;
+  font-weight:700;
+  color:#005cc8;
+  white-space:nowrap;
+}
+#inventoryCard .kv132-name-cell{min-width:210px;max-width:340px}
+#inventoryCard .kv132-name-title{
+  font-weight:700;
+  color:#0f172a;
+  line-height:1.35;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+#inventoryCard .kv132-name-sub{
+  font-size:11.5px;
+  color:#64748b;
+  margin-top:2px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+#inventoryCard .kv132-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 7px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  line-height:1.25;
+  white-space:nowrap;
+}
+#inventoryCard .kv132-pill-orange{background:#fff1e8;color:#c2410c;border:1px solid #fed7aa}
+#inventoryCard .kv132-pill-red{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+#inventoryCard .kv132-pill-green{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+#inventoryCard .kv132-pill-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+#inventoryCard .kv132-pill-gray{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+
+#inventoryCard .kv132-price-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  white-space:nowrap;
+}
+#inventoryCard .kv132-price-edit{
+  border:0;
+  background:transparent;
+  color:#94a3b8;
+  cursor:pointer;
+  padding:3px 4px;
+  border-radius:6px;
+  font-size:12px;
+  line-height:1;
+}
+#inventoryCard .kv132-price-edit:hover{background:#e2e8f0;color:var(--kv-navy)}
+#inventoryCard .kv132-stock-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:32px;
+  padding:3px 8px;
+  border-radius:8px;
+  font-weight:800;
+  font-size:12.5px;
+}
+#inventoryCard .kv132-stock-ok{background:#ecfdf5;color:#047857}
+#inventoryCard .kv132-stock-low{background:#fff7ed;color:#c2410c}
+#inventoryCard .kv132-stock-out{background:#fef2f2;color:#b91c1c}
+
+/* Web Switch */
+#inventoryCard .kv132-switch{
+  position:relative;
+  display:inline-block;
+  width:38px;height:21px;
+  vertical-align:middle;
+}
+#inventoryCard .kv132-switch input{opacity:0;width:0;height:0;position:absolute}
+#inventoryCard .kv132-switch span{
+  position:absolute;inset:0;
+  background:#cbd5e1;
+  border-radius:999px;
+  transition:background .16s;
+  cursor:pointer;
+}
+#inventoryCard .kv132-switch span:before{
+  content:"";
+  position:absolute;
+  width:15px;height:15px;
+  left:3px;top:3px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.22);
+  transition:transform .16s;
+}
+#inventoryCard .kv132-switch input:checked + span{background:var(--kv-green)}
+#inventoryCard .kv132-switch input:checked + span:before{transform:translateX(17px)}
+
+/* Expanded Detail Row (KiotViet Signature) */
+#inventoryCard tr.kv132-detail-tr > td{
+  padding:0!important;
+  background:#f4f8fd;
+  border-bottom:2px solid #93c5fd;
+}
+#inventoryCard .kv132-detail-box{
+  margin:10px 14px 14px;
+  background:#fff;
+  border:1px solid #bfdbfe;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(15,36,64,.07);
+}
+#inventoryCard .kv132-dtabs{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:8px 12px 0;
+  background:#f8fbff;
+  border-bottom:1px solid #e2e8f0;
+  overflow-x:auto;
+}
+#inventoryCard .kv132-dtab{
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent;
+  color:#475569;
+  font-size:12.5px;
+  font-weight:700;
+  padding:8px 13px 10px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+#inventoryCard .kv132-dtab:hover{color:var(--kv-navy)}
+#inventoryCard .kv132-dtab.active{
+  color:var(--kv-blue);
+  border-bottom-color:var(--kv-blue);
+  background:#fff;
+  border-radius:9px 9px 0 0;
+}
+#inventoryCard .kv132-dbody{padding:16px}
+#inventoryCard .kv132-info-grid{
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr) minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+#inventoryCard .kv132-gallery-main{
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:12px;
+  border:1px solid #e2e8f0;
+  object-fit:contain;
+  background:#f8fafc;
+  padding:6px;
+}
+#inventoryCard .kv132-gallery-thumbs{
+  display:flex;
+  gap:6px;
+  margin-top:8px;
+  flex-wrap:wrap;
+}
+#inventoryCard .kv132-gallery-thumbs img{
+  width:42px;height:42px;
+  border-radius:8px;
+  object-fit:cover;
+  border:1px solid #cbd5e1;
+  cursor:pointer;
+}
+#inventoryCard .kv132-kvlist{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+#inventoryCard .kv132-kvitem{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:7px;
+  border-bottom:1px dashed #e2e8f0;
+  font-size:12.5px;
+}
+#inventoryCard .kv132-kvitem span{color:#64748b;flex:none}
+#inventoryCard .kv132-kvitem strong{color:#0f172a;text-align:right;word-break:break-word}
+#inventoryCard .kv132-dactions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid #eef2f6;
+}
+
+/* Web Override Form inside Detail Tab 2 */
+#inventoryCard .kv132-web-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+#inventoryCard .kv132-field{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+#inventoryCard .kv132-field.is-wide{grid-column:1/-1}
+#inventoryCard .kv132-field label{
+  font-size:12px;
+  font-weight:700;
+  color:#334155;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+#inventoryCard .kv132-field input[type="text"],
+#inventoryCard .kv132-field input[type="number"],
+#inventoryCard .kv132-field textarea,
+#inventoryCard .kv132-field select{
+  width:100%;
+  min-height:37px;
+  padding:8px 11px;
+  border-radius:9px;
+  border:1px solid #d5e0ec;
+  background:#fff;
+  font:inherit;
+  font-size:13px;
+  color:#0f172a;
+  outline:0;
+}
+#inventoryCard .kv132-field textarea{min-height:70px;resize:vertical}
+#inventoryCard .kv132-field input:focus,
+#inventoryCard .kv132-field textarea:focus,
+#inventoryCard .kv132-field select:focus{
+  border-color:var(--kv-orange);
+  box-shadow:0 0 0 3px rgba(244,97,9,.11);
+}
+#inventoryCard .kv132-chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:4px;
+}
+#inventoryCard .kv132-chip{
+  border:1px solid #fed7aa;
+  background:#fff7ed;
+  color:#c2410c;
+  border-radius:999px;
+  padding:3px 9px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+#inventoryCard .kv132-chip:hover{background:#ffedd5}
+#inventoryCard .kv132-r2-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+#inventoryCard .kv132-r2-card{
+  position:relative;
+  width:82px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  overflow:hidden;
+  background:#f8fafc;
+}
+#inventoryCard .kv132-r2-card img{
+  width:82px;height:82px;object-fit:cover;display:block;
+}
+#inventoryCard .kv132-r2-card .kv132-r2-bar{
+  display:flex;
+  justify-content:space-between;
+  background:#fff;
+  border-top:1px solid #e2e8f0;
+  padding:2px 4px;
+}
+#inventoryCard .kv132-r2-card button{
+  border:0;background:transparent;font-size:11px;font-weight:700;cursor:pointer;padding:1px 3px;color:#475569;
+}
+#inventoryCard .kv132-r2-card button:hover{color:var(--kv-red)}
+#inventoryCard .kv132-r2-cover{
+  position:absolute;top:4px;left:4px;
+  background:var(--kv-orange);color:#fff;
+  font-size:9px;font-weight:800;padding:1px 5px;border-radius:999px;
+}
+
+/* Sub-tables inside detail tabs */
+#inventoryCard table.kv132-subtable{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12.5px;
+  margin-top:6px;
+}
+#inventoryCard table.kv132-subtable th{
+  background:#f1f5f9;
+  color:#334155;
+  font-weight:800;
+  padding:8px 10px;
+  text-align:left;
+  border-bottom:1px solid #e2e8f0;
+}
+#inventoryCard table.kv132-subtable td{
+  padding:8px 10px;
+  border-bottom:1px solid #eef2f6;
+}
+
+/* Pagination */
+#inventoryCard .kv132-pager{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:11px 15px;
+  border-top:1px solid #edf2f7;
+  background:#fafcff;
+  border-radius:0 0 16px 16px;
+  font-size:12.5px;
+  color:#475569;
+}
+#inventoryCard .kv132-page-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#inventoryCard .kv132-page-btn{
+  min-width:31px;height:31px;
+  padding:0 8px;
+  border-radius:8px;
+  border:1px solid #d5e0ec;
+  background:#fff;
+  color:#334155;
+  font-size:12.5px;font-weight:700;
+  cursor:pointer;
+}
+#inventoryCard .kv132-page-btn.active{background:var(--kv-navy);border-color:var(--kv-navy);color:#fff}
+#inventoryCard .kv132-page-btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* Modals */
+#inventoryCard .kv132-modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:9990;
+  background:rgba(15,23,42,.52);
+  backdrop-filter:blur(3px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+#inventoryCard .kv132-modal-backdrop.open{display:flex}
+#inventoryCard .kv132-modal{
+  width:min(820px,100%);
+  max-height:92vh;
+  background:#fff;
+  border-radius:16px;
+  box-shadow:0 24px 60px rgba(15,23,42,.28);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+#inventoryCard .kv132-modal.is-sm{width:min(460px,100%)}
+#inventoryCard .kv132-modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 18px;
+  background:var(--kv-navy);
+  color:#fff;
+}
+#inventoryCard .kv132-modal-head h3{margin:0;font-size:16px;font-weight:800}
+#inventoryCard .kv132-modal-close{
+  border:0;background:rgba(255,255,255,.14);color:#fff;
+  width:30px;height:30px;border-radius:8px;font-size:18px;cursor:pointer;
+}
+#inventoryCard .kv132-modal-tabs{
+  display:flex;
+  gap:4px;
+  padding:10px 18px 0;
+  background:#f8fafc;
+  border-bottom:1px solid #e2e8f0;
+}
+#inventoryCard .kv132-modal-body{
+  padding:16px 18px;
+  overflow-y:auto;
+  flex:1 1 auto;
+}
+#inventoryCard .kv132-modal-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 18px;
+  border-top:1px solid #e2e8f0;
+  background:#f8fafc;
+}
+#inventoryCard .kv132-empty{
+  padding:42px 20px;
+  text-align:center;
+  color:#64748b;
+}
+
+@media (max-width:1180px){
+  #inventoryCard .kv132-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #inventoryCard .kv132-info-grid{grid-template-columns:150px minmax(0,1fr)}
+}
+@media (max-width:980px){
+  #inventoryCard .kv132-shell{grid-template-columns:1fr}
+  #inventoryCard .kv132-mobile-filter-btn{display:inline-flex}
+  #inventoryCard .kv132-filters{
+    display:none;
+    position:static;
+  }
+  #inventoryCard .kv132-filters.mobile-open{display:flex}
+  #inventoryCard .kv132-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #inventoryCard .kv132-info-grid{grid-template-columns:1fr}
+  #inventoryCard .kv132-web-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  #inventoryCard .kv132-kpis{grid-template-columns:1fr 1fr}
+  #inventoryCard .kv132-kpi-sync{grid-column:1/-1}
+}
+</style>
+
+<script id="v132-inventory-controller">
+(function(){
+  const root = document.getElementById("inventoryCard");
+  if (!root || root.dataset.v132Init === "1") return;
+  root.dataset.v132Init = "1";
+
+  const API_BASE = "/api/admin/kiot-serials";
+  const COL_PREF_KEY = "sdd_kv132_columns_v1";
+
+  const DEFAULT_COLS = {
+    image: true,
+    code: true,
+    name: true,
+    category: true,
+    basePrice: true,
+    promoPrice: true,
+    cost: true,
+    onHand: true,
+    reserved: false,
+    webVisible: true,
+    status: true
+  };
+
+  const COL_LABELS = {
+    image: "Ảnh đại diện",
+    code: "Mã hàng",
+    name: "Tên hàng",
+    category: "Nhóm hàng",
+    basePrice: "Giá bán KiotViet",
+    promoPrice: "Giá ưu đãi Web",
+    cost: "Giá vốn",
+    onHand: "Tồn kho",
+    reserved: "Khách đặt",
+    webVisible: "Hiện trên Web",
+    status: "Trạng thái KV"
+  };
+
+  const BADGE_PRESETS = ["HOT", "GIẢM SỐC", "MỚI VỀ", "BÁN CHẠY", "LIKE NEW 99%"];
+
+  const state = {
+    loaded: false,
+    loading: false,
+    syncing: false,
+    error: "",
+    products: [],
+    categories: [],
+    trademarks: [],
+    branches: [],
+    summary: null,
+    syncedAt: 0,
+    // Filters
+    search: "",
+    catSearch: "",
+    categoryId: "all",
+    stockFilter: "all", // all | in | out | low | over
+    webFilter: "all", // all | visible | hidden | promo | customImage
+    trademarkId: "all",
+    activeFilter: "active", // active | inactive | all
+    onlySerial: false,
+    onlyVariants: false,
+    // Sort & pagination
+    sortBy: "modifiedDate",
+    sortDir: "desc",
+    page: 1,
+    pageSize: 30,
+    // Selection & Expanded row
+    selectedIds: new Set(),
+    expandedId: null,
+    expandedTab: "info", // info | web | stock | serials
+    detailCache: new Map(), // id -> { loading, data, error }
+    detailWebDraft: new Map(), // id -> { webImages: [...] }
+    cols: loadCols(),
+    mobileFiltersOpen: false
+  };
+
+  function loadCols() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(COL_PREF_KEY) || "null");
+      if (saved && typeof saved === "object") return { ...DEFAULT_COLS, ...saved };
+    } catch (_) {}
+    return { ...DEFAULT_COLS };
+  }
+  function saveCols() {
+    try { localStorage.setItem(COL_PREF_KEY, JSON.stringify(state.cols)); } catch (_) {}
+  }
+
+  function kvEsc(v) {
+    return String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function fold(s) {
+    return String(s ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "d")
+      .toLowerCase()
+      .trim();
+  }
+
+  function fmtMoney(n) {
+    const v = Number(n || 0);
+    if (!Number.isFinite(v)) return "0";
+    return Math.round(v).toLocaleString("vi-VN") + "đ";
+  }
+
+  function fmtCompactMoney(n) {
+    const v = Number(n || 0);
+    if (v >= 1e9) return (v / 1e9).toFixed(2).replace(/\.00$/, "") + " tỷ";
+    if (v >= 1e6) return (v / 1e6).toFixed(1).replace(/\.0$/, "") + " tr";
+    return Math.round(v).toLocaleString("vi-VN") + "đ";
+  }
+
+  function fmtTime(ts) {
+    if (!ts) return "Chưa đồng bộ";
+    const d = new Date(ts);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) +
+      " · " + d.toLocaleDateString("vi-VN");
+  }
+
+  function toast(msg, type = "success") {
+    if (typeof window.showToast === "function") {
+      try { window.showToast(msg, type); return; } catch (_) {}
+    }
+    const b = root.querySelector("#kv132Banner");
+    if (!b) return;
+    b.className = "kv132-banner show " + (type === "error" ? "is-err" : "is-info");
+    b.innerHTML = `<span>${kvEsc(msg)}</span><button type="button" class="kv132-btn" style="min-height:26px;padding:0 8px" onclick="this.parentElement.classList.remove('show')">Đóng</button>`;
+  }
+
+  async function apiGet(params) {
+    const qs = new URLSearchParams(params).toString();
+    const res = await fetch(`${API_BASE}?${qs}`, {
+      cache: "no-store",
+      credentials: "same-origin"
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Lỗi máy chủ (${res.status})`);
+    return data;
+  }
+
+  async function apiPost(op, payload) {
+    const res = await fetch(`${API_BASE}?op=${encodeURIComponent(op)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ op, ...(payload || {}) })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Lỗi lưu dữ liệu (${res.status})`);
+    return data;
+  }
+
+  async function compressAndUploadR2(file) {
+    if (!file || !file.type?.startsWith("image/")) {
+      throw new Error("Vui lòng chọn tệp hình ảnh hợp lệ.");
+    }
+    const dataUrl = await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result);
+      fr.onerror = () => reject(new Error("Không đọc được file ảnh."));
+      fr.readAsDataURL(file);
+    });
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Ảnh bị lỗi hoặc không hỗ trợ."));
+      el.src = dataUrl;
+    });
+    const maxDim = 1400;
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (w > maxDim || h > maxDim) {
+      const ratio = Math.min(maxDim / w, maxDim / h);
+      w = Math.max(1, Math.round(w * ratio));
+      h = Math.max(1, Math.round(h * ratio));
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+
+    let out = canvas.toDataURL("image/webp", 0.86);
+    if (!out.startsWith("data:image/webp")) out = canvas.toDataURL("image/jpeg", 0.88);
+    const base64 = out.split(",")[1] || "";
+
+    const res = await fetch("/api/admin/r2-images", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ data: base64 })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.secure_url) {
+      throw new Error(json.error || "Không tải được ảnh lên Cloudflare R2.");
+    }
+    return json.secure_url;
+  }
+
+  function renderShell() {
+    root.innerHTML = `
+      <div class="kv132-kpis" id="kv132Kpis"></div>
+
+      <div class="kv132-shell">
+        <aside class="kv132-filters" id="kv132Filters">
+          <div class="kv132-fbox">
+            <div class="kv132-fhead">
+              <strong>Nhóm hàng</strong>
+              <button type="button" class="kv132-fhead-btn" id="kv132AddCatBtn" title="Thêm nhóm hàng lên KiotViet">+</button>
+            </div>
+            <input type="search" class="kv132-cat-search" id="kv132CatSearch" placeholder="Tìm nhóm hàng...">
+            <div class="kv132-cat-list" id="kv132CatList"></div>
+          </div>
+
+          <div class="kv132-fbox">
+            <div class="kv132-fhead"><strong>Tồn kho</strong></div>
+            <div class="kv132-radio-list" id="kv132StockRadios">
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Stock" value="all" checked> Tất cả</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Stock" value="in"> Còn hàng trong kho</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Stock" value="low"> Dưới định mức / Sắp hết (≤2)</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Stock" value="out"> Hết hàng trong kho</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Stock" value="over"> Vượt định mức tồn</label>
+            </div>
+          </div>
+
+          <div class="kv132-fbox">
+            <div class="kv132-fhead"><strong>Hiển thị trên Website</strong></div>
+            <div class="kv132-radio-list" id="kv132WebRadios">
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Web" value="all" checked> Tất cả</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Web" value="visible"> Đang hiện trên web</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Web" value="hidden"> Đang ẩn trên web</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Web" value="promo"> Có giá ưu đãi Web</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Web" value="customImage"> Có ảnh R2 riêng</label>
+            </div>
+          </div>
+
+          <div class="kv132-fbox">
+            <div class="kv132-fhead"><strong>Thương hiệu</strong></div>
+            <select class="kv132-select" id="kv132TrademarkSelect">
+              <option value="all">Tất cả thương hiệu</option>
+            </select>
+          </div>
+
+          <div class="kv132-fbox">
+            <div class="kv132-fhead"><strong>Trạng thái KiotViet</strong></div>
+            <div class="kv132-radio-list" id="kv132ActiveRadios">
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Active" value="active" checked> Hàng đang kinh doanh</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Active" value="inactive"> Hàng ngừng kinh doanh</label>
+              <label class="kv132-radio-opt"><input type="radio" name="kv132Active" value="all"> Tất cả trạng thái</label>
+            </div>
+            <div style="margin-top:10px;padding-top:9px;border-top:1px dashed #e2e8f0;display:flex;flex-direction:column;gap:6px">
+              <label class="kv132-radio-opt"><input type="checkbox" id="kv132OnlySerial"> Quản lý Serial / IMEI</label>
+              <label class="kv132-radio-opt"><input type="checkbox" id="kv132OnlyVariants"> Có nhiều phiên bản</label>
+            </div>
+          </div>
+
+          <button type="button" class="kv132-reset-btn" id="kv132ResetFilters">↺ Đặt lại bộ lọc</button>
+        </aside>
+
+        <div class="kv132-main">
+          <div class="kv132-toolbar">
+            <div class="kv132-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" class="kv132-search-input" id="kv132Search" placeholder="Theo mã hàng, tên hàng, barcode, thương hiệu...">
+              <button type="button" class="kv132-search-clear" id="kv132SearchClear" aria-label="Xóa tìm kiếm">×</button>
+            </div>
+            <div class="kv132-actions">
+              <button type="button" class="kv132-btn kv132-mobile-filter-btn" id="kv132MobileFilterBtn">☰ Bộ lọc</button>
+              <button type="button" class="kv132-btn kv132-btn-green" id="kv132AddBtn">＋ Thêm mới</button>
+              <button type="button" class="kv132-btn" id="kv132SyncBtn">↻ Đồng bộ KiotViet</button>
+              <button type="button" class="kv132-btn" id="kv132ExportBtn">↓ Xuất CSV</button>
+              <button type="button" class="kv132-btn" id="kv132ColBtn" title="Ẩn / Hiện cột">⚙ Cột</button>
+              <div class="kv132-col-pop" id="kv132ColPop"></div>
+            </div>
+          </div>
+
+          <div class="kv132-bulkbar" id="kv132BulkBar">
+            <strong id="kv132BulkCount">Đã chọn 0 hàng hóa</strong>
+            <div class="kv132-bulk-btns">
+              <button type="button" class="kv132-btn" data-bulk="hide-web">Ẩn trên Web</button>
+              <button type="button" class="kv132-btn" data-bulk="show-web">Hiện lại Web</button>
+              <button type="button" class="kv132-btn" data-bulk="badge-web">Gắn nhãn Web</button>
+              <button type="button" class="kv132-btn" data-bulk="stop-kv">Ngừng KD KiotViet</button>
+              <button type="button" class="kv132-btn" data-bulk="start-kv">Mở bán KiotViet</button>
+              <button type="button" class="kv132-btn" data-bulk="clear">Bỏ chọn</button>
+            </div>
+          </div>
+
+          <div class="kv132-banner" id="kv132Banner"></div>
+
+          <div class="kv132-table-wrap">
+            <table class="kv132-table">
+              <thead id="kv132Thead"></thead>
+              <tbody id="kv132Tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="kv132-pager" id="kv132Pager"></div>
+        </div>
+      </div>
+
+      <!-- Product Create / Edit / Copy Modal -->
+      <div class="kv132-modal-backdrop" id="kv132ProductModal" role="dialog" aria-modal="true">
+        <div class="kv132-modal">
+          <div class="kv132-modal-head">
+            <h3 id="kv132ModalTitle">Thêm hàng hóa mới</h3>
+            <button type="button" class="kv132-modal-close" data-close-modal="kv132ProductModal">×</button>
+          </div>
+          <div class="kv132-modal-tabs">
+            <button type="button" class="kv132-dtab active" data-mtab="kv">1. Thông tin KiotViet</button>
+            <button type="button" class="kv132-dtab" data-mtab="web">2. Tùy chỉnh riêng trên Website</button>
+          </div>
+          <div class="kv132-modal-body" id="kv132ModalBody"></div>
+          <div class="kv132-modal-foot">
+            <span id="kv132ModalStatus" style="font-size:12.5px;color:#64748b;font-weight:600"></span>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="kv132-btn" data-close-modal="kv132ProductModal">Bỏ qua</button>
+              <button type="button" class="kv132-btn kv132-btn-green" id="kv132ModalSave">✓ Lưu hàng hóa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Price Modal -->
+      <div class="kv132-modal-backdrop" id="kv132QuickPriceModal" role="dialog" aria-modal="true">
+        <div class="kv132-modal is-sm">
+          <div class="kv132-modal-head">
+            <h3>Thiết lập giá nhanh</h3>
+            <button type="button" class="kv132-modal-close" data-close-modal="kv132QuickPriceModal">×</button>
+          </div>
+          <div class="kv132-modal-body" id="kv132QuickPriceBody"></div>
+          <div class="kv132-modal-foot">
+            <span id="kv132QuickPriceStatus" style="font-size:12px;color:#64748b"></span>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="kv132-btn" data-close-modal="kv132QuickPriceModal">Đóng</button>
+              <button type="button" class="kv132-btn kv132-btn-orange" id="kv132QuickPriceSave">Lưu giá ngay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Category Modal -->
+      <div class="kv132-modal-backdrop" id="kv132CatModal" role="dialog" aria-modal="true">
+        <div class="kv132-modal is-sm">
+          <div class="kv132-modal-head">
+            <h3>Thêm nhóm hàng KiotViet</h3>
+            <button type="button" class="kv132-modal-close" data-close-modal="kv132CatModal">×</button>
+          </div>
+          <div class="kv132-modal-body">
+            <div class="kv132-field" style="margin-bottom:12px">
+              <label>Tên nhóm hàng *</label>
+              <input type="text" id="kv132NewCatName" placeholder="VD: Điện thoại Xiaomi nội địa">
+            </div>
+            <div class="kv132-field">
+              <label>Nhóm cha (tùy chọn)</label>
+              <select id="kv132NewCatParent"><option value="">— Không có nhóm cha —</option></select>
+            </div>
+          </div>
+          <div class="kv132-modal-foot">
+            <span id="kv132CatStatus" style="font-size:12px;color:#64748b"></span>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="kv132-btn" data-close-modal="kv132CatModal">Đóng</button>
+              <button type="button" class="kv132-btn kv132-btn-green" id="kv132CatSave">＋ Tạo nhóm hàng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function getDescendantCategoryIds(catId) {
+    const set = new Set([Number(catId)]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const c of state.categories) {
+        if (c.parentId != null && set.has(Number(c.parentId)) && !set.has(Number(c.categoryId))) {
+          set.add(Number(c.categoryId));
+          changed = true;
+        }
+      }
+    }
+    return set;
+  }
+
+  function getFilteredProducts() {
+    const q = fold(state.search);
+    const allowedCats = state.categoryId !== "all" ? getDescendantCategoryIds(state.categoryId) : null;
+
+    const list = state.products.filter((p) => {
+      if (state.activeFilter === "active" && !p.isActive) return false;
+      if (state.activeFilter === "inactive" && p.isActive) return false;
+
+      if (allowedCats && !allowedCats.has(Number(p.categoryId))) return false;
+      if (state.trademarkId !== "all" && String(p.tradeMarkId || "") !== String(state.trademarkId)) return false;
+
+      const qty = Number(p.onHand || 0);
+      const minQ = Number(p.minQuantity || 0);
+      const maxQ = Number(p.maxQuantity || 0);
+      if (state.stockFilter === "in" && qty <= 0) return false;
+      if (state.stockFilter === "out" && qty > 0) return false;
+      if (state.stockFilter === "low" && !(qty > 0 && (minQ > 0 ? qty <= minQ : qty <= 2))) return false;
+      if (state.stockFilter === "over" && !(maxQ > 0 && qty > maxQ)) return false;
+
+      const ov = p.webOverride || null;
+      const isHidden = Boolean(ov?.hiddenOnWeb);
+      const hasPromo = Boolean(ov?.promoPrice && ov.promoPrice > 0 && (p.basePrice <= 0 || ov.promoPrice < p.basePrice));
+      const hasR2 = Boolean(Array.isArray(ov?.webImages) && ov.webImages.length);
+      if (state.webFilter === "visible" && isHidden) return false;
+      if (state.webFilter === "hidden" && !isHidden) return false;
+      if (state.webFilter === "promo" && !hasPromo) return false;
+      if (state.webFilter === "customImage" && !hasR2) return false;
+
+      if (state.onlySerial && !p.isLotSerialControl) return false;
+      if (state.onlyVariants && !p.hasVariants) return false;
+
+      if (q) {
+        const hay = fold([
+          p.code,
+          p.barCode,
+          p.name,
+          p.fullName,
+          ov?.webName,
+          p.categoryName,
+          p.tradeMarkName,
+          ...(p.children || []).map((c) => `${c.code} ${c.name}`)
+        ].join(" "));
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const dir = state.sortDir === "asc" ? 1 : -1;
+    list.sort((a, b) => {
+      switch (state.sortBy) {
+        case "code": return String(a.code || "").localeCompare(String(b.code || ""), "vi") * dir;
+        case "name": return String(a.fullName || a.name || "").localeCompare(String(b.fullName || b.name || ""), "vi") * dir;
+        case "basePrice": return (Number(a.basePrice || 0) - Number(b.basePrice || 0)) * dir;
+        case "cost": return (Number(a.cost || 0) - Number(b.cost || 0)) * dir;
+        case "onHand": return (Number(a.onHand || 0) - Number(b.onHand || 0)) * dir;
+        default: {
+          const da = new Date(a.modifiedDate || a.createdDate || 0).getTime() || 0;
+          const db = new Date(b.modifiedDate || b.createdDate || 0).getTime() || 0;
+          if (da !== db) return (da - db) * dir;
+          return (Number(a.id || 0) - Number(b.id || 0)) * dir;
+        }
+      }
+    });
+    return list;
+  }
+
+  function recomputeSummary() {
+    let totalOnHand = 0, totalStockValue = 0, lowStockCount = 0, outOfStockCount = 0;
+    let inactiveProducts = 0, hiddenOnWebCount = 0, promoCount = 0, customImageCount = 0;
+    for (const p of state.products) {
+      const ov = p.webOverride || null;
+      if (!p.isActive) inactiveProducts++;
+      else {
+        const qty = Number(p.onHand || 0);
+        totalOnHand += qty;
+        totalStockValue += qty * Number(p.cost || 0);
+        if (qty <= 0) outOfStockCount++;
+        else if ((Number(p.minQuantity || 0) > 0 && qty <= Number(p.minQuantity || 0)) || qty <= 2) lowStockCount++;
+      }
+      if (ov?.hiddenOnWeb) hiddenOnWebCount++;
+      if (ov?.promoPrice && ov.promoPrice > 0 && (p.basePrice <= 0 || ov.promoPrice < p.basePrice)) promoCount++;
+      if (Array.isArray(ov?.webImages) && ov.webImages.length) customImageCount++;
+    }
+    state.summary = {
+      totalProducts: state.products.length,
+      activeProducts: state.products.length - inactiveProducts,
+      inactiveProducts,
+      totalOnHand,
+      totalStockValue,
+      lowStockCount,
+      outOfStockCount,
+      hiddenOnWebCount,
+      promoCount,
+      customImageCount
+    };
+  }
+
+  function renderKpis() {
+    recomputeSummary();
+    const s = state.summary;
+    const el = root.querySelector("#kv132Kpis");
+    if (!el) return;
+    el.innerHTML = `
+      <button type="button" class="kv132-kpi ${state.activeFilter==='active' && state.stockFilter==='all' && state.webFilter==='all' ? 'is-active' : ''}" data-kpi="active">
+        <span class="kv132-kpi-label"><span>Đang kinh doanh</span><span>📦</span></span>
+        <span class="kv132-kpi-val">${s.activeProducts.toLocaleString("vi-VN")}</span>
+        <span class="kv132-kpi-sub">Tổng ${s.totalProducts} SKU · ${s.inactiveProducts} ngừng KD</span>
+      </button>
+      <button type="button" class="kv132-kpi ${state.stockFilter==='in' ? 'is-active' : ''}" data-kpi="stock">
+        <span class="kv132-kpi-label"><span>Tổng tồn kho</span><span>📊</span></span>
+        <span class="kv132-kpi-val">${s.totalOnHand.toLocaleString("vi-VN")}</span>
+        <span class="kv132-kpi-sub">Giá trị vốn: ${fmtCompactMoney(s.totalStockValue)}</span>
+      </button>
+      <button type="button" class="kv132-kpi ${state.stockFilter==='low' || state.stockFilter==='out' ? 'is-active' : ''}" data-kpi="low">
+        <span class="kv132-kpi-label"><span>Sắp hết / Hết hàng</span><span>⚠️</span></span>
+        <span class="kv132-kpi-val" style="color:${s.lowStockCount+s.outOfStockCount ? '#c2410c' : '#047857'}">${s.lowStockCount} / ${s.outOfStockCount}</span>
+        <span class="kv132-kpi-sub">${s.lowStockCount} sắp hết · ${s.outOfStockCount} hết hàng</span>
+      </button>
+      <button type="button" class="kv132-kpi ${state.webFilter==='promo' || state.webFilter==='hidden' ? 'is-active' : ''}" data-kpi="web">
+        <span class="kv132-kpi-label"><span>Tùy chỉnh Web (Hybrid)</span><span>🌐</span></span>
+        <span class="kv132-kpi-val" style="color:#f46109">${s.promoCount} <small style="font-size:13px;color:#64748b">/ ${s.hiddenOnWebCount} ẩn</small></span>
+        <span class="kv132-kpi-sub">${s.promoCount} ưu đãi · ${s.customImageCount} ảnh R2</span>
+      </button>
+      <button type="button" class="kv132-kpi kv132-kpi-sync" data-kpi="sync">
+        <span class="kv132-kpi-label"><span>Đồng bộ KiotViet</span><span>${state.syncing ? '⏳' : '✓'}</span></span>
+        <span class="kv132-kpi-val">${state.syncing ? "Đang tải..." : "Trực tuyến 2 chiều"}</span>
+        <span class="kv132-kpi-sub">${fmtTime(state.syncedAt)}</span>
+      </button>
+    `;
+  }
+
+  function renderCategoryTree() {
+    const host = root.querySelector("#kv132CatList");
+    if (!host) return;
+
+    const counts = new Map();
+    for (const p of state.products) {
+      if (state.activeFilter === "active" && !p.isActive) continue;
+      if (state.activeFilter === "inactive" && p.isActive) continue;
+      const cid = String(p.categoryId || "");
+      counts.set(cid, (counts.get(cid) || 0) + 1);
+    }
+
+    const q = fold(state.catSearch);
+    const totalVisible = state.products.filter((p) =>
+      state.activeFilter === "active" ? p.isActive : state.activeFilter === "inactive" ? !p.isActive : true
+    ).length;
+
+    const roots = state.categories.filter((c) => !c.parentId || !state.categories.some((x) => x.categoryId === c.parentId));
+    const childrenByParent = new Map();
+    for (const c of state.categories) {
+      if (c.parentId != null) {
+        if (!childrenByParent.has(c.parentId)) childrenByParent.set(c.parentId, []);
+        childrenByParent.get(c.parentId).push(c);
+      }
+    }
+
+    const rows = [];
+    if (!q) {
+      rows.push(`<button type="button" class="kv132-cat-item ${state.categoryId === "all" ? "active" : ""}" data-cat-id="all"><span>Tất cả nhóm hàng</span><small>${totalVisible}</small></button>`);
+    }
+
+    function pushCat(c, isChild = false) {
+      const kids = childrenByParent.get(c.categoryId) || [];
+      const selfMatch = !q || fold(c.categoryName).includes(q);
+      const kidMatches = kids.filter((k) => !q || fold(k.categoryName).includes(q));
+      if (!selfMatch && !kidMatches.length) return;
+      const descIds = getDescendantCategoryIds(c.categoryId);
+      let cnt = 0;
+      for (const id of descIds) cnt += counts.get(String(id)) || 0;
+      rows.push(`
+        <button type="button" class="kv132-cat-item ${isChild ? "is-child" : ""} ${String(state.categoryId) === String(c.categoryId) ? "active" : ""}" data-cat-id="${c.categoryId}">
+          <span>${isChild ? "└ " : ""}${kvEsc(c.categoryName)}</span>
+          <small>${cnt}</small>
+        </button>
+      `);
+      for (const k of kids) pushCat(k, true);
+    }
+
+    for (const r of roots) pushCat(r, false);
+    host.innerHTML = rows.join("") || `<div style="font-size:12px;color:#94a3b8;padding:8px">Không tìm thấy nhóm hàng.</div>`;
+
+    // Sync trademark dropdown
+    const tmSel = root.querySelector("#kv132TrademarkSelect");
+    if (tmSel) {
+      const prev = state.trademarkId;
+      tmSel.innerHTML = `<option value="all">Tất cả thương hiệu (${state.trademarks.length})</option>` +
+        state.trademarks.map((t) => `<option value="${t.id}">${kvEsc(t.name)}</option>`).join("");
+      tmSel.value = prev;
+    }
+  }
+
+  function renderColPopover() {
+    const pop = root.querySelector("#kv132ColPop");
+    if (!pop) return;
+    pop.innerHTML = Object.entries(COL_LABELS)
+      .map(([k, label]) => `
+        <label>
+          <input type="checkbox" data-col-key="${k}" ${state.cols[k] ? "checked" : ""}>
+          <span>${kvEsc(label)}</span>
+        </label>
+      `).join("");
+  }
+
+  function renderTable() {
+    const filtered = getFilteredProducts();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    const start = (state.page - 1) * state.pageSize;
+    const slice = filtered.slice(start, start + state.pageSize);
+
+    const c = state.cols;
+    const visibleColCount = 2 + Object.values(c).filter(Boolean).length; // checkbox + actions + active cols
+    const sortArrow = (k) => state.sortBy === k ? (state.sortDir === "asc" ? " ↑" : " ↓") : "";
+
+    const thead = root.querySelector("#kv132Thead");
+    const allPageSelected = slice.length > 0 && slice.every((p) => state.selectedIds.has(String(p.id)));
+    thead.innerHTML = `<tr>
+      <th class="is-center" style="width:36px"><input type="checkbox" id="kv132CheckAll" ${allPageSelected ? "checked" : ""}></th>
+      ${c.image ? '<th style="width:54px">Ảnh</th>' : ""}
+      ${c.code ? `<th class="sortable" data-sort="code">Mã hàng${sortArrow("code")}</th>` : ""}
+      ${c.name ? `<th class="sortable" data-sort="name">Tên hàng${sortArrow("name")}</th>` : ""}
+      ${c.category ? "<th>Nhóm hàng</th>" : ""}
+      ${c.basePrice ? `<th class="is-num sortable" data-sort="basePrice">Giá bán KV${sortArrow("basePrice")}</th>` : ""}
+      ${c.promoPrice ? '<th class="is-num">Ưu đãi Web</th>' : ""}
+      ${c.cost ? `<th class="is-num sortable" data-sort="cost">Giá vốn${sortArrow("cost")}</th>` : ""}
+      ${c.onHand ? `<th class="is-num sortable" data-sort="onHand">Tồn kho${sortArrow("onHand")}</th>` : ""}
+      ${c.reserved ? '<th class="is-num">Khách đặt</th>' : ""}
+      ${c.webVisible ? '<th class="is-center">Hiện Web</th>' : ""}
+      ${c.status ? '<th class="is-center">KiotViet</th>' : ""}
+      <th class="is-center" style="width:76px">Thao tác</th>
+    </tr>`;
+
+    const tbody = root.querySelector("#kv132Tbody");
+    if (state.loading && !state.products.length) {
+      tbody.innerHTML = `<tr><td colspan="${visibleColCount}" class="kv132-empty">Đang đồng bộ danh mục hàng hóa từ KiotViet...</td></tr>`;
+    } else if (!slice.length) {
+      tbody.innerHTML = `<tr><td colspan="${visibleColCount}" class="kv132-empty">Không có hàng hóa nào khớp bộ lọc hiện tại.</td></tr>`;
+    } else {
+      const html = [];
+      for (const p of slice) {
+        const idStr = String(p.id);
+        const ov = p.webOverride || null;
+        const expanded = String(state.expandedId) === idStr;
+        const checked = state.selectedIds.has(idStr);
+        const img = (ov?.webImages?.[0]) || (p.images?.[0]) || "";
+        const hasPromo = Boolean(ov?.promoPrice && ov.promoPrice > 0 && (p.basePrice <= 0 || ov.promoPrice < p.basePrice));
+        const pct = hasPromo && p.basePrice > 0 ? Math.max(1, Math.round((1 - ov.promoPrice / p.basePrice) * 100)) : 0;
+        const qty = Number(p.onHand || 0);
+        const stockCls = qty <= 0 ? "kv132-stock-out" : ((p.minQuantity > 0 ? qty <= p.minQuantity : qty <= 2) ? "kv132-stock-low" : "kv132-stock-ok");
+
+        const badges = [];
+        if (ov?.webBadge) badges.push(`<span class="kv132-pill kv132-pill-orange">${kvEsc(ov.webBadge)}</span>`);
+        if (ov?.hiddenOnWeb) badges.push(`<span class="kv132-pill kv132-pill-red">Ẩn Web</span>`);
+        if (ov?.webImages?.length) badges.push(`<span class="kv132-pill kv132-pill-blue">Ảnh R2</span>`);
+        if (p.hasVariants && p.children?.length) badges.push(`<span class="kv132-pill kv132-pill-gray">${p.children.length} phiên bản</span>`);
+        if (p.isLotSerialControl) badges.push(`<span class="kv132-pill kv132-pill-gray">IMEI</span>`);
+
+        html.push(`
+          <tr class="kv132-row ${expanded ? "is-expanded" : ""} ${!p.isActive ? "is-inactive" : ""}" data-row-id="${p.id}">
+            <td class="is-center" data-no-expand="1"><input type="checkbox" class="kv132-row-chk" value="${p.id}" ${checked ? "checked" : ""}></td>
+            ${c.image ? `<td>${img ? `<img class="kv132-thumb" src="${kvEsc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="kv132-thumb-empty">Trống</div>'}</td>` : ""}
+            ${c.code ? `<td><span class="kv132-code">${kvEsc(p.code)}</span></td>` : ""}
+            ${c.name ? `<td class="kv132-name-cell">
+              <div class="kv132-name-title"><span>${kvEsc(ov?.webName || p.fullName || p.name)}</span>${badges.join("")}</div>
+              <div class="kv132-name-sub">
+                ${ov?.webName ? `<span>KV: ${kvEsc(p.name)}</span>` : ""}
+                ${p.tradeMarkName ? `<span>${kvEsc(p.tradeMarkName)}</span>` : ""}
+                ${ov?.internalNote ? `<span style="color:#b45309">📝 ${kvEsc(ov.internalNote.slice(0, 48))}</span>` : ""}
+              </div>
+            </td>` : ""}
+            ${c.category ? `<td style="color:#475569;font-size:12.5px">${kvEsc(p.categoryName)}</td>` : ""}
+            ${c.basePrice ? `<td class="is-num" data-no-expand="1">
+              <div class="kv132-price-wrap">
+                <strong style="color:#0f172a">${fmtMoney(p.basePrice)}</strong>
+                <button type="button" class="kv132-price-edit" data-quick-price="${p.id}" title="Sửa nhanh giá">✎</button>
+              </div>
+            </td>` : ""}
+            ${c.promoPrice ? `<td class="is-num" data-no-expand="1">
+              ${hasPromo
+                ? `<div class="kv132-price-wrap"><strong style="color:#f46109">${fmtMoney(ov.promoPrice)}</strong><span class="kv132-pill kv132-pill-orange">-${pct}%</span></div>`
+                : `<button type="button" class="kv132-price-edit" data-quick-price="${p.id}" style="font-size:11.5px;color:#94a3b8">+ Tạo giá</button>`}
+            </td>` : ""}
+            ${c.cost ? `<td class="is-num" style="color:#64748b">${fmtMoney(p.cost)}</td>` : ""}
+            ${c.onHand ? `<td class="is-num"><span class="kv132-stock-badge ${stockCls}">${qty}</span></td>` : ""}
+            ${c.reserved ? `<td class="is-num" style="color:#64748b">${Number(p.reserved || 0)}</td>` : ""}
+            ${c.webVisible ? `<td class="is-center" data-no-expand="1">
+              <label class="kv132-switch" title="${ov?.hiddenOnWeb ? "Đang ẩn trên web — bấm để hiện" : "Đang hiện trên web — bấm để ẩn"}">
+                <input type="checkbox" class="kv132-web-toggle" data-id="${p.id}" ${!ov?.hiddenOnWeb ? "checked" : ""}>
+                <span></span>
+              </label>
+            </td>` : ""}
+            ${c.status ? `<td class="is-center">
+              ${p.isActive
+                ? '<span class="kv132-pill kv132-pill-green">Đang bán</span>'
+                : '<span class="kv132-pill kv132-pill-gray">Ngừng KD</span>'}
+            </td>` : ""}
+            <td class="is-center" data-no-expand="1">
+              <button type="button" class="kv132-btn" style="min-height:29px;padding:0 9px;font-size:12px" data-edit-id="${p.id}">Sửa</button>
+            </td>
+          </tr>
+        `);
+
+        if (expanded) {
+          html.push(`<tr class="kv132-detail-tr"><td colspan="${visibleColCount}">${renderDetailDrawer(p)}</td></tr>`);
+        }
+      }
+      tbody.innerHTML = html.join("");
+    }
+
+    // Bulk bar
+    const bulkBar = root.querySelector("#kv132BulkBar");
+    const bulkCount = root.querySelector("#kv132BulkCount");
+    if (bulkBar && bulkCount) {
+      const n = state.selectedIds.size;
+      bulkBar.classList.toggle("show", n > 0);
+      bulkCount.textContent = `Đã chọn ${n} hàng hóa`;
+    }
+
+    // Pager
+    const pager = root.querySelector("#kv132Pager");
+    const from = total ? start + 1 : 0;
+    const to = Math.min(total, start + slice.length);
+    const pageNums = [];
+    const maxBtn = 5;
+    let pStart = Math.max(1, state.page - 2);
+    let pEnd = Math.min(totalPages, pStart + maxBtn - 1);
+    if (pEnd - pStart < maxBtn - 1) pStart = Math.max(1, pEnd - maxBtn + 1);
+    for (let i = pStart; i <= pEnd; i++) {
+      pageNums.push(`<button type="button" class="kv132-page-btn ${i === state.page ? "active" : ""}" data-page="${i}">${i}</button>`);
+    }
+    pager.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>Hiển thị <b>${from}–${to}</b> / <b>${total}</b> hàng hóa</span>
+        <select class="kv132-select" id="kv132PageSize" style="width:auto;min-height:31px;padding:2px 8px">
+          ${[15, 30, 50, 100].map((n) => `<option value="${n}" ${state.pageSize === n ? "selected" : ""}>${n} dòng / trang</option>`).join("")}
+        </select>
+      </div>
+      <div class="kv132-page-btns">
+        <button type="button" class="kv132-page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? "disabled" : ""}>‹</button>
+        ${pageNums.join("")}
+        <button type="button" class="kv132-page-btn" data-page="${state.page + 1}" ${state.page >= totalPages ? "disabled" : ""}>›</button>
+      </div>
+    `;
+  }
+
+  function renderDetailDrawer(p) {
+    const tab = state.expandedTab;
+    const ov = p.webOverride || {};
+    const detailState = state.detailCache.get(p.id);
+    const live = detailState?.data || null;
+
+    let bodyHtml = "";
+    if (tab === "info") {
+      const imgs = (ov.webImages?.length ? ov.webImages : p.images) || [];
+      const profit = Number(p.basePrice || 0) - Number(p.cost || 0);
+      const margin = p.basePrice > 0 && p.cost > 0 ? Math.round((profit / p.basePrice) * 100) : 0;
+      const effPrice = ov.promoPrice && ov.promoPrice > 0 ? ov.promoPrice : p.basePrice;
+
+      bodyHtml = `
+        <div class="kv132-info-grid">
+          <div>
+            ${imgs[0]
+              ? `<img class="kv132-gallery-main" id="kv132MainPhoto" src="${kvEsc(imgs[0])}" alt="" referrerpolicy="no-referrer">`
+              : `<div class="kv132-gallery-main" style="display:grid;place-items:center;color:#94a3b8;font-size:12px">Chưa có ảnh</div>`}
+            ${imgs.length > 1 ? `<div class="kv132-gallery-thumbs">${imgs.map((u) => `<img src="${kvEsc(u)}" data-swap-photo="${kvEsc(u)}" referrerpolicy="no-referrer">`).join("")}</div>` : ""}
+          </div>
+          <div class="kv132-kvlist">
+            <div class="kv132-kvitem"><span>Mã hàng:</span><strong>${kvEsc(p.code)}</strong></div>
+            <div class="kv132-kvitem"><span>Mã vạch:</span><strong>${kvEsc(p.barCode || "—")}</strong></div>
+            <div class="kv132-kvitem"><span>Nhóm hàng:</span><strong>${kvEsc(p.categoryName)}</strong></div>
+            <div class="kv132-kvitem"><span>Thương hiệu:</span><strong>${kvEsc(p.tradeMarkName || "—")}</strong></div>
+            <div class="kv132-kvitem"><span>Đơn vị tính:</span><strong>${kvEsc(p.unit || "Cái")}</strong></div>
+            <div class="kv132-kvitem"><span>Quản lý Serial/IMEI:</span><strong>${p.isLotSerialControl ? "Có quản lý IMEI" : "Hàng thường"}</strong></div>
+          </div>
+          <div class="kv132-kvlist">
+            <div class="kv132-kvitem"><span>Giá bán KiotViet:</span><strong style="color:#005cc8">${fmtMoney(p.basePrice)}</strong></div>
+            <div class="kv132-kvitem"><span>Giá bán trên Web:</span><strong style="color:#f46109">${fmtMoney(effPrice)}${ov.promoPrice ? " (Ưu đãi Web)" : ""}</strong></div>
+            <div class="kv132-kvitem"><span>Giá vốn:</span><strong>${fmtMoney(p.cost)}</strong></div>
+            <div class="kv132-kvitem"><span>Lợi nhuận ước tính:</span><strong style="color:${profit >= 0 ? "#047857" : "#b91c1c"}">${p.cost > 0 ? `${fmtMoney(profit)} (${margin}%)` : "Chưa nhập giá vốn"}</strong></div>
+            <div class="kv132-kvitem"><span>Tồn kho / Định mức:</span><strong>${p.onHand} (Min ${p.minQuantity} · Max ${p.maxQuantity || "∞"})</strong></div>
+            <div class="kv132-kvitem"><span>Trạng thái Web:</span><strong>${ov.hiddenOnWeb ? "Đang ẩn trên website" : "Đang hiển thị công khai"}</strong></div>
+          </div>
+        </div>
+        ${p.description ? `<div style="margin-top:12px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:12.5px;color:#334155"><b>Mô tả KiotViet:</b> ${kvEsc(p.description)}</div>` : ""}
+        ${ov.webNote || ov.internalNote ? `<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">
+          ${ov.webNote ? `<div style="padding:9px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;font-size:12.5px;color:#9a3412"><b>Ghi chú ưu đãi Web:</b> ${kvEsc(ov.webNote)}</div>` : ""}
+          ${ov.internalNote ? `<div style="padding:9px 12px;background:#fefce8;border:1px solid #fde68a;border-radius:10px;font-size:12.5px;color:#854d0e"><b>Ghi chú nội bộ:</b> ${kvEsc(ov.internalNote)}</div>` : ""}
+        </div>` : ""}
+        ${p.children?.length ? `
+          <div style="margin-top:13px">
+            <strong style="font-size:12.5px;color:#0f2440">Danh sách phiên bản (${p.children.length})</strong>
+            <table class="kv132-subtable">
+              <thead><tr><th>Mã hàng</th><th>Tên phiên bản</th><th style="text-align:right">Giá bán</th><th style="text-align:right">Giá vốn</th><th style="text-align:right">Tồn kho</th></tr></thead>
+              <tbody>
+                ${p.children.map((ch) => `
+                  <tr>
+                    <td><span class="kv132-code">${kvEsc(ch.code)}</span></td>
+                    <td>${kvEsc(ch.name)}</td>
+                    <td style="text-align:right;font-weight:700">${fmtMoney(ch.basePrice)}</td>
+                    <td style="text-align:right;color:#64748b">${fmtMoney(ch.cost)}</td>
+                    <td style="text-align:right;font-weight:800">${ch.onHand}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>` : ""}
+        <div class="kv132-dactions">
+          <button type="button" class="kv132-btn kv132-btn-green" data-edit-id="${p.id}">✎ Cập nhật</button>
+          <button type="button" class="kv132-btn" data-copy-id="${p.id}">⧉ Sao chép</button>
+          <button type="button" class="kv132-btn" data-switch-dtab="web">🌐 Tùy chỉnh Web</button>
+          <button type="button" class="kv132-btn" data-toggle-active="${p.id}" data-next-active="${p.isActive ? "0" : "1"}">${p.isActive ? "⏸ Ngừng kinh doanh" : "▶ Cho phép kinh doanh"}</button>
+          <button type="button" class="kv132-btn kv132-btn-danger" data-delete-id="${p.id}">🗑 Xóa</button>
+        </div>
+      `;
+    } else if (tab === "web") {
+      if (!state.detailWebDraft.has(p.id)) {
+        state.detailWebDraft.set(p.id, {
+          webImages: Array.isArray(ov.webImages) ? [...ov.webImages] : []
+        });
+      }
+      const draft = state.detailWebDraft.get(p.id);
+      const promoVal = ov.promoPrice || "";
+      const discountHint = promoVal && p.basePrice > promoVal
+        ? `Giảm ${Math.round((1 - promoVal / p.basePrice) * 100)}% so với giá KiotViet (${fmtMoney(p.basePrice)})`
+        : `Giá KiotViet hiện tại: ${fmtMoney(p.basePrice)}`;
+
+      bodyHtml = `
+        <form class="kv132-web-form" data-web-form="${p.id}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;background:#fff7f0;border:1px solid #ffd7bc;border-radius:11px;margin-bottom:14px">
+            <div>
+              <strong style="font-size:13px;color:#9a3412">Lớp tùy chỉnh riêng trên Website (lưu tức thì, không ghi đè KiotViet)</strong>
+              <div style="font-size:12px;color:#7c2d12;margin-top:2px">Mọi thay đổi ở đây áp dụng ngay ra sieudidong.vn trong vòng 1 giây.</div>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#0f2440;cursor:pointer">
+              <span class="kv132-switch">
+                <input type="checkbox" name="showOnWeb" ${!ov.hiddenOnWeb ? "checked" : ""}>
+                <span></span>
+              </span>
+              <span>Hiển thị trên Web</span>
+            </label>
+          </div>
+
+          <div class="kv132-web-grid">
+            <div class="kv132-field">
+              <label><span>Giá ưu đãi riêng trên Web (VNĐ)</span><small id="kv132PromoHint" style="color:#f46109;font-weight:700">${kvEsc(discountHint)}</small></label>
+              <input type="number" name="promoPrice" min="0" step="10000" value="${kvEsc(promoVal)}" placeholder="Để trống = dùng giá KiotViet">
+            </div>
+
+            <div class="kv132-field">
+              <label><span>Nhãn nổi bật trên thẻ sản phẩm (Badge)</span></label>
+              <input type="text" name="webBadge" maxlength="40" value="${kvEsc(ov.webBadge || "")}" placeholder="VD: HOT, GIẢM SỐC, MỚI VỀ...">
+              <div class="kv132-chip-row">
+                ${BADGE_PRESETS.map((b) => `<button type="button" class="kv132-chip" data-pick-badge="${kvEsc(b)}">${kvEsc(b)}</button>`).join("")}
+                <button type="button" class="kv132-chip" style="background:#f1f5f9;border-color:#cbd5e1;color:#475569" data-pick-badge="">Xóa nhãn</button>
+              </div>
+            </div>
+
+            <div class="kv132-field is-wide">
+              <label><span>Tên hiển thị riêng trên Website</span><small style="color:#64748b">Để trống = giữ nguyên tên KiotViet</small></label>
+              <input type="text" name="webName" maxlength="180" value="${kvEsc(ov.webName || "")}" placeholder="${kvEsc(p.fullName || p.name)}">
+            </div>
+
+            <div class="kv132-field">
+              <label><span>Ghi chú ưu đãi hiển thị cho khách trên Web</span></label>
+              <textarea name="webNote" maxlength="500" placeholder="VD: Tặng sạc nhanh + ốp lưng + bảo hành 12 tháng, hỗ trợ cài CH Play...">${kvEsc(ov.webNote || "")}</textarea>
+            </div>
+
+            <div class="kv132-field">
+              <label><span>Ghi chú nội bộ (chỉ Admin thấy)</span></label>
+              <textarea name="internalNote" maxlength="500" placeholder="VD: Nguồn nhập, tình trạng lô hàng, lưu ý cho nhân viên...">${kvEsc(ov.internalNote || "")}</textarea>
+            </div>
+
+            <div class="kv132-field is-wide">
+              <label><span>Bộ ảnh riêng trên Web (Cloudflare R2)</span><small style="color:#64748b">Nếu thêm ảnh ở đây, web sẽ ưu tiên hiển thị thay ảnh KiotViet</small></label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <label class="kv132-btn kv132-btn-blue" style="cursor:pointer">
+                  ⬆ Tải ảnh lên R2
+                  <input type="file" accept="image/*" multiple data-r2-upload="${p.id}" style="display:none">
+                </label>
+                <input type="text" data-r2-url-input="${p.id}" placeholder="Hoặc dán link ảnh https://... rồi bấm Thêm" style="flex:1 1 220px;min-height:37px">
+                <button type="button" class="kv132-btn" data-r2-add-url="${p.id}">＋ Thêm link</button>
+              </div>
+              <div class="kv132-r2-list" id="kv132R2List_${p.id}">
+                ${renderR2Cards(p.id, draft.webImages)}
+              </div>
+            </div>
+          </div>
+
+          <div class="kv132-dactions">
+            <button type="button" class="kv132-btn kv132-btn-danger" data-reset-web="${p.id}">Khôi phục mặc định KiotViet</button>
+            <button type="submit" class="kv132-btn kv132-btn-orange">✓ Lưu tùy chỉnh Web ngay</button>
+          </div>
+        </form>
+      `;
+    } else if (tab === "stock") {
+      const invs = live?.inventories?.length ? live.inventories : p.inventories || [];
+      bodyHtml = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <strong style="font-size:13px;color:#0f2440">Tồn kho theo từng chi nhánh KiotViet</strong>
+          <button type="button" class="kv132-btn" style="min-height:30px;font-size:12px" data-refresh-detail="${p.id}">↻ Làm mới trực tiếp</button>
+        </div>
+        <table class="kv132-subtable">
+          <thead>
+            <tr>
+              <th>Chi nhánh</th>
+              <th style="text-align:right">Tồn kho</th>
+              <th style="text-align:right">Khách đặt</th>
+              <th style="text-align:right">Có thể bán</th>
+              <th style="text-align:right">Giá vốn</th>
+              <th style="text-align:right">Định mức Min / Max</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${invs.length ? invs.map((i) => `
+              <tr>
+                <td><strong>${kvEsc(i.branchName)}</strong></td>
+                <td style="text-align:right;font-weight:800">${i.onHand}</td>
+                <td style="text-align:right;color:#64748b">${i.reserved}</td>
+                <td style="text-align:right;color:#047857;font-weight:700">${Math.max(0, i.onHand - i.reserved)}</td>
+                <td style="text-align:right">${fmtMoney(i.cost)}</td>
+                <td style="text-align:right;color:#64748b">${i.minQuantity} / ${i.maxQuantity || "∞"}</td>
+              </tr>
+            `).join("") : `<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:16px">Chưa có dữ liệu tồn kho theo chi nhánh.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+    } else if (tab === "serials") {
+      if (detailState?.loading) {
+        bodyHtml = `<div style="padding:22px;text-align:center;color:#64748b">Đang truy vấn danh sách Serial / IMEI trực tiếp từ KiotViet...</div>`;
+      } else if (detailState?.error) {
+        bodyHtml = `<div style="padding:16px;color:#b91c1c">${kvEsc(detailState.error)}</div>`;
+      } else {
+        const serials = live?.serials || [];
+        const available = serials.filter((s) => s.status === 1 && s.quantity > 0);
+        bodyHtml = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <strong style="font-size:13px;color:#0f2440">Serial / IMEI còn hàng: ${available.length} <span style="font-weight:600;color:#64748b">(Tổng lịch sử: ${serials.length})</span></strong>
+            <div style="display:flex;gap:7px">
+              <button type="button" class="kv132-btn" style="min-height:30px;font-size:12px" data-refresh-detail="${p.id}">↻ Tải lại IMEI</button>
+              <button type="button" class="kv132-btn" style="min-height:30px;font-size:12px" data-go-tool="labelPrint">🏷️ Mở In tem</button>
+              <button type="button" class="kv132-btn" style="min-height:30px;font-size:12px" data-go-tool="invoicePrint">🧾 In bảo hành</button>
+            </div>
+          </div>
+          ${serials.length ? `
+            <table class="kv132-subtable">
+              <thead><tr><th>Serial / IMEI</th><th>Trạng thái</th><th>Ghi chú</th><th style="text-align:right">Sao chép</th></tr></thead>
+              <tbody>
+                ${serials.slice(0, 60).map((s) => `
+                  <tr>
+                    <td><span class="kv132-code">${kvEsc(s.serialNumber)}</span></td>
+                    <td>${s.status === 1 && s.quantity > 0 ? '<span class="kv132-pill kv132-pill-green">Còn hàng</span>' : '<span class="kv132-pill kv132-pill-gray">Đã bán / Xuất</span>'}</td>
+                    <td style="color:#64748b">${kvEsc(s.description || "—")}</td>
+                    <td style="text-align:right"><button type="button" class="kv132-btn" style="min-height:26px;padding:0 8px;font-size:11.5px" data-copy-text="${kvEsc(s.serialNumber)}">Copy</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          ` : `<div style="padding:18px;background:#f8fafc;border-radius:10px;color:#64748b;font-size:12.5px">Sản phẩm này hiện không có Serial/IMEI nào trên KiotViet (hoặc chưa bật quản lý theo Serial/IMEI).</div>`}
+        `;
+      }
+    }
+
+    return `
+      <div class="kv132-detail-box">
+        <div class="kv132-dtabs">
+          <button type="button" class="kv132-dtab ${tab === "info" ? "active" : ""}" data-dtab="info">Thông tin</button>
+          <button type="button" class="kv132-dtab ${tab === "web" ? "active" : ""}" data-dtab="web">Tùy chỉnh Website</button>
+          <button type="button" class="kv132-dtab ${tab === "stock" ? "active" : ""}" data-dtab="stock">Tồn kho &amp; Chi nhánh</button>
+          <button type="button" class="kv132-dtab ${tab === "serials" ? "active" : ""}" data-dtab="serials">Serial / IMEI</button>
+        </div>
+        <div class="kv132-dbody">${bodyHtml}</div>
+      </div>
+    `;
+  }
+
+  function renderR2Cards(productId, urls) {
+    if (!urls || !urls.length) {
+      return `<div style="font-size:12px;color:#94a3b8;padding:6px 0">Chưa có ảnh R2 riêng (website đang dùng ảnh đồng bộ từ KiotViet).</div>`;
+    }
+    return urls.map((u, idx) => `
+      <div class="kv132-r2-card">
+        ${idx === 0 ? '<span class="kv132-r2-cover">Ảnh chính</span>' : ""}
+        <img src="${kvEsc(u)}" alt="" referrerpolicy="no-referrer">
+        <div class="kv132-r2-bar">
+          <button type="button" data-r2-primary="${productId}" data-idx="${idx}" title="Đặt làm ảnh đại diện">${idx === 0 ? "★" : "☆"}</button>
+          <button type="button" data-r2-remove="${productId}" data-idx="${idx}" title="Xóa ảnh">✕</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  async function loadDetail(productId, force = false) {
+    const existing = state.detailCache.get(productId);
+    if (!force && existing && (existing.data || existing.loading)) return;
+    state.detailCache.set(productId, { loading: true, data: existing?.data || null, error: "" });
+    renderTable();
+    try {
+      const res = await apiGet({ op: "detail", id: productId });
+      state.detailCache.set(productId, { loading: false, data: res.product, error: "" });
+    } catch (err) {
+      state.detailCache.set(productId, { loading: false, data: null, error: err.message || "Không tải được chi tiết." });
+    }
+    renderTable();
+  }
+
+  async function loadCatalog(force = false) {
+    state.loading = true;
+    state.syncing = true;
+    state.error = "";
+    renderKpis();
+    if (!state.products.length) renderTable();
+
+    const syncBtn = root.querySelector("#kv132SyncBtn");
+    if (syncBtn) { syncBtn.disabled = true; syncBtn.textContent = "⏳ Đang đồng bộ..."; }
+
+    try {
+      const data = force
+        ? await apiPost("sync-storefront", {})
+        : await apiGet({ op: "list", refresh: "0" });
+      state.products = Array.isArray(data.products) ? data.products : [];
+      state.categories = Array.isArray(data.categories) ? data.categories : [];
+      state.trademarks = Array.isArray(data.trademarks) ? data.trademarks : [];
+      state.branches = Array.isArray(data.branches) ? data.branches : [];
+      state.syncedAt = Number(data.syncedAt || Date.now());
+      state.loaded = true;
+      state.detailCache.clear();
+      if (force) toast(`✓ Đã đồng bộ ${state.products.length} hàng hóa từ KiotViet & làm mới website.`);
+    } catch (err) {
+      state.error = err.message || "Không tải được danh sách hàng hóa từ KiotViet.";
+      toast(state.error, "error");
+    } finally {
+      state.loading = false;
+      state.syncing = false;
+      if (syncBtn) { syncBtn.disabled = false; syncBtn.textContent = "↻ Đồng bộ KiotViet"; }
+      renderKpis();
+      renderCategoryTree();
+      renderTable();
+    }
+  }
+
+  // ===== MODAL: CREATE / EDIT / COPY PRODUCT =====
+  let modalState = { mode: "create", productId: null, kvImages: [], webImages: [] };
+
+  function openProductModal(mode, product = null) {
+    modalState = {
+      mode,
+      productId: mode === "edit" ? product?.id : null,
+      kvImages: Array.isArray(product?.images) ? [...product.images] : [],
+      webImages: Array.isArray(product?.webOverride?.webImages) ? [...product.webOverride.webImages] : []
+    };
+    const modal = root.querySelector("#kv132ProductModal");
+    const title = root.querySelector("#kv132ModalTitle");
+    const body = root.querySelector("#kv132ModalBody");
+    const status = root.querySelector("#kv132ModalStatus");
+    if (status) status.textContent = "";
+
+    title.textContent =
+      mode === "edit" ? `Cập nhật hàng hóa · ${product.code}` :
+      mode === "copy" ? `Sao chép hàng hóa từ ${product.code}` :
+      "Thêm hàng hóa mới lên KiotViet";
+
+    const ov = product?.webOverride || {};
+    const defaultBranchId = product?.inventories?.[0]?.branchId || state.branches?.[0]?.id || "";
+    const catOpts = state.categories.map((c) =>
+      `<option value="${c.categoryId}" ${Number(product?.categoryId) === Number(c.categoryId) ? "selected" : ""}>${kvEsc(c.categoryName)}</option>`
+    ).join("");
+    const tmOpts = `<option value="">— Chọn thương hiệu —</option>` + state.trademarks.map((t) =>
+      `<option value="${t.id}" ${Number(product?.tradeMarkId) === Number(t.id) ? "selected" : ""}>${kvEsc(t.name)}</option>`
+    ).join("");
+    const branchOpts = state.branches.map((b) =>
+      `<option value="${b.id}" ${Number(defaultBranchId) === Number(b.id) ? "selected" : ""}>${kvEsc(b.branchName)}</option>`
+    ).join("");
+
+    body.innerHTML = `
+      <div data-mpanel="kv">
+        <div class="kv132-web-grid">
+          <div class="kv132-field is-wide">
+            <label>Tên hàng hóa *</label>
+            <input type="text" id="kvM_name" value="${kvEsc(mode === "copy" ? (product?.name || "") + " (Bản sao)" : (product?.name || ""))}" placeholder="VD: Xiaomi 18 Pro Max 16GB/512GB Trắng">
+          </div>
+          <div class="kv132-field">
+            <label>Mã hàng <small style="color:#64748b">(Để trống KiotViet tự sinh)</small></label>
+            <input type="text" id="kvM_code" value="${kvEsc(mode === "edit" ? (product?.code || "") : "")}" placeholder="VD: SP001234">
+          </div>
+          <div class="kv132-field">
+            <label>Mã vạch (Barcode)</label>
+            <input type="text" id="kvM_barCode" value="${kvEsc(mode === "edit" ? (product?.barCode || "") : "")}" placeholder="Tùy chọn">
+          </div>
+          <div class="kv132-field">
+            <label>Nhóm hàng *</label>
+            <select id="kvM_categoryId"><option value="">— Chọn nhóm hàng —</option>${catOpts}</select>
+          </div>
+          <div class="kv132-field">
+            <label>Thương hiệu</label>
+            <select id="kvM_tradeMarkId">${tmOpts}</select>
+          </div>
+          <div class="kv132-field">
+            <label>Giá bán KiotViet (VNĐ) *</label>
+            <input type="number" id="kvM_basePrice" min="0" step="10000" value="${Number(product?.basePrice || 0)}">
+          </div>
+          <div class="kv132-field">
+            <label>Giá vốn (VNĐ)</label>
+            <input type="number" id="kvM_cost" min="0" step="10000" value="${Number(product?.cost || 0)}">
+          </div>
+          <div class="kv132-field">
+            <label>Tồn kho ${mode === "edit" ? "(Chi nhánh chọn)" : "ban đầu"}</label>
+            <input type="number" id="kvM_onHand" min="0" step="1" value="${mode === "copy" ? 0 : Number(product?.onHand || 0)}">
+          </div>
+          <div class="kv132-field">
+            <label>Chi nhánh áp dụng</label>
+            <select id="kvM_branchId">${branchOpts || '<option value="">Mặc định</option>'}</select>
+          </div>
+          <div class="kv132-field">
+            <label>Định mức tồn ít nhất (Min)</label>
+            <input type="number" id="kvM_minQty" min="0" step="1" value="${Number(product?.minQuantity || 0)}">
+          </div>
+          <div class="kv132-field">
+            <label>Đơn vị tính</label>
+            <input type="text" id="kvM_unit" value="${kvEsc(product?.unit || "Cái")}">
+          </div>
+          <div class="kv132-field is-wide" style="flex-direction:row;gap:18px;flex-wrap:wrap;padding:6px 0">
+            <label class="kv132-radio-opt"><input type="checkbox" id="kvM_allowsSale" ${product ? (product.allowsSale ? "checked" : "") : "checked"}> Cho phép bán trực tiếp</label>
+            <label class="kv132-radio-opt"><input type="checkbox" id="kvM_isActive" ${product ? (product.isActive ? "checked" : "") : "checked"}> Đang kinh doanh</label>
+            <label class="kv132-radio-opt"><input type="checkbox" id="kvM_isSerial" ${product?.isLotSerialControl ? "checked" : ""}> Quản lý theo Serial / IMEI</label>
+          </div>
+          <div class="kv132-field is-wide">
+            <label>Mô tả hàng hóa trên KiotViet</label>
+            <textarea id="kvM_description" placeholder="Mô tả cấu hình, bảo hành, phụ kiện kèm theo...">${kvEsc(product?.description || "")}</textarea>
+          </div>
+          <div class="kv132-field is-wide">
+            <label>Ảnh sản phẩm đẩy lên KiotViet <small style="color:#64748b">(Tải lên R2 rồi gắn thẳng link vào KiotViet)</small></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <label class="kv132-btn kv132-btn-blue" style="cursor:pointer">
+                ⬆ Tải ảnh lên R2
+                <input type="file" accept="image/*" multiple id="kvM_kvFile" style="display:none">
+              </label>
+              <input type="text" id="kvM_kvImgUrl" placeholder="Hoặc dán URL ảnh https://..." style="flex:1 1 200px">
+              <button type="button" class="kv132-btn" id="kvM_kvAddUrl">＋ Thêm ảnh</button>
+            </div>
+            <div class="kv132-r2-list" id="kvM_kvImgList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-mpanel="web" style="display:none">
+        <div class="kv132-web-grid">
+          <div class="kv132-field is-wide">
+            <label class="kv132-radio-opt" style="font-size:13.5px;color:#0f2440">
+              <input type="checkbox" id="kvM_webShow" ${!ov.hiddenOnWeb ? "checked" : ""}> Hiển thị sản phẩm này trên website sieudidong.vn
+            </label>
+          </div>
+          <div class="kv132-field">
+            <label>Giá ưu đãi riêng trên Website (VNĐ)</label>
+            <input type="number" id="kvM_webPromo" min="0" step="10000" value="${kvEsc(ov.promoPrice || "")}" placeholder="Để trống = dùng giá KiotViet">
+          </div>
+          <div class="kv132-field">
+            <label>Nhãn nổi bật (Badge)</label>
+            <input type="text" id="kvM_webBadge" maxlength="40" value="${kvEsc(ov.webBadge || "")}" placeholder="HOT, GIẢM SỐC, MỚI VỀ...">
+          </div>
+          <div class="kv132-field is-wide">
+            <label>Tên hiển thị riêng trên Website</label>
+            <input type="text" id="kvM_webName" maxlength="180" value="${kvEsc(ov.webName || "")}" placeholder="Để trống = dùng tên KiotViet">
+          </div>
+          <div class="kv132-field">
+            <label>Ghi chú ưu đãi hiển thị trên Web</label>
+            <textarea id="kvM_webNote" maxlength="500">${kvEsc(ov.webNote || "")}</textarea>
+          </div>
+          <div class="kv132-field">
+            <label>Ghi chú nội bộ (Admin)</label>
+            <textarea id="kvM_internalNote" maxlength="500">${kvEsc(ov.internalNote || "")}</textarea>
+          </div>
+        </div>
+      </div>
+    `;
+
+    function refreshModalKvImages() {
+      const box = root.querySelector("#kvM_kvImgList");
+      if (!box) return;
+      if (!modalState.kvImages.length) {
+        box.innerHTML = `<div style="font-size:12px;color:#94a3b8;padding:4px 0">Chưa có ảnh nào.</div>`;
+        return;
+      }
+      box.innerHTML = modalState.kvImages.map((u, idx) => `
+        <div class="kv132-r2-card">
+          ${idx === 0 ? '<span class="kv132-r2-cover">Chính</span>' : ""}
+          <img src="${kvEsc(u)}" alt="" referrerpolicy="no-referrer">
+          <div class="kv132-r2-bar">
+            <button type="button" data-mkv-primary="${idx}">${idx === 0 ? "★" : "☆"}</button>
+            <button type="button" data-mkv-del="${idx}">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    refreshModalKvImages();
+
+    root.querySelector("#kvM_kvAddUrl")?.addEventListener("click", () => {
+      const inp = root.querySelector("#kvM_kvImgUrl");
+      const u = String(inp?.value || "").trim();
+      if (!/^https?:\/\/\S+$/i.test(u)) { toast("URL ảnh cần bắt đầu bằng https://", "error"); return; }
+      if (!modalState.kvImages.includes(u)) modalState.kvImages.push(u);
+      inp.value = "";
+      refreshModalKvImages();
+    });
+    root.querySelector("#kvM_kvFile")?.addEventListener("change", async (e) => {
+      const files = [...(e.target.files || [])];
+      if (!files.length) return;
+      status.textContent = "Đang tải ảnh lên R2...";
+      try {
+        for (const f of files) {
+          const url = await compressAndUploadR2(f);
+          if (!modalState.kvImages.includes(url)) modalState.kvImages.push(url);
+        }
+        refreshModalKvImages();
+        status.textContent = "✓ Đã tải ảnh lên R2.";
+      } catch (err) {
+        status.textContent = err.message;
+        toast(err.message, "error");
+      } finally {
+        e.target.value = "";
+      }
+    });
+    root.querySelector("#kvM_kvImgList")?.addEventListener("click", (e) => {
+      const del = e.target.closest("[data-mkv-del]");
+      if (del) { modalState.kvImages.splice(Number(del.dataset.mkvDel), 1); refreshModalKvImages(); return; }
+      const pri = e.target.closest("[data-mkv-primary]");
+      if (pri) {
+        const i = Number(pri.dataset.mkvPrimary);
+        const [item] = modalState.kvImages.splice(i, 1);
+        if (item) modalState.kvImages.unshift(item);
+        refreshModalKvImages();
+      }
+    });
+
+    // Reset modal tabs to tab 1
+    modal.querySelectorAll("[data-mtab]").forEach((b) => b.classList.toggle("active", b.dataset.mtab === "kv"));
+    modal.classList.add("open");
+  }
+
+  async function saveProductModal() {
+    const saveBtn = root.querySelector("#kv132ModalSave");
+    const status = root.querySelector("#kv132ModalStatus");
+    const name = String(root.querySelector("#kvM_name")?.value || "").trim();
+    const categoryId = root.querySelector("#kvM_categoryId")?.value || "";
+    if (!name) { toast("Vui lòng nhập tên hàng hóa.", "error"); return; }
+    if (!categoryId) { toast("Vui lòng chọn nhóm hàng.", "error"); return; }
+
+    const payload = {
+      id: modalState.productId || undefined,
+      name,
+      code: String(root.querySelector("#kvM_code")?.value || "").trim(),
+      barCode: String(root.querySelector("#kvM_barCode")?.value || "").trim(),
+      categoryId: Number(categoryId),
+      tradeMarkId: root.querySelector("#kvM_tradeMarkId")?.value ? Number(root.querySelector("#kvM_tradeMarkId").value) : null,
+      basePrice: Number(root.querySelector("#kvM_basePrice")?.value || 0),
+      cost: Number(root.querySelector("#kvM_cost")?.value || 0),
+      onHand: Number(root.querySelector("#kvM_onHand")?.value || 0),
+      branchId: Number(root.querySelector("#kvM_branchId")?.value || state.branches?.[0]?.id || 0),
+      minQuantity: Number(root.querySelector("#kvM_minQty")?.value || 0),
+      unit: String(root.querySelector("#kvM_unit")?.value || "Cái").trim() || "Cái",
+      allowsSale: Boolean(root.querySelector("#kvM_allowsSale")?.checked),
+      isActive: Boolean(root.querySelector("#kvM_isActive")?.checked),
+      isLotSerialControl: Boolean(root.querySelector("#kvM_isSerial")?.checked),
+      description: String(root.querySelector("#kvM_description")?.value || ""),
+      images: modalState.kvImages,
+      webOverride: {
+        hiddenOnWeb: !Boolean(root.querySelector("#kvM_webShow")?.checked),
+        promoPrice: root.querySelector("#kvM_webPromo")?.value ? Number(root.querySelector("#kvM_webPromo").value) : null,
+        webBadge: String(root.querySelector("#kvM_webBadge")?.value || "").trim(),
+        webName: String(root.querySelector("#kvM_webName")?.value || "").trim(),
+        webNote: String(root.querySelector("#kvM_webNote")?.value || "").trim(),
+        internalNote: String(root.querySelector("#kvM_internalNote")?.value || "").trim(),
+        webImages: modalState.webImages
+      }
+    };
+
+    saveBtn.disabled = true;
+    status.textContent = "Đang đẩy dữ liệu lên KiotViet & đồng bộ Web...";
+    try {
+      const op = modalState.mode === "edit" ? "update" : "create";
+      await apiPost(op, payload);
+      root.querySelector("#kv132ProductModal").classList.remove("open");
+      toast(op === "edit" ? "✓ Đã cập nhật hàng hóa lên KiotViet & Website!" : "✓ Đã thêm hàng hóa mới lên KiotViet!");
+      await loadCatalog(true);
+    } catch (err) {
+      status.textContent = err.message;
+      toast(err.message, "error");
+    } finally {
+      saveBtn.disabled = false;
+    }
+  }
+
+  // ===== MODAL: QUICK PRICE =====
+  let quickPriceProduct = null;
+  function openQuickPriceModal(p) {
+    quickPriceProduct = p;
+    const ov = p.webOverride || {};
+    const body = root.querySelector("#kv132QuickPriceBody");
+    root.querySelector("#kv132QuickPriceStatus").textContent = "";
+    body.innerHTML = `
+      <div style="font-size:13px;font-weight:800;color:#0f2440;margin-bottom:12px">${kvEsc(p.fullName || p.name)} <span class="kv132-code">(${kvEsc(p.code)})</span></div>
+      <div class="kv132-field" style="margin-bottom:11px">
+        <label>Giá bán niêm yết trên KiotViet (VNĐ)</label>
+        <input type="number" id="kvQP_base" min="0" step="10000" value="${Number(p.basePrice || 0)}">
+      </div>
+      <div class="kv132-field" style="margin-bottom:11px">
+        <label>Giá vốn KiotViet (VNĐ)</label>
+        <input type="number" id="kvQP_cost" min="0" step="10000" value="${Number(p.cost || 0)}">
+      </div>
+      <div class="kv132-field">
+        <label>Giá ưu đãi riêng trên Website (VNĐ) <small style="color:#f46109">Để trống = bỏ giá ưu đãi</small></label>
+        <input type="number" id="kvQP_promo" min="0" step="10000" value="${kvEsc(ov.promoPrice || "")}" placeholder="Nhập giá khuyến mãi web...">
+      </div>
+    `;
+    root.querySelector("#kv132QuickPriceModal").classList.add("open");
+  }
+
+  async function saveQuickPrice() {
+    if (!quickPriceProduct) return;
+    const btn = root.querySelector("#kv132QuickPriceSave");
+    const status = root.querySelector("#kv132QuickPriceStatus");
+    const basePrice = Number(root.querySelector("#kvQP_base")?.value || 0);
+    const cost = Number(root.querySelector("#kvQP_cost")?.value || 0);
+    const rawPromo = root.querySelector("#kvQP_promo")?.value;
+    const promoPrice = rawPromo !== "" && Number(rawPromo) > 0 ? Number(rawPromo) : null;
+
+    const kvChanged = basePrice !== Number(quickPriceProduct.basePrice || 0) || cost !== Number(quickPriceProduct.cost || 0);
+    btn.disabled = true;
+    status.textContent = kvChanged ? "Đang cập nhật KiotViet & Web..." : "Đang lưu giá ưu đãi Web...";
+    try {
+      if (kvChanged) {
+        await apiPost("quick-price", {
+          id: quickPriceProduct.id,
+          basePrice,
+          cost,
+          branchId: quickPriceProduct.inventories?.[0]?.branchId || state.branches?.[0]?.id || 0,
+          webOverride: { promoPrice }
+        });
+        quickPriceProduct.basePrice = basePrice;
+        quickPriceProduct.cost = cost;
+      } else {
+        await apiPost("save-web-override", {
+          productId: quickPriceProduct.id,
+          patch: { promoPrice }
+        });
+      }
+      quickPriceProduct.webOverride = { ...(quickPriceProduct.webOverride || {}), promoPrice };
+      root.querySelector("#kv132QuickPriceModal").classList.remove("open");
+      toast("✓ Đã cập nhật giá thành công!");
+      renderKpis();
+      renderTable();
+    } catch (err) {
+      status.textContent = err.message;
+      toast(err.message, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function exportCsv() {
+    const rows = getFilteredProducts();
+    if (!rows.length) { toast("Không có dữ liệu để xuất.", "error"); return; }
+    const header = ["Ma hang", "Barcode", "Ten hang", "Nhom hang", "Thuong hieu", "Gia ban KiotViet", "Gia uu dai Web", "Gia von", "Ton kho", "Hien tren Web", "Trang thai KV", "Nhan Web", "Ghi chu noi bo"];
+    const escCsv = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [header.map(escCsv).join(",")];
+    for (const p of rows) {
+      const ov = p.webOverride || {};
+      lines.push([
+        p.code, p.barCode, p.fullName || p.name, p.categoryName, p.tradeMarkName,
+        p.basePrice, ov.promoPrice || "", p.cost, p.onHand,
+        ov.hiddenOnWeb ? "An" : "Hien",
+        p.isActive ? "Dang kinh doanh" : "Ngung kinh doanh",
+        ov.webBadge || "", ov.internalNote || ""
+      ].map(escCsv).join(","));
+    }
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `hang-hoa-sieudidong-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`✓ Đã xuất ${rows.length} dòng hàng hóa ra CSV.`);
+  }
+
+  function bindEvents() {
+    let searchTimer = null;
+    const searchInput = root.querySelector("#kv132Search");
+    const searchClear = root.querySelector("#kv132SearchClear");
+
+    searchInput?.addEventListener("input", () => {
+      searchClear?.classList.toggle("show", Boolean(searchInput.value));
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.search = searchInput.value;
+        state.page = 1;
+        renderTable();
+      }, 120);
+    });
+    searchClear?.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.classList.remove("show");
+      state.search = "";
+      state.page = 1;
+      renderTable();
+      searchInput.focus();
+    });
+
+    root.querySelector("#kv132CatSearch")?.addEventListener("input", (e) => {
+      state.catSearch = e.target.value;
+      renderCategoryTree();
+    });
+
+    root.querySelector("#kv132CatList")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat-id]");
+      if (!btn) return;
+      state.categoryId = btn.dataset.catId;
+      state.page = 1;
+      renderCategoryTree();
+      renderTable();
+    });
+
+    root.querySelector("#kv132StockRadios")?.addEventListener("change", (e) => {
+      if (e.target.name === "kv132Stock") {
+        state.stockFilter = e.target.value;
+        state.page = 1;
+        renderKpis();
+        renderTable();
+      }
+    });
+    root.querySelector("#kv132WebRadios")?.addEventListener("change", (e) => {
+      if (e.target.name === "kv132Web") {
+        state.webFilter = e.target.value;
+        state.page = 1;
+        renderKpis();
+        renderTable();
+      }
+    });
+    root.querySelector("#kv132ActiveRadios")?.addEventListener("change", (e) => {
+      if (e.target.name === "kv132Active") {
+        state.activeFilter = e.target.value;
+        state.page = 1;
+        renderKpis();
+        renderCategoryTree();
+        renderTable();
+      }
+    });
+    root.querySelector("#kv132TrademarkSelect")?.addEventListener("change", (e) => {
+      state.trademarkId = e.target.value;
+      state.page = 1;
+      renderTable();
+    });
+    root.querySelector("#kv132OnlySerial")?.addEventListener("change", (e) => {
+      state.onlySerial = e.target.checked;
+      state.page = 1;
+      renderTable();
+    });
+    root.querySelector("#kv132OnlyVariants")?.addEventListener("change", (e) => {
+      state.onlyVariants = e.target.checked;
+      state.page = 1;
+      renderTable();
+    });
+
+    root.querySelector("#kv132ResetFilters")?.addEventListener("click", () => {
+      state.search = "";
+      state.catSearch = "";
+      state.categoryId = "all";
+      state.stockFilter = "all";
+      state.webFilter = "all";
+      state.trademarkId = "all";
+      state.activeFilter = "active";
+      state.onlySerial = false;
+      state.onlyVariants = false;
+      state.page = 1;
+      if (searchInput) searchInput.value = "";
+      searchClear?.classList.remove("show");
+      const cs = root.querySelector("#kv132CatSearch"); if (cs) cs.value = "";
+      root.querySelector('input[name="kv132Stock"][value="all"]').checked = true;
+      root.querySelector('input[name="kv132Web"][value="all"]').checked = true;
+      root.querySelector('input[name="kv132Active"][value="active"]').checked = true;
+      root.querySelector("#kv132OnlySerial").checked = false;
+      root.querySelector("#kv132OnlyVariants").checked = false;
+      renderKpis();
+      renderCategoryTree();
+      renderTable();
+    });
+
+    // KPI quick filters
+    root.querySelector("#kv132Kpis")?.addEventListener("click", (e) => {
+      const kpi = e.target.closest("[data-kpi]")?.dataset.kpi;
+      if (!kpi) return;
+      if (kpi === "sync") { loadCatalog(true); return; }
+      if (kpi === "active") {
+        state.activeFilter = "active"; state.stockFilter = "all"; state.webFilter = "all";
+        root.querySelector('input[name="kv132Active"][value="active"]').checked = true;
+        root.querySelector('input[name="kv132Stock"][value="all"]').checked = true;
+        root.querySelector('input[name="kv132Web"][value="all"]').checked = true;
+      } else if (kpi === "stock") {
+        state.stockFilter = state.stockFilter === "in" ? "all" : "in";
+        root.querySelector(`input[name="kv132Stock"][value="${state.stockFilter}"]`).checked = true;
+      } else if (kpi === "low") {
+        state.stockFilter = state.stockFilter === "low" ? "out" : "low";
+        root.querySelector(`input[name="kv132Stock"][value="${state.stockFilter}"]`).checked = true;
+      } else if (kpi === "web") {
+        state.webFilter = state.webFilter === "promo" ? "hidden" : "promo";
+        root.querySelector(`input[name="kv132Web"][value="${state.webFilter}"]`).checked = true;
+      }
+      state.page = 1;
+      renderKpis();
+      renderTable();
+    });
+
+    // Toolbar buttons
+    root.querySelector("#kv132MobileFilterBtn")?.addEventListener("click", () => {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen;
+      root.querySelector("#kv132Filters")?.classList.toggle("mobile-open", state.mobileFiltersOpen);
+    });
+    root.querySelector("#kv132AddBtn")?.addEventListener("click", () => openProductModal("create", null));
+    root.querySelector("#kv132SyncBtn")?.addEventListener("click", () => loadCatalog(true));
+    root.querySelector("#kv132ExportBtn")?.addEventListener("click", exportCsv);
+
+    const colPop = root.querySelector("#kv132ColPop");
+    root.querySelector("#kv132ColBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      renderColPopover();
+      colPop.classList.toggle("open");
+    });
+    colPop?.addEventListener("change", (e) => {
+      const k = e.target.dataset.colKey;
+      if (!k) return;
+      state.cols[k] = e.target.checked;
+      saveCols();
+      renderTable();
+    });
+    document.addEventListener("click", (e) => {
+      if (colPop?.classList.contains("open") && !colPop.contains(e.target) && e.target.id !== "kv132ColBtn") {
+        colPop.classList.remove("open");
+      }
+    });
+
+    // Add Category Modal
+    root.querySelector("#kv132AddCatBtn")?.addEventListener("click", () => {
+      const sel = root.querySelector("#kv132NewCatParent");
+      sel.innerHTML = `<option value="">— Không có nhóm cha —</option>` +
+        state.categories.map((c) => `<option value="${c.categoryId}">${kvEsc(c.categoryName)}</option>`).join("");
+      root.querySelector("#kv132NewCatName").value = "";
+      root.querySelector("#kv132CatStatus").textContent = "";
+      root.querySelector("#kv132CatModal").classList.add("open");
+      root.querySelector("#kv132NewCatName").focus();
+    });
+    root.querySelector("#kv132CatSave")?.addEventListener("click", async () => {
+      const name = String(root.querySelector("#kv132NewCatName").value || "").trim();
+      const parentId = root.querySelector("#kv132NewCatParent").value;
+      const st = root.querySelector("#kv132CatStatus");
+      if (!name) { st.textContent = "Vui lòng nhập tên nhóm hàng."; return; }
+      st.textContent = "Đang tạo trên KiotViet...";
+      try {
+        await apiPost("create-category", { categoryName: name, parentId: parentId ? Number(parentId) : undefined });
+        root.querySelector("#kv132CatModal").classList.remove("open");
+        toast(`✓ Đã thêm nhóm hàng "${name}" lên KiotViet.`);
+        await loadCatalog(true);
+      } catch (err) {
+        st.textContent = err.message;
+        toast(err.message, "error");
+      }
+    });
+
+    // Modal tabs & close
+    root.addEventListener("click", (e) => {
+      const closeId = e.target.closest("[data-close-modal]")?.dataset.closeModal;
+      if (closeId) { root.querySelector("#" + closeId)?.classList.remove("open"); return; }
+
+      const mtab = e.target.closest("[data-mtab]")?.dataset.mtab;
+      if (mtab) {
+        const modal = root.querySelector("#kv132ProductModal");
+        modal.querySelectorAll("[data-mtab]").forEach((b) => b.classList.toggle("active", b.dataset.mtab === mtab));
+        modal.querySelectorAll("[data-mpanel]").forEach((p) => { p.style.display = p.dataset.mpanel === mtab ? "" : "none"; });
+      }
+    });
+    root.querySelector("#kv132ModalSave")?.addEventListener("click", saveProductModal);
+    root.querySelector("#kv132QuickPriceSave")?.addEventListener("click", saveQuickPrice);
+
+    // Table header sort & check all
+    root.querySelector("#kv132Thead")?.addEventListener("click", (e) => {
+      const th = e.target.closest("th.sortable");
+      if (th) {
+        const key = th.dataset.sort;
+        if (state.sortBy === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        else { state.sortBy = key; state.sortDir = key === "code" || key === "name" ? "asc" : "desc"; }
+        renderTable();
+      }
+    });
+    root.querySelector("#kv132Thead")?.addEventListener("change", (e) => {
+      if (e.target.id === "kv132CheckAll") {
+        const filtered = getFilteredProducts();
+        const start = (state.page - 1) * state.pageSize;
+        const slice = filtered.slice(start, start + state.pageSize);
+        for (const p of slice) {
+          if (e.target.checked) state.selectedIds.add(String(p.id));
+          else state.selectedIds.delete(String(p.id));
+        }
+        renderTable();
+      }
+    });
+
+    // Bulk Actions
+    root.querySelector("#kv132BulkBar")?.addEventListener("click", async (e) => {
+      const action = e.target.closest("[data-bulk]")?.dataset.bulk;
+      if (!action) return;
+      const ids = [...state.selectedIds];
+      if (action === "clear") { state.selectedIds.clear(); renderTable(); return; }
+      if (!ids.length) return;
+
+      try {
+        if (action === "hide-web" || action === "show-web") {
+          const hiddenOnWeb = action === "hide-web";
+          await apiPost("save-web-override", { ids, patch: { hiddenOnWeb } });
+          for (const p of state.products) {
+            if (state.selectedIds.has(String(p.id))) {
+              p.webOverride = { ...(p.webOverride || {}), hiddenOnWeb };
+            }
+          }
+          toast(`✓ Đã ${hiddenOnWeb ? "ẩn" : "hiện lại"} ${ids.length} hàng hóa trên website.`);
+          renderKpis(); renderTable();
+        } else if (action === "badge-web") {
+          const badge = prompt("Nhập nhãn nổi bật gắn lên Web (để trống để xóa nhãn):", "HOT");
+          if (badge === null) return;
+          await apiPost("save-web-override", { ids, patch: { webBadge: badge.trim() } });
+          for (const p of state.products) {
+            if (state.selectedIds.has(String(p.id))) {
+              p.webOverride = { ...(p.webOverride || {}), webBadge: badge.trim() };
+            }
+          }
+          toast(`✓ Đã cập nhật nhãn Web cho ${ids.length} hàng hóa.`);
+          renderTable();
+        } else if (action === "stop-kv" || action === "start-kv") {
+          const isActive = action === "start-kv";
+          if (!confirm(`Xác nhận ${isActive ? "cho phép kinh doanh lại" : "ngừng kinh doanh"} ${ids.length} hàng hóa trên KiotViet?`)) return;
+          const res = await apiPost("toggle-active", { ids, isActive });
+          toast(res.message || "✓ Đã cập nhật trên KiotViet.", res.ok ? "success" : "error");
+          state.selectedIds.clear();
+          await loadCatalog(true);
+        }
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    });
+
+    // Table body delegation (expand row, switch detail tabs, web toggle, quick actions, R2 upload)
+    const tbody = root.querySelector("#kv132Tbody");
+    tbody?.addEventListener("change", async (e) => {
+      if (e.target.classList.contains("kv132-row-chk")) {
+        const id = e.target.value;
+        if (e.target.checked) state.selectedIds.add(id);
+        else state.selectedIds.delete(id);
+        renderTable();
+        return;
+      }
+
+      if (e.target.classList.contains("kv132-web-toggle")) {
+        const pid = Number(e.target.dataset.id);
+        const showOnWeb = e.target.checked;
+        const p = state.products.find((x) => x.id === pid);
+        if (!p) return;
+        e.target.disabled = true;
+        try {
+          const res = await apiPost("save-web-override", {
+            productId: pid,
+            patch: { hiddenOnWeb: !showOnWeb }
+          });
+          p.webOverride = res.overrides?.[String(pid)] || null;
+          toast(showOnWeb ? `✓ Đã hiện "${p.name}" trên website.` : `✓ Đã ẩn "${p.name}" khỏi website.`);
+          renderKpis();
+          renderTable();
+        } catch (err) {
+          e.target.checked = !showOnWeb;
+          toast(err.message, "error");
+        } finally {
+          e.target.disabled = false;
+        }
+        return;
+      }
+
+      const uploadId = e.target.dataset.r2Upload;
+      if (uploadId) {
+        const pid = Number(uploadId);
+        const files = [...(e.target.files || [])];
+        if (!files.length) return;
+        const draft = state.detailWebDraft.get(pid) || { webImages: [] };
+        toast(`Đang tải ${files.length} ảnh lên Cloudflare R2...`, "info");
+        try {
+          for (const f of files) {
+            const url = await compressAndUploadR2(f);
+            if (!draft.webImages.includes(url)) draft.webImages.push(url);
+          }
+          state.detailWebDraft.set(pid, draft);
+          const listEl = root.querySelector(`#kv132R2List_${pid}`);
+          if (listEl) listEl.innerHTML = renderR2Cards(pid, draft.webImages);
+          toast("✓ Đã tải ảnh lên R2. Bấm 'Lưu tùy chỉnh Web ngay' để áp dụng.");
+        } catch (err) {
+          toast(err.message, "error");
+        } finally {
+          e.target.value = "";
+        }
+      }
+    });
+
+    tbody?.addEventListener("click", async (e) => {
+      // Detail tab switch
+      const dtab = e.target.closest("[data-dtab]")?.dataset.dtab || e.target.closest("[data-switch-dtab]")?.dataset.switchDtab;
+      if (dtab) {
+        state.expandedTab = dtab;
+        renderTable();
+        if ((dtab === "stock" || dtab === "serials") && state.expandedId) {
+          loadDetail(Number(state.expandedId), false);
+        }
+        return;
+      }
+
+      // Refresh live detail
+      const refId = e.target.closest("[data-refresh-detail]")?.dataset.refreshDetail;
+      if (refId) { loadDetail(Number(refId), true); return; }
+
+      // Photo gallery swap
+      const swap = e.target.closest("[data-swap-photo]")?.dataset.swapPhoto;
+      if (swap) {
+        const mainImg = tbody.querySelector("#kv132MainPhoto");
+        if (mainImg) mainImg.src = swap;
+        return;
+      }
+
+      // Copy text (IMEI)
+      const copyTxt = e.target.closest("[data-copy-text]")?.dataset.copyText;
+      if (copyTxt) {
+        navigator.clipboard?.writeText(copyTxt).then(() => toast(`Đã sao chép: ${copyTxt}`));
+        return;
+      }
+
+      // Go to sibling admin tool (In tem / In bảo hành)
+      const toolTab = e.target.closest("[data-go-tool]")?.dataset.goTool;
+      if (toolTab) {
+        document.querySelector(`#adminTabs [data-tab="${toolTab}"]`)?.click();
+        return;
+      }
+
+      // Pick web badge preset
+      const pickBadge = e.target.closest("[data-pick-badge]");
+      if (pickBadge) {
+        const form = pickBadge.closest("form");
+        const inp = form?.querySelector('input[name="webBadge"]');
+        if (inp) inp.value = pickBadge.dataset.pickBadge;
+        return;
+      }
+
+      // R2 add URL / primary / remove
+      const r2Add = e.target.closest("[data-r2-add-url]")?.dataset.r2AddUrl;
+      if (r2Add) {
+        const pid = Number(r2Add);
+        const inp = tbody.querySelector(`[data-r2-url-input="${pid}"]`);
+        const u = String(inp?.value || "").trim();
+        if (!/^https?:\/\/\S+$/i.test(u)) { toast("Link ảnh cần bắt đầu bằng https://", "error"); return; }
+        const draft = state.detailWebDraft.get(pid) || { webImages: [] };
+        if (!draft.webImages.includes(u)) draft.webImages.push(u);
+        state.detailWebDraft.set(pid, draft);
+        inp.value = "";
+        const listEl = tbody.querySelector(`#kv132R2List_${pid}`);
+        if (listEl) listEl.innerHTML = renderR2Cards(pid, draft.webImages);
+        return;
+      }
+      const r2Pri = e.target.closest("[data-r2-primary]");
+      if (r2Pri) {
+        const pid = Number(r2Pri.dataset.r2Primary);
+        const idx = Number(r2Pri.dataset.idx);
+        const draft = state.detailWebDraft.get(pid);
+        if (draft?.webImages?.[idx]) {
+          const [it] = draft.webImages.splice(idx, 1);
+          draft.webImages.unshift(it);
+          const listEl = tbody.querySelector(`#kv132R2List_${pid}`);
+          if (listEl) listEl.innerHTML = renderR2Cards(pid, draft.webImages);
+        }
+        return;
+      }
+      const r2Rem = e.target.closest("[data-r2-remove]");
+      if (r2Rem) {
+        const pid = Number(r2Rem.dataset.r2Remove);
+        const idx = Number(r2Rem.dataset.idx);
+        const draft = state.detailWebDraft.get(pid);
+        if (draft?.webImages) {
+          draft.webImages.splice(idx, 1);
+          const listEl = tbody.querySelector(`#kv132R2List_${pid}`);
+          if (listEl) listEl.innerHTML = renderR2Cards(pid, draft.webImages);
+        }
+        return;
+      }
+
+      // Reset web override
+      const resetWebId = e.target.closest("[data-reset-web]")?.dataset.resetWeb;
+      if (resetWebId) {
+        const pid = Number(resetWebId);
+        if (!confirm("Xóa toàn bộ tùy chỉnh riêng trên Web của máy này để quay về mặc định KiotViet?")) return;
+        try {
+          await apiPost("save-web-override", { productId: pid, reset: true });
+          const p = state.products.find((x) => x.id === pid);
+          if (p) p.webOverride = null;
+          state.detailWebDraft.delete(pid);
+          toast("✓ Đã khôi phục mặc định KiotViet trên website.");
+          renderKpis(); renderTable();
+        } catch (err) { toast(err.message, "error"); }
+        return;
+      }
+
+      // Quick Price modal
+      const qpId = e.target.closest("[data-quick-price]")?.dataset.quickPrice;
+      if (qpId) {
+        const p = state.products.find((x) => x.id === Number(qpId));
+        if (p) openQuickPriceModal(p);
+        return;
+      }
+
+      // Edit / Copy modal
+      const editId = e.target.closest("[data-edit-id]")?.dataset.editId;
+      if (editId) {
+        const p = state.products.find((x) => x.id === Number(editId));
+        if (p) openProductModal("edit", p);
+        return;
+      }
+      const copyId = e.target.closest("[data-copy-id]")?.dataset.copyId;
+      if (copyId) {
+        const p = state.products.find((x) => x.id === Number(copyId));
+        if (p) openProductModal("copy", p);
+        return;
+      }
+
+      // Toggle Active on KiotViet
+      const togBtn = e.target.closest("[data-toggle-active]");
+      if (togBtn) {
+        const pid = Number(togBtn.dataset.toggleActive);
+        const nextActive = togBtn.dataset.nextActive === "1";
+        if (!confirm(nextActive ? "Cho phép kinh doanh lại hàng hóa này trên KiotViet?" : "Ngừng kinh doanh hàng hóa này trên KiotViet?")) return;
+        try {
+          await apiPost("toggle-active", { id: pid, isActive: nextActive });
+          toast(nextActive ? "✓ Đã mở bán lại trên KiotViet." : "✓ Đã ngừng kinh doanh trên KiotViet.");
+          await loadCatalog(true);
+        } catch (err) { toast(err.message, "error"); }
+        return;
+      }
+
+      // Delete on KiotViet
+      const delId = e.target.closest("[data-delete-id]")?.dataset.deleteId;
+      if (delId) {
+        const pid = Number(delId);
+        const p = state.products.find((x) => x.id === pid);
+        if (!confirm(`Xóa vĩnh viễn "${p?.name || pid}" khỏi KiotViet?\n(Lưu ý: Nếu hàng đã có hóa đơn/giao dịch, KiotViet sẽ không cho xóa — khi đó hãy dùng "Ngừng kinh doanh".)`)) return;
+        try {
+          await apiPost("delete", { id: pid });
+          state.expandedId = null;
+          toast("✓ Đã xóa hàng hóa khỏi KiotViet.");
+          await loadCatalog(true);
+        } catch (err) { toast(err.message, "error"); }
+        return;
+      }
+
+      // Expand / collapse main table row
+      if (e.target.closest("[data-no-expand]") || e.target.closest(".kv132-detail-box")) return;
+      const tr = e.target.closest("tr.kv132-row");
+      if (tr) {
+        const rid = Number(tr.dataset.rowId);
+        if (state.expandedId === rid) {
+          state.expandedId = null;
+        } else {
+          state.expandedId = rid;
+          state.expandedTab = "info";
+        }
+        renderTable();
+      }
+    });
+
+    // Submit Web Override Form inside Detail Tab 2
+    tbody?.addEventListener("submit", async (e) => {
+      const form = e.target.closest("[data-web-form]");
+      if (!form) return;
+      e.preventDefault();
+      const pid = Number(form.dataset.webForm);
+      const p = state.products.find((x) => x.id === pid);
+      const draft = state.detailWebDraft.get(pid) || { webImages: [] };
+      const fd = new FormData(form);
+      const rawPromo = String(fd.get("promoPrice") || "").trim();
+      const override = {
+        hiddenOnWeb: !form.querySelector('input[name="showOnWeb"]')?.checked,
+        promoPrice: rawPromo && Number(rawPromo) > 0 ? Number(rawPromo) : null,
+        webBadge: String(fd.get("webBadge") || "").trim(),
+        webName: String(fd.get("webName") || "").trim(),
+        webNote: String(fd.get("webNote") || "").trim(),
+        internalNote: String(fd.get("internalNote") || "").trim(),
+        webImages: draft.webImages || []
+      };
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await apiPost("save-web-override", { productId: pid, override });
+        if (p) p.webOverride = res.overrides?.[String(pid)] || null;
+        toast("✓ Đã lưu tùy chỉnh Website — áp dụng ngay ra sieudidong.vn!");
+        renderKpis();
+        renderTable();
+      } catch (err) {
+        toast(err.message, "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    // Pagination
+    root.querySelector("#kv132Pager")?.addEventListener("click", (e) => {
+      const p = Number(e.target.closest("[data-page]")?.dataset.page);
+      if (!p || p < 1) return;
+      state.page = p;
+      renderTable();
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    root.querySelector("#kv132Pager")?.addEventListener("change", (e) => {
+      if (e.target.id === "kv132PageSize") {
+        state.pageSize = Number(e.target.value) || 30;
+        state.page = 1;
+        renderTable();
+      }
+    });
+
+    // Close modals with Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        root.querySelectorAll(".kv132-modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+      }
+    });
+  }
+
+  renderShell();
+  bindEvents();
+
+  root.addEventListener("open-inventory", () => {
+    if (!state.loaded && !state.loading) loadCatalog(false);
+  });
 })();
 </script>

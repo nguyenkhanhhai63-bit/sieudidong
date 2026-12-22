@@ -1198,6 +1198,9 @@ function flattenProducts(raw){
         quality,
         attributes:attrs,
         price:Number(v.price || 0),
+        originalPrice:Number(v.originalPrice || p.originalPrice || 0),
+        webBadge:String(v.webBadge || p.webBadge || "").trim(),
+        webNote:String(v.webNote || p.webNote || "").trim(),
         onHand:Number(v.onHand || 0),
         image:v.image || p.image || "",
         categoryName:iphoneModel ? "Máy cũ" : (p.categoryName || "Khác"),
@@ -2194,6 +2197,13 @@ function appendCards45(groups,target,home){
     const media=document.createElement("div");
     media.className="compact-product-media";
     media.innerHTML=imageHTML(group).replace('loading="eager"',index<5 && (!home || sddProductKind(variants[0])==="phone") ? 'loading="eager"' : 'loading="lazy"');
+    const cardWebBadge=String(defaultVariant?.webBadge || variants.find(v=>v.webBadge)?.webBadge || "").trim();
+    if(cardWebBadge){
+      const wb=document.createElement("span");
+      wb.className="sdd-web-badge-v132";
+      wb.textContent=cardWebBadge;
+      media.append(wb);
+    }
 
     const body=document.createElement("div");
     body.className="compact-product-body";
@@ -2204,7 +2214,12 @@ function appendCards45(groups,target,home){
 
     const price=document.createElement("div");
     price.className="compact-product-price";
-    price.textContent=defaultVariant ? money(defaultVariant.price) : "Liên hệ";
+    if(defaultVariant && Number(defaultVariant.originalPrice||0) > Number(defaultVariant.price||0) && Number(defaultVariant.price||0) > 0){
+      const pct=Math.max(1,Math.round((1 - defaultVariant.price / defaultVariant.originalPrice) * 100));
+      price.innerHTML=`<span>${money(defaultVariant.price)}</span><s class="sdd-orig-price-v132">${money(defaultVariant.originalPrice)}</s><em class="sdd-disc-pill-v132">-${pct}%</em>`;
+    }else{
+      price.textContent=defaultVariant ? money(defaultVariant.price) : "Liên hệ";
+    }
 
     const meta=document.createElement("div");
     meta.className="compact-product-meta";
@@ -2643,6 +2658,10 @@ if(!inlineProductDetail) return;
   const price=document.createElement("div");
   price.className="detail-price";
 
+  const webNoteBox=document.createElement("div");
+  webNoteBox.className="sdd-web-note-v132";
+  webNoteBox.hidden=true;
+
   priceRow.setAttribute("aria-live","polite");
   priceRow.append(price,statusTop);
 
@@ -3034,7 +3053,20 @@ if(!inlineProductDetail) return;
         }
       }
 
-      price.textContent=money(selected.price);
+      if(Number(selected.originalPrice||0) > Number(selected.price||0) && Number(selected.price||0) > 0){
+        const pct=Math.max(1,Math.round((1 - selected.price / selected.originalPrice) * 100));
+        price.innerHTML=`<span>${money(selected.price)}</span><s class="sdd-orig-price-v132">${money(selected.originalPrice)}</s><em class="sdd-disc-pill-v132">-${pct}%</em>`;
+      }else{
+        price.textContent=money(selected.price);
+      }
+      const noteText=String(selected.webNote||"").trim();
+      if(noteText){
+        webNoteBox.textContent=noteText;
+        webNoteBox.hidden=false;
+        if(!webNoteBox.parentElement && priceRow.parentElement) priceRow.insertAdjacentElement("afterend",webNoteBox);
+      }else{
+        webNoteBox.hidden=true;
+      }
       const inStock=Number(selected.onHand||0)>0;
       const stockLabel=inStock ? "✓ Còn hàng" : "Hết hàng";
 
@@ -5323,5 +5355,21 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true}); else apply();
 })();
+
+/* V132: Scoped styling for Web Overrides (promo price, web badge, web note) */
+(function(){
+  if(document.getElementById('sdd-web-override-v132-css')) return;
+  const st=document.createElement('style');
+  st.id='sdd-web-override-v132-css';
+  st.textContent=
+    '.compact-product-media{position:relative}'+
+    '.sdd-web-badge-v132{position:absolute;top:8px;left:8px;z-index:2;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#f46109,#ff8126);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 10px rgba(244,97,9,.28);pointer-events:none;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+    '.compact-product-price,.detail-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}'+
+    '.sdd-orig-price-v132{font-size:.76em;font-weight:600;color:#94a3b8;text-decoration:line-through}'+
+    '.sdd-disc-pill-v132{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:#fff1e8;color:#d9480f;border:1px solid #ffd4b8;line-height:1.2}'+
+    '.sdd-web-note-v132{margin:6px 0 10px;padding:9px 12px;border-radius:10px;background:#fff7f0;border:1px solid #ffd7bc;color:#9a3412;font-size:12.5px;font-weight:600;line-height:1.45}';
+  document.head.appendChild(st);
+})();
+
 
 
