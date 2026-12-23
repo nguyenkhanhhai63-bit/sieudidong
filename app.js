@@ -351,7 +351,24 @@ function loadProductCache(){
 }
 let ACTIVE_CATEGORY = "Tất cả";
 let ACTIVE_PRICE_FILTER = "Tất cả giá";
+let ACTIVE_CONDITION_FILTER = "Tất cả";
 let ACTIVE_SORT = "default";
+
+const CONDITION_FILTERS = [
+  { label: "Tất cả", slug: "" },
+  { label: "Hàng mới", slug: "hang-moi" },
+  { label: "Hàng lướt", slug: "hang-luot" }
+];
+function normalizeConditionFilter(val){
+  const s=String(val||"").trim().toLowerCase();
+  if(s==="hang-moi" || s==="hàng mới" || s==="moi") return "Hàng mới";
+  if(s==="hang-luot" || s==="hàng lướt" || s==="luot" || s==="like-new") return "Hàng lướt";
+  return "Tất cả";
+}
+function groupMatchesCondition(group){
+  if(ACTIVE_CONDITION_FILTER==="Tất cả") return true;
+  return (group?.items||[]).some(v=>v?.kvCondition===ACTIVE_CONDITION_FILTER);
+}
 
 // V974: Restore catalog filters after a browser refresh/re-mount in this tab.
 // URL parameters take precedence over saved state; other pages are not affected.
@@ -360,7 +377,7 @@ function sddSaveCatalogFilters(){
   try{
     sessionStorage.setItem(SDD_FILTER_STATE_KEY,JSON.stringify({
       path:location.pathname,at:Date.now(),brand:ACTIVE_CATEGORY,
-      price:ACTIVE_PRICE_FILTER,sort:ACTIVE_SORT
+      price:ACTIVE_PRICE_FILTER,condition:ACTIVE_CONDITION_FILTER,sort:ACTIVE_SORT
     }));
   }catch(_){ }
 }
@@ -372,10 +389,12 @@ function sddRestoreCatalogFilters(){
     if(state && state.path===location.pathname && Date.now()-state.at<30*60*1000){
       if(!params.has("brand") && typeof state.brand==="string") ACTIVE_CATEGORY=state.brand;
       if(!params.has("price") && typeof state.price==="string") ACTIVE_PRICE_FILTER=state.price;
+      if(!params.has("cond") && typeof state.condition==="string") ACTIVE_CONDITION_FILTER=normalizeConditionFilter(state.condition);
       if(!params.has("sort") && typeof state.sort==="string") ACTIVE_SORT=state.sort;
     }
     if(params.has("brand")) ACTIVE_CATEGORY=params.get("brand")||"Tất cả";
     if(params.has("price")) ACTIVE_PRICE_FILTER=params.get("price")||"Tất cả giá";
+    if(params.has("cond")) ACTIVE_CONDITION_FILTER=normalizeConditionFilter(params.get("cond"));
     if(params.has("sort")) ACTIVE_SORT=params.get("sort")||"default";
   }catch(_){ }
 }
@@ -526,6 +545,12 @@ function updateUrlFromState(){
   else
     url.searchParams.delete("price");
 
+  const condItem=CONDITION_FILTERS.find(x=>x.label===ACTIVE_CONDITION_FILTER);
+  if(condItem && condItem.slug)
+    url.searchParams.set("cond", condItem.slug);
+  else
+    url.searchParams.delete("cond");
+
   if(ACTIVE_SORT && ACTIVE_SORT !== "default")
     url.searchParams.set("sort", ACTIVE_SORT);
   else
@@ -544,6 +569,7 @@ function loadStateFromUrl(){
   const category = params.get("category");
   const brand = params.get("brand");
   const price = params.get("price");
+  const cond = params.get("cond");
   const sort = params.get("sort");
   const q = params.get("q");
 
@@ -552,6 +578,7 @@ function loadStateFromUrl(){
   else if(category) ACTIVE_MAIN_CATEGORY = category;
   if(brand) ACTIVE_CATEGORY = brand;
   if(price && PRICE_FILTERS.some(x=>x.label===price)) ACTIVE_PRICE_FILTER = price;
+  if(cond) ACTIVE_CONDITION_FILTER = normalizeConditionFilter(cond);
   if(["default","price-asc","price-desc","name-asc"].includes(sort || "")) ACTIVE_SORT = sort;
   if(q && searchInput) searchInput.value = q;
 }
@@ -662,6 +689,42 @@ function renderPriceFilters(){
       updateUrlFromState();
     });
 
+    host.appendChild(btn);
+  });
+  renderConditionFilters();
+}
+
+function renderConditionFilters(){
+  let host=document.getElementById("conditionFilters");
+  if(!host){
+    const priceSec=document.getElementById("priceFilters")?.closest(".sdd-price-section");
+    if(!priceSec || !priceSec.parentElement) return;
+    const sec=document.createElement("div");
+    sec.className="sdd-condition-section";
+    sec.innerHTML='<div class="sdd-catalog-section-title">Tình trạng máy</div><div id="conditionFilters" class="condition-filters sdd-condition-grid" aria-label="Lọc hàng mới, hàng lướt"></div>';
+    priceSec.insertAdjacentElement("afterend",sec);
+    host=sec.querySelector("#conditionFilters");
+  }
+  const secWrap=host.closest(".sdd-condition-section");
+  const hideForUsed=document.body.classList.contains("shop-used") || ACTIVE_NAV_KIND==="used" || /^\/may-cu\/?$/.test(location.pathname);
+  if(secWrap) secWrap.hidden=hideForUsed;
+  if(hideForUsed) return;
+
+  host.innerHTML="";
+  CONDITION_FILTERS.forEach(item=>{
+    const btn=document.createElement("button");
+    btn.type="button";
+    const isActive=item.label===ACTIVE_CONDITION_FILTER;
+    btn.className="condition-filter-btn price-filter-btn" + (isActive ? " active" : "") + (item.slug ? " is-"+item.slug : "");
+    btn.textContent=item.label;
+    btn.setAttribute("aria-pressed",String(isActive));
+    btn.addEventListener("click",()=>{
+      ACTIVE_CONDITION_FILTER=(ACTIVE_CONDITION_FILTER===item.label && item.label!=="Tất cả") ? "Tất cả" : item.label;
+      sendAnalytics("filter_click",{action:"Tình trạng: "+ACTIVE_CONDITION_FILTER});
+      renderConditionFilters();
+      render();
+      updateUrlFromState();
+    });
     host.appendChild(btn);
   });
 }
@@ -1094,6 +1157,7 @@ function renderMainCategoryMenu(){
       ACTIVE_MAIN_CATEGORY=cat.name;
       ACTIVE_CATEGORY="Tất cả";
       ACTIVE_PRICE_FILTER="Tất cả giá";
+      ACTIVE_CONDITION_FILTER="Tất cả";
 
       const wrap=document.querySelector(".commerce-category-menu");
       const toggle=document.getElementById("commerceCategoryBtn");
@@ -2078,7 +2142,8 @@ function filterHome48(){
   const tokens=q.split(" ").filter(Boolean);
   const brand=ACTIVE_CATEGORY==="Tất cả"?"":brandKey26(ACTIVE_CATEGORY);
   const range=priceFilterConfig(), priced=range!==PRICE_FILTERS[0];
-  const filtered=!!(brand||q||priced);
+  const cond=ACTIVE_CONDITION_FILTER!=="Tất cả"?ACTIVE_CONDITION_FILTER:"";
+  const filtered=!!(brand||q||priced||cond);
   let visible=0,waiting=false;
   for(const section of home.querySelectorAll(".sdd-all-section")){
     const grid=section.querySelector(".sdd-all-grid");
@@ -2086,8 +2151,10 @@ function filterHome48(){
     for(const card of grid.children){
       if(!card.matches("article"))continue;
       const price=Number(card.dataset.price48);
+      const cardCond=String(card.dataset.condition135||"");
       const match=(!brand || JSON.parse(card.dataset.kvBrands||"[]").includes(brand))
         && (!priced || price>0 && price>=range.min && price<range.max)
+        && (!cond || cardCond===cond)
         && tokens.every(word=>card.dataset.search48.includes(word));
       card.classList.toggle("excluded48",!match);
       if(match)count++;
@@ -2160,7 +2227,7 @@ function render(){
   }
 
   let groups=groupItems(items).filter(g=>g.items.some(sddIsActualPhoneOrTablet));
-  groups=groups.filter(groupMatchesPrice);
+  groups=groups.filter(groupMatchesPrice).filter(groupMatchesCondition);
   const defaultSortOption=document.querySelector('#sortSelect option[value="default"]');
   if(defaultSortOption){
     defaultSortOption.textContent=ACTIVE_NAV_KIND==="used" ? "Theo mẫu máy" : "Tìm nhiều nhất";
@@ -2190,6 +2257,7 @@ function appendCards45(groups,target,home){
     const card=document.createElement("article");
     card.className="compact-product-card";
     card.dataset.price48=String(Number(defaultVariant?.price)||0);
+    card.dataset.condition135=String(defaultVariant?.kvCondition || variants.find(v=>v?.kvCondition)?.kvCondition || "");
     card.dataset.search48=normalizeSearchText([group.name,...variants.map(v=>v.kvBrand)].join(" "));
     card.dataset.kvBrands=JSON.stringify([...new Set(group.items.map(v=>brandKey26(v.kvBrand)).filter(Boolean))]);
     card.tabIndex=0;
@@ -4914,6 +4982,7 @@ document.querySelectorAll("[data-sdd-quick]").forEach(btn=>{
     if(action==="all"){
       ACTIVE_CATEGORY="Tất cả";
       ACTIVE_PRICE_FILTER="Tất cả giá";
+      ACTIVE_CONDITION_FILTER="Tất cả";
       if(searchInput) searchInput.value="";
       sddRefreshCatalogAfterQuickFilter();
       return;
@@ -5167,6 +5236,7 @@ function sddActivateMainCategory(kind){
   ACTIVE_MAIN_CATEGORY = "";
   ACTIVE_CATEGORY = "Tất cả";
   ACTIVE_PRICE_FILTER = "Tất cả giá";
+  ACTIVE_CONDITION_FILTER = "Tất cả";
 
   if(searchInput) searchInput.value="";
 
@@ -5367,7 +5437,14 @@ document.querySelectorAll("[data-sdd-main-nav]").forEach(link=>{
     '.compact-product-price,.detail-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}'+
     '.sdd-orig-price-v132{font-size:.76em;font-weight:600;color:#94a3b8;text-decoration:line-through}'+
     '.sdd-disc-pill-v132{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:#fff1e8;color:#d9480f;border:1px solid #ffd4b8;line-height:1.2}'+
-    '.sdd-web-note-v132{margin:6px 0 10px;padding:9px 12px;border-radius:10px;background:#fff7f0;border:1px solid #ffd7bc;color:#9a3412;font-size:12.5px;font-weight:600;line-height:1.45}';
+    '.sdd-web-note-v132{margin:6px 0 10px;padding:9px 12px;border-radius:10px;background:#fff7f0;border:1px solid #ffd7bc;color:#9a3412;font-size:12.5px;font-weight:600;line-height:1.45}'+
+    '.sdd-condition-section{margin-top:10px}.sdd-condition-section[hidden]{display:none!important}'+
+    '#conditionFilters{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:8px 0 0!important;padding:0!important;justify-content:flex-start!important}'+
+    '#conditionFilters .condition-filter-btn{flex:none!important;border-radius:30px!important;min-height:34px!important;height:34px!important;padding:0 16px!important;font-size:13px!important;font-weight:600!important;background:#fff!important;color:#34445c!important;border:1px solid #dde3ec!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;gap:6px!important;transition:all .14s!important}'+
+    '#conditionFilters .condition-filter-btn.is-hang-moi::before{content:"";width:7px;height:7px;border-radius:50%;background:#2563eb;display:inline-block}'+
+    '#conditionFilters .condition-filter-btn.is-hang-luot::before{content:"";width:7px;height:7px;border-radius:50%;background:#059669;display:inline-block}'+
+    '#conditionFilters .condition-filter-btn:hover,#conditionFilters .condition-filter-btn.active{border-color:#ff7223!important;background:#fff1e6!important;color:#b84300!important}'+
+    '@media(max-width:760px){.sdd-condition-section{margin-top:7px}#conditionFilters{gap:6px!important}#conditionFilters .condition-filter-btn{height:32px!important;min-height:32px!important;padding:0 13px!important;font-size:12px!important}}';
   document.head.appendChild(st);
 })();
 
