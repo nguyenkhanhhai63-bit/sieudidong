@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V134.2";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V134.4";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9553,14 +9553,15 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V134.2" title="Lịch sử cập nhật"><b>V134.2</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V134.4" title="Lịch sử cập nhật"><b>V134.4</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-22">22/12/2026</time>
+        <p><b>V134.4</b> Chuẩn hóa độ chính xác Thống kê: lọc Bot/Crawler &amp; lượt Admin tự xem web, chống đếm đôi bấm Zalo/xem sản phẩm, giữ đúng nguồn truy cập khi heartbeat (chỉ đếm khi tab đang mở), ghi nhận lượt lọc, so sánh cùng khung giờ hôm qua và hiện rõ mũi tên ↑/↓.</p>
         <p><b>V134.2</b> Khắc phục lỗi tồn kho Còn hàng / Hết hàng bị kẹt ở bản sao kho cũ V133: gỡ nhánh đọc native cũ trong /api/products để website đồng bộ tồn kho trực tiếp từ KiotViet theo thời gian thực.</p>
         <p><b>V134.1</b> Tinh gọn thành tab Chat dạy AI chuyên biệt cho chatbot bán hàng: nhắn tự nhiên để dạy chính sách/cách tư vấn, AI tự tóm tắt thành thẻ kiến thức chuẩn và lưu 1 chạm (hoặc tự động lưu) áp dụng thẳng khi khách nhắn tin ngoài website.</p>
         <p><b>V134</b> Bổ sung giao diện chatbot AI tích hợp trực tiếp trong trang Đào tạo AI.</p>
         <p><b>V133.3</b> Khởi tạo kho dữ liệu Redis hoàn toàn mới &amp; trống sạch (tách khỏi dữ liệu cũ đã import trước đó), thêm nút làm sạch kho trong Cài đặt và sửa nền nút đánh dấu sao.</p>
-        <p><b>V133.2</b> Tách hẳn API Quản lý Hàng hóa sang endpoint độc lập /api/admin/inventory và kho dữ liệu riêng lib/inventory-store.js — không dùng chung, không liên kết KiotViet.</p>
+
 
 
 
@@ -9602,7 +9603,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V134.2</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V134.4</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9612,7 +9613,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V134.2</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V134.4</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -20112,8 +20113,8 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
     var pct=((current-previous)/Math.abs(previous))*100;
     var abs=Math.abs(pct);
     var label=(abs>=100 ? Math.round(abs) : abs.toFixed(1).replace('.0',''))+'%';
-    if(pct>0.049){ node.classList.add('up'); node.innerHTML=trendHtml('up','↑ '+label).replace('↑ ',''); }
-    else if(pct<-0.049){ node.classList.add('down'); node.innerHTML=trendHtml('down','↓ '+label).replace('↓ ',''); }
+    if(pct>0.049){ node.classList.add('up'); node.innerHTML='<span>↑ '+label+'</span>'; }
+    else if(pct<-0.049){ node.classList.add('down'); node.innerHTML='<span>↓ '+label+'</span>'; }
     else { node.classList.add('same'); node.innerHTML=trendHtml('same','0%'); }
   }
 
@@ -20128,7 +20129,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
       metricMap.forEach(function(item){
         var el=document.getElementById(item.id);
         var cur=today ? Number(today[item.key]||0) : NaN;
-        var prev=yesterday ? Number(yesterday[item.key]||0) : NaN;
+        var prev=yesterday ? Number((item.key==='views' && Number.isFinite(Number(yesterday.sameHourViews)) && yesterday.sameHourViews>0) ? yesterday.sameHourViews : (yesterday[item.key]||0)) : NaN;
         setTrend(el,cur,prev,show);
       });
       var online=document.getElementById('mOnlineNow');
@@ -20137,7 +20138,8 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
         if(n) n.hidden=true;
       }
       if(show){
-        var captions={mVisitors30:'So với hôm qua',mViews7:'So với hôm qua',mDetailPeriod:'So với hôm qua',mCompare30:'So với hôm qua',mZalo30:'So với hôm qua'};
+        var upTo=(yesterday && Number.isFinite(Number(yesterday.comparedUpToHour))) ? (' (đến '+(Number(yesterday.comparedUpToHour)+1)+'h)') : '';
+        var captions={mVisitors30:'So với hôm qua',mViews7:'So với hôm qua'+upTo,mDetailPeriod:'So với hôm qua',mCompare30:'So với hôm qua',mZalo30:'So với hôm qua'};
         Object.keys(captions).forEach(function(id){var e=document.getElementById(id);if(e)e.textContent=captions[id];});
       }
     }catch(e){ console.warn('KPI trend:',e); }

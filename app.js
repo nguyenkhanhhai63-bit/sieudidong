@@ -136,8 +136,14 @@ async function analyticsDeviceInfo(){
 function analyticsPayload(type,extra={}){
   return {type,visitorId:analyticsVisitorId(),device:analyticsDevice(),...extra};
 }
+let __lastZaloClickTs=0;
 function sendAnalytics(type,extra={}){
   try{
+    if(type==="zalo_click" || type==="zalo"){
+      const now=Date.now();
+      if(now-__lastZaloClickTs<2200) return;
+      __lastZaloClickTs=now;
+    }
     const body=JSON.stringify(analyticsPayload(type,extra));
     fetch("/api/analytics",{
       method:"POST",
@@ -195,7 +201,20 @@ function analyticsTrafficSource(){
   }catch(_){ return "Trực tiếp"; }
 }
 
-sendAnalytics("page_view",{...deviceInfoFromUa(),trafficSource:analyticsTrafficSource()});
+const INITIAL_TRAFFIC_SOURCE=(()=>{
+  const detected=analyticsTrafficSource();
+  try{
+    const saved=sessionStorage.getItem("sdd-traffic-source-v1");
+    if(detected!=="Trực tiếp" && detected!=="Khác"){
+      sessionStorage.setItem("sdd-traffic-source-v1",detected);
+      return detected;
+    }
+    if(saved) return saved;
+    sessionStorage.setItem("sdd-traffic-source-v1",detected);
+  }catch(_){}
+  return detected;
+})();
+sendAnalytics("page_view",{...deviceInfoFromUa(),trafficSource:INITIAL_TRAFFIC_SOURCE});
 
 // Nếu trình duyệt trả được thông tin thiết bị chi tiết hơn thì chỉ bổ sung metadata,
 // tuyệt đối không cộng thêm lượt xem.
@@ -3666,10 +3685,10 @@ if(analyticsZaloButton){ analyticsZaloButton.dataset.analyticsZaloBound="1"; ana
 if(!location.pathname.startsWith("/san-pham/")) updateSeoForHome();
 
 
-sendAnalytics("heartbeat");
-setInterval(()=>sendAnalytics("heartbeat"),60000);
+if(document.visibilityState==="visible") sendAnalytics("heartbeat",{trafficSource:INITIAL_TRAFFIC_SOURCE});
+setInterval(()=>{ if(document.visibilityState==="visible") sendAnalytics("heartbeat",{trafficSource:INITIAL_TRAFFIC_SOURCE}); },60000);
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible") sendAnalytics("heartbeat");
+  if(document.visibilityState==="visible") sendAnalytics("heartbeat",{trafficSource:INITIAL_TRAFFIC_SOURCE});
 });
 
 
