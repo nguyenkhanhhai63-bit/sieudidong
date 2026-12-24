@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V134.4";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V135";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9553,14 +9553,15 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V134.4" title="Lịch sử cập nhật"><b>V134.4</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V135" title="Lịch sử cập nhật"><b>V135</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-22">22/12/2026</time>
+        <p><b>V135</b> Ra mắt công cụ Phân tích phủ phụ kiện theo máy ngay trong Quản lý Phụ kiện: tự đối chiếu toàn bộ máy trên web với kho Ốp lưng, Cường lực, Củ sạc theo hãng để lọc máy thiếu/hết phụ kiện, gợi ý ưu tiên nhập hàng, copy/xuất CSV đơn đặt nhập và thêm nhanh 1 chạm.</p>
         <p><b>V134.4</b> Chuẩn hóa độ chính xác Thống kê: lọc Bot/Crawler &amp; lượt Admin tự xem web, chống đếm đôi bấm Zalo/xem sản phẩm, giữ đúng nguồn truy cập khi heartbeat (chỉ đếm khi tab đang mở), ghi nhận lượt lọc, so sánh cùng khung giờ hôm qua và hiện rõ mũi tên ↑/↓.</p>
         <p><b>V134.2</b> Khắc phục lỗi tồn kho Còn hàng / Hết hàng bị kẹt ở bản sao kho cũ V133: gỡ nhánh đọc native cũ trong /api/products để website đồng bộ tồn kho trực tiếp từ KiotViet theo thời gian thực.</p>
         <p><b>V134.1</b> Tinh gọn thành tab Chat dạy AI chuyên biệt cho chatbot bán hàng: nhắn tự nhiên để dạy chính sách/cách tư vấn, AI tự tóm tắt thành thẻ kiến thức chuẩn và lưu 1 chạm (hoặc tự động lưu) áp dụng thẳng khi khách nhắn tin ngoài website.</p>
         <p><b>V134</b> Bổ sung giao diện chatbot AI tích hợp trực tiếp trong trang Đào tạo AI.</p>
-        <p><b>V133.3</b> Khởi tạo kho dữ liệu Redis hoàn toàn mới &amp; trống sạch (tách khỏi dữ liệu cũ đã import trước đó), thêm nút làm sạch kho trong Cài đặt và sửa nền nút đánh dấu sao.</p>
+
 
 
 
@@ -9603,7 +9604,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V134.4</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V135</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9613,7 +9614,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V134.4</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V135</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -10508,7 +10509,7 @@ body.used-image-modal-open{overflow:hidden}
 }
 </style>
 
-<section id="accessoryAdminCard" class="card panel" data-panel="accessories" style="display:none">
+<section id="accessoryAdminCard" class="card panel" data-panel="accessories" style="display:none"><div class="acc135-modebar" id="acc135ModeBar"><button type="button" class="acc135-mode-btn active" data-acc-view="list">📦 Danh sách phụ kiện</button><button type="button" class="acc135-mode-btn" data-acc-view="coverage">📊 Phân tích đủ / thiếu phụ kiện theo máy <b id="acc135UrgentBadge" hidden>0</b></button></div><div id="acc135ListWrap">
 <div class="aStats"><button data-metric="all"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg></i><span>Tổng phụ kiện<b id="metricall">0</b></span></button><button data-metric="visible"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></i><span>Đang hiển thị<b id="metricvisible">0</b></span></button><button data-metric="low"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3zM12 9v5m0 3v.2"/></svg></i><span>Sắp hết (1–3)<b id="metriclow">0</b></span></button><button data-metric="out"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8"/></svg></i><span>Hết hàng<b id="metricout">0</b></span></button></div>
 <div class="aBox">
 <div class="aHead"><div><h2>Danh sách phụ kiện</h2><div id="aNotice" role="status"></div></div>
@@ -10518,7 +10519,7 @@ body.used-image-modal-open{overflow:hidden}
 <div id="accessoryList"></div>
 <div class="aFoot"><span id="aNum"></span><button id="aPrev" aria-label="Trang trước">‹</button><b id="aPage"></b><button id="aNext" aria-label="Trang sau">›</button></div>
 </div>
-<dialog id="aEdit" aria-labelledby="accFormTitle"><button class="aClose" aria-label="Đóng">×</button><div class="acc-form-card">
+</div><div id="acc135CoverageWrap" class="acc135-cov" hidden></div><dialog id="aEdit" aria-labelledby="accFormTitle"><button class="aClose" aria-label="Đóng">×</button><div class="acc-form-card">
         <div class="acc-section-title"><div><h2 id="accFormTitle">Thêm phụ kiện</h2><p>Nhập thông tin sản phẩm để khách xem và báo giá.</p></div></div>
         <div class="acc-form-grid">
           <div class="acc-field wide"><label for="accName">Tên phụ kiện *</label><input id="accName" type="text" placeholder="Ví dụ: Ốp lưng Redmi K90 Pro Max"></div>
@@ -27341,5 +27342,655 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   const tabBtn = document.querySelector('#aiSettingsCard [data-ai-v408-tab="study"]');
   tabBtn?.addEventListener("click", () => { if (!state.loaded) loadData(); });
   if (tabBtn?.classList.contains("is-active")) loadData();
+})();
+</script>
+
+
+<!-- V135 ACCESSORY COVERAGE & RESTOCK ANALYZER -->
+<style id="v135-acc-analyzer-styles">
+#accessoryAdminCard .acc135-modebar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  padding:6px;
+  background:#f1f5f9;
+  border:1px solid #e2e8f0;
+  border-radius:13px;
+}
+#accessoryAdminCard .acc135-mode-btn{
+  flex:1 1 220px;
+  min-height:40px!important;
+  padding:0 14px!important;
+  border:0!important;
+  border-radius:10px!important;
+  background:transparent!important;
+  color:#475569!important;
+  font-size:13.5px!important;
+  font-weight:700!important;
+  cursor:pointer!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  transition:all .14s!important;
+}
+#accessoryAdminCard .acc135-mode-btn:hover{color:#0f2440!important;background:rgba(255,255,255,.6)!important}
+#accessoryAdminCard .acc135-mode-btn.active{
+  background:#0f2440!important;
+  color:#fff!important;
+  box-shadow:0 4px 12px rgba(15,36,64,.18)!important;
+}
+#accessoryAdminCard #acc135UrgentBadge{
+  background:#ef4444;
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  padding:2px 7px;
+  border-radius:999px;
+  line-height:1.2;
+}
+
+/* Coverage Analyzer Workspace */
+#acc135CoverageWrap{color:#0f172a;font-family:inherit}
+#acc135CoverageWrap *{box-sizing:border-box}
+#acc135CoverageWrap .cov-kpis{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:11px;
+  margin-bottom:14px;
+}
+#acc135CoverageWrap .cov-kpi{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:13px 15px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  transition:border-color .14s,box-shadow .14s,transform .12s;
+}
+#acc135CoverageWrap .cov-kpi:hover{border-color:#cbd5e1;box-shadow:0 6px 18px rgba(15,23,42,.05);transform:translateY(-1px)}
+#acc135CoverageWrap .cov-kpi.active{border-color:#f46109;background:#fffaf5;box-shadow:0 0 0 2px rgba(244,97,9,.12)}
+#acc135CoverageWrap .cov-kpi-lbl{font-size:12px;font-weight:700;color:#64748b;display:flex;justify-content:space-between;align-items:center}
+#acc135CoverageWrap .cov-kpi-val{font-size:23px;font-weight:800;color:#0f2440;line-height:1.15}
+#acc135CoverageWrap .cov-kpi-sub{font-size:11.5px;color:#64748b}
+#acc135CoverageWrap .cov-bar-track{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
+#acc135CoverageWrap .cov-bar-fill{height:100%;background:linear-gradient(90deg,#10b981,#059669);border-radius:999px;transition:width .25s}
+
+#acc135CoverageWrap .cov-panel{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 4px 18px rgba(15,23,42,.04);
+}
+#acc135CoverageWrap .cov-toolbar{
+  padding:13px 15px;
+  border-bottom:1px solid #edf2f7;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  background:#fafcff;
+}
+#acc135CoverageWrap .cov-filters{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  flex:1 1 420px;
+}
+#acc135CoverageWrap .cov-input,
+#acc135CoverageWrap .cov-select{
+  min-height:36px!important;
+  padding:0 11px!important;
+  border-radius:9px!important;
+  border:1px solid #d5e0ec!important;
+  background:#fff!important;
+  font-size:12.5px!important;
+  color:#0f172a!important;
+  outline:0!important;
+}
+#acc135CoverageWrap .cov-input{min-width:210px;flex:1 1 210px}
+#acc135CoverageWrap .cov-chk{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:700;color:#334155;
+  padding:6px 10px;border-radius:9px;background:#fff;border:1px solid #d5e0ec;cursor:pointer;white-space:nowrap;
+}
+#acc135CoverageWrap .cov-chk input{margin:0;accent-color:#f46109}
+#acc135CoverageWrap .cov-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#acc135CoverageWrap .cov-btn{
+  min-height:35px!important;padding:0 12px!important;border-radius:9px!important;
+  border:1px solid #d5e0ec!important;background:#fff!important;color:#1e293b!important;
+  font-size:12.5px!important;font-weight:700!important;cursor:pointer!important;white-space:nowrap!important;
+}
+#acc135CoverageWrap .cov-btn:hover{background:#f8fafc!important;border-color:#94a3b8!important}
+#acc135CoverageWrap .cov-btn-orange{
+  background:#f46109!important;border-color:#f46109!important;color:#fff!important;
+}
+#acc135CoverageWrap .cov-btn-orange:hover{background:#dc5304!important}
+
+/* Brand summary strip */
+#acc135CoverageWrap .cov-brands{
+  display:flex;gap:7px;flex-wrap:wrap;padding:10px 15px;border-bottom:1px solid #edf2f7;background:#fff;
+}
+#acc135CoverageWrap .cov-brand-chip{
+  min-height:30px!important;padding:0 10px!important;border-radius:999px!important;
+  border:1px solid #e2e8f0!important;background:#f8fafc!important;color:#334155!important;
+  font-size:12px!important;font-weight:700!important;cursor:pointer!important;
+  display:inline-flex!important;align-items:center!important;gap:6px!important;
+}
+#acc135CoverageWrap .cov-brand-chip.active{background:#0f2440!important;border-color:#0f2440!important;color:#fff!important}
+#acc135CoverageWrap .cov-brand-chip small{opacity:.8;font-weight:700}
+
+/* Table */
+#acc135CoverageWrap .cov-table-wrap{width:100%;overflow-x:auto}
+#acc135CoverageWrap table.cov-table{width:100%;border-collapse:collapse;font-size:13px}
+#acc135CoverageWrap table.cov-table th{
+  background:#f1f5f9;color:#1e293b;font-size:12px;font-weight:800;
+  padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap;
+}
+#acc135CoverageWrap table.cov-table td{
+  padding:10px 12px;border-bottom:1px solid #edf2f7;vertical-align:middle;
+}
+#acc135CoverageWrap table.cov-table tr:hover td{background:#fafcff}
+#acc135CoverageWrap .cov-model-cell{display:flex;align-items:center;gap:10px;min-width:210px}
+#acc135CoverageWrap .cov-thumb{width:38px;height:38px;border-radius:8px;object-fit:contain;border:1px solid #e2e8f0;background:#fff;flex:none}
+#acc135CoverageWrap .cov-model-name{font-weight:700;color:#0f172a;line-height:1.3}
+#acc135CoverageWrap .cov-model-sub{font-size:11.5px;color:#64748b;margin-top:2px}
+#acc135CoverageWrap .cov-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap;
+}
+#acc135CoverageWrap .cov-pill-ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+#acc135CoverageWrap .cov-pill-low{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+#acc135CoverageWrap .cov-pill-miss{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+#acc135CoverageWrap .cov-pill-muted{background:#f1f5f9;color:#64748b;border:1px solid #cbd5e1}
+#acc135CoverageWrap .cov-match-note{font-size:11px;color:#64748b;margin-top:3px;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acc135CoverageWrap .cov-quick-add{
+  min-height:28px!important;padding:0 9px!important;border-radius:7px!important;
+  border:1px solid #fed7aa!important;background:#fff7ed!important;color:#c2410c!important;
+  font-size:11.5px!important;font-weight:700!important;cursor:pointer!important;white-space:nowrap!important;
+}
+#acc135CoverageWrap .cov-quick-add:hover{background:#f46109!important;border-color:#f46109!important;color:#fff!important}
+
+@media(max-width:980px){
+  #acc135CoverageWrap .cov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+
+<script id="v135-acc-analyzer-controller">
+(function(){
+  const card = document.getElementById("accessoryAdminCard");
+  const modeBar = document.getElementById("acc135ModeBar");
+  const listWrap = document.getElementById("acc135ListWrap");
+  const covWrap = document.getElementById("acc135CoverageWrap");
+  if (!card || !modeBar || !listWrap || !covWrap || card.dataset.v135Init === "1") return;
+  card.dataset.v135Init = "1";
+
+  const state = {
+    view: "list", // list | coverage
+    loaded: false,
+    loading: false,
+    models: [],
+    accessories: [],
+    brandFilter: "all",
+    statusFilter: "all", // all | urgent | missCase | missGlass | low | ok
+    onlyInStock: true,
+    search: ""
+  };
+
+  function esc(v){
+    return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function fold(s){
+    return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d").toLowerCase();
+  }
+  function toast(msg, type="success"){
+    if(typeof window.showToast === "function"){ try{ window.showToast(msg, type); return; }catch(_){} }
+    alert(msg);
+  }
+
+  // Canonical model key: unifies spacing between letters/digits (e.g. "reno 14" == "reno14", "x 9" == "x9")
+  // while strictly preserving tier words (pro max, pro plus, ultra, pro, plus, mini, turbo, lite, rt, gt, fe, se).
+  function canonicalModelKey(raw){
+    let s = fold(raw);
+    // Remove specs in parentheses
+    s = s.replace(/\([^)]*\)/g, " ");
+    // Strip trailing variant segments after " - "
+    s = s.split(/\s+-\s+/)[0];
+    // Remove common accessory / condition / marketing words
+    s = s.replace(/\b(?:op lung|op trong suot|op silicon|op magsafe|op chong soc|op|cuong luc|kinh cuong luc|dan man hinh|dan man|full man|chong nhin trom|trong suot|chinh hang|like new|likenew|new khong hop|khong hop|full kit|fullkit|fullbox|tieng viet|noi dia|quoc te|5g|4g|zin|moi|cu|99%|98%)\b/g, " ");
+    // Remove RAM/ROM patterns like 12/256, 16gb/512gb, 256gb, 1tb
+    s = s.replace(/\b\d{1,2}\s*(?:gb)?\s*\/\s*\d{2,4}\s*(?:gb|tb)?\b/g, " ");
+    s = s.replace(/\b(?:64|128|256|512|1024)\s*gb\b|\b1\s*tb\b/g, " ");
+    // Clean punctuation
+    s = s.replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
+    // Unify letter+digit boundaries: "reno 14" -> "reno14", "find x 9" -> "find x9", "k 15" -> "k15", "s 25" -> "s25"
+    s = s.replace(/\b(reno|find\s*x|x|k|s|z|a|gt|ace|note|pad|tab|iqoo|vivo|oppo|redmi|xiaomi|honor|oneplus|realme|iphone)\s+(\d+[a-z]?)\b/g, "$1$2");
+    s = s.replace(/\bfind\s+x(\d)/g, "findx$1");
+    s = s.replace(/\s+/g, " ").trim();
+    return s;
+  }
+
+  function cleanDisplayModelName(raw){
+    let s = String(raw || "").trim();
+    s = s.replace(/\s*\([^)]*\)/g, " ");
+    s = s.split(/\s+-\s+/)[0];
+    s = s.replace(/\b(?:Like New|New Không Hộp|Chính hãng|Tiếng Việt|Full Kit|Fullbox|5G)\b/gi, " ");
+    s = s.replace(/\b\d{1,2}\s*\/\s*(?:64|128|256|512|1T|1TB)\b/gi, " ");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
+  function detectBrand(name, explicitBrand){
+    const b = String(explicitBrand || "").trim();
+    const hay = fold(b + " " + name);
+    if(/\b(xiaomi|redmi|poco)\b/.test(hay)) return "Xiaomi / REDMI";
+    if(/\b(oppo)\b/.test(hay)) return "OPPO";
+    if(/\b(oneplus)\b/.test(hay)) return "OnePlus";
+    if(/\b(vivo|iqoo)\b/.test(hay)) return "Vivo / iQOO";
+    if(/\b(honor)\b/.test(hay)) return "HONOR";
+    if(/\b(realme)\b/.test(hay)) return "Realme";
+    if(/\b(huawei)\b/.test(hay)) return "Huawei";
+    if(/\b(samsung|galaxy)\b/.test(hay)) return "Samsung";
+    if(/\b(iphone|ipad|apple)\b/.test(hay)) return "Apple";
+    return b || "Khác";
+  }
+
+  function extractAccessoryKeys(acc){
+    const raw = String(acc?.name || "");
+    // Support multi-model names separated by / , |
+    const parts = raw.split(/[\/,|]+/).map(x => x.trim()).filter(Boolean);
+    const keys = new Set();
+    const fullKey = canonicalModelKey(raw);
+    if(fullKey) keys.add(fullKey);
+    for(const p of parts){
+      const k = canonicalModelKey(p);
+      if(k) keys.add(k);
+    }
+    return [...keys];
+  }
+
+  function accessoryKind(acc){
+    const hay = fold((acc?.category || "") + " " + (acc?.name || ""));
+    if(/\b(op lung|op trong|op silicon|op magsafe|op chong soc|bao da)\b|^op\s/.test(hay) || fold(acc?.category) === "op lung") return "case";
+    if(/\b(cuong luc|kinh cuong luc|dan man|dan lung|ppf)\b/.test(hay) || fold(acc?.category) === "cuong luc") return "glass";
+    if(/\b(cu sac|bo sac|sac nhanh|adapter)\b/.test(hay) || fold(acc?.category) === "cu sac") return "charger";
+    return "other";
+  }
+
+  function chargerMatchesBrand(acc, brand){
+    const hay = fold((acc?.name || "") + " " + (acc?.note || ""));
+    if(brand === "Xiaomi / REDMI") return /xiaomi|redmi|poco/.test(hay);
+    if(brand === "OPPO" || brand === "OnePlus" || brand === "Realme") return /oppo|oneplus|realme|supervooc/.test(hay);
+    if(brand === "Vivo / iQOO") return /vivo|iqoo|flashcharge/.test(hay);
+    if(brand === "Apple") return /iphone|apple|ipad/.test(hay);
+    if(brand === "Samsung") return /samsung|pps/.test(hay);
+    if(brand === "HONOR" || brand === "Huawei") return /honor|huawei|supercharge/.test(hay);
+    return false;
+  }
+
+  function summarizeMatches(matches){
+    if(!matches.length) return { status: "missing", stock: 0, count: 0, names: [] };
+    const totalStock = matches.reduce((s, x) => s + Math.max(0, Number(x.stock || 0)), 0);
+    const names = matches.map(x => `${x.name} (${Number(x.stock || 0)})`);
+    if(totalStock <= 0) return { status: "out", stock: 0, count: matches.length, names };
+    if(totalStock <= 3) return { status: "low", stock: totalStock, count: matches.length, names };
+    return { status: "ok", stock: totalStock, count: matches.length, names };
+  }
+
+  async function loadAnalysis(){
+    state.loading = true;
+    renderCoverage();
+    try{
+      const [prodRes, sheetRes, manualRes] = await Promise.all([
+        fetch("/api/products", { cache: "no-store" }).then(r => r.json()).catch(() => ({ products: [] })),
+        fetch("/api/accessory-sheet?_=" + Date.now(), { cache: "no-store" }).then(r => r.json()).catch(() => ({ items: [] })),
+        fetch("/api/admin/accessory-settings", { cache: "no-store", credentials: "same-origin" }).then(r => r.json()).catch(() => ({ settings: { products: [] } }))
+      ]);
+
+      const rawProds = Array.isArray(prodRes.products) ? prodRes.products : [];
+      const sheetAcc = Array.isArray(sheetRes.items) ? sheetRes.items : [];
+      const manualAcc = Array.isArray(manualRes.settings?.products) ? manualRes.settings.products : [];
+      const allAcc = [...sheetAcc, ...manualAcc];
+      state.accessories = allAcc;
+
+      // Index accessories by kind + canonical model keys
+      const cases = [];
+      const glasses = [];
+      const chargers = [];
+      for(const a of allAcc){
+        const kind = accessoryKind(a);
+        const entry = { ...a, keys: extractAccessoryKeys(a) };
+        if(kind === "case") cases.push(entry);
+        else if(kind === "glass") glasses.push(entry);
+        else if(kind === "charger") chargers.push(entry);
+      }
+
+      // Group website phones/tablets into unique models
+      const modelMap = new Map();
+      for(const p of rawProds){
+        const cat = fold(p.categoryName || p.rootCategoryName || "");
+        if(/phu kien/.test(cat)) continue;
+        const displayName = cleanDisplayModelName(p.name || "");
+        const key = canonicalModelKey(p.name || "");
+        if(!displayName || !key) continue;
+
+        const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [{ onHand: 0, price: p.basePrice }];
+        const stock = vars.reduce((s, v) => s + Math.max(0, Number(v.onHand || 0)), 0);
+        const brand = detectBrand(displayName, p.brand);
+
+        if(!modelMap.has(key)){
+          modelMap.set(key, {
+            key,
+            name: displayName,
+            brand,
+            category: /may tinh bang|pad|tab|ipad/i.test(p.categoryName + " " + displayName) ? "Máy tính bảng" : "Điện thoại",
+            image: p.image || vars[0]?.image || "",
+            phoneStock: stock,
+            variantCount: vars.length
+          });
+        }else{
+          const ex = modelMap.get(key);
+          ex.phoneStock += stock;
+          ex.variantCount += vars.length;
+          if(!ex.image && (p.image || vars[0]?.image)) ex.image = p.image || vars[0]?.image;
+        }
+      }
+
+      const models = [...modelMap.values()].map(m => {
+        const matchedCases = cases.filter(c => c.keys.includes(m.key));
+        const matchedGlasses = glasses.filter(g => g.keys.includes(m.key));
+        const matchedChargers = chargers.filter(ch => chargerMatchesBrand(ch, m.brand));
+
+        const caseInfo = summarizeMatches(matchedCases);
+        const glassInfo = summarizeMatches(matchedGlasses);
+        const chargerInfo = summarizeMatches(matchedChargers);
+
+        // Priority level: 3 = urgent (phone in stock & case missing/out), 2 = warning (phone in stock & case low or glass missing), 1 = ok, 0 = phone out of stock
+        let priority = 0;
+        let priorityLabel = "Máy đang hết hàng";
+        if(m.phoneStock > 0){
+          if(caseInfo.status === "missing" || caseInfo.status === "out"){
+            priority = 3;
+            priorityLabel = caseInfo.status === "out" ? "Nhập gấp (Hết ốp)" : "Nhập gấp (Chưa có ốp)";
+          }else if(caseInfo.status === "low"){
+            priority = 2;
+            priorityLabel = "Cần nhập thêm ốp";
+          }else if(glassInfo.status === "missing" || glassInfo.status === "out"){
+            priority = 1;
+            priorityLabel = "Đủ ốp · Thiếu cường lực";
+          }else{
+            priority = 1;
+            priorityLabel = "Đủ phụ kiện";
+          }
+        }
+        return { ...m, caseInfo, glassInfo, chargerInfo, priority, priorityLabel };
+      });
+
+      models.sort((a, b) => (b.priority - a.priority) || (b.phoneStock - a.phoneStock) || a.name.localeCompare(b.name, "vi"));
+      state.models = models;
+      state.loaded = true;
+
+      const urgentCount = models.filter(m => m.priority === 3).length;
+      const badge = document.getElementById("acc135UrgentBadge");
+      if(badge){
+        badge.textContent = String(urgentCount);
+        badge.hidden = urgentCount <= 0;
+      }
+    }catch(err){
+      toast("Không phân tích được phụ kiện: " + (err?.message || err), "error");
+    }finally{
+      state.loading = false;
+      renderCoverage();
+    }
+  }
+
+  function getFilteredModels(){
+    const q = fold(state.search);
+    return state.models.filter(m => {
+      if(state.onlyInStock && m.phoneStock <= 0) return false;
+      if(state.brandFilter !== "all" && m.brand !== state.brandFilter) return false;
+      if(state.statusFilter === "urgent" && m.priority !== 3) return false;
+      if(state.statusFilter === "missCase" && !(m.caseInfo.status === "missing" || m.caseInfo.status === "out")) return false;
+      if(state.statusFilter === "missGlass" && !(m.glassInfo.status === "missing" || m.glassInfo.status === "out")) return false;
+      if(state.statusFilter === "low" && !(m.caseInfo.status === "low" || m.glassInfo.status === "low")) return false;
+      if(state.statusFilter === "ok" && m.caseInfo.status !== "ok") return false;
+      if(q && !fold(m.name + " " + m.brand).includes(q)) return false;
+      return true;
+    });
+  }
+
+  function renderPill(info, labelMissing){
+    if(info.status === "ok") return `<span class="cov-pill cov-pill-ok">✓ Đủ (${info.stock})</span>`;
+    if(info.status === "low") return `<span class="cov-pill cov-pill-low">⚠ Sắp hết (${info.stock})</span>`;
+    if(info.status === "out") return `<span class="cov-pill cov-pill-miss">✕ Hết hàng (0)</span>`;
+    return `<span class="cov-pill cov-pill-muted">— ${labelMissing}</span>`;
+  }
+
+  function renderCoverage(){
+    if(state.view !== "coverage") return;
+    if(state.loading && !state.models.length){
+      covWrap.innerHTML = `<div class="cov-panel" style="padding:40px;text-align:center;color:#64748b">Đang đối chiếu toàn bộ dòng máy trên website với kho phụ kiện...</div>`;
+      return;
+    }
+
+    const basePool = state.onlyInStock ? state.models.filter(m => m.phoneStock > 0) : state.models;
+    const totalModels = basePool.length;
+    const hasCase = basePool.filter(m => m.caseInfo.status === "ok" || m.caseInfo.status === "low").length;
+    const urgent = state.models.filter(m => m.priority === 3).length;
+    const lowCount = basePool.filter(m => m.caseInfo.status === "low" || m.glassInfo.status === "low").length;
+    const pct = totalModels ? Math.round((hasCase / totalModels) * 100) : 0;
+
+    // Brand breakdown
+    const brandMap = new Map();
+    for(const m of basePool){
+      if(!brandMap.has(m.brand)) brandMap.set(m.brand, { total: 0, hasCase: 0 });
+      const b = brandMap.get(m.brand);
+      b.total++;
+      if(m.caseInfo.status === "ok" || m.caseInfo.status === "low") b.hasCase++;
+    }
+    const brands = [...brandMap.entries()].sort((a, b) => b[1].total - a[1].total);
+
+    const rows = getFilteredModels();
+
+    covWrap.innerHTML = `
+      <div class="cov-kpis">
+        <button type="button" class="cov-kpi ${state.statusFilter === "all" ? "active" : ""}" data-cov-kpi="all">
+          <span class="cov-kpi-lbl"><span>Dòng máy ${state.onlyInStock ? "đang có hàng" : "toàn web"}</span><span>📱</span></span>
+          <span class="cov-kpi-val">${totalModels}</span>
+          <span class="cov-kpi-sub">Tổng toàn web: ${state.models.length} dòng máy</span>
+        </button>
+        <button type="button" class="cov-kpi ${state.statusFilter === "ok" ? "active" : ""}" data-cov-kpi="ok">
+          <span class="cov-kpi-lbl"><span>Độ phủ Ốp lưng</span><span>🛡️ ${pct}%</span></span>
+          <span class="cov-kpi-val" style="color:#047857">${hasCase} / ${totalModels}</span>
+          <div class="cov-bar-track"><div class="cov-bar-fill" style="width:${pct}%"></div></div>
+        </button>
+        <button type="button" class="cov-kpi ${state.statusFilter === "urgent" ? "active" : ""}" data-cov-kpi="urgent">
+          <span class="cov-kpi-lbl"><span>Cần nhập gấp Ốp lưng</span><span>🔥</span></span>
+          <span class="cov-kpi-val" style="color:#dc2626">${urgent}</span>
+          <span class="cov-kpi-sub">Máy đang còn hàng nhưng thiếu/hết ốp</span>
+        </button>
+        <button type="button" class="cov-kpi ${state.statusFilter === "low" ? "active" : ""}" data-cov-kpi="low">
+          <span class="cov-kpi-lbl"><span>Sắp hết phụ kiện (1–3)</span><span>⚠️</span></span>
+          <span class="cov-kpi-val" style="color:#c2410c">${lowCount}</span>
+          <span class="cov-kpi-sub">Ốp lưng hoặc cường lực tồn thấp</span>
+        </button>
+      </div>
+
+      <div class="cov-panel">
+        <div class="cov-toolbar">
+          <div class="cov-filters">
+            <input type="search" class="cov-input" id="covSearch" value="${esc(state.search)}" placeholder="Tìm tên dòng máy (VD: Xiaomi 18, Find X9, Reno 14)...">
+            <select class="cov-select" id="covStatus">
+              <option value="all" ${state.statusFilter === "all" ? "selected" : ""}>Tất cả trạng thái</option>
+              <option value="urgent" ${state.statusFilter === "urgent" ? "selected" : ""}>🔥 Cần nhập gấp (Máy còn + Thiếu ốp)</option>
+              <option value="missCase" ${state.statusFilter === "missCase" ? "selected" : ""}>Thiếu / Hết Ốp lưng</option>
+              <option value="missGlass" ${state.statusFilter === "missGlass" ? "selected" : ""}>Thiếu / Hết Cường lực</option>
+              <option value="low" ${state.statusFilter === "low" ? "selected" : ""}>Sắp hết (1–3 cái)</option>
+              <option value="ok" ${state.statusFilter === "ok" ? "selected" : ""}>✓ Đã đủ Ốp lưng</option>
+            </select>
+            <label class="cov-chk">
+              <input type="checkbox" id="covOnlyInStock" ${state.onlyInStock ? "checked" : ""}> Chỉ máy đang còn hàng
+            </label>
+          </div>
+          <div class="cov-actions">
+            <button type="button" class="cov-btn" id="covRefresh">↻ Quét lại</button>
+            <button type="button" class="cov-btn" id="covCopyList">📋 Copy đơn cần nhập</button>
+            <button type="button" class="cov-btn cov-btn-orange" id="covExportCsv">↓ Xuất CSV đặt nhập</button>
+          </div>
+        </div>
+
+        <div class="cov-brands">
+          <button type="button" class="cov-brand-chip ${state.brandFilter === "all" ? "active" : ""}" data-cov-brand="all">Tất cả hãng <small>(${totalModels})</small></button>
+          ${brands.map(([b, stat]) => `
+            <button type="button" class="cov-brand-chip ${state.brandFilter === b ? "active" : ""}" data-cov-brand="${esc(b)}">
+              ${esc(b)} <small>${stat.hasCase}/${stat.total} ốp</small>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="cov-table-wrap">
+          <table class="cov-table">
+            <thead>
+              <tr>
+                <th>Dòng máy trên web (${rows.length})</th>
+                <th style="text-align:right">Tồn máy</th>
+                <th>Ốp lưng</th>
+                <th>Cường lực</th>
+                <th>Củ sạc hãng</th>
+                <th>Đề xuất nhập</th>
+                <th style="text-align:right">Thao tác nhanh</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map(m => {
+                const priCls = m.priority === 3 ? "cov-pill-miss" : m.priority === 2 ? "cov-pill-low" : m.phoneStock > 0 ? "cov-pill-ok" : "cov-pill-muted";
+                return `
+                  <tr>
+                    <td>
+                      <div class="cov-model-cell">
+                        ${m.image ? `<img class="cov-thumb" src="${esc(m.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="cov-thumb"></div>`}
+                        <div>
+                          <div class="cov-model-name">${esc(m.name)}</div>
+                          <div class="cov-model-sub">${esc(m.brand)} · ${esc(m.category)}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align:right;font-weight:800;color:${m.phoneStock > 0 ? "#0f2440" : "#94a3b8"}">${m.phoneStock}</td>
+                    <td>
+                      ${renderPill(m.caseInfo, "Chưa có ốp")}
+                      ${m.caseInfo.names.length ? `<div class="cov-match-note" title="${esc(m.caseInfo.names.join(", "))}">${esc(m.caseInfo.names[0])}</div>` : ""}
+                    </td>
+                    <td>
+                      ${renderPill(m.glassInfo, "Chưa có CL")}
+                      ${m.glassInfo.names.length ? `<div class="cov-match-note" title="${esc(m.glassInfo.names.join(", "))}">${esc(m.glassInfo.names[0])}</div>` : ""}
+                    </td>
+                    <td>${renderPill(m.chargerInfo, "Chưa rõ")}</td>
+                    <td><span class="cov-pill ${priCls}">${esc(m.priorityLabel)}</span></td>
+                    <td style="text-align:right;white-space:nowrap">
+                      ${m.caseInfo.status === "missing" ? `<button type="button" class="cov-quick-add" data-quick-add-cat="Ốp lưng" data-quick-add-name="Ốp lưng ${esc(m.name)}">＋ Thêm ốp</button>` : ""}
+                      ${m.glassInfo.status === "missing" ? `<button type="button" class="cov-quick-add" style="margin-left:4px" data-quick-add-cat="Cường lực" data-quick-add-name="Cường lực ${esc(m.name)}">＋ Thêm CL</button>` : ""}
+                    </td>
+                  </tr>
+                `;
+              }).join("") : `<tr><td colspan="7" style="padding:36px;text-align:center;color:#64748b">Không có dòng máy nào khớp bộ lọc hiện tại.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function copyRestockList(){
+    const targets = getFilteredModels().filter(m => m.caseInfo.status === "missing" || m.caseInfo.status === "out" || m.caseInfo.status === "low");
+    if(!targets.length){ toast("Không có máy nào thiếu/sắp hết ốp trong bộ lọc hiện tại!", "info"); return; }
+    const lines = [
+      `DANH SÁCH CẦN NHẬP ỐP LƯNG (${targets.length} dòng máy - ${new Date().toLocaleDateString("vi-VN")}):`,
+      ...targets.map((m, i) => `${i + 1}. Ốp lưng ${m.name} (Tồn máy: ${m.phoneStock} · Ốp hiện có: ${m.caseInfo.stock})`)
+    ];
+    navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+      toast(`✓ Đã copy danh sách ${targets.length} dòng máy cần nhập ốp!`);
+    });
+  }
+
+  function exportRestockCsv(){
+    const rows = getFilteredModels();
+    if(!rows.length){ toast("Không có dữ liệu để xuất.", "error"); return; }
+    const header = ["Dong may", "Hang", "Ton may", "Trang thai Op lung", "Ton Op lung", "Trang thai Cuong luc", "Ton Cuong luc", "De xuat nhap"];
+    const e = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const stText = s => s === "ok" ? "Du hang" : s === "low" ? "Sap het" : s === "out" ? "Het hang" : "Chua co";
+    const lines = [header.map(e).join(",")];
+    for(const m of rows){
+      lines.push([m.name, m.brand, m.phoneStock, stText(m.caseInfo.status), m.caseInfo.stock, stText(m.glassInfo.status), m.glassInfo.stock, m.priorityLabel].map(e).join(","));
+    }
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `phan-tich-nhap-phu-kien-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    toast(`✓ Đã xuất ${rows.length} dòng ra file CSV đặt nhập phụ kiện.`);
+  }
+
+  // Switch between List & Coverage view
+  modeBar.addEventListener("click", e => {
+    const btn = e.target.closest("[data-acc-view]");
+    if(!btn) return;
+    state.view = btn.dataset.accView;
+    modeBar.querySelectorAll("[data-acc-view]").forEach(b => b.classList.toggle("active", b === btn));
+    listWrap.hidden = state.view !== "list";
+    covWrap.hidden = state.view !== "coverage";
+    if(state.view === "coverage"){
+      if(!state.loaded) loadAnalysis();
+      else renderCoverage();
+    }
+  });
+
+  // Coverage UI events
+  covWrap.addEventListener("click", e => {
+    const kpi = e.target.closest("[data-cov-kpi]")?.dataset.covKpi;
+    if(kpi){ state.statusFilter = kpi; renderCoverage(); return; }
+
+    const br = e.target.closest("[data-cov-brand]")?.dataset.covBrand;
+    if(br){ state.brandFilter = br; renderCoverage(); return; }
+
+    if(e.target.id === "covRefresh"){ loadAnalysis(); return; }
+    if(e.target.id === "covCopyList"){ copyRestockList(); return; }
+    if(e.target.id === "covExportCsv"){ exportRestockCsv(); return; }
+
+    const addBtn = e.target.closest("[data-quick-add-name]");
+    if(addBtn){
+      const name = addBtn.dataset.quickAddName;
+      const cat = addBtn.dataset.quickAddCat;
+      document.getElementById("aNew")?.click();
+      setTimeout(() => {
+        const nInp = document.getElementById("accName");
+        const cSel = document.getElementById("accCategory");
+        if(nInp) nInp.value = name;
+        if(cSel) cSel.value = cat;
+        nInp?.focus();
+      }, 40);
+    }
+  });
+
+  covWrap.addEventListener("input", e => {
+    if(e.target.id === "covSearch"){ state.search = e.target.value; renderCoverage(); }
+  });
+  covWrap.addEventListener("change", e => {
+    if(e.target.id === "covStatus"){ state.statusFilter = e.target.value; renderCoverage(); }
+    if(e.target.id === "covOnlyInStock"){ state.onlyInStock = e.target.checked; renderCoverage(); }
+  });
+
+  // Precompute urgent badge when accessories tab is opened
+  document.addEventListener("click", e => {
+    if(e.target.closest('[data-go-tab="accessories"], [data-tab="accessories"]')){
+      setTimeout(() => { if(!state.loaded && !state.loading) loadAnalysis(); }, 180);
+    }
+  });
 })();
 </script>
