@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V135";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V135.1";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9553,14 +9553,15 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V135" title="Lịch sử cập nhật"><b>V135</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V135.1" title="Lịch sử cập nhật"><b>V135.1</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
-      <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-22">22/12/2026</time>
+      <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-24">24/12/2026</time>
+        <p><b>V135.1</b> Nâng cấp thuật toán nhận diện Ốp lưng &amp; phụ kiện chuẩn xác tuyệt đối: hiểu tên gộp nhiều máy dấu gạch đứng (VD: Honor WIN | WIN RT, Redmi 15C | 15R, OnePlus Ace 6 | 15R | 6T, Vivo Y29 | Y300 | Z10X, iQOO Z10 Turbo | Pro), tên viết tắt (PRM, PROMAX, PRO+) và dòng không ghi tên hãng (Turbo 5 Max, Turbo 4 Pro) để máy đã có ốp không bao giờ bị báo thiếu.</p>
         <p><b>V135</b> Ra mắt công cụ Phân tích phủ phụ kiện theo máy ngay trong Quản lý Phụ kiện: tự đối chiếu toàn bộ máy trên web với kho Ốp lưng, Cường lực, Củ sạc theo hãng để lọc máy thiếu/hết phụ kiện, gợi ý ưu tiên nhập hàng, copy/xuất CSV đơn đặt nhập và thêm nhanh 1 chạm.</p>
         <p><b>V134.4</b> Chuẩn hóa độ chính xác Thống kê: lọc Bot/Crawler &amp; lượt Admin tự xem web, chống đếm đôi bấm Zalo/xem sản phẩm, giữ đúng nguồn truy cập khi heartbeat (chỉ đếm khi tab đang mở), ghi nhận lượt lọc, so sánh cùng khung giờ hôm qua và hiện rõ mũi tên ↑/↓.</p>
         <p><b>V134.2</b> Khắc phục lỗi tồn kho Còn hàng / Hết hàng bị kẹt ở bản sao kho cũ V133: gỡ nhánh đọc native cũ trong /api/products để website đồng bộ tồn kho trực tiếp từ KiotViet theo thời gian thực.</p>
         <p><b>V134.1</b> Tinh gọn thành tab Chat dạy AI chuyên biệt cho chatbot bán hàng: nhắn tự nhiên để dạy chính sách/cách tư vấn, AI tự tóm tắt thành thẻ kiến thức chuẩn và lưu 1 chạm (hoặc tự động lưu) áp dụng thẳng khi khách nhắn tin ngoài website.</p>
-        <p><b>V134</b> Bổ sung giao diện chatbot AI tích hợp trực tiếp trong trang Đào tạo AI.</p>
+
 
 
 
@@ -9604,7 +9605,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V135</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V135.1</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9614,7 +9615,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V135</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V135.1</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -27556,26 +27557,89 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     alert(msg);
   }
 
-  // Canonical model key: unifies spacing between letters/digits (e.g. "reno 14" == "reno14", "x 9" == "x9")
-  // while strictly preserving tier words (pro max, pro plus, ultra, pro, plus, mini, turbo, lite, rt, gt, fe, se).
+  // V135.1 Smart Canonical Model Key & Multi-Model Accessory Matcher
+  const KNOWN_BRANDS = new Set([
+    "xiaomi", "redmi", "poco", "oppo", "oneplus", "realme",
+    "vivo", "iqoo", "honor", "huawei", "samsung", "galaxy",
+    "iphone", "ipad", "apple", "tecno", "infinix", "nubia",
+    "redmagic", "meizu", "asus", "rog", "google", "pixel",
+    "sony", "motorola", "nothing", "lenovo"
+  ]);
+
+  const PURE_MODIFIERS = new Set([
+    "pro", "pro max", "pro plus", "plus", "ultra", "max",
+    "mini", "lite", "fe", "se", "rt", "gt", "turbo", "air", "slim", "s", "t"
+  ]);
+
+  const SIBLING_BRANDS = {
+    vivo: ["iqoo"],
+    iqoo: ["vivo"],
+    redmi: ["xiaomi", "poco"],
+    xiaomi: ["redmi"],
+    poco: ["redmi", "xiaomi"]
+  };
+
+  const BRANDLESS_SERIES_INFER = [
+    [/^turbo\d/, ["redmi"]],
+    [/^k\d+/, ["redmi"]],
+    [/^note\d+/, ["redmi"]],
+    [/^findx\d+/, ["oppo"]],
+    [/^reno\d+/, ["oppo"]],
+    [/^ace\d+/, ["oneplus"]],
+    [/^win(?:\b|rt|\d)/, ["honor"]],
+    [/^neo\d+/, ["iqoo"]],
+    [/^z\d+[a-z]?/, ["iqoo", "vivo"]],
+    [/^y\d+[a-z]?/, ["vivo", "iqoo"]],
+    [/^x\d{2,3}/, ["vivo"]]
+  ];
+
+  // Canonical model key: normalizes abbreviations (PRM/PROMAX/PRO+) and letter+digit spacing
+  // while keeping brand separate and strictly preserving tier words (pro max, pro plus, ultra, pro, plus, mini, turbo, lite, rt, gt).
   function canonicalModelKey(raw){
     let s = fold(raw);
     // Remove specs in parentheses
     s = s.replace(/\([^)]*\)/g, " ");
     // Strip trailing variant segments after " - "
     s = s.split(/\s+-\s+/)[0];
-    // Remove common accessory / condition / marketing words
-    s = s.replace(/\b(?:op lung|op trong suot|op silicon|op magsafe|op chong soc|op|cuong luc|kinh cuong luc|dan man hinh|dan man|full man|chong nhin trom|trong suot|chinh hang|like new|likenew|new khong hop|khong hop|full kit|fullkit|fullbox|tieng viet|noi dia|quoc te|5g|4g|zin|moi|cu|99%|98%)\b/g, " ");
     // Remove RAM/ROM patterns like 12/256, 16gb/512gb, 256gb, 1tb
     s = s.replace(/\b\d{1,2}\s*(?:gb)?\s*\/\s*\d{2,4}\s*(?:gb|tb)?\b/g, " ");
     s = s.replace(/\b(?:64|128|256|512|1024)\s*gb\b|\b1\s*tb\b/g, " ");
+    // Normalize common shop abbreviations BEFORE stripping punctuation
+    s = s.replace(/\bpro\s*\+\b/g, " pro plus ");
+    s = s.replace(/\bpromax\b|\bprm\b|\bpm\b/g, " pro max ");
+    s = s.replace(/\bproplus\b/g, " pro plus ");
+    // Remove common accessory / condition / marketing words
+    s = s.replace(/\b(?:op lung|op trong suot|op silicon|op magsafe|op chong soc|op deo|op cung|bao da|op|cuong luc|kinh cuong luc|dan man hinh|dan man|dan lung|ppf|full man|chong nhin trom|trong suot|chinh hang|like new|likenew|new khong hop|khong hop|full kit|fullkit|fullbox|tieng viet|noi dia|quoc te|5g|4g|zin|moi|cu|99%|98%)\b/g, " ");
     // Clean punctuation
     s = s.replace(/[^a-z0-9\s]+/g, " ").replace(/\s+/g, " ").trim();
-    // Unify letter+digit boundaries: "reno 14" -> "reno14", "find x 9" -> "find x9", "k 15" -> "k15", "s 25" -> "s25"
-    s = s.replace(/\b(reno|find\s*x|x|k|s|z|a|gt|ace|note|pad|tab|iqoo|vivo|oppo|redmi|xiaomi|honor|oneplus|realme|iphone)\s+(\d+[a-z]?)\b/g, "$1$2");
-    s = s.replace(/\bfind\s+x(\d)/g, "findx$1");
+    // Normalize compound series names while keeping leading brand separate
+    s = s.replace(/\bfind\s+x\s*(\d+[a-z]?)\b/g, "findx$1");
+    s = s.replace(/\bwin\s+rt\s*(\d*)\b/g, "winrt$1");
+    s = s.replace(/\b(reno|ace|note|turbo|neo|pad|tab|win|pura)\s+(\d+[a-z]?)\b/g, "$1$2");
+    // Single-letter series + number: "x 9" -> "x9", "k 90" -> "k90", "z 10x" -> "z10x", "y 300" -> "y300"
+    s = s.replace(/\b([a-z])\s+(\d+[a-z]?)\b/g, "$1$2");
     s = s.replace(/\s+/g, " ").trim();
     return s;
+  }
+
+  function addKeyWithSiblings(set, key){
+    if(!key) return;
+    set.add(key);
+    const parts = key.split(" ");
+    if(parts.length >= 2 && SIBLING_BRANDS[parts[0]]){
+      const rest = parts.slice(1).join(" ");
+      for(const sib of SIBLING_BRANDS[parts[0]]) set.add(`${sib} ${rest}`);
+    }
+  }
+
+  function extractSeriesPrefix(tokens){
+    if(tokens.length < 2) return "";
+    const brand = tokens[0];
+    const second = tokens[1];
+    const m = second.match(/^([a-z]+)\d+[a-z]?$/);
+    if(m && m[1].length >= 2) return `${brand} ${m[1]}`;
+    if(/^[a-z]+$/.test(second) && !PURE_MODIFIERS.has(second)) return `${brand} ${second}`;
+    return "";
   }
 
   function cleanDisplayModelName(raw){
@@ -27603,15 +27667,59 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   }
 
   function extractAccessoryKeys(acc){
-    const raw = String(acc?.name || "");
-    // Support multi-model names separated by / , |
-    const parts = raw.split(/[\/,|]+/).map(x => x.trim()).filter(Boolean);
+    const raw = String(acc?.name || "").trim();
+    // Strip RAM/ROM before splitting on "/"
+    const pre = raw.replace(/\b\d{1,2}\s*(?:gb)?\s*\/\s*\d{2,4}\s*(?:gb|tb)?\b/gi, " ");
+    const rawParts = pre.split(/[|/,]+/).map(x => x.trim()).filter(Boolean);
     const keys = new Set();
-    const fullKey = canonicalModelKey(raw);
-    if(fullKey) keys.add(fullKey);
-    for(const p of parts){
-      const k = canonicalModelKey(p);
-      if(k) keys.add(k);
+
+    let currentBrand = "";
+    let currentSeries = "";
+    let prevModel = "";
+
+    for(const part of rawParts){
+      const k = canonicalModelKey(part);
+      if(!k) continue;
+      const tokens = k.split(" ");
+      const first = tokens[0];
+
+      if(KNOWN_BRANDS.has(first)){
+        currentBrand = first;
+        currentSeries = extractSeriesPrefix(tokens);
+        prevModel = k;
+        addKeyWithSiblings(keys, k);
+      }else if(PURE_MODIFIERS.has(k) && prevModel){
+        // Pure tier modifier like "| PRO" after "IQOO Z10 TURBO"
+        const combined = canonicalModelKey(`${prevModel} ${k}`);
+        addKeyWithSiblings(keys, combined);
+      }else if(currentBrand){
+        // Missing brand chunk like "| WIN RT", "| 15R", "| 6T", "| Y300", "| Z10X"
+        const withBrand = canonicalModelKey(`${currentBrand} ${k}`);
+        addKeyWithSiblings(keys, withBrand);
+        if(currentSeries){
+          const seriesWord = currentSeries.split(" ").slice(1).join(" ");
+          if(!k.startsWith(seriesWord)){
+            const withSeries = canonicalModelKey(`${currentSeries} ${k}`);
+            addKeyWithSiblings(keys, withSeries);
+          }
+        }
+        prevModel = withBrand;
+      }else{
+        // Brandless series like "ỐP LƯNG TURBO 5 MAX", "ỐP LƯNG TURBO 4 PRO"
+        keys.add(k);
+        prevModel = k;
+        for(const [rx, brands] of BRANDLESS_SERIES_INFER){
+          if(rx.test(k)){
+            for(const b of brands){
+              const inferred = canonicalModelKey(`${b} ${k}`);
+              addKeyWithSiblings(keys, inferred);
+              if(!currentBrand) currentBrand = b;
+              prevModel = inferred;
+            }
+            break;
+          }
+        }
+      }
     }
     return [...keys];
   }
