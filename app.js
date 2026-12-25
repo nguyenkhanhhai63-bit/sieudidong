@@ -1369,21 +1369,15 @@ function sddRetryProductImage(img){
   img.outerHTML='<div class="image-placeholder">Chưa có ảnh</div>';
 }
 function imageHTML(group){
-  const urls=sddImageUrls(group.image,group.images,group.items?.map(v=>[v.image,v.images]),(!sddImageUrls(group.image,group.images).length?group.referenceImages:[]));
+  const isUsed=group.sourceType==="used";
+  const urls=sddImageUrls(group.image,group.images,group.items?.map(v=>[v.image,v.images]),(!isUsed && !sddImageUrls(group.image,group.images).length?group.referenceImages:[]));
   if(!urls.length)return '<div class="image-placeholder">Chưa có ảnh</div>';
-  const reference=group.sourceType==="used" && !sddImageUrls(group.image,group.images).length;
-  return `<img class="product-image" src="${sddImageAttr(urls[0])}" alt="${sddImageAttr(group.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-alternates="${sddImageAttr(JSON.stringify(urls.slice(1)))}" onerror="sddRetryProductImage(this)">${reference?'<small style="display:block;text-align:center;color:#666">Ảnh minh họa</small>':''}`;
+  return `<img class="product-image" src="${sddImageAttr(urls[0])}" alt="${sddImageAttr(group.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" data-alternates="${sddImageAttr(JSON.stringify(urls.slice(1)))}" onerror="sddRetryProductImage(this)">`;
 }
 
 function sddUsedImageReferences(products,used){
-  const key=v=>String(v||"").normalize("NFKC").toLowerCase().replace(/\s*\([^)]*\)\s*$/g,"").replace(/\s+/g," ").trim();
-  const index=new Map();
-  for(const v of flattenProducts(products)){
-    if(v.sourceType==="used"||sddIsAccessory(v))continue;
-    const k=key(v.baseName), urls=sddImageUrls(v.image,v.images);
-    if(k&&urls.length)index.set(k,sddImageUrls(index.get(k),urls));
-  }
-  return used.map(p=>({...p,referenceImages:index.get(key(p.name))||[]}));
+  // V135.3: Máy cũ chưa có ảnh thực tế sẽ để trống ("Chưa có ảnh"), không lấy ảnh minh họa của máy mới.
+  return (Array.isArray(used)?used:[]).map(p=>({...p,referenceImages:[]}));
 }
 
 function variantLabel(v){
