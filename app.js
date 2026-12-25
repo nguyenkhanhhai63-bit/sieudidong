@@ -4429,9 +4429,25 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
     .map(x=>String(x.text||"").trim())
     .join(" ");
 
+  const expandAiQuery=raw=>{
+    let s=normalizeSearchText(raw);
+    if(!s) return "";
+    s=s.replace(/\b(one plus)\b/g,"oneplus");
+    s=s.replace(/\bmi\s*(\d+[a-z]*)\b/g,"xiaomi $1");
+    s=s.replace(/\bip\s*(\d+[a-z]*)\b/g,"iphone $1");
+    s=s.replace(/\b(redmi|xiaomi|poco|oppo|oneplus|vivo|iqoo|honor|realme|iphone|samsung|galaxy|huawei)(?=[a-z]*\d)/g,"$1 ");
+    s=s.replace(/\bfind\s*x\s*(\d+[a-z]*)\b/g,"find x$1");
+    s=s.replace(/\b(reno|ace|note|turbo|neo|pad|tab|win|magic)(\d+[a-z]*)\b/g,"$1 $2");
+    s=s.replace(/(\d+[a-z]?)(promax|pro\s*max|prm)\b/g,"$1 pro max");
+    s=s.replace(/(\d+[a-z]?)(proplus|pro\s*plus|pro\+)\b/g,"$1 pro plus");
+    s=s.replace(/(\d+[a-z]?)(ultra|plus|mini|turbo|pro|max|lite)\b/g,"$1 $2");
+    s=s.replace(/\b(promax|prm)\b/g,"pro max");
+    s=s.replace(/\b(proplus|pro\+)\b/g,"pro plus");
+    return s.replace(/\s+/g," ").trim();
+  };
   const contextText=`${recentUserContext} ${String(question||"")}`.trim();
-  const q=normalizeSearchText(contextText);
-  const currentQ=normalizeSearchText(question);
+  const q=expandAiQuery(contextText);
+  const currentQ=expandAiQuery(question);
   const tokens=q.split(" ").filter(x=>x.length>=2);
   const target=aiChatPriceFromText(question) || aiChatPriceFromText(recentUserContext);
   const memoryLookup=target>0||/\b(tu van|goi y|may nao|con nao|mau nao|re hon|choi game|chup anh|pin trau|ram|rom|bo nho|dung luong|64|128|256|512|1024|1tb)\b/.test(q)||/\d+\s*[/+]\s*\d+/.test(contextText);
@@ -4449,7 +4465,7 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
     const stockQty=Math.max(0,Number(webVariant?.onHand||0));
     const inStock=Boolean(webVariant && stockQty>0);
     const name=String(group.name||"");
-    const normalized=normalizeSearchText(name);
+    const normalized=expandAiQuery(name);
     let score=0;
 
     for(const t of tokens){
