@@ -1347,7 +1347,14 @@ function groupItems(items){
       if(Array.isArray(def?.images) && def.images.length) group.images=def.images;
     }
   }
-  return groups.sort((a,b)=>a.name.localeCompare(b.name,"vi"));
+  return groups.sort((a,b)=>{
+    const cmp=a.name.localeCompare(b.name,"vi");
+    if(cmp!==0) return cmp;
+    if(a.sourceType==="used" && b.sourceType==="used"){
+      return Number(a.items?.[0]?.price||0)-Number(b.items?.[0]?.price||0);
+    }
+    return 0;
+  });
 }
 
 // V970: retry alternate images before showing a placeholder.
@@ -2346,7 +2353,8 @@ function appendCards45(groups,target,home){
     body.append(title);
     showCondition34(body,defaultVariant||variants[0]);
     if(document.body.classList.contains('shop-used') && defaultVariant){
-      const details=[defaultVariant.memory,defaultVariant.color].map(v=>String(v||'').trim()).filter(v=>v && !/^(mặc định|khác|chưa rõ|-)$/i.test(v));
+      const cond=defaultVariant.usedData?.condition || group.usedData?.condition || "";
+      const details=[defaultVariant.memory,defaultVariant.color,cond].map(v=>String(v||'').trim()).filter(v=>v && !/^(mặc định|khác|chưa rõ|-)$/i.test(v));
       if(details.length){
         const info=document.createElement('div');
         info.className='used-variant';
@@ -2567,8 +2575,19 @@ function slugifyProductName(text=""){
     .replace(/^-+|-+$/g,"");
 }
 
-function productUrl(groupName=""){
-  return "/san-pham/" + slugifyProductName(groupName);
+function groupSlug(group){
+  if(!group) return "";
+  if(typeof group === "string") return slugifyProductName(group);
+  const base=slugifyProductName(group.name || "");
+  if(group.sourceType==="used" && group.usedItemId){
+    const uid=slugifyProductName(group.usedItemId);
+    if(uid) return `${base}--${uid}`;
+  }
+  return base;
+}
+
+function productUrl(groupOrName=""){
+  return "/san-pham/" + groupSlug(groupOrName);
 }
 
 function currentProductSlug(){
@@ -2580,7 +2599,7 @@ function findGroupBySlug(slug){
   if(!slug || !PRODUCTS.length) return null;
 
   const groups=groupItems(catalog45());
-  return groups.find(g=>slugifyProductName(g.name)===slug) || null;
+  return groups.find(g=>groupSlug(g)===slug) || groups.find(g=>slugifyProductName(g.name)===slug) || null;
 }
 
 function openProductFromUrl(){
@@ -2609,10 +2628,11 @@ function openInlineProductDetail(group,initialVariant,options={}){
 if(!inlineProductDetail) return;
 
   if(options.updateUrl !== false){
-    const url=productUrl(group.name);
+    const slug=groupSlug(group);
+    const url=productUrl(group);
     if(location.pathname !== url){
       history.pushState(
-        {view:"detail", slug:slugifyProductName(group.name)},
+        {view:"detail", slug},
         "",
         url
       );
@@ -2823,7 +2843,7 @@ if(!inlineProductDetail) return;
   const copyLabel=copy.querySelector('span');
   let feedbackTimer;
   copy.onclick=async()=>{
-    const url=new URL(productUrl(group.name),location.origin).href;
+    const url=new URL(productUrl(group),location.origin).href;
     try{
       await navigator.clipboard.writeText(url);
       copyLabel.textContent='Đã chép';
@@ -3329,14 +3349,18 @@ window.addEventListener("popstate",()=>{
 
 
 function usedPublicToProducts(items){
-  return (Array.isArray(items)?items:[]).map(x=>{
+  const seenIds=new Set();
+  return (Array.isArray(items)?items:[]).map((x,idx)=>{
+    let uid=String(x.id||`row_${idx+1}`);
+    if(seenIds.has(uid)) uid=`${uid}_${idx+1}`;
+    seenIds.add(uid);
     const attrs=[{name:"Dung lượng",value:x.memory||""},{name:"Màu",value:x.color||""},{name:"ROM",value:x.rom||""},{name:"Tình trạng",value:x.condition||""},{name:"Pin",value:x.battery||""}].filter(v=>v.value);
     const usedData={condition:x.condition||"",rom:x.rom||"",battery:x.battery||"",warranty:x.warranty||"",accessories:x.accessories||"",note:x.note||"",status:x.status||"available"};
     const images=sddImageUrls(x.images);
     const image=images[0]||"";
-    return {id:`used-${x.id}`,code:`USED-${x.id}`,name:x.name||"Máy cũ",brand:canonicalBrand(x.brand)||detectBrand(x.name||""),categoryName:"Máy cũ",rootCategoryName:"Máy cũ",
-      sourceType:"used",usedItemId:x.id,basePrice:Number(x.price||0),image,images,attributes:attrs,usedData,
-      variants:[{id:`used-${x.id}`,code:`USED-${x.id}`,name:x.name||"Máy cũ",price:Number(x.price||0),onHand:x.status==="sold"?0:1,image,images,attributes:attrs,usedData}]};
+    return {id:`used-${uid}`,code:`USED-${uid}`,name:x.name||"Máy cũ",brand:canonicalBrand(x.brand)||detectBrand(x.name||""),categoryName:"Máy cũ",rootCategoryName:"Máy cũ",
+      sourceType:"used",usedItemId:uid,basePrice:Number(x.price||0),image,images,attributes:attrs,usedData,
+      variants:[{id:`used-${uid}`,code:`USED-${uid}`,name:x.name||"Máy cũ",price:Number(x.price||0),onHand:x.status==="sold"?0:1,image,images,attributes:attrs,usedData}]};
   });
 }
 async function loadUsedPublicProducts(){
