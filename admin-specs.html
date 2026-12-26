@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V135.6";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9539,7 +9539,10 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <span class="shortcut-icon">⌕</span><span>SEO & Google</span>
     </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="footer">
-      <span class="shortcut-icon">▤</span><span>Quản lý Footer</span><b>Mới</b>
+      <span class="shortcut-icon">▤</span><span>Quản lý Footer</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="fbAutopost">
+      <span class="shortcut-icon">📣</span><span>Đăng bài Facebook</span><b>Mới</b>
     </button>
   </div>
 
@@ -9553,14 +9556,15 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V135.6" title="Lịch sử cập nhật"><b>V135.6</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136" title="Lịch sử cập nhật"><b>V136</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
+        <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
         <p><b>V135.6</b> Chặn triệt để lỗi AI tự bịa máy cũ không có trong shop (VD: hỏi "Máy cũ gaming" bịa ra Poco X5/X6): tự động nạp cả danh sách Máy cũ Google Sheet vào bộ nhớ AI, bật nhận diện câu hỏi máy cũ/gaming/chụp ảnh/pin trâu và ưu tiên xếp đúng máy cũ chơi game đang có sẵn (Redmi K40 Gaming, Turbo 4 Pro, K90 Max...) lên đầu.</p>
         <p><b>V135.5</b> Gỡ giới hạn 120 sản phẩm cũ trong AI Chat (nâng lên 500 mẫu) để AI nạp đầy đủ 100% toàn bộ kho KiotViet kể cả các dòng Vivo &amp; Xiaomi ở cuối bảng chữ cái (như Xiaomi 17 Pro, Xiaomi 18 Pro Max, Vivo X300/X500), đồng thời đồng bộ chuẩn hóa gõ tắt ngay từ khung chat ngoài website.</p>
         <p><b>V135.4</b> Sửa lỗi AI báo không có hàng dù shop đang còn máy khi khách gõ tắt/viết liền (VD: mi17pro, k90promax, x300pro, findx9pro, ip12pro): tự chuẩn hóa tên viết tắt và ưu tiên xếp đúng các máy khớp nhất lên đầu danh sách gửi AI (30 mẫu) thay vì cắt 18 mẫu đầu theo bảng chữ cái.</p>
         <p><b>V135.3</b> Trang Máy cũ (/may-cu) hiển thị trung thực theo từng máy: máy nào chưa tải ảnh thực tế sẽ để "Chưa có ảnh", không tự mượn ảnh máy khác và không chèn ảnh minh họa máy mới.</p>
-        <p><b>V135.2</b> Sửa lỗi gộp chung máy cũ cùng tên trên trang Máy cũ (/may-cu): mỗi máy trên Google Sheet giữ mã ID riêng theo IMEI/dòng, không bị gộp đè nhau khi có tình trạng ngoại hình và giá bán khác nhau; hiển thị rõ tình trạng (Máy đẹp / Xước nhẹ / Xước nhiều) ngay trên thẻ và cấp link chia sẻ riêng cho từng máy.</p>
+
 
 
 
@@ -9610,7 +9614,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V135.6</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9620,7 +9624,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V135.6</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -11438,6 +11442,7 @@ body.used-image-modal-open{overflow:hidden}
   <iframe id="labelPrintFrame" title="In tem điện thoại" loading="lazy" style="width:100%;min-height:calc(100vh - 170px);height:calc(100dvh - 126px);border:0;border-radius:14px;background:transparent;display:block" referrerpolicy="same-origin"></iframe>
 </section>
 <section id="inventoryCard" class="panel kv133-studio" data-panel="inventory" style="display:none"></section>
+<section id="fbAutopostCard" class="panel fb136-studio" data-panel="fbAutopost" style="display:none"></section>
 </main>
 
 
@@ -11692,6 +11697,7 @@ function setLoggedIn(value){
     if(orderVisibilityCard) orderVisibilityCard.style.display="none";
     const footerCard=document.getElementById("footerCard"); if(footerCard) footerCard.style.display="none";
     const inventoryCard=document.getElementById("inventoryCard"); if(inventoryCard){ inventoryCard.style.display="none"; inventoryCard.classList.remove("active"); }
+    const fbAutopostCard=document.getElementById("fbAutopostCard"); if(fbAutopostCard){ fbAutopostCard.style.display="none"; fbAutopostCard.classList.remove("active"); }
 
     adminCard.classList.remove("active");
     analyticsCard.classList.add("active");
@@ -11718,6 +11724,7 @@ function setLoggedIn(value){
     if(orderVisibilityCard) orderVisibilityCard.style.display="none";
     const footerCard=document.getElementById("footerCard"); if(footerCard) footerCard.style.display="none";
     const inventoryCard=document.getElementById("inventoryCard"); if(inventoryCard){ inventoryCard.style.display="none"; inventoryCard.classList.remove("active"); }
+    const fbAutopostCard=document.getElementById("fbAutopostCard"); if(fbAutopostCard){ fbAutopostCard.style.display="none"; fbAutopostCard.classList.remove("active"); }
     loginCard.classList.remove("hidden");
   }
 }
@@ -13712,6 +13719,13 @@ adminTabs.addEventListener("click",e=>{
     invPage.classList.toggle('active',active);
     if(active) invPage.dispatchEvent(new Event('open-inventory'));
   }
+  const fbPage=document.getElementById('fbAutopostCard');
+  if(fbPage){
+    const active=tab==='fbAutopost';
+    fbPage.style.display=active?'block':'none';
+    fbPage.classList.toggle('active',active);
+    if(active) fbPage.dispatchEvent(new Event('open-fb-autopost'));
+  }
   const pricePage=document.getElementById('priceEditorCard');
   if(pricePage){
     const active=tab==='priceEditor';
@@ -15586,6 +15600,7 @@ const ADMIN_PAGE_META={
   priceEditor:["Tùy chỉnh bảng giá","Chỉnh tên, màu sắc và thứ tự máy trên bảng giá A4"],
   invoicePrint:["In hóa đơn bảo hành","Chọn máy từ danh sách, lập phiếu và in A4"],
   orderVisibility:["Sản phẩm theo yêu cầu","Quản lý sản phẩm khách có thể đặt theo yêu cầu"],
+  fbAutopost:["Đăng bài Facebook","Lên lịch 3 bài/ngày, tạo content AI & đường dẫn thư mục ảnh cho Skydive"],
 
 };
 
@@ -28104,6 +28119,956 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     if(e.target.closest('[data-go-tab="accessories"], [data-tab="accessories"]')){
       setTimeout(() => { if(!state.loaded && !state.loading) loadAnalysis(); }, 180);
     }
+  });
+})();
+</script>
+
+
+
+<!-- V136 FACEBOOK AUTO POST STUDIO (SKYDIVE + FANPAGE) -->
+<style id="v136-fb-autopost-styles">
+#fbAutopostCard.fb136-studio{
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;
+  color:#0f172a;font-family:inherit;
+}
+#fbAutopostCard *{box-sizing:border-box}
+#fbAutopostCard .fb-kpis{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px;
+}
+#fbAutopostCard .fb-kpi{
+  background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 12px rgba(15,23,42,.03);
+}
+#fbAutopostCard .fb-kpi-lbl{font-size:12px;font-weight:700;color:#64748b;display:flex;justify-content:space-between}
+#fbAutopostCard .fb-kpi-val{font-size:24px;font-weight:800;color:#0f2440;line-height:1.15}
+#fbAutopostCard .fb-kpi-sub{font-size:11.5px;color:#64748b}
+
+#fbAutopostCard .fb-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:6px;
+  background:#f1f5f9;border:1px solid #e2e8f0;border-radius:13px;
+}
+#fbAutopostCard .fb-tab-btn{
+  flex:1 1 180px;min-height:39px!important;padding:0 14px!important;border:0!important;border-radius:10px!important;
+  background:transparent!important;color:#475569!important;font-size:13.5px!important;font-weight:700!important;
+  cursor:pointer!important;transition:all .14s!important;
+}
+#fbAutopostCard .fb-tab-btn:hover{color:#0f2440!important;background:rgba(255,255,255,.65)!important}
+#fbAutopostCard .fb-tab-btn.active{background:#0f2440!important;color:#fff!important;box-shadow:0 4px 12px rgba(15,36,64,.18)!important}
+
+#fbAutopostCard .fb-card{
+  background:#fff;border:1px solid #e2e8f0;border-radius:15px;overflow:hidden;
+  box-shadow:0 4px 18px rgba(15,23,42,.04);margin-bottom:14px;
+}
+#fbAutopostCard .fb-bar{
+  padding:13px 16px;border-bottom:1px solid #edf2f7;background:#fafcff;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+#fbAutopostCard .fb-bar-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#fbAutopostCard .fb-btn{
+  min-height:36px!important;padding:0 13px!important;border-radius:9px!important;
+  border:1px solid #d5e0ec!important;background:#fff!important;color:#1e293b!important;
+  font-size:12.5px!important;font-weight:700!important;cursor:pointer!important;white-space:nowrap!important;
+}
+#fbAutopostCard .fb-btn:hover{background:#f8fafc!important;border-color:#94a3b8!important}
+#fbAutopostCard .fb-btn:disabled{opacity:.55!important;cursor:default!important}
+#fbAutopostCard .fb-btn-orange{background:#f46109!important;border-color:#f46109!important;color:#fff!important}
+#fbAutopostCard .fb-btn-orange:hover{background:#dc5304!important}
+#fbAutopostCard .fb-btn-navy{background:#0f2440!important;border-color:#0f2440!important;color:#fff!important}
+#fbAutopostCard .fb-btn-green{background:#059669!important;border-color:#059669!important;color:#fff!important}
+#fbAutopostCard .fb-btn-danger{color:#b91c1c!important;border-color:#fecaca!important;background:#fff5f5!important}
+
+#fbAutopostCard .fb-input,
+#fbAutopostCard .fb-select,
+#fbAutopostCard .fb-textarea{
+  border-radius:9px!important;border:1px solid #cbd5e1!important;background:#fff!important;
+  color:#0f172a!important;font:inherit!important;font-size:13px!important;outline:0!important;
+}
+#fbAutopostCard .fb-input,
+#fbAutopostCard .fb-select{min-height:36px!important;padding:0 11px!important}
+#fbAutopostCard .fb-textarea{width:100%;padding:10px 12px!important;line-height:1.5!important;resize:vertical!important}
+#fbAutopostCard .fb-input:focus,#fbAutopostCard .fb-textarea:focus{border-color:#f46109!important;box-shadow:0 0 0 3px rgba(244,97,9,.1)!important}
+
+/* Queue Post Cards */
+#fbAutopostCard .fb-queue-list{padding:15px;display:flex;flex-direction:column;gap:14px}
+#fbAutopostCard .fb-post{
+  border:1px solid #e2e8f0;border-radius:14px;padding:15px;background:#fff;
+  transition:border-color .14s;
+}
+#fbAutopostCard .fb-post.st-posted{border-color:#a7f3d0;background:#f7fef9}
+#fbAutopostCard .fb-post.st-error{border-color:#fecaca;background:#fffafa}
+#fbAutopostCard .fb-post-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;
+}
+#fbAutopostCard .fb-post-info{display:flex;align-items:center;gap:12px;min-width:0}
+#fbAutopostCard .fb-thumb{width:52px;height:52px;border-radius:10px;object-fit:contain;border:1px solid #e2e8f0;background:#fff;flex:none}
+#fbAutopostCard .fb-post-title{font-size:15.5px;font-weight:800;color:#0f2440;line-height:1.25}
+#fbAutopostCard .fb-post-meta{font-size:12.5px;color:#64748b;margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#fbAutopostCard .fb-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;
+}
+#fbAutopostCard .fb-pill-ready{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+#fbAutopostCard .fb-pill-posted{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+#fbAutopostCard .fb-pill-draft{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
+#fbAutopostCard .fb-pill-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
+#fbAutopostCard .fb-post-grid{display:grid;grid-template-columns:1fr;gap:10px}
+#fbAutopostCard .fb-field-lbl{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#fbAutopostCard .fb-path-row{display:flex;gap:8px;align-items:center}
+#fbAutopostCard .fb-path-row input{flex:1;font-family:Consolas,monospace!important;font-size:12.5px!important}
+#fbAutopostCard .fb-post-foot{
+  margin-top:12px;padding-top:10px;border-top:1px solid #edf2f7;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+
+/* Skydive Prompt Banner */
+#fbAutopostCard .fb-skydive-box{
+  margin:0 15px 15px;padding:13px 15px;border-radius:12px;
+  background:#0f2440;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+#fbAutopostCard .fb-skydive-box strong{color:#fff;font-size:13.5px;display:block;margin-bottom:3px}
+#fbAutopostCard .fb-skydive-box small{font-size:12px;color:#94a3b8;line-height:1.45;display:block;max-width:780px}
+
+/* Tables & Settings */
+#fbAutopostCard table.fb-table{width:100%;border-collapse:collapse;font-size:13px}
+#fbAutopostCard table.fb-table th{
+  background:#f1f5f9;color:#1e293b;font-size:12px;font-weight:800;padding:10px 12px;text-align:left;border-bottom:1px solid #e2e8f0;
+}
+#fbAutopostCard table.fb-table td{padding:9px 12px;border-bottom:1px solid #edf2f7;vertical-align:middle}
+#fbAutopostCard .fb-form-grid{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#fbAutopostCard .fb-form-full{grid-column:1 / -1}
+
+@media(max-width:960px){
+  #fbAutopostCard .fb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #fbAutopostCard .fb-form-grid{grid-template-columns:1fr}
+}
+</style>
+
+<script id="v136-fb-autopost-controller">
+(function(){
+  const host = document.getElementById("fbAutopostCard");
+  if (!host || host.dataset.v136Init === "1") return;
+  host.dataset.v136Init = "1";
+
+  const API_URL = "/api/admin/ai-knowledge";
+
+  const state = {
+    loaded: false,
+    loading: false,
+    generatingAll: false,
+    tab: "queue", // queue | folders | settings
+    settings: {
+      rootFolder: "D:\\SIÊU DI ĐỘNG\\ẢNH SẢN PHẨM",
+      postsPerDay: 3,
+      timeSlots: ["08:30", "12:00", "19:00"],
+      cooldownDays: 7,
+      pageName: "Siêu Di Động",
+      hotline: "0353 105 423",
+      address: "Quy Nhơn, Bình Định",
+      websiteUrl: "https://sieudidong.vn",
+      stylePrompt: "",
+      hashtags: "#SieuDiDong #QuyNhon #DienThoaiAndroid",
+      folderOverrides: {},
+      fbPageId: "",
+      fbAccessToken: ""
+    },
+    queue: [],
+    history: [],
+    catalog: [], // live in-stock models from /api/products + /api/used-products
+    folderSearch: ""
+  };
+
+  function esc(v){
+    return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function fold(s){
+    return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"d").toLowerCase();
+  }
+  function todayIso(){
+    const d = new Date(Date.now() + 7 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+  function fmtMoney(n){
+    const num = Number(n || 0);
+    return num > 0 ? new Intl.NumberFormat("vi-VN").format(num) + " đ" : "Liên hệ";
+  }
+  function cleanModelName(raw){
+    return String(raw || "")
+      .replace(/\s*\([^)]*\)/g, " ")
+      .split(/\s+-\s+/)[0]
+      .replace(/\b(?:Chính hãng|Tiếng Việt|Full Kit|Fullbox|5G)\b/gi, " ")
+      .replace(/\b\d{1,2}\s*\/\s*(?:64|128|256|512|1T|1TB)\b/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function safeFolderSegment(name){
+    return String(name || "May").replace(/[<>:"/\\|?*]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function defaultFolderFor(model){
+    const override = state.settings.folderOverrides?.[model.key];
+    if (override) return override;
+    const root = String(state.settings.rootFolder || "D:\\SIÊU DI ĐỘNG\\ẢNH SẢN PHẨM").replace(/[\\/]+$/, "");
+    return `${root}\\${safeFolderSegment(model.name)}`;
+  }
+  function toast(msg, type="success"){
+    if (typeof window.showToast === "function") { try { window.showToast(msg, type); return; } catch (_) {} }
+    alert(msg);
+  }
+  async function copyText(text, okMsg){
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(okMsg || "✓ Đã sao chép!");
+    } catch (_) {
+      window.prompt("Sao chép nội dung bên dưới:", text);
+    }
+  }
+
+  async function apiGet(fbOp = "state"){
+    const r = await fetch(`${API_URL}?fbOp=${encodeURIComponent(fbOp)}&_=${Date.now()}`, { cache: "no-store", credentials: "same-origin" });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+    return d;
+  }
+  async function apiPost(fbOp, payload){
+    const r = await fetch(`${API_URL}?fbOp=${encodeURIComponent(fbOp)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ fbOp, ...(payload || {}) })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+    return d;
+  }
+
+  async function loadAll(){
+    state.loading = true;
+    render();
+    try {
+      const [fbRes, prodRes, usedRes] = await Promise.all([
+        apiGet("state"),
+        fetch("/api/products", { cache: "no-store" }).then(r => r.json()).catch(() => ({ products: [] })),
+        fetch("/api/used-products", { cache: "no-store" }).then(r => r.json()).catch(() => ({ items: [] }))
+      ]);
+      if (fbRes.settings) state.settings = fbRes.settings;
+      state.queue = Array.isArray(fbRes.queue) ? fbRes.queue : [];
+      state.history = Array.isArray(fbRes.history) ? fbRes.history : [];
+
+      // Build live in-stock model catalog
+      const map = new Map();
+      for (const p of (Array.isArray(prodRes.products) ? prodRes.products : [])) {
+        const cat = fold(p.categoryName || p.rootCategoryName || "");
+        if (/phu kien/.test(cat)) continue;
+        const vars = Array.isArray(p.variants) && p.variants.length ? p.variants : [];
+        const inStockVars = vars.filter(v => Number(v.onHand || 0) > 0);
+        const stockQty = inStockVars.reduce((s, v) => s + Math.max(0, Number(v.onHand || 0)), 0);
+        if (stockQty <= 0) continue;
+
+        const name = cleanModelName(p.name || "");
+        const key = fold(name).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+        if (!name || !key) continue;
+
+        const prices = inStockVars.map(v => Number(v.price || 0)).filter(n => n > 0);
+        const minP = prices.length ? Math.min(...prices) : Number(p.basePrice || 0);
+        const maxP = prices.length ? Math.max(...prices) : minP;
+        const varSummary = inStockVars
+          .slice(0, 4)
+          .map(v => {
+            const parts = (v.attributes || []).map(a => a.value).filter(Boolean);
+            return parts.length ? parts.join("/") : "";
+          })
+          .filter(Boolean);
+
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name,
+            brand: p.brand || "",
+            sourceType: /like new/i.test(p.name || "") ? "used" : "new",
+            minPrice: minP,
+            maxPrice: maxP,
+            stockQty,
+            image: p.image || inStockVars[0]?.image || "",
+            variants: varSummary
+          });
+        } else {
+          const ex = map.get(key);
+          ex.stockQty += stockQty;
+          if (minP > 0 && (!ex.minPrice || minP < ex.minPrice)) ex.minPrice = minP;
+          if (maxP > ex.maxPrice) ex.maxPrice = maxP;
+          ex.variants = [...new Set([...ex.variants, ...varSummary])].slice(0, 6);
+        }
+      }
+
+      // Include available used phones from Google Sheet
+      for (const u of (Array.isArray(usedRes.items) ? usedRes.items : [])) {
+        if (u.status === "sold" || !Number(u.price || 0)) continue;
+        const name = `${String(u.name || "").trim()} (Máy cũ)`;
+        const key = fold(name).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+        if (!key) continue;
+        const info = [u.memory, u.color, u.condition].filter(Boolean).join(" · ");
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name,
+            brand: u.brand || "",
+            sourceType: "used",
+            minPrice: Number(u.price || 0),
+            maxPrice: Number(u.price || 0),
+            stockQty: 1,
+            image: (u.images || [])[0] || "",
+            variants: info ? [info] : []
+          });
+        } else {
+          const ex = map.get(key);
+          ex.stockQty += 1;
+          ex.minPrice = Math.min(ex.minPrice, Number(u.price || 0));
+          ex.maxPrice = Math.max(ex.maxPrice, Number(u.price || 0));
+          if (info) ex.variants = [...new Set([...ex.variants, info])].slice(0, 6);
+        }
+      }
+
+      state.catalog = [...map.values()].sort((a, b) => (b.stockQty - a.stockQty) || a.name.localeCompare(b.name, "vi"));
+      state.loaded = true;
+    } catch (err) {
+      toast("Không tải được dữ liệu Đăng bài Facebook: " + (err?.message || err), "error");
+    } finally {
+      state.loading = false;
+      render();
+    }
+  }
+
+  function recentPostedKeys(){
+    const days = Math.max(0, Number(state.settings.cooldownDays ?? 7));
+    const cutoff = Date.now() - days * 86400 * 1000;
+    const set = new Set();
+    for (const h of state.history) {
+      const ts = Date.parse(h.postedAt || h.date || "");
+      if (!Number.isNaN(ts) && ts >= cutoff && h.modelKey) set.add(h.modelKey);
+    }
+    return set;
+  }
+
+  function priceTextOf(m){
+    if (!m.minPrice) return "Liên hệ";
+    if (m.maxPrice && m.maxPrice !== m.minPrice) return `${fmtMoney(m.minPrice)} – ${fmtMoney(m.maxPrice)}`;
+    return fmtMoney(m.minPrice);
+  }
+
+  function buildSkydiveCommand(){
+    const today = todayIso();
+    const ready = state.queue.filter(q => q.date === today && q.status === "ready");
+    const list = ready.length ? ready : state.queue.filter(q => q.status === "ready").slice(0, state.settings.postsPerDay || 3);
+    const summary = list.length
+      ? list.map((x, i) => `${i + 1}. [${x.slot}] ${x.modelName} (${x.priceText}) — Thư mục ảnh: ${x.folderPath}`).join("\n")
+      : "(Chưa có bài sẵn sàng — hãy bấm Tự tạo lịch hôm nay trong Admin trước)";
+    return [
+      `Vào trang quản trị https://sieudidong.vn/admin, mở mục "Đăng bài Facebook" ở thanh menu bên trái.`,
+      `Lấy ${list.length || state.settings.postsPerDay || 3} bài đang ở trạng thái "Sẵn sàng đăng" trong Hàng đợi hôm nay (${today}):`,
+      summary,
+      `Với từng bài: copy chính xác "Nội dung bài đăng (AI)" và chọn ảnh trong đúng "Đường dẫn thư mục ảnh" tương ứng để đăng lên Fanpage "${state.settings.pageName}".`,
+      `Kiểm tra đúng tên máy, giá bán và hình ảnh trước khi bấm Đăng. Sau khi đăng thành công từng bài, quay lại trang admin bấm nút "Đánh dấu đã đăng" và dán link bài Facebook vừa đăng. Không đăng lại bài đã ở trạng thái "Đã đăng".`
+    ].join("\n\n");
+  }
+
+  async function autoBuildDailyQueue(){
+    if (!state.catalog.length) { toast("Chưa có sản phẩm còn hàng từ kho.", "error"); return; }
+    state.generatingAll = true;
+    render();
+    try {
+      const today = todayIso();
+      const count = Math.min(6, Math.max(1, Number(state.settings.postsPerDay || 3)));
+      const slots = state.settings.timeSlots?.length ? state.settings.timeSlots : ["08:30", "12:00", "19:00"];
+      const blocked = recentPostedKeys();
+      // Also avoid duplicating already-queued items today
+      const todayExisting = state.queue.filter(q => q.date === today);
+      for (const q of todayExisting) if (q.modelKey) blocked.add(q.modelKey);
+
+      const need = Math.max(0, count - todayExisting.length);
+      if (need <= 0) {
+        toast(`Hôm nay (${today}) đã có đủ ${todayExisting.length} bài trong hàng đợi!`, "info");
+        return;
+      }
+
+      // Prefer models not posted in cooldownDays; fallback to remaining in-stock if all posted
+      let pool = state.catalog.filter(m => !blocked.has(m.key));
+      if (pool.length < need) pool = state.catalog.filter(m => !todayExisting.some(x => x.modelKey === m.key));
+
+      // Mix brands so the 3 daily posts are diverse
+      const picked = [];
+      const usedBrands = new Set();
+      for (const m of pool) {
+        if (picked.length >= need) break;
+        const b = fold(m.brand || m.name.split(" ")[0]);
+        if (!usedBrands.has(b) || pool.length <= need) {
+          picked.push(m);
+          usedBrands.add(b);
+        }
+      }
+      for (const m of pool) {
+        if (picked.length >= need) break;
+        if (!picked.includes(m)) picked.push(m);
+      }
+
+      const newItems = [];
+      for (let i = 0; i < picked.length; i++) {
+        const m = picked[i];
+        const slot = slots[(todayExisting.length + i) % slots.length] || "12:00";
+        const draft = {
+          id: `fb_${Date.now().toString(36)}_${i}_${Math.random().toString(36).slice(2, 5)}`,
+          date: today,
+          slot,
+          modelKey: m.key,
+          modelName: m.name,
+          brand: m.brand,
+          sourceType: m.sourceType,
+          priceText: priceTextOf(m),
+          stockQty: m.stockQty,
+          variantSummary: m.variants.join(", "),
+          image: m.image,
+          folderPath: defaultFolderFor(m),
+          caption: "",
+          status: "ready",
+          variationCount: 1
+        };
+        try {
+          const gen = await apiPost("generate-caption", { item: draft });
+          draft.caption = gen.caption || "";
+        } catch (_) {}
+        newItems.push(draft);
+      }
+
+      const nextQueue = [...newItems, ...state.queue];
+      const saved = await apiPost("save-queue", { queue: nextQueue });
+      state.queue = saved.queue || nextQueue;
+      toast(`✓ Đã tạo xong ${newItems.length} bài đăng kèm content AI cho hôm nay!`);
+    } catch (err) {
+      toast("Lỗi tạo lịch đăng: " + (err?.message || err), "error");
+    } finally {
+      state.generatingAll = false;
+      render();
+    }
+  }
+
+  async function addManualModel(modelKey){
+    const m = state.catalog.find(x => x.key === modelKey);
+    if (!m) return;
+    const today = todayIso();
+    const slots = state.settings.timeSlots || ["08:30", "12:00", "19:00"];
+    const todayCount = state.queue.filter(q => q.date === today).length;
+    const draft = {
+      id: `fb_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      date: today,
+      slot: slots[todayCount % slots.length] || "19:00",
+      modelKey: m.key,
+      modelName: m.name,
+      brand: m.brand,
+      sourceType: m.sourceType,
+      priceText: priceTextOf(m),
+      stockQty: m.stockQty,
+      variantSummary: m.variants.join(", "),
+      image: m.image,
+      folderPath: defaultFolderFor(m),
+      caption: "Đang viết content bằng AI...",
+      status: "ready",
+      variationCount: 1
+    };
+    state.queue = [draft, ...state.queue];
+    render();
+    try {
+      const gen = await apiPost("generate-caption", { item: draft });
+      draft.caption = gen.caption || "";
+      const saved = await apiPost("save-queue", { queue: state.queue });
+      state.queue = saved.queue || state.queue;
+      toast(`✓ Đã thêm ${m.name} vào hàng đợi đăng bài!`);
+    } catch (err) {
+      toast(err.message || "Lỗi thêm bài", "error");
+    }
+    render();
+  }
+
+  function renderQueueTab(){
+    const today = todayIso();
+    const todayItems = state.queue.filter(q => q.date === today);
+    const otherItems = state.queue.filter(q => q.date !== today);
+    const ordered = [...todayItems, ...otherItems];
+
+    return `
+      <div class="fb-card">
+        <div class="fb-bar">
+          <div class="fb-bar-group">
+            <button type="button" class="fb-btn fb-btn-orange" id="fbAutoGenBtn" ${state.generatingAll ? "disabled" : ""}>
+              ${state.generatingAll ? "⏳ AI đang chọn máy & viết bài..." : `⚡ Tự tạo lịch ${state.settings.postsPerDay || 3} bài hôm nay`}
+            </button>
+            <select class="fb-select" id="fbAddSelect" style="max-width:260px">
+              <option value="">＋ Thêm máy còn hàng thủ công...</option>
+              ${state.catalog.map(m => `<option value="${esc(m.key)}">${esc(m.name)} (${esc(priceTextOf(m))} · Còn ${m.stockQty})</option>`).join("")}
+            </select>
+          </div>
+          <div class="fb-bar-group">
+            <button type="button" class="fb-btn fb-btn-navy" id="fbCopySkydiveBtn">🤖 Copy câu lệnh cho Skydive</button>
+            <button type="button" class="fb-btn" id="fbRefreshBtn">↻ Đồng bộ kho</button>
+          </div>
+        </div>
+
+        <div class="fb-queue-list">
+          ${ordered.length ? ordered.map((item, idx) => {
+            const stCls = item.status === "posted" ? "fb-pill-posted" : item.status === "error" ? "fb-pill-error" : item.status === "draft" ? "fb-pill-draft" : "fb-pill-ready";
+            const stLabel = item.status === "posted" ? "✓ Đã đăng" : item.status === "error" ? "✕ Lỗi đăng" : item.status === "draft" ? "Nháp" : "● Sẵn sàng đăng";
+            return `
+              <article class="fb-post st-${esc(item.status)}" data-fb-post-id="${esc(item.id)}">
+                <div class="fb-post-head">
+                  <div class="fb-post-info">
+                    ${item.image ? `<img class="fb-thumb" src="${esc(item.image)}" alt="" referrerpolicy="no-referrer">` : `<div class="fb-thumb"></div>`}
+                    <div>
+                      <div class="fb-post-title">Bài #${idx + 1}: ${esc(item.modelName)}</div>
+                      <div class="fb-post-meta">
+                        <span>📅 ${esc(item.date)}</span>
+                        <span>⏰ <input type="text" class="fb-input" data-fb-slot="${esc(item.id)}" value="${esc(item.slot)}" style="width:74px;min-height:26px!important;padding:0 7px!important;font-size:12px!important"></span>
+                        <strong style="color:#f46109">${esc(item.priceText)}</strong>
+                        <span>· Tồn kho: <b>${item.stockQty}</b></span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="fb-pill ${stCls}">${stLabel}</span>
+                </div>
+
+                <div class="fb-post-grid">
+                  <div>
+                    <div class="fb-field-lbl">
+                      <span>📁 Đường dẫn thư mục ảnh trên máy tính (Skydive lấy ảnh từ đây)</span>
+                      <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy đường dẫn</button>
+                    </div>
+                    <div class="fb-path-row">
+                      <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(item.folderPath)}">
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="fb-field-lbl">
+                      <span>✍️ Nội dung bài đăng Fanpage (AI chuẩn bị sẵn)</span>
+                      <div style="display:flex;gap:6px">
+                        <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-regen="${esc(item.id)}">✨ AI viết lại</button>
+                        <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-copy-cap="${esc(item.id)}">📋 Copy nội dung</button>
+                      </div>
+                    </div>
+                    <textarea class="fb-textarea" rows="6" data-fb-cap="${esc(item.id)}">${esc(item.caption)}</textarea>
+                  </div>
+                </div>
+
+                ${item.postUrl ? `<div style="margin-top:8px;font-size:12px;color:#047857">🔗 Link bài đã đăng: <a href="${esc(item.postUrl)}" target="_blank" rel="noopener">${esc(item.postUrl)}</a></div>` : ""}
+                ${item.errorNote ? `<div style="margin-top:8px;font-size:12px;color:#b91c1c">⚠️ Ghi chú lỗi: ${esc(item.errorNote)}</div>` : ""}
+
+                <div class="fb-post-foot">
+                  <div class="fb-bar-group">
+                    <button type="button" class="fb-btn" data-fb-save-item="${esc(item.id)}">💾 Lưu sửa</button>
+                    ${item.status !== "posted" ? `<button type="button" class="fb-btn fb-btn-green" data-fb-mark-posted="${esc(item.id)}">✓ Đánh dấu đã đăng</button>` : ""}
+                    ${item.status !== "posted" ? `<button type="button" class="fb-btn" data-fb-mark-error="${esc(item.id)}">⚠️ Báo lỗi</button>` : ""}
+                  </div>
+                  <button type="button" class="fb-btn fb-btn-danger" data-fb-del="${esc(item.id)}">✕ Xóa khỏi hàng đợi</button>
+                </div>
+              </article>
+            `;
+          }).join("") : `
+            <div style="padding:36px 20px;text-align:center;color:#64748b">
+              <div style="font-size:15px;font-weight:800;color:#0f2440;margin-bottom:6px">Chưa có bài nào trong hàng đợi hôm nay</div>
+              <div style="font-size:13px;margin-bottom:14px">Bấm <b>"⚡ Tự tạo lịch ${state.settings.postsPerDay || 3} bài hôm nay"</b> để hệ thống tự chọn máy đang còn hàng (không trùng 7 ngày), gắn sẵn thư mục ảnh và dùng AI viết content ngay!</div>
+            </div>
+          `}
+        </div>
+
+        <div class="fb-skydive-box">
+          <div>
+            <strong>🤖 Câu lệnh cố định cho Skydive</strong>
+            <small>Mỗi ngày anh chỉ cần bấm "Tự tạo lịch hôm nay", kiểm tra nhanh content rồi copy câu lệnh gửi Skydive là nó tự đọc đúng bài, đúng thư mục ảnh và đăng lên Fanpage.</small>
+          </div>
+          <button type="button" class="fb-btn fb-btn-orange" id="fbCopySkydiveBtn2">📋 Copy lệnh Skydive</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFoldersTab(){
+    const q = fold(state.folderSearch);
+    const rows = state.catalog.filter(m => !q || fold(m.name + " " + m.brand).includes(q));
+    return `
+      <div class="fb-card">
+        <div class="fb-bar">
+          <div class="fb-bar-group" style="flex:1">
+            <span style="font-size:12.5px;font-weight:800;color:#334155">Thư mục gốc trên máy tính:</span>
+            <input type="text" class="fb-input" id="fbRootFolderInput" value="${esc(state.settings.rootFolder)}" style="min-width:290px;flex:1;max-width:460px;font-family:Consolas,monospace!important">
+            <button type="button" class="fb-btn fb-btn-orange" id="fbSaveRootBtn">💾 Lưu thư mục gốc</button>
+          </div>
+          <div class="fb-bar-group">
+            <input type="search" class="fb-input" id="fbFolderSearch" value="${esc(state.folderSearch)}" placeholder="Tìm dòng máy...">
+            <button type="button" class="fb-btn fb-btn-navy" id="fbCopyMkdirBtn">⚡ Copy lệnh tạo toàn bộ thư mục</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="fb-table">
+            <thead>
+              <tr>
+                <th>Dòng máy đang còn hàng (${rows.length})</th>
+                <th>Giá bán</th>
+                <th style="text-align:right">Tồn</th>
+                <th>Đường dẫn thư mục ảnh trên Windows</th>
+                <th style="text-align:right">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(m => {
+                const folder = defaultFolderFor(m);
+                return `
+                  <tr>
+                    <td><b>${esc(m.name)}</b></td>
+                    <td style="color:#f46109;font-weight:700;white-space:nowrap">${esc(priceTextOf(m))}</td>
+                    <td style="text-align:right;font-weight:800">${m.stockQty}</td>
+                    <td>
+                      <input type="text" class="fb-input" data-fb-folder-override="${esc(m.key)}" value="${esc(folder)}" style="width:100%;min-width:300px;font-family:Consolas,monospace!important;font-size:12px!important">
+                    </td>
+                    <td style="text-align:right;white-space:nowrap">
+                      <button type="button" class="fb-btn" data-fb-save-folder="${esc(m.key)}">Lưu</button>
+                      <button type="button" class="fb-btn" data-fb-copy-folder="${esc(m.key)}">📋</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSettingsTab(){
+    const s = state.settings;
+    return `
+      <div class="fb-card">
+        <div class="fb-bar">
+          <strong style="font-size:14.5px;color:#0f2440">⚙️ Cài đặt lịch đăng &amp; Phong cách AI viết bài</strong>
+          <button type="button" class="fb-btn fb-btn-orange" id="fbSaveSettingsBtn">💾 Lưu tất cả cài đặt</button>
+        </div>
+        <div class="fb-form-grid">
+          <div>
+            <div class="fb-field-lbl">Tên Fanpage Facebook</div>
+            <input type="text" class="fb-input" id="fbSetPageName" value="${esc(s.pageName)}" style="width:100%">
+          </div>
+          <div>
+            <div class="fb-field-lbl">Số bài tự tạo mỗi ngày</div>
+            <input type="number" min="1" max="10" class="fb-input" id="fbSetPostsPerDay" value="${esc(s.postsPerDay)}" style="width:100%">
+          </div>
+          <div>
+            <div class="fb-field-lbl">Khung giờ đăng mặc định (cách nhau dấu phẩy)</div>
+            <input type="text" class="fb-input" id="fbSetTimeSlots" value="${esc((s.timeSlots || []).join(", "))}" style="width:100%">
+          </div>
+          <div>
+            <div class="fb-field-lbl">Số ngày chống đăng trùng cùng dòng máy</div>
+            <input type="number" min="0" max="60" class="fb-input" id="fbSetCooldown" value="${esc(s.cooldownDays)}" style="width:100%">
+          </div>
+          <div>
+            <div class="fb-field-lbl">Hotline / Zalo chèn cuối bài</div>
+            <input type="text" class="fb-input" id="fbSetHotline" value="${esc(s.hotline)}" style="width:100%">
+          </div>
+          <div>
+            <div class="fb-field-lbl">Link Website chèn cuối bài</div>
+            <input type="text" class="fb-input" id="fbSetWebsite" value="${esc(s.websiteUrl)}" style="width:100%">
+          </div>
+          <div class="fb-form-full">
+            <div class="fb-field-lbl">Hashtag mặc định</div>
+            <input type="text" class="fb-input" id="fbSetHashtags" value="${esc(s.hashtags)}" style="width:100%">
+          </div>
+          <div class="fb-form-full">
+            <div class="fb-field-lbl">Hướng dẫn phong cách AI viết content Fanpage</div>
+            <textarea class="fb-textarea" rows="3" id="fbSetStyle">${esc(s.stylePrompt)}</textarea>
+          </div>
+          <div>
+            <div class="fb-field-lbl">Facebook Page ID (Giai đoạn 2 · Graph API · Tùy chọn)</div>
+            <input type="text" class="fb-input" id="fbSetPageId" value="${esc(s.fbPageId)}" placeholder="Để trống nếu dùng Skydive" style="width:100%">
+          </div>
+          <div>
+            <div class="fb-field-lbl">Page Access Token (Giai đoạn 2 · Graph API · Tùy chọn)</div>
+            <input type="password" class="fb-input" id="fbSetToken" value="${esc(s.fbAccessToken)}" placeholder="Để trống nếu dùng Skydive" style="width:100%">
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-card">
+        <div class="fb-bar">
+          <strong style="font-size:14.5px;color:#0f2440">🕘 Lịch sử đã đăng (${state.history.length} bài)</strong>
+          <span style="font-size:12px;color:#64748b">Các máy đã đăng trong ${s.cooldownDays} ngày gần đây sẽ tự động được bỏ qua khi tạo lịch mới</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="fb-table">
+            <thead>
+              <tr>
+                <th>Ngày / Giờ</th>
+                <th>Dòng máy</th>
+                <th>Giá lúc đăng</th>
+                <th>Link bài Facebook</th>
+                <th style="text-align:right">Xóa</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.history.length ? state.history.map(h => `
+                <tr>
+                  <td style="white-space:nowrap">${esc(h.date)} · ${esc(h.slot || "")}</td>
+                  <td><b>${esc(h.modelName)}</b></td>
+                  <td style="color:#f46109;font-weight:700">${esc(h.priceText)}</td>
+                  <td>${h.postUrl ? `<a href="${esc(h.postUrl)}" target="_blank" rel="noopener">${esc(h.postUrl)}</a>` : `<span style="color:#94a3b8">Chưa gắn link</span>`}</td>
+                  <td style="text-align:right"><button type="button" class="fb-btn fb-btn-danger" data-fb-del-hist="${esc(h.id)}">✕</button></td>
+                </tr>
+              `).join("") : `<tr><td colspan="5" style="padding:28px;text-align:center;color:#64748b">Chưa có bài đăng nào trong lịch sử.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function render(){
+    if (state.loading && !state.loaded) {
+      host.innerHTML = `<div class="fb-card" style="padding:42px;text-align:center;color:#64748b">Đang tải module Đăng bài Facebook &amp; đồng bộ kho sản phẩm...</div>`;
+      return;
+    }
+
+    const today = todayIso();
+    const todayQueue = state.queue.filter(q => q.date === today);
+    const todayPosted = todayQueue.filter(q => q.status === "posted").length;
+    const todayReady = todayQueue.filter(q => q.status === "ready").length;
+    const recentCount = recentPostedKeys().size;
+
+    host.innerHTML = `
+      <div class="fb-kpis">
+        <div class="fb-kpi">
+          <span class="fb-kpi-lbl"><span>Bài hôm nay (${today})</span><span>📅</span></span>
+          <span class="fb-kpi-val">${todayPosted} / ${Math.max(todayQueue.length, state.settings.postsPerDay || 3)}</span>
+          <span class="fb-kpi-sub">${todayReady} bài sẵn sàng đăng · ${todayPosted} đã đăng</span>
+        </div>
+        <div class="fb-kpi">
+          <span class="fb-kpi-lbl"><span>Máy đang còn hàng</span><span>📱</span></span>
+          <span class="fb-kpi-val" style="color:#047857">${state.catalog.length}</span>
+          <span class="fb-kpi-sub">Tự động lọc bỏ 100% máy hết hàng</span>
+        </div>
+        <div class="fb-kpi">
+          <span class="fb-kpi-lbl"><span>Chống trùng ${state.settings.cooldownDays} ngày</span><span>🛡️</span></span>
+          <span class="fb-kpi-val" style="color:#f46109">${recentCount}</span>
+          <span class="fb-kpi-sub">Dòng máy vừa đăng gần đây</span>
+        </div>
+        <div class="fb-kpi">
+          <span class="fb-kpi-lbl"><span>Tổng lịch sử đã đăng</span><span>📣</span></span>
+          <span class="fb-kpi-val">${state.history.length}</span>
+          <span class="fb-kpi-sub">Fanpage: ${esc(state.settings.pageName)}</span>
+        </div>
+      </div>
+
+      <div class="fb-tabs">
+        <button type="button" class="fb-tab-btn ${state.tab === "queue" ? "active" : ""}" data-fb-tab="queue">📅 Hàng đợi đăng bài (${state.queue.length})</button>
+        <button type="button" class="fb-tab-btn ${state.tab === "folders" ? "active" : ""}" data-fb-tab="folders">📁 Kho thư mục ảnh (${state.catalog.length} máy)</button>
+        <button type="button" class="fb-tab-btn ${state.tab === "settings" ? "active" : ""}" data-fb-tab="settings">⚙️ Cài đặt &amp; Lịch sử (${state.history.length})</button>
+      </div>
+
+      ${state.tab === "queue" ? renderQueueTab() : state.tab === "folders" ? renderFoldersTab() : renderSettingsTab()}
+    `;
+  }
+
+  function syncItemEditsFromDom(id){
+    const item = state.queue.find(x => x.id === id);
+    if (!item) return null;
+    const capEl = host.querySelector(`[data-fb-cap="${CSS.escape(id)}"]`);
+    const pathEl = host.querySelector(`[data-fb-path="${CSS.escape(id)}"]`);
+    const slotEl = host.querySelector(`[data-fb-slot="${CSS.escape(id)}"]`);
+    if (capEl) item.caption = capEl.value;
+    if (pathEl) item.folderPath = pathEl.value.trim();
+    if (slotEl) item.slot = slotEl.value.trim() || item.slot;
+    return item;
+  }
+
+  host.addEventListener("click", async e => {
+    const tab = e.target.closest("[data-fb-tab]")?.dataset.fbTab;
+    if (tab) { state.tab = tab; render(); return; }
+
+    if (e.target.id === "fbAutoGenBtn") { autoBuildDailyQueue(); return; }
+    if (e.target.id === "fbRefreshBtn") { loadAll(); return; }
+    if (e.target.id === "fbCopySkydiveBtn" || e.target.id === "fbCopySkydiveBtn2") {
+      copyText(buildSkydiveCommand(), "✓ Đã copy câu lệnh chuẩn cho Skydive!");
+      return;
+    }
+
+    const copyPathId = e.target.closest("[data-fb-copy-path]")?.dataset.fbCopyPath;
+    if (copyPathId) {
+      const it = syncItemEditsFromDom(copyPathId);
+      if (it) copyText(it.folderPath, "✓ Đã copy đường dẫn thư mục ảnh!");
+      return;
+    }
+
+    const copyCapId = e.target.closest("[data-fb-copy-cap]")?.dataset.fbCopyCap;
+    if (copyCapId) {
+      const it = syncItemEditsFromDom(copyCapId);
+      if (it) copyText(it.caption, "✓ Đã copy nội dung bài đăng!");
+      return;
+    }
+
+    const regenId = e.target.closest("[data-fb-regen]")?.dataset.fbRegen;
+    if (regenId) {
+      const btn = e.target.closest("[data-fb-regen]");
+      const it = syncItemEditsFromDom(regenId);
+      if (!it) return;
+      btn.disabled = true; btn.textContent = "⏳ AI đang viết...";
+      try {
+        it.variationCount = (it.variationCount || 0) + 1;
+        const gen = await apiPost("generate-caption", { item: it });
+        it.caption = gen.caption || it.caption;
+        const saved = await apiPost("save-queue", { queue: state.queue });
+        state.queue = saved.queue || state.queue;
+        toast("✓ AI đã viết phiên bản content mới!");
+      } catch (err) { toast(err.message || "Lỗi viết lại AI", "error"); }
+      render();
+      return;
+    }
+
+    const saveId = e.target.closest("[data-fb-save-item]")?.dataset.fbSaveItem;
+    if (saveId) {
+      syncItemEditsFromDom(saveId);
+      try {
+        const saved = await apiPost("save-queue", { queue: state.queue });
+        state.queue = saved.queue || state.queue;
+        toast("✓ Đã lưu thay đổi bài đăng!");
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    const postedId = e.target.closest("[data-fb-mark-posted]")?.dataset.fbMarkPosted;
+    if (postedId) {
+      syncItemEditsFromDom(postedId);
+      const url = window.prompt("Dán link bài Facebook vừa đăng (có thể để trống và bấm OK):", "") ?? "";
+      try {
+        await apiPost("save-queue", { queue: state.queue });
+        const res = await apiPost("mark-posted", { id: postedId, postUrl: url.trim() });
+        state.queue = res.queue || state.queue;
+        state.history = res.history || state.history;
+        toast("✓ Đã đánh dấu ĐÃ ĐĂNG và lưu vào lịch sử!");
+        render();
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    const errId = e.target.closest("[data-fb-mark-error]")?.dataset.fbMarkError;
+    if (errId) {
+      const note = window.prompt("Nhập lý do lỗi (VD: Thiếu thư mục ảnh trên máy tính):", "Thiếu ảnh trong thư mục");
+      if (note === null) return;
+      try {
+        const res = await apiPost("mark-error", { id: errId, errorNote: note });
+        state.queue = res.queue || state.queue;
+        toast("Đã cập nhật trạng thái lỗi.", "info");
+        render();
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    const delId = e.target.closest("[data-fb-del]")?.dataset.fbDel;
+    if (delId) {
+      if (!confirm("Xóa bài này khỏi hàng đợi?")) return;
+      state.queue = state.queue.filter(x => x.id !== delId);
+      try {
+        const saved = await apiPost("save-queue", { queue: state.queue });
+        state.queue = saved.queue || state.queue;
+        toast("Đã xóa bài khỏi hàng đợi.");
+        render();
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    // Folders tab
+    if (e.target.id === "fbSaveRootBtn") {
+      const root = host.querySelector("#fbRootFolderInput")?.value.trim();
+      if (!root) return;
+      try {
+        const res = await apiPost("save-settings", { settings: { rootFolder: root } });
+        state.settings = res.settings || state.settings;
+        toast("✓ Đã lưu thư mục gốc!");
+        render();
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    if (e.target.id === "fbCopyMkdirBtn") {
+      const cmds = state.catalog.map(m => `New-Item -ItemType Directory -Force -Path "${defaultFolderFor(m)}" | Out-Null`);
+      copyText(cmds.join("\n"), `✓ Đã copy lệnh PowerShell tạo sẵn ${cmds.length} thư mục ảnh! Dán vào PowerShell trên máy tính để tạo 1 lượt.`);
+      return;
+    }
+
+    const saveFolderKey = e.target.closest("[data-fb-save-folder]")?.dataset.fbSaveFolder;
+    if (saveFolderKey) {
+      const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(saveFolderKey)}"]`)?.value.trim();
+      const nextOverrides = { ...(state.settings.folderOverrides || {}), [saveFolderKey]: val };
+      try {
+        const res = await apiPost("save-settings", { settings: { folderOverrides: nextOverrides } });
+        state.settings = res.settings || state.settings;
+        toast("✓ Đã lưu đường dẫn thư mục riêng!");
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    const copyFolderKey = e.target.closest("[data-fb-copy-folder]")?.dataset.fbCopyFolder;
+    if (copyFolderKey) {
+      const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(copyFolderKey)}"]`)?.value.trim();
+      if (val) copyText(val, "✓ Đã copy đường dẫn thư mục!");
+      return;
+    }
+
+    // Settings tab
+    if (e.target.id === "fbSaveSettingsBtn") {
+      const next = {
+        pageName: host.querySelector("#fbSetPageName")?.value.trim(),
+        postsPerDay: Number(host.querySelector("#fbSetPostsPerDay")?.value || 3),
+        timeSlots: String(host.querySelector("#fbSetTimeSlots")?.value || "").split(/[,;\n]+/).map(x => x.trim()).filter(Boolean),
+        cooldownDays: Number(host.querySelector("#fbSetCooldown")?.value || 7),
+        hotline: host.querySelector("#fbSetHotline")?.value.trim(),
+        websiteUrl: host.querySelector("#fbSetWebsite")?.value.trim(),
+        hashtags: host.querySelector("#fbSetHashtags")?.value.trim(),
+        stylePrompt: host.querySelector("#fbSetStyle")?.value.trim(),
+        fbPageId: host.querySelector("#fbSetPageId")?.value.trim(),
+        fbAccessToken: host.querySelector("#fbSetToken")?.value.trim()
+      };
+      try {
+        const res = await apiPost("save-settings", { settings: next });
+        state.settings = res.settings || state.settings;
+        toast("✓ Đã lưu cài đặt Đăng bài Facebook!");
+        render();
+      } catch (err) { toast(err.message, "error"); }
+      return;
+    }
+
+    const delHistId = e.target.closest("[data-fb-del-hist]")?.dataset.fbDelHist;
+    if (delHistId) {
+      try {
+        const res = await apiPost("delete-history", { id: delHistId });
+        state.history = res.history || state.history;
+        toast("Đã xóa mục lịch sử.");
+        render();
+      } catch (err) { toast(err.message, "error"); }
+    }
+  });
+
+  host.addEventListener("change", e => {
+    if (e.target.id === "fbAddSelect" && e.target.value) {
+      const key = e.target.value;
+      e.target.value = "";
+      addManualModel(key);
+    }
+  });
+
+  host.addEventListener("input", e => {
+    if (e.target.id === "fbFolderSearch") {
+      state.folderSearch = e.target.value;
+      render();
+      const inp = host.querySelector("#fbFolderSearch");
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    }
+  });
+
+  host.addEventListener("open-fb-autopost", () => {
+    if (!state.loaded && !state.loading) loadAll();
+    else render();
   });
 })();
 </script>
