@@ -4450,7 +4450,7 @@ function aiChatProductSnapshot(question,history=AI_CHAT_HISTORY){
   const currentQ=expandAiQuery(question);
   const tokens=q.split(" ").filter(x=>x.length>=2);
   const target=aiChatPriceFromText(question) || aiChatPriceFromText(recentUserContext);
-  const memoryLookup=target>0||/\b(tu van|goi y|may nao|con nao|mau nao|re hon|choi game|chup anh|pin trau|ram|rom|bo nho|dung luong|64|128|256|512|1024|1tb)\b/.test(q)||/\d+\s*[/+]\s*\d+/.test(contextText);
+  const memoryLookup=target>0||/\b(tu van|goi y|may nao|con nao|mau nao|re hon|choi game|chien game|gaming|game|chup anh|camera|pin trau|may cu|hang cu|hang luot|like new|likenew|may moi|ram|rom|bo nho|dung luong|64|128|256|512|1024|1tb)\b/.test(q)||/\d+\s*[/+]\s*\d+/.test(contextText);
   const groups=groupItems(catalog45().filter(memoryLookup?sddIsActualPhoneOrTablet:productMatchesMainCategory));
 
   return groups.map((group,index)=>{
