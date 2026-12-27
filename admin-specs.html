@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.11";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.12";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.11" title="Lịch sử cập nhật"><b>V136.11</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.12" title="Lịch sử cập nhật"><b>V136.12</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9623,7 +9623,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.11</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.12</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9633,7 +9633,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.11</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.12</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28696,6 +28696,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           </div>
           <div class="fb-bar-group">
             <button type="button" class="fb-btn fb-btn-navy" id="fbCopySkydiveBtn">🤖 Copy câu lệnh cho Skydive</button>
+            <button type="button" class="fb-btn" id="fbCleanupRedisBtn" title="Giải phóng bộ nhớ đệm Redis khi báo lỗi OOM">🧹 Dọn RAM Redis</button>
             <button type="button" class="fb-btn" id="fbRefreshBtn">↻ Đồng bộ kho</button>
           </div>
         </div>
@@ -28993,6 +28994,16 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     if (tab) { state.tab = tab; render(); return; }
 
     if (e.target.id === "fbAutoGenBtn") { autoBuildDailyQueue(); return; }
+    if (e.target.id === "fbCleanupRedisBtn") {
+      const btn = e.target;
+      btn.disabled = true; btn.textContent = "⏳ Đang dọn...";
+      try {
+        const res = await apiPost("cleanup-redis", {});
+        toast(`✓ Đã dọn ${res.deleted || 0} khóa rác Redis${res.memInfo ? ` (RAM: ${res.memInfo})` : ""}!`);
+      } catch (err) { toast("Lỗi dọn Redis: " + (err?.message || err), "error"); }
+      btn.disabled = false; btn.textContent = "🧹 Dọn RAM Redis";
+      return;
+    }
     if (e.target.id === "fbRefreshBtn") { loadAll(); return; }
     if (e.target.id === "fbCopySkydiveBtn" || e.target.id === "fbCopySkydiveBtn2") {
       copyText(buildSkydiveCommand(), "✓ Đã copy câu lệnh chuẩn cho Skydive!");
