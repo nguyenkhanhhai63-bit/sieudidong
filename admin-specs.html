@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.12";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.13";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.12" title="Lịch sử cập nhật"><b>V136.12</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.13" title="Lịch sử cập nhật"><b>V136.13</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9623,7 +9623,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.12</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.13</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9633,7 +9633,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.12</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.13</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28531,6 +28531,15 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     ].join("\n\n");
   }
 
+  function shuffleArr(arr){
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   async function autoBuildDailyQueue(){
     if (!state.catalog.length) { toast("Chưa có sản phẩm còn hàng từ kho.", "error"); return; }
     state.generatingAll = true;
@@ -28540,45 +28549,43 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       const count = Math.min(6, Math.max(1, Number(state.settings.postsPerDay || 3)));
       const slots = state.settings.timeSlots?.length ? state.settings.timeSlots : ["08:30", "12:00", "19:00"];
       const blocked = recentPostedKeys();
-      // Also avoid duplicating already-queued items today
-      const todayExisting = state.queue.filter(q => q.date === today);
-      for (const q of todayExisting) if (q.modelKey) blocked.add(q.modelKey);
 
-      const need = Math.max(0, count - todayExisting.length);
-      if (need <= 0) {
-        toast(`Hôm nay (${today}) đã có đủ ${todayExisting.length} bài trong hàng đợi!`, "info");
-        return;
-      }
+      // Only keep posts already marked "posted" today; replace all pending/old unposted posts (no stacking!)
+      const postedToday = state.queue.filter(q => q.date === today && q.status === "posted");
+      const prevPendingKeys = new Set(state.queue.filter(q => q.status !== "posted").map(q => q.modelKey));
+      for (const q of postedToday) if (q.modelKey) blocked.add(q.modelKey);
 
-      // Prefer Android models first (deprioritize old iPhone 8 Cũ), skipping cooldownDays
-      const isAndroidFirst = m => !/\biphone\b/i.test(m.name);
-      let pool = state.catalog.filter(m => !blocked.has(m.key));
-      if (pool.length < need) pool = state.catalog.filter(m => !todayExisting.some(x => x.modelKey === m.key));
-      pool = [...pool].sort((a, b) => (isAndroidFirst(b) - isAndroidFirst(a)) || (b.stockQty - a.stockQty));
+      // Prefer Android models not posted in cooldownDays AND different from previous unposted queue
+      const isAndroid = m => !/\biphone\b/i.test(m.name);
+      let pool = state.catalog.filter(m => isAndroid(m) && !blocked.has(m.key) && !prevPendingKeys.has(m.key));
+      if (pool.length < count) pool = state.catalog.filter(m => isAndroid(m) && !blocked.has(m.key));
+      if (pool.length < count) pool = state.catalog.filter(m => !blocked.has(m.key));
+      if (pool.length < count) pool = [...state.catalog];
+
+      // Shuffle randomly so every click produces a fresh random set of 3 models
+      pool = shuffleArr(pool);
 
       // Mix brands so the 3 daily posts are diverse
       const picked = [];
       const usedBrands = new Set();
       for (const m of pool) {
-        if (picked.length >= need) break;
+        if (picked.length >= count) break;
         const b = fold(m.brand || m.name.split(" ")[0]);
-        if (!usedBrands.has(b) || pool.length <= need) {
+        if (!usedBrands.has(b) || pool.length <= count) {
           picked.push(m);
           usedBrands.add(b);
         }
       }
       for (const m of pool) {
-        if (picked.length >= need) break;
+        if (picked.length >= count) break;
         if (!picked.includes(m)) picked.push(m);
       }
 
       const newItems = [];
-      const usedSlots = new Set(todayExisting.map(x => x.slot));
-      const freeSlots = slots.filter(s => !usedSlots.has(s));
-      const recentCaps = todayExisting.map(x => x.caption).filter(Boolean);
+      const recentCaps = postedToday.map(x => x.caption).filter(Boolean);
       for (let i = 0; i < picked.length; i++) {
         const m = picked[i];
-        const slot = freeSlots[i] || slots[(todayExisting.length + i) % slots.length] || "12:00";
+        const slot = slots[i % slots.length] || "12:00";
         const draft = {
           id: `fb_${Date.now().toString(36)}_${i}_${Math.random().toString(36).slice(2, 5)}`,
           date: today,
@@ -28594,7 +28601,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           folderPath: defaultFolderFor(m),
           caption: "",
           status: "ready",
-          variationCount: i + 1
+          variationCount: Math.floor(Math.random() * 20) + i + 1
         };
         try {
           const gen = await apiPost("generate-caption", { item: draft, recentCaptions: recentCaps });
@@ -28604,10 +28611,11 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         newItems.push(draft);
       }
 
-      const nextQueue = [...newItems, ...state.queue];
+      // Replace queue with fresh random posts + today's already-posted items (never stack old unposted items)
+      const nextQueue = [...newItems, ...postedToday];
       const saved = await apiPost("save-queue", { queue: nextQueue });
       state.queue = saved.queue || nextQueue;
-      toast(`✓ Đã tạo xong ${newItems.length} bài đăng kèm content AI cho hôm nay!`);
+      toast(`✓ Đã tạo mới ngẫu nhiên ${newItems.length} bài đăng cho hôm nay!`);
     } catch (err) {
       toast("Lỗi tạo lịch đăng: " + (err?.message || err), "error");
     } finally {
