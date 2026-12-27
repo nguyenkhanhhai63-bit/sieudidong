@@ -7806,7 +7806,11 @@ body.sidebar-collapsed .sidebar-logout{width:48px!important;height:44px!importan
     accessories:'<svg viewBox="0 0 24 24"><path d="M20 13 13 20a2 2 0 0 1-3 0l-6-6a2 2 0 0 1 0-3l7-7h7a2 2 0 0 1 2 2v7Z"/><circle cx="15.5" cy="8.5" r="1"/></svg>',
     ai:'<svg viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>',
     seo:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>',
-    footer:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15h16M8 8h8M8 11h5"/></svg>'
+    footer:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15h16M8 8h8M8 11h5"/></svg>',
+    fbAutopost:'<svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+    aiDiagnostics:'<svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>',
+    priceEditor:'<svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+    configTable:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>'
   };
   function apply(){
     document.querySelectorAll('.admin-tab[data-tab]').forEach(function(btn){var i=btn.querySelector('.nav-icon');if(i&&icons[btn.dataset.tab])i.innerHTML=icons[btn.dataset.tab]});
@@ -9270,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.3";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.15";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9477,9 +9481,9 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
   <div class="sidebar-section-title">TỔNG QUAN</div>
   <div id="sidebarNavMount"><div id="adminTabs" class="admin-tabs hidden" style="display:none">
     <button class="admin-tab active" data-tab="analytics" type="button"><span class="nav-icon">▦</span><span>Thống kê</span></button>
-    <button class="admin-tab" data-tab="specs" type="button"><span class="nav-icon">⌁</span><span>Link thông số</span></button>
-    <button class="admin-tab" data-tab="installment" type="button"><span class="nav-icon">%</span><span>Trả góp</span></button>
-    <button class="admin-tab" data-tab="services" type="button"><span class="nav-icon">⚙</span><span>Dịch vụ</span></button>
+    <button class="admin-tab routing-tab" data-tab="specs" type="button" aria-hidden="true" tabindex="-1"><span>Link thông số</span></button>
+    <button class="admin-tab routing-tab" data-tab="installment" type="button" aria-hidden="true" tabindex="-1"><span>Trả góp</span></button>
+    <button class="admin-tab routing-tab" data-tab="services" type="button" aria-hidden="true" tabindex="-1"><span>Dịch vụ</span></button>
     <button class="admin-tab routing-tab" data-tab="accessories" type="button" aria-hidden="true" tabindex="-1"><span>Phụ kiện</span></button>
     <!-- Routing tabs: dùng để các shortcut AI/SEO kích hoạt đúng panel nhưng không hiển thị lặp trong sidebar -->
     <button class="admin-tab routing-tab" data-tab="ai" type="button" aria-hidden="true" tabindex="-1"><span>Đào tạo AI</span></button>
@@ -9494,42 +9498,49 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button class="admin-tab routing-tab" data-tab="fbAutopost" type="button" aria-hidden="true" tabindex="-1"><span>Đăng bài Facebook</span></button>
   </div></div>
 
-  <div class="sidebar-section-title">SẢN PHẨM</div>
+  <div class="sidebar-section-title">SẢN PHẨM &amp; KHO</div>
   <div class="sidebar-shortcuts used-sidebar-shortcuts">
-    <button type="button" class="sidebar-shortcut" data-go-tab="inventory">
-      <span class="shortcut-icon">📦</span>
-      <span>Hàng hóa</span>
-      <b>Kho riêng</b>
-    </button>
     <button type="button" class="sidebar-shortcut used-sidebar-entry" data-go-tab="used">
-      <span class="shortcut-icon">▣</span>
-      <span>Danh sách máy cũ</span>
-      <b>Riêng</b>
-    </button>
-    <button type="button" class="sidebar-shortcut" data-go-tab="invoicePrint"><span class="shortcut-icon">🧾</span><span>In hóa đơn bảo hành</span><b>A4</b></button>
-    <button type="button" class="sidebar-shortcut" id="sddLabelPrintMenuOpen" data-go-tab="labelPrint">
-      <span class="shortcut-icon">🏷️</span>
-      <span>In tem điện thoại</span>
-      <b>35×22</b>
-    </button>
-    <button type="button" class="sidebar-shortcut" data-go-tab="orderVisibility">
-      <span class="shortcut-icon">◉</span>
-      <span>Sản phẩm theo yêu cầu</span>
-      <b>Ẩn/Hiện</b>
+      <span class="shortcut-icon">▣</span><span>Danh sách máy cũ</span><b>Riêng</b>
     </button>
     <button class="sidebar-shortcut" type="button" data-go-tab="accessories">
-      <span class="shortcut-icon">▣</span><span>Quản lý Phụ kiện</span><b>Mới</b>
+      <span class="shortcut-icon">▣</span><span>Quản lý Phụ kiện</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="orderVisibility">
+      <span class="shortcut-icon">◉</span><span>Sản phẩm theo yêu cầu</span><b>Ẩn/Hiện</b>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="specs">
+      <span class="shortcut-icon">⌁</span><span>Link thông số</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section-title">BÁN HÀNG &amp; IN ẤN</div>
+  <div class="sidebar-shortcuts">
+    <button type="button" class="sidebar-shortcut" data-go-tab="invoicePrint">
+      <span class="shortcut-icon">🧾</span><span>In hóa đơn bảo hành</span><b>A4</b>
+    </button>
+    <button type="button" class="sidebar-shortcut" id="sddLabelPrintMenuOpen" data-go-tab="labelPrint">
+      <span class="shortcut-icon">🏷️</span><span>In tem điện thoại</span><b>35×22</b>
     </button>
     <button class="sidebar-shortcut" id="sddPriceAdminMenuOpen" data-go-tab="priceEditor" type="button">
       <span class="shortcut-icon">▦</span><span>Tùy chỉnh bảng giá</span><b>A4</b>
     </button>
     <button class="sidebar-shortcut" id="sddConfigTableOpen" data-go-tab="configTable" type="button">
-      <span class="shortcut-icon">▤</span><span>Bảng cấu hình</span><b>Mới</b>
+      <span class="shortcut-icon">▤</span><span>Bảng cấu hình</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="installment">
+      <span class="shortcut-icon">%</span><span>Trả góp</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="services">
+      <span class="shortcut-icon">⚙</span><span>Dịch vụ</span>
     </button>
   </div>
 
-  <div class="sidebar-section-title sidebar-ai-title">AI & TỐI ƯU</div>
+  <div class="sidebar-section-title sidebar-ai-title">AI &amp; MARKETING</div>
   <div class="sidebar-shortcuts">
+    <button type="button" class="sidebar-shortcut" data-go-tab="fbAutopost">
+      <span class="shortcut-icon">📣</span><span>Đăng bài Facebook</span><b>Mới</b>
+    </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="ai">
       <span class="shortcut-icon">✦</span><span>Đào tạo AI</span><b id="aiKnowledgeBadge" class="ai-knowledge-badge">0</b>
     </button>
@@ -9537,13 +9548,10 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <span class="shortcut-icon">▤</span><span>Nhật ký AI</span>
     </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="seo">
-      <span class="shortcut-icon">⌕</span><span>SEO & Google</span>
+      <span class="shortcut-icon">⌕</span><span>SEO &amp; Google</span>
     </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="footer">
       <span class="shortcut-icon">▤</span><span>Quản lý Footer</span>
-    </button>
-    <button type="button" class="sidebar-shortcut" data-go-tab="fbAutopost">
-      <span class="shortcut-icon">📣</span><span>Đăng bài Facebook</span><b>Mới</b>
     </button>
   </div>
 
@@ -9557,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.3" title="Lịch sử cập nhật"><b>V136.3</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.15" title="Lịch sử cập nhật"><b>V136.15</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9615,7 +9623,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.3</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.15</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9625,7 +9633,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.3</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.15</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -11644,7 +11652,8 @@ const ADMIN_DEEP_LINK_TABS={
   "nhat-ky-ai":"aiDiagnostics",
   "phu-kien":"accessories","bang-gia":"priceEditor","bang-cau-hinh":"configTable",
   "seo-google":"seo",
-  "footer":"footer"
+  "footer":"footer",
+  "dang-bai-facebook":"fbAutopost"
 };
 
 function adminTabFromCurrentUrl(){
@@ -17480,7 +17489,8 @@ if(seoQuickCheck)seoQuickCheck.addEventListener("click",()=>{loadSeoStatus();try
     aiDiagnostics:'nhat-ky-ai',
     accessories:'phu-kien',priceEditor:'bang-gia',configTable:'bang-cau-hinh',
     seo:'seo-google',
-    footer:'footer'
+    footer:'footer',
+    fbAutopost:'dang-bai-facebook'
   };
   const SLUG_TO_TAB=Object.fromEntries(Object.entries(TAB_TO_SLUG).map(([k,v])=>[v,k]));
   let applyingUrl=false;
@@ -19619,8 +19629,7 @@ body:not(.sidebar-collapsed) #adminSidebar .sidebar-logout{margin-top:10px!impor
    }
  });
 }
-</script><script defer src="./assets/facebook-ui.js?v=1"></script>
-</body>
+</script></body>
 </html>
 
 <style id="ai-training-v412-full-width">
@@ -28215,8 +28224,22 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 
 #fbAutopostCard .fb-post-grid{display:grid;grid-template-columns:1fr;gap:10px}
 #fbAutopostCard .fb-field-lbl{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#fbAutopostCard .fb-path-row{display:flex;gap:8px;align-items:center}
-#fbAutopostCard .fb-path-row input{flex:1;font-family:Consolas,monospace!important;font-size:12.5px!important}
+#fbAutopostCard .fb-path-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}
+#fbAutopostCard .fb-drive-crumb{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+#fbAutopostCard .fb-path-row input{flex:1;min-width:180px;font-weight:700!important;font-size:13px!important;background:#fff!important}
+#fbAutopostCard .fb-picker-wrap{position:relative;min-width:270px;flex:1 1 270px;max-width:390px}
+#fbAutopostCard .fb-picker-drop{
+  position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:40;
+  background:#fff;border:1px solid #cbd5e1;border-radius:12px;
+  box-shadow:0 14px 32px rgba(15,23,42,.14);max-height:320px;overflow-y:auto;
+}
+#fbAutopostCard .fb-picker-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border:0;border-bottom:1px solid #f1f5f9;background:#fff;
+  text-align:left;cursor:pointer;font-family:inherit;
+}
+#fbAutopostCard .fb-picker-item:hover{background:#fff7ed}
+#fbAutopostCard .fb-picker-item:last-child{border-bottom:0}
 #fbAutopostCard .fb-post-foot{
   margin-top:12px;padding-top:10px;border-top:1px solid #edf2f7;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
@@ -28259,7 +28282,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     generatingAll: false,
     tab: "queue", // queue | folders | settings
     settings: {
-      rootFolder: "D:\\SIÊU DI ĐỘNG\\ẢNH SẢN PHẨM",
+      rootFolder: "G:\\My Drive\\SIÊU DI ĐỘNG\\ẢNH SẢN PHẨM",
+      macRootFolder: "~/Library/CloudStorage/GoogleDrive/My Drive/SIÊU DI ĐỘNG/ẢNH SẢN PHẨM",
       postsPerDay: 3,
       timeSlots: ["08:30", "12:00", "19:00"],
       cooldownDays: 7,
@@ -28270,13 +28294,18 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       stylePrompt: "",
       hashtags: "#SieuDiDong",
       folderOverrides: {},
+      folderLinks: {},
+      driveRootUrl: "",
       fbPageId: "",
       fbAccessToken: ""
     },
     queue: [],
     history: [],
     catalog: [], // live in-stock models from /api/products + /api/used-products
-    folderSearch: ""
+    folderSearch: "",
+    pickerSearch: "",
+    pickerOpen: false,
+    queueSearch: ""
   };
 
   function esc(v){
@@ -28303,13 +28332,54 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       .trim();
   }
   function safeFolderSegment(name){
-    return String(name || "May").replace(/[<>:"/\\|?*]+/g, " ").replace(/\s+/g, " ").trim();
+    return String(name || "May")
+      .replace(/\s*\(Máy cũ\)\s*/gi, " ")
+      .replace(/[<>:"/\\|?*]+/g, " ")
+      .replace(/\.+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  const IS_MAC = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
+  function driveBaseLabel(){
+    const raw = String(state.settings.rootFolder || "").trim();
+    const cleaned = raw
+      .replace(/^[a-zA-Z]:[\\/]+(My Drive|Drive của tôi)[\\/]+/i, "")
+      .replace(/^[a-zA-Z]:[\\/]+/i, "")
+      .replace(/^~\/Library\/CloudStorage\/[^/]+\/(My Drive|Drive của tôi)\//i, "")
+      .replace(/[\\/]+/g, " / ")
+      .replace(/^\s*\/\s*|\s*\/\s*$/g, "")
+      .trim();
+    return cleaned || "SIÊU DI ĐỘNG / ẢNH SẢN PHẨM";
+  }
+  function extractSubFolderName(folderPath, fallbackModelName){
+    const raw = String(folderPath || "").trim();
+    if (!raw) return safeFolderSegment(fallbackModelName || "May");
+    const last = raw.split(/[\\/]+/).filter(Boolean).pop();
+    return safeFolderSegment(last || fallbackModelName || "May");
+  }
+  function fullDriveLabel(subName){
+    return `${driveBaseLabel()} / ${safeFolderSegment(subName)}`;
+  }
+  function winFullPath(subName){
+    const base = driveBaseLabel().replace(/\s*\/\s*/g, "\\");
+    return `G:\\My Drive\\${base}\\${safeFolderSegment(subName)}`;
   }
   function defaultFolderFor(model){
     const override = state.settings.folderOverrides?.[model.key];
-    if (override) return override;
-    const root = String(state.settings.rootFolder || "D:\\SIÊU DI ĐỘNG\\ẢNH SẢN PHẨM").replace(/[\\/]+$/, "");
-    return `${root}\\${safeFolderSegment(model.name)}`;
+    if (override) return extractSubFolderName(override, model.name);
+    return safeFolderSegment(model.name);
+  }
+  function driveOpenUrl(modelKey, folderName){
+    const direct = state.settings.folderLinks?.[modelKey];
+    if (direct && /^https?:\/\//i.test(direct)) return direct;
+    const cleanName = extractSubFolderName(folderName, "");
+    const q = cleanName ? `type:folder "${cleanName}"` : `type:folder "ẢNH SẢN PHẨM"`;
+    return `https://drive.google.com/drive/search?q=${encodeURIComponent(q)}`;
+  }
+  function driveRootOpenUrl(){
+    const direct = state.settings.driveRootUrl;
+    if (direct && /^https?:\/\//i.test(direct)) return direct;
+    return `https://drive.google.com/drive/search?q=${encodeURIComponent('type:folder "ẢNH SẢN PHẨM"')}`;
   }
   function toast(msg, type="success"){
     if (typeof window.showToast === "function") { try { window.showToast(msg, type); return; } catch (_) {} }
@@ -28461,15 +28531,28 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const ready = state.queue.filter(q => q.date === today && q.status === "ready");
     const list = ready.length ? ready : state.queue.filter(q => q.status === "ready").slice(0, state.settings.postsPerDay || 3);
     const summary = list.length
-      ? list.map((x, i) => `${i + 1}. [${x.slot}] ${x.modelName} (${x.priceText}) — Thư mục ảnh: ${x.folderPath}`).join("\n")
+      ? list.map((x, i) => {
+          const sub = extractSubFolderName(x.folderPath, x.modelName);
+          return `${i + 1}. [${x.slot}] ${x.modelName} (${x.priceText}) — Thư mục Google Drive: ${fullDriveLabel(sub)}`;
+        }).join("\n")
       : "(Chưa có bài sẵn sàng — hãy bấm Tự tạo lịch hôm nay trong Admin trước)";
     return [
-      `Vào trang quản trị https://sieudidong.vn/admin, mở mục "Đăng bài Facebook" ở thanh menu bên trái.`,
+      `Mở thẳng trang quản lý đăng bài: https://sieudidong.vn/admin?page=dang-bai-facebook`,
+      state.settings.driveRootUrl ? `Kho ảnh tổng trên Google Drive: ${state.settings.driveRootUrl}` : "",
       `Lấy ${list.length || state.settings.postsPerDay || 3} bài đang ở trạng thái "Sẵn sàng đăng" trong Hàng đợi hôm nay (${today}):`,
       summary,
-      `Với từng bài: copy chính xác "Nội dung bài đăng (AI)" và chọn ảnh trong đúng "Đường dẫn thư mục ảnh" tương ứng để đăng lên Fanpage "${state.settings.pageName}".`,
+      `Với từng bài: copy chính xác "Nội dung bài đăng (AI)" và vào Google Drive mở đúng thư mục ảnh tương ứng (trên Windows nằm trong ổ Google Drive G:\\My Drive\\..., trên MacBook nằm trong mục Google Drive ở Finder) để lấy ảnh đăng lên Fanpage "${state.settings.pageName}".`,
       `Kiểm tra đúng tên máy, giá bán và hình ảnh trước khi bấm Đăng. Sau khi đăng thành công từng bài, quay lại trang admin bấm nút "Đánh dấu đã đăng" và dán link bài Facebook vừa đăng. Không đăng lại bài đã ở trạng thái "Đã đăng".`
-    ].join("\n\n");
+    ].filter(Boolean).join("\n\n");
+  }
+
+  function shuffleArr(arr){
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
   }
 
   async function autoBuildDailyQueue(){
@@ -28481,42 +28564,43 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       const count = Math.min(6, Math.max(1, Number(state.settings.postsPerDay || 3)));
       const slots = state.settings.timeSlots?.length ? state.settings.timeSlots : ["08:30", "12:00", "19:00"];
       const blocked = recentPostedKeys();
-      // Also avoid duplicating already-queued items today
-      const todayExisting = state.queue.filter(q => q.date === today);
-      for (const q of todayExisting) if (q.modelKey) blocked.add(q.modelKey);
 
-      const need = Math.max(0, count - todayExisting.length);
-      if (need <= 0) {
-        toast(`Hôm nay (${today}) đã có đủ ${todayExisting.length} bài trong hàng đợi!`, "info");
-        return;
-      }
+      // Only keep posts already marked "posted" today; replace all pending/old unposted posts (no stacking!)
+      const postedToday = state.queue.filter(q => q.date === today && q.status === "posted");
+      const prevPendingKeys = new Set(state.queue.filter(q => q.status !== "posted").map(q => q.modelKey));
+      for (const q of postedToday) if (q.modelKey) blocked.add(q.modelKey);
 
-      // Prefer Android models first (deprioritize old iPhone 8 Cũ), skipping cooldownDays
-      const isAndroidFirst = m => !/\biphone\b/i.test(m.name);
-      let pool = state.catalog.filter(m => !blocked.has(m.key));
-      if (pool.length < need) pool = state.catalog.filter(m => !todayExisting.some(x => x.modelKey === m.key));
-      pool = [...pool].sort((a, b) => (isAndroidFirst(b) - isAndroidFirst(a)) || (b.stockQty - a.stockQty));
+      // Prefer Android models not posted in cooldownDays AND different from previous unposted queue
+      const isAndroid = m => !/\biphone\b/i.test(m.name);
+      let pool = state.catalog.filter(m => isAndroid(m) && !blocked.has(m.key) && !prevPendingKeys.has(m.key));
+      if (pool.length < count) pool = state.catalog.filter(m => isAndroid(m) && !blocked.has(m.key));
+      if (pool.length < count) pool = state.catalog.filter(m => !blocked.has(m.key));
+      if (pool.length < count) pool = [...state.catalog];
+
+      // Shuffle randomly so every click produces a fresh random set of 3 models
+      pool = shuffleArr(pool);
 
       // Mix brands so the 3 daily posts are diverse
       const picked = [];
       const usedBrands = new Set();
       for (const m of pool) {
-        if (picked.length >= need) break;
+        if (picked.length >= count) break;
         const b = fold(m.brand || m.name.split(" ")[0]);
-        if (!usedBrands.has(b) || pool.length <= need) {
+        if (!usedBrands.has(b) || pool.length <= count) {
           picked.push(m);
           usedBrands.add(b);
         }
       }
       for (const m of pool) {
-        if (picked.length >= need) break;
+        if (picked.length >= count) break;
         if (!picked.includes(m)) picked.push(m);
       }
 
       const newItems = [];
+      const recentCaps = postedToday.map(x => x.caption).filter(Boolean);
       for (let i = 0; i < picked.length; i++) {
         const m = picked[i];
-        const slot = slots[(todayExisting.length + i) % slots.length] || "12:00";
+        const slot = slots[i % slots.length] || "12:00";
         const draft = {
           id: `fb_${Date.now().toString(36)}_${i}_${Math.random().toString(36).slice(2, 5)}`,
           date: today,
@@ -28532,19 +28616,21 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           folderPath: defaultFolderFor(m),
           caption: "",
           status: "ready",
-          variationCount: 1
+          variationCount: Math.floor(Math.random() * 20) + i + 1
         };
         try {
-          const gen = await apiPost("generate-caption", { item: draft });
+          const gen = await apiPost("generate-caption", { item: draft, recentCaptions: recentCaps });
           draft.caption = gen.caption || "";
+          if (draft.caption) recentCaps.push(draft.caption);
         } catch (_) {}
         newItems.push(draft);
       }
 
-      const nextQueue = [...newItems, ...state.queue];
+      // Replace queue with fresh random posts + today's already-posted items (never stack old unposted items)
+      const nextQueue = [...newItems, ...postedToday];
       const saved = await apiPost("save-queue", { queue: nextQueue });
       state.queue = saved.queue || nextQueue;
-      toast(`✓ Đã tạo xong ${newItems.length} bài đăng kèm content AI cho hôm nay!`);
+      toast(`✓ Đã tạo mới ngẫu nhiên ${newItems.length} bài đăng cho hôm nay!`);
     } catch (err) {
       toast("Lỗi tạo lịch đăng: " + (err?.message || err), "error");
     } finally {
@@ -28590,26 +28676,50 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     render();
   }
 
+  function renderPickerResults(){
+    const q = fold(state.pickerSearch);
+    const matches = state.catalog
+      .filter(m => !q || fold(m.name + " " + m.brand).includes(q))
+      .slice(0, 25);
+    if (!matches.length) {
+      return `<div style="padding:12px;font-size:12.5px;color:#64748b;text-align:center">Không tìm thấy dòng máy nào khớp "${esc(state.pickerSearch)}"</div>`;
+    }
+    return matches.map(m => `
+      <button type="button" class="fb-picker-item" data-fb-pick-model="${esc(m.key)}">
+        <div style="min-width:0">
+          <div style="font-size:13px;font-weight:800;color:#0f2440">${esc(m.name)}</div>
+          <div style="font-size:11.5px;color:#64748b">📁 ${esc(defaultFolderFor(m))} · Còn ${m.stockQty}</div>
+        </div>
+        <span style="font-size:12px;font-weight:800;color:#f46109;white-space:nowrap">${esc(priceTextOf(m))} ＋</span>
+      </button>
+    `).join("");
+  }
+
   function renderQueueTab(){
     const today = todayIso();
     const todayItems = state.queue.filter(q => q.date === today);
     const otherItems = state.queue.filter(q => q.date !== today);
-    const ordered = [...todayItems, ...otherItems];
+    const qSearch = fold(state.queueSearch);
+    const ordered = [...todayItems, ...otherItems].filter(item =>
+      !qSearch || fold(item.modelName + " " + item.caption + " " + item.folderPath).includes(qSearch)
+    );
 
     return `
       <div class="fb-card">
         <div class="fb-bar">
-          <div class="fb-bar-group">
+          <div class="fb-bar-group" style="flex:1">
             <button type="button" class="fb-btn fb-btn-orange" id="fbAutoGenBtn" ${state.generatingAll ? "disabled" : ""}>
               ${state.generatingAll ? "⏳ AI đang chọn máy & viết bài..." : `⚡ Tự tạo lịch ${state.settings.postsPerDay || 3} bài hôm nay`}
             </button>
-            <select class="fb-select" id="fbAddSelect" style="max-width:260px">
-              <option value="">＋ Thêm máy còn hàng thủ công...</option>
-              ${state.catalog.map(m => `<option value="${esc(m.key)}">${esc(m.name)} (${esc(priceTextOf(m))} · Còn ${m.stockQty})</option>`).join("")}
-            </select>
+            <div class="fb-picker-wrap">
+              <input type="search" class="fb-input" id="fbPickerInput" value="${esc(state.pickerSearch)}" placeholder="🔍 Tìm máy còn hàng để thêm bài (VD: K90, Turbo 5, 17 Pro)..." style="width:100%" autocomplete="off">
+              <div class="fb-picker-drop" id="fbPickerDrop" ${state.pickerOpen ? "" : "hidden"}>${renderPickerResults()}</div>
+            </div>
+            <input type="search" class="fb-input" id="fbQueueSearch" value="${esc(state.queueSearch)}" placeholder="Lọc trong hàng đợi..." style="width:175px">
           </div>
           <div class="fb-bar-group">
             <button type="button" class="fb-btn fb-btn-navy" id="fbCopySkydiveBtn">🤖 Copy câu lệnh cho Skydive</button>
+            <button type="button" class="fb-btn" id="fbCleanupRedisBtn" title="Giải phóng bộ nhớ đệm Redis khi báo lỗi OOM">🧹 Dọn RAM Redis</button>
             <button type="button" class="fb-btn" id="fbRefreshBtn">↻ Đồng bộ kho</button>
           </div>
         </div>
@@ -28639,11 +28749,15 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                 <div class="fb-post-grid">
                   <div>
                     <div class="fb-field-lbl">
-                      <span>📁 Đường dẫn thư mục ảnh trên máy tính (Skydive lấy ảnh từ đây)</span>
-                      <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy đường dẫn</button>
+                      <span>📁 Thư mục ảnh trên Google Drive (dùng chung Windows &amp; MacBook)</span>
+                      <div style="display:flex;gap:6px">
+                        <a class="fb-btn fb-btn-navy" style="min-height:26px!important;padding:0 10px!important;font-size:11.5px!important;display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}" target="_blank" rel="noopener">📂 Mở Drive</a>
+                        <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên thư mục</button>
+                      </div>
                     </div>
                     <div class="fb-path-row">
-                      <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(item.folderPath)}">
+                      <span class="fb-drive-crumb">Google Drive › ${esc(driveBaseLabel().replace(/\s*\/\s*/g, " › "))} ›</span>
+                      <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(extractSubFolderName(item.folderPath, item.modelName))}" placeholder="Tên thư mục ảnh của máy...">
                     </div>
                   </div>
 
@@ -28694,18 +28808,23 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   function renderFoldersTab(){
     const q = fold(state.folderSearch);
     const rows = state.catalog.filter(m => !q || fold(m.name + " " + m.brand).includes(q));
+    const baseLabel = driveBaseLabel();
     return `
       <div class="fb-card">
         <div class="fb-bar">
           <div class="fb-bar-group" style="flex:1">
-            <span style="font-size:12.5px;font-weight:800;color:#334155">Thư mục gốc trên máy tính:</span>
-            <input type="text" class="fb-input" id="fbRootFolderInput" value="${esc(state.settings.rootFolder)}" style="min-width:290px;flex:1;max-width:460px;font-family:Consolas,monospace!important">
-            <button type="button" class="fb-btn fb-btn-orange" id="fbSaveRootBtn">💾 Lưu thư mục gốc</button>
+            <span style="font-size:12.5px;font-weight:800;color:#334155">📁 Thư mục gốc trên Google Drive:</span>
+            <input type="text" class="fb-input" id="fbRootFolderInput" value="${esc(baseLabel)}" placeholder="SIÊU DI ĐỘNG / ẢNH SẢN PHẨM" style="min-width:250px;flex:1;max-width:380px;font-weight:700!important">
+            <button type="button" class="fb-btn fb-btn-orange" id="fbSaveRootBtn">💾 Lưu</button>
           </div>
           <div class="fb-bar-group">
             <input type="search" class="fb-input" id="fbFolderSearch" value="${esc(state.folderSearch)}" placeholder="Tìm dòng máy...">
-            <button type="button" class="fb-btn fb-btn-navy" id="fbCopyMkdirBtn">⚡ Copy lệnh tạo toàn bộ thư mục</button>
+            <a class="fb-btn fb-btn-green" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveRootOpenUrl())}" target="_blank" rel="noopener">📂 Mở Google Drive gốc</a>
+            <button type="button" class="fb-btn fb-btn-navy" id="fbCopyMkdirBtn">⚡ Copy lệnh tạo thư mục</button>
           </div>
+        </div>
+        <div style="padding:10px 16px;background:#f8fafc;border-bottom:1px solid #edf2f7;font-size:12.5px;color:#475569">
+          💡 Chỉ cần bỏ ảnh vào đúng tên thư mục máy trong <b>Google Drive › ${esc(baseLabel.replace(/\s*\/\s*/g, " › "))}</b> — mở trên Windows, MacBook hay điện thoại đều giống nhau 100%.
         </div>
         <div style="overflow-x:auto">
           <table class="fb-table">
@@ -28714,24 +28833,29 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                 <th>Dòng máy đang còn hàng (${rows.length})</th>
                 <th>Giá bán</th>
                 <th style="text-align:right">Tồn</th>
-                <th>Đường dẫn thư mục ảnh trên Windows</th>
+                <th>Tên thư mục ảnh trong Google Drive</th>
                 <th style="text-align:right">Thao tác</th>
               </tr>
             </thead>
             <tbody>
               ${rows.map(m => {
-                const folder = defaultFolderFor(m);
+                const subName = defaultFolderFor(m);
                 return `
                   <tr>
                     <td><b>${esc(m.name)}</b></td>
                     <td style="color:#f46109;font-weight:700;white-space:nowrap">${esc(priceTextOf(m))}</td>
                     <td style="text-align:right;font-weight:800">${m.stockQty}</td>
                     <td>
-                      <input type="text" class="fb-input" data-fb-folder-override="${esc(m.key)}" value="${esc(folder)}" style="width:100%;min-width:300px;font-family:Consolas,monospace!important;font-size:12px!important">
+                      <div style="display:flex;align-items:center;gap:6px">
+                        <span style="font-size:12px;color:#64748b;white-space:nowrap">📁</span>
+                        <input type="text" class="fb-input" data-fb-folder-override="${esc(m.key)}" value="${esc(subName)}" style="width:100%;min-width:220px;font-weight:700!important">
+                      </div>
                     </td>
                     <td style="text-align:right;white-space:nowrap">
+                      <a class="fb-btn fb-btn-orange" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(m.key, subName))}" target="_blank" rel="noopener" title="Mở thẳng thư mục trên Google Drive để tải/sửa ảnh">📂 Mở Drive</a>
+                      <button type="button" class="fb-btn" data-fb-set-link="${esc(m.key)}" title="Gắn link thư mục Google Drive riêng (tùy chọn)">🔗</button>
                       <button type="button" class="fb-btn" data-fb-save-folder="${esc(m.key)}">Lưu</button>
-                      <button type="button" class="fb-btn" data-fb-copy-folder="${esc(m.key)}">📋</button>
+                      <button type="button" class="fb-btn" data-fb-copy-folder="${esc(m.key)}" title="Copy vị trí thư mục">📋</button>
                     </td>
                   </tr>
                 `;
@@ -28775,6 +28899,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           <div>
             <div class="fb-field-lbl">Link Website chèn cuối bài</div>
             <input type="text" class="fb-input" id="fbSetWebsite" value="${esc(s.websiteUrl)}" style="width:100%">
+          </div>
+          <div class="fb-form-full">
+            <div class="fb-field-lbl">📂 Link Google Drive tổng (thư mục ẢNH SẢN PHẨM)</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="url" class="fb-input" id="fbSetDriveRootUrl" value="${esc(s.driveRootUrl || "")}" placeholder="Dán link thư mục Google Drive: https://drive.google.com/drive/folders/..." style="flex:1">
+              ${s.driveRootUrl ? `<a class="fb-btn fb-btn-green" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(s.driveRootUrl)}" target="_blank" rel="noopener">📂 Mở thử</a>` : ""}
+            </div>
           </div>
           <div class="fb-form-full">
             <div class="fb-field-lbl">Hashtag mặc định</div>
@@ -28887,10 +29018,28 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   }
 
   host.addEventListener("click", async e => {
+    const pickKey = e.target.closest("[data-fb-pick-model]")?.dataset.fbPickModel;
+    if (pickKey) {
+      state.pickerOpen = false;
+      state.pickerSearch = "";
+      addManualModel(pickKey);
+      return;
+    }
+
     const tab = e.target.closest("[data-fb-tab]")?.dataset.fbTab;
     if (tab) { state.tab = tab; render(); return; }
 
     if (e.target.id === "fbAutoGenBtn") { autoBuildDailyQueue(); return; }
+    if (e.target.id === "fbCleanupRedisBtn") {
+      const btn = e.target;
+      btn.disabled = true; btn.textContent = "⏳ Đang dọn...";
+      try {
+        const res = await apiPost("cleanup-redis", {});
+        toast(`✓ Đã dọn ${res.deleted || 0} khóa rác Redis${res.memInfo ? ` (RAM: ${res.memInfo})` : ""}!`);
+      } catch (err) { toast("Lỗi dọn Redis: " + (err?.message || err), "error"); }
+      btn.disabled = false; btn.textContent = "🧹 Dọn RAM Redis";
+      return;
+    }
     if (e.target.id === "fbRefreshBtn") { loadAll(); return; }
     if (e.target.id === "fbCopySkydiveBtn" || e.target.id === "fbCopySkydiveBtn2") {
       copyText(buildSkydiveCommand(), "✓ Đã copy câu lệnh chuẩn cho Skydive!");
@@ -28900,7 +29049,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const copyPathId = e.target.closest("[data-fb-copy-path]")?.dataset.fbCopyPath;
     if (copyPathId) {
       const it = syncItemEditsFromDom(copyPathId);
-      if (it) copyText(it.folderPath, "✓ Đã copy đường dẫn thư mục ảnh!");
+      if (it) {
+        const sub = extractSubFolderName(it.folderPath, it.modelName);
+        copyText(fullDriveLabel(sub), `✓ Đã copy: ${fullDriveLabel(sub)}`);
+      }
       return;
     }
 
@@ -28919,7 +29071,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       btn.disabled = true; btn.textContent = "⏳ AI đang viết...";
       try {
         it.variationCount = (it.variationCount || 0) + 1;
-        const gen = await apiPost("generate-caption", { item: it });
+        const otherCaps = state.queue.filter(q => q.id !== it.id && q.caption).slice(0, 4).map(q => q.caption);
+        const gen = await apiPost("generate-caption", { item: it, recentCaptions: otherCaps });
         it.caption = gen.caption || it.caption;
         const saved = await apiPost("save-queue", { queue: state.queue });
         state.queue = saved.queue || state.queue;
@@ -28971,13 +29124,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const delId = e.target.closest("[data-fb-del]")?.dataset.fbDel;
     if (delId) {
       if (!confirm("Xóa bài này khỏi hàng đợi?")) return;
-      state.queue = state.queue.filter(x => x.id !== delId);
       try {
-        const saved = await apiPost("save-queue", { queue: state.queue });
-        state.queue = saved.queue || state.queue;
-        toast("Đã xóa bài khỏi hàng đợi.");
+        const res = await apiPost("delete-queue", { id: delId });
+        state.queue = Array.isArray(res.queue) ? res.queue : state.queue.filter(x => x.id !== delId);
+        toast("✓ Đã xóa bài khỏi hàng đợi.");
         render();
-      } catch (err) { toast(err.message, "error"); }
+      } catch (err) { toast(err.message || "Không xóa được bài.", "error"); }
       return;
     }
 
@@ -28988,26 +29140,28 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       try {
         const res = await apiPost("save-settings", { settings: { rootFolder: root } });
         state.settings = res.settings || state.settings;
-        toast("✓ Đã lưu thư mục gốc!");
+        toast("✓ Đã lưu thư mục gốc Google Drive!");
         render();
       } catch (err) { toast(err.message, "error"); }
       return;
     }
 
     if (e.target.id === "fbCopyMkdirBtn") {
-      const cmds = state.catalog.map(m => `New-Item -ItemType Directory -Force -Path "${defaultFolderFor(m)}" | Out-Null`);
-      copyText(cmds.join("\n"), `✓ Đã copy lệnh PowerShell tạo sẵn ${cmds.length} thư mục ảnh! Dán vào PowerShell trên máy tính để tạo 1 lượt.`);
+      const cmds = IS_MAC
+        ? state.catalog.map(m => `mkdir -p "$HOME/Library/CloudStorage/GoogleDrive/My Drive/${driveBaseLabel().replace(/\s*\/\s*/g, "/")}/${defaultFolderFor(m)}"`)
+        : state.catalog.map(m => `New-Item -ItemType Directory -Force -Path "${winFullPath(defaultFolderFor(m))}" | Out-Null`);
+      copyText(cmds.join("\n"), `✓ Đã copy lệnh tạo ${cmds.length} thư mục cho ${IS_MAC ? "MacBook" : "Windows"}!`);
       return;
     }
 
     const saveFolderKey = e.target.closest("[data-fb-save-folder]")?.dataset.fbSaveFolder;
     if (saveFolderKey) {
       const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(saveFolderKey)}"]`)?.value.trim();
-      const nextOverrides = { ...(state.settings.folderOverrides || {}), [saveFolderKey]: val };
+      const nextOverrides = { ...(state.settings.folderOverrides || {}), [saveFolderKey]: safeFolderSegment(val) };
       try {
         const res = await apiPost("save-settings", { settings: { folderOverrides: nextOverrides } });
         state.settings = res.settings || state.settings;
-        toast("✓ Đã lưu đường dẫn thư mục riêng!");
+        toast("✓ Đã lưu tên thư mục!");
       } catch (err) { toast(err.message, "error"); }
       return;
     }
@@ -29015,7 +29169,25 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const copyFolderKey = e.target.closest("[data-fb-copy-folder]")?.dataset.fbCopyFolder;
     if (copyFolderKey) {
       const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(copyFolderKey)}"]`)?.value.trim();
-      if (val) copyText(val, "✓ Đã copy đường dẫn thư mục!");
+      if (val) copyText(fullDriveLabel(val), `✓ Đã copy: ${fullDriveLabel(val)}`);
+      return;
+    }
+
+    const setLinkKey = e.target.closest("[data-fb-set-link]")?.dataset.fbSetLink;
+    if (setLinkKey) {
+      const cur = state.settings.folderLinks?.[setLinkKey] || "";
+      const next = window.prompt("Dán link trực tiếp thư mục Google Drive của máy này (để trống để tự tìm theo tên thư mục):", cur);
+      if (next === null) return;
+      const trimmed = next.trim();
+      const nextLinks = { ...(state.settings.folderLinks || {}) };
+      if (trimmed && /^https?:\/\//i.test(trimmed)) nextLinks[setLinkKey] = trimmed;
+      else delete nextLinks[setLinkKey];
+      try {
+        const res = await apiPost("save-settings", { settings: { folderLinks: nextLinks } });
+        state.settings = res.settings || state.settings;
+        toast(trimmed ? "✓ Đã gắn link Google Drive trực tiếp!" : "✓ Đã chuyển về chế độ tự mở theo tên thư mục.");
+        render();
+      } catch (err) { toast(err.message, "error"); }
       return;
     }
 
@@ -29028,6 +29200,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         cooldownDays: Number(host.querySelector("#fbSetCooldown")?.value || 7),
         hotline: host.querySelector("#fbSetHotline")?.value.trim(),
         websiteUrl: host.querySelector("#fbSetWebsite")?.value.trim(),
+        driveRootUrl: host.querySelector("#fbSetDriveRootUrl")?.value.trim(),
         hashtags: host.querySelector("#fbSetHashtags")?.value.trim(),
         stylePrompt: host.querySelector("#fbSetStyle")?.value.trim(),
         fbPageId: host.querySelector("#fbSetPageId")?.value.trim(),
@@ -29053,15 +29226,36 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     }
   });
 
-  host.addEventListener("change", e => {
-    if (e.target.id === "fbAddSelect" && e.target.value) {
-      const key = e.target.value;
-      e.target.value = "";
-      addManualModel(key);
+  host.addEventListener("focusin", e => {
+    if (e.target.id === "fbPickerInput") {
+      state.pickerOpen = true;
+      const drop = host.querySelector("#fbPickerDrop");
+      if (drop) { drop.innerHTML = renderPickerResults(); drop.hidden = false; }
+    }
+  });
+  document.addEventListener("click", e => {
+    if (state.pickerOpen && !e.target.closest(".fb-picker-wrap")) {
+      state.pickerOpen = false;
+      const drop = host.querySelector("#fbPickerDrop");
+      if (drop) drop.hidden = true;
     }
   });
 
   host.addEventListener("input", e => {
+    if (e.target.id === "fbPickerInput") {
+      state.pickerSearch = e.target.value;
+      state.pickerOpen = true;
+      const drop = host.querySelector("#fbPickerDrop");
+      if (drop) { drop.innerHTML = renderPickerResults(); drop.hidden = false; }
+      return;
+    }
+    if (e.target.id === "fbQueueSearch") {
+      state.queueSearch = e.target.value;
+      render();
+      const inp = host.querySelector("#fbQueueSearch");
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      return;
+    }
     if (e.target.id === "fbFolderSearch") {
       state.folderSearch = e.target.value;
       render();
