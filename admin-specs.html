@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V138.8";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V138.9";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V138.8" title="Lịch sử cập nhật"><b>V138.8</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V138.9" title="Lịch sử cập nhật"><b>V138.9</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.8</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.9</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.8</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.9</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28465,6 +28465,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     imgBadgeMode: "none", // none | shop | custom
     imgBadgeText: "Siêu Di Động · Sẵn hàng",
     imgSourceModel: "",
+    imgDriveSearch: "",
+    imgDriveOpen: false,
     imgLoadingDrive: false,
     imgItems: [], // { id, origName, imgEl, dataUrl, summary, seed }
     previewPhotosByPost: {}, // { [postId]: [dataUrl, ...] } in memory (0 Redis usage)
@@ -29373,10 +29375,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   }
 
   async function publishFromRefresher(alsoDownload){
-    const selName = host.querySelector("#fbImgDriveSelect")?.value || state.imgSourceModel;
+    const selName = state.imgSourceModel || host.querySelector("#fbImgDriveSearch")?.value.trim() || "";
     if (!selName) {
-      toast("Anh chọn tên dòng máy ở ô 'Chọn thư mục máy trên Google Drive' trước nhé!", "error");
-      host.querySelector("#fbImgDriveSelect")?.focus();
+      toast("Anh gõ tìm và chọn tên máy ở ô 'Tìm nhanh máy trên Google Drive' trước nhé!", "error");
+      host.querySelector("#fbImgDriveSearch")?.focus();
       return;
     }
     const matched = state.catalog.find(m => defaultFolderFor(m) === selName || fold(m.name) === fold(selName));
@@ -29448,17 +29450,45 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     a.remove();
   }
 
+  function renderImgDriveResults(){
+    const q = fold(state.imgDriveSearch);
+    const seen = new Set();
+    const list = [];
+    for (const m of state.catalog) {
+      const fn = defaultFolderFor(m);
+      if (seen.has(fn)) continue;
+      if (q && !fold(fn + " " + m.name + " " + m.brand).includes(q)) continue;
+      seen.add(fn);
+      list.push({ model: m, folder: fn });
+      if (list.length >= 30) break;
+    }
+    if (!list.length) {
+      return `<div style="padding:12px;font-size:12.5px;color:#64748b;text-align:center">Không tìm thấy thư mục máy nào khớp "${esc(state.imgDriveSearch)}"</div>`;
+    }
+    return list.map(({ model: m, folder }) => `
+      <button type="button" class="fb-picker-item" data-fb-pick-drive="${esc(folder)}" data-fb-pick-drive-url="${esc(driveOpenUrl(m.key, folder))}">
+        ${m.image ? `<img class="fb-picker-thumb" src="${esc(m.image)}" alt="" referrerpolicy="no-referrer">` : `<span class="fb-picker-thumb"></span>`}
+        <span style="min-width:0;flex:1">
+          <strong style="display:block;font-size:13px;color:#0f2440;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(folder)}</strong>
+          <span style="font-size:11.5px;color:#64748b">${esc(m.priceText || "")} · Tồn kho: ${m.stock}</span>
+        </span>
+        <span style="font-size:11.5px;font-weight:700;color:#1d4ed8">Nạp ảnh →</span>
+      </button>
+    `).join("");
+  }
+
   function renderImagesTab(){
-    const allFolderNames = [...new Set(state.catalog.map(m => defaultFolderFor(m)))].sort((a, b) => a.localeCompare(b, "vi"));
     return `
       <div class="fb-card">
         <div class="fb-bar" style="background:#eef4ff;border-bottom-color:#dbeafe">
           <div class="fb-bar-group" style="flex:1">
-            <span style="font-size:12.5px;font-weight:700;color:#0f2440">📂 Lấy ảnh trực tiếp từ kho Drive:</span>
-            <select class="fb-select" id="fbImgDriveSelect" style="min-width:230px;flex:1;max-width:340px">
-              <option value="">-- Chọn thư mục máy trên Google Drive --</option>
-              ${allFolderNames.map(fn => `<option value="${esc(fn)}" ${state.imgSourceModel === fn ? "selected" : ""}>${esc(fn)}</option>`).join("")}
-            </select>
+            <span style="font-size:12.5px;font-weight:700;color:#0f2440">🔍 Chọn nhanh máy trên Drive:</span>
+            <div class="fb-picker-wrap" style="max-width:420px">
+              <input type="search" class="fb-input" id="fbImgDriveSearch" value="${esc(state.imgDriveSearch || state.imgSourceModel)}" placeholder="Gõ tên máy (VD: K90, WIN RT2, 17 Pro)..." autocomplete="off">
+              <div class="fb-picker-drop" id="fbImgDriveDrop" ${state.imgDriveOpen ? "" : "hidden"}>
+                ${renderImgDriveResults()}
+              </div>
+            </div>
             <button type="button" class="fb-btn fb-btn-fb" id="fbImgFetchDriveBtn" ${state.imgLoadingDrive ? "disabled" : ""}>
               ${state.imgLoadingDrive ? "⏳ Đang tải ảnh từ Drive..." : "🔄 Nạp & làm mới ảnh Drive"}
             </button>
@@ -29973,11 +30003,35 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       loadImagesFromDriveFolder(refreshDriveFolder, url);
       return;
     }
+    const pickDriveEl = e.target.closest("[data-fb-pick-drive]");
+    if (pickDriveEl) {
+      const folder = pickDriveEl.dataset.fbPickDrive || "";
+      const url = pickDriveEl.dataset.fbPickDriveUrl || "";
+      state.imgSourceModel = folder;
+      state.imgDriveSearch = folder;
+      state.imgDriveOpen = false;
+      loadImagesFromDriveFolder(folder, url);
+      return;
+    }
+    if (e.target.id === "fbImgDriveSearch") {
+      state.imgDriveOpen = true;
+      const drop = host.querySelector("#fbImgDriveDrop");
+      if (drop) { drop.innerHTML = renderImgDriveResults(); drop.hidden = false; }
+      return;
+    }
+    if (!e.target.closest(".fb-picker-wrap")) {
+      if (state.imgDriveOpen) {
+        state.imgDriveOpen = false;
+        const drop2 = host.querySelector("#fbImgDriveDrop");
+        if (drop2) drop2.hidden = true;
+      }
+    }
     if (e.target.id === "fbImgFetchDriveBtn") {
-      const sel = host.querySelector("#fbImgDriveSelect")?.value || state.imgSourceModel;
-      const matched = state.catalog.find(m => defaultFolderFor(m) === sel);
-      const url = matched ? driveOpenUrl(matched.key, sel) : "";
-      loadImagesFromDriveFolder(sel, url);
+      const sel = state.imgSourceModel || host.querySelector("#fbImgDriveSearch")?.value.trim() || "";
+      const matched = state.catalog.find(m => defaultFolderFor(m) === sel || fold(m.name) === fold(sel));
+      const folder = matched ? defaultFolderFor(matched) : sel;
+      const url = matched ? driveOpenUrl(matched.key, folder) : "";
+      loadImagesFromDriveFolder(folder, url);
       return;
     }
     if (e.target.closest("#fbImgDropzone")) {
@@ -30039,6 +30093,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   });
 
   host.addEventListener("focusin", e => {
+    if (e.target.id === "fbImgDriveSearch") {
+      state.imgDriveSearch = e.target.value;
+      state.imgDriveOpen = true;
+      const drop = host.querySelector("#fbImgDriveDrop");
+      if (drop) { drop.innerHTML = renderImgDriveResults(); drop.hidden = false; }
+      return;
+    }
     if (e.target.id === "fbPickerInput") {
       state.pickerOpen = true;
       const drop = host.querySelector("#fbPickerDrop");
@@ -30114,6 +30175,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       if (it) it.caption = e.target.value;
       const pv = host.querySelector(`[data-fb-preview="${CSS.escape(capId)}"]`);
       if (pv) pv.innerHTML = formatPreviewHtml(e.target.value);
+      return;
+    }
+    if (e.target.id === "fbImgDriveSearch") {
+      state.imgDriveSearch = e.target.value;
+      state.imgDriveOpen = true;
+      const drop = host.querySelector("#fbImgDriveDrop");
+      if (drop) { drop.innerHTML = renderImgDriveResults(); drop.hidden = false; }
       return;
     }
     if (e.target.id === "fbPickerInput") {
