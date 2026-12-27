@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V138.10";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V138.11";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V138.10" title="Lịch sử cập nhật"><b>V138.10</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V138.11" title="Lịch sử cập nhật"><b>V138.11</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.10</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.11</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.10</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.11</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28475,7 +28475,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     imgRatio: "4:5", // original | 4:5 | 1:1
     imgMode: "natural", // natural | studio
     imgStrength: "strong", // light | strong | ultra
-    imgBadgeMode: "none", // none | shop | custom
+    imgBadgeMode: "logo", // logo | logo_shop | shop | custom | none
     imgBadgeText: "Siêu Di Động · Sẵn hàng",
     imgSourceModel: "",
     imgDriveSearch: "",
@@ -29271,9 +29271,77 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       } catch (_) {}
     }
 
-    // Optional clean corner badge
+    // Optional clean corner logo (Siêu Di Động S hexagon) & corner badge
+    if (state.imgBadgeMode === "logo" || state.imgBadgeMode === "logo_shop") {
+      const size = Math.max(56, Math.round(outW * 0.088));
+      const pad = Math.round(outW * 0.032);
+      const lx = outW - size - pad;
+      const ly = outH - size - pad;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.28)";
+      ctx.shadowBlur = Math.max(8, Math.round(size * 0.16));
+      ctx.shadowOffsetY = Math.round(size * 0.05);
+      ctx.fillStyle = "#f35400";
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, size, size, Math.round(size * 0.24));
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.lineWidth = Math.max(1.5, size * 0.025);
+      ctx.strokeStyle = "rgba(255,255,255,0.82)";
+      ctx.stroke();
+
+      // Draw crisp white hexagonal S mark matching Siêu Di Động logo
+      ctx.translate(lx, ly);
+      ctx.scale(size / 100, size / 100);
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(35, 16);
+      ctx.lineTo(75, 16);
+      ctx.quadraticCurveTo(84, 16, 82, 24);
+      ctx.lineTo(79, 32);
+      ctx.quadraticCurveTo(77, 37, 71, 37);
+      ctx.lineTo(44, 37);
+      ctx.quadraticCurveTo(37, 37, 37, 43);
+      ctx.quadraticCurveTo(37, 49, 45, 49);
+      ctx.lineTo(66, 49);
+      ctx.quadraticCurveTo(82, 49, 82, 65);
+      ctx.quadraticCurveTo(82, 84, 64, 84);
+      ctx.lineTo(28, 84);
+      ctx.quadraticCurveTo(20, 84, 18, 76);
+      ctx.lineTo(13, 56);
+      ctx.quadraticCurveTo(11, 49, 15, 43);
+      ctx.lineTo(27, 23);
+      ctx.quadraticCurveTo(30, 16, 35, 16);
+      ctx.closePath();
+      ctx.fill();
+
+      // Inner orange S cutouts
+      ctx.fillStyle = "#f35400";
+      ctx.beginPath();
+      ctx.moveTo(43, 35);
+      ctx.lineTo(76, 35);
+      ctx.lineTo(76, 43);
+      ctx.lineTo(45, 43);
+      ctx.quadraticCurveTo(35, 43, 35, 50);
+      ctx.quadraticCurveTo(35, 56, 44, 56);
+      ctx.lineTo(61, 56);
+      ctx.quadraticCurveTo(68, 56, 68, 62);
+      ctx.quadraticCurveTo(68, 69, 59, 69);
+      ctx.lineTo(29, 69);
+      ctx.lineTo(29, 61);
+      ctx.lineTo(57, 61);
+      ctx.quadraticCurveTo(61, 61, 61, 58);
+      ctx.quadraticCurveTo(61, 55, 56, 55);
+      ctx.lineTo(42, 55);
+      ctx.quadraticCurveTo(28, 55, 28, 45);
+      ctx.quadraticCurveTo(28, 35, 43, 35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     let badgeText = "";
-    if (state.imgBadgeMode === "shop") badgeText = "Siêu Di Động · Sẵn hàng";
+    if (state.imgBadgeMode === "shop" || state.imgBadgeMode === "logo_shop") badgeText = "Siêu Di Động · Sẵn hàng";
     else if (state.imgBadgeMode === "custom") badgeText = String(state.imgBadgeText || "").trim();
     if (badgeText) {
       const fontSize = Math.max(20, Math.round(outW * 0.028));
@@ -29303,6 +29371,21 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     item.summary = `${lvlLabel} · Xoay ${sign}${angleDeg.toFixed(1)}° · Giữ trọn 100% ảnh · Màu ${bright}/${contrast}% · ${outW}×${outH}`;
   }
 
+  function normalizePickOrders(){
+    const picked = state.imgItems
+      .filter(x => x.selected !== false)
+      .sort((a, b) => (a.pickOrder || 9999) - (b.pickOrder || 9999));
+    picked.forEach((x, idx) => { x.pickOrder = idx + 1; });
+    state.imgItems.forEach(x => { if (x.selected === false) x.pickOrder = 0; });
+  }
+
+  function getSelectedImagesOrdered(){
+    normalizePickOrders();
+    return state.imgItems
+      .filter(x => x.selected !== false)
+      .sort((a, b) => (a.pickOrder || 9999) - (b.pickOrder || 9999));
+  }
+
   function addImagesToRefresher(fileList){
     const files = [...(fileList || [])].filter(f => f && f.type && f.type.startsWith("image/")).slice(0, 20);
     if (!files.length) return;
@@ -29312,6 +29395,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
+          const nextOrder = state.imgItems.filter(x => x.selected !== false).length + 1;
           const item = {
             id: `img_${Date.now().toString(36)}_${i}_${Math.random().toString(36).slice(2, 5)}`,
             origName: file.name || `anh-${i + 1}.jpg`,
@@ -29319,7 +29403,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             dataUrl: "",
             summary: "",
             seed: Math.floor(Math.random() * 90000) + 100,
-            selected: true
+            selected: true,
+            pickOrder: nextOrder
           };
           processOneImage(item);
           state.imgItems.push(item);
@@ -29362,7 +29447,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             dataUrl: "",
             summary: "",
             seed: Math.floor(Math.random() * 90000) + 100,
-            selected: i < 4
+            selected: i < 4,
+            pickOrder: i < 4 ? i + 1 : 0
           };
           processOneImage(item);
           state.imgItems.push(item);
@@ -29401,7 +29487,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       toast(`Không tìm thấy máy "${selName}" đang còn hàng trong kho.`, "error");
       return;
     }
-    const selectedImgs = state.imgItems.filter(x => x.selected !== false);
+    const selectedImgs = getSelectedImagesOrdered();
     if (state.imgItems.length && !selectedImgs.length) {
       toast("Anh hãy bấm chọn ít nhất 1 ảnh muốn đăng nhé!", "error");
       return;
@@ -29532,9 +29618,11 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
               <option value="studio" ${state.imgMode === "studio" ? "selected" : ""}>Kiểu: Khung nền Studio</option>
             </select>
             <select class="fb-select" id="fbImgBadgeMode">
-              <option value="none" ${state.imgBadgeMode === "none" ? "selected" : ""}>Nhãn góc: Không gắn chữ</option>
+              <option value="logo" ${state.imgBadgeMode === "logo" ? "selected" : ""}>Logo góc: Logo Siêu Di Động (S)</option>
+              <option value="logo_shop" ${state.imgBadgeMode === "logo_shop" ? "selected" : ""}>Logo S + Nhãn Siêu Di Động</option>
               <option value="shop" ${state.imgBadgeMode === "shop" ? "selected" : ""}>Nhãn: Siêu Di Động · Sẵn hàng</option>
               <option value="custom" ${state.imgBadgeMode === "custom" ? "selected" : ""}>Nhãn: Tự nhập chữ...</option>
+              <option value="none" ${state.imgBadgeMode === "none" ? "selected" : ""}>Không gắn logo / nhãn</option>
             </select>
             ${state.imgBadgeMode === "custom" ? `<input type="text" class="fb-input" id="fbImgBadgeText" value="${esc(state.imgBadgeText)}" placeholder="VD: #10tr550 · Siêu Di Động" style="width:210px">` : ""}
           </div>
@@ -29569,12 +29657,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 
         ${state.imgItems.length ? `
           <div class="fb-img-grid">
-            ${state.imgItems.map((it, idx) => {
+            ${(() => { normalizePickOrders(); return state.imgItems; })().map((it, idx) => {
               const isSel = it.selected !== false;
               return `
               <div class="fb-img-card ${isSel ? "is-selected" : "is-unselected"}">
                 <div class="fb-img-pick-wrap" data-fb-img-toggle="${esc(it.id)}" title="Bấm để chọn / bỏ chọn ảnh này">
-                  <span class="fb-img-check">${isSel ? "✓ Đã chọn" : "○ Chọn ảnh"}</span>
+                  <span class="fb-img-check">${isSel ? `✓ #${it.pickOrder || 1}` : "○ Chọn"}</span>
                   <img class="fb-img-preview" src="${it.dataUrl}" alt="">
                 </div>
                 <div class="fb-img-body">
@@ -30090,28 +30178,39 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       return;
     }
     if (e.target.id === "fbImgSelectTop4") {
-      state.imgItems.forEach((it, idx) => { it.selected = idx < 4; });
+      state.imgItems.forEach((it, idx) => { it.selected = idx < 4; it.pickOrder = idx < 4 ? idx + 1 : 0; });
       render();
       return;
     }
     if (e.target.id === "fbImgSelectAll") {
-      state.imgItems.forEach(it => { it.selected = true; });
+      state.imgItems.forEach((it, idx) => { it.selected = true; it.pickOrder = idx + 1; });
       render();
       return;
     }
     if (e.target.id === "fbImgSelectNone") {
-      state.imgItems.forEach(it => { it.selected = false; });
+      state.imgItems.forEach(it => { it.selected = false; it.pickOrder = 0; });
       render();
       return;
     }
     const toggleImgId = e.target.closest("[data-fb-img-toggle]")?.dataset.fbImgToggle;
     if (toggleImgId) {
       const it = state.imgItems.find(x => x.id === toggleImgId);
-      if (it) { it.selected = it.selected === false; render(); }
+      if (it) {
+        if (it.selected === false) {
+          const maxOrd = state.imgItems.reduce((m, x) => Math.max(m, x.pickOrder || 0), 0);
+          it.selected = true;
+          it.pickOrder = maxOrd + 1;
+        } else {
+          it.selected = false;
+          it.pickOrder = 0;
+        }
+        normalizePickOrders();
+        render();
+      }
       return;
     }
     if (e.target.id === "fbImgDownloadAll") {
-      const selectedImgs = state.imgItems.filter(x => x.selected !== false);
+      const selectedImgs = getSelectedImagesOrdered();
       if (!selectedImgs.length) { toast("Anh hãy chọn ít nhất 1 ảnh muốn tải về nhé!", "error"); return; }
       const stamp = Date.now().toString(36).slice(-5);
       selectedImgs.forEach((it, i) => {
