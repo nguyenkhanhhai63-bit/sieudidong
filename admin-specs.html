@@ -7806,7 +7806,11 @@ body.sidebar-collapsed .sidebar-logout{width:48px!important;height:44px!importan
     accessories:'<svg viewBox="0 0 24 24"><path d="M20 13 13 20a2 2 0 0 1-3 0l-6-6a2 2 0 0 1 0-3l7-7h7a2 2 0 0 1 2 2v7Z"/><circle cx="15.5" cy="8.5" r="1"/></svg>',
     ai:'<svg viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z"/><path d="m18.5 14 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>',
     seo:'<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>',
-    footer:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15h16M8 8h8M8 11h5"/></svg>'
+    footer:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15h16M8 8h8M8 11h5"/></svg>',
+    fbAutopost:'<svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+    aiDiagnostics:'<svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>',
+    priceEditor:'<svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+    configTable:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>'
   };
   function apply(){
     document.querySelectorAll('.admin-tab[data-tab]').forEach(function(btn){var i=btn.querySelector('.nav-icon');if(i&&icons[btn.dataset.tab])i.innerHTML=icons[btn.dataset.tab]});
@@ -9270,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.9";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.11";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9477,9 +9481,9 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
   <div class="sidebar-section-title">TỔNG QUAN</div>
   <div id="sidebarNavMount"><div id="adminTabs" class="admin-tabs hidden" style="display:none">
     <button class="admin-tab active" data-tab="analytics" type="button"><span class="nav-icon">▦</span><span>Thống kê</span></button>
-    <button class="admin-tab" data-tab="specs" type="button"><span class="nav-icon">⌁</span><span>Link thông số</span></button>
-    <button class="admin-tab" data-tab="installment" type="button"><span class="nav-icon">%</span><span>Trả góp</span></button>
-    <button class="admin-tab" data-tab="services" type="button"><span class="nav-icon">⚙</span><span>Dịch vụ</span></button>
+    <button class="admin-tab routing-tab" data-tab="specs" type="button" aria-hidden="true" tabindex="-1"><span>Link thông số</span></button>
+    <button class="admin-tab routing-tab" data-tab="installment" type="button" aria-hidden="true" tabindex="-1"><span>Trả góp</span></button>
+    <button class="admin-tab routing-tab" data-tab="services" type="button" aria-hidden="true" tabindex="-1"><span>Dịch vụ</span></button>
     <button class="admin-tab routing-tab" data-tab="accessories" type="button" aria-hidden="true" tabindex="-1"><span>Phụ kiện</span></button>
     <!-- Routing tabs: dùng để các shortcut AI/SEO kích hoạt đúng panel nhưng không hiển thị lặp trong sidebar -->
     <button class="admin-tab routing-tab" data-tab="ai" type="button" aria-hidden="true" tabindex="-1"><span>Đào tạo AI</span></button>
@@ -9494,42 +9498,49 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button class="admin-tab routing-tab" data-tab="fbAutopost" type="button" aria-hidden="true" tabindex="-1"><span>Đăng bài Facebook</span></button>
   </div></div>
 
-  <div class="sidebar-section-title">SẢN PHẨM</div>
+  <div class="sidebar-section-title">SẢN PHẨM &amp; KHO</div>
   <div class="sidebar-shortcuts used-sidebar-shortcuts">
-    <button type="button" class="sidebar-shortcut" data-go-tab="inventory">
-      <span class="shortcut-icon">📦</span>
-      <span>Hàng hóa</span>
-      <b>Kho riêng</b>
-    </button>
     <button type="button" class="sidebar-shortcut used-sidebar-entry" data-go-tab="used">
-      <span class="shortcut-icon">▣</span>
-      <span>Danh sách máy cũ</span>
-      <b>Riêng</b>
-    </button>
-    <button type="button" class="sidebar-shortcut" data-go-tab="invoicePrint"><span class="shortcut-icon">🧾</span><span>In hóa đơn bảo hành</span><b>A4</b></button>
-    <button type="button" class="sidebar-shortcut" id="sddLabelPrintMenuOpen" data-go-tab="labelPrint">
-      <span class="shortcut-icon">🏷️</span>
-      <span>In tem điện thoại</span>
-      <b>35×22</b>
-    </button>
-    <button type="button" class="sidebar-shortcut" data-go-tab="orderVisibility">
-      <span class="shortcut-icon">◉</span>
-      <span>Sản phẩm theo yêu cầu</span>
-      <b>Ẩn/Hiện</b>
+      <span class="shortcut-icon">▣</span><span>Danh sách máy cũ</span><b>Riêng</b>
     </button>
     <button class="sidebar-shortcut" type="button" data-go-tab="accessories">
-      <span class="shortcut-icon">▣</span><span>Quản lý Phụ kiện</span><b>Mới</b>
+      <span class="shortcut-icon">▣</span><span>Quản lý Phụ kiện</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="orderVisibility">
+      <span class="shortcut-icon">◉</span><span>Sản phẩm theo yêu cầu</span><b>Ẩn/Hiện</b>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="specs">
+      <span class="shortcut-icon">⌁</span><span>Link thông số</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section-title">BÁN HÀNG &amp; IN ẤN</div>
+  <div class="sidebar-shortcuts">
+    <button type="button" class="sidebar-shortcut" data-go-tab="invoicePrint">
+      <span class="shortcut-icon">🧾</span><span>In hóa đơn bảo hành</span><b>A4</b>
+    </button>
+    <button type="button" class="sidebar-shortcut" id="sddLabelPrintMenuOpen" data-go-tab="labelPrint">
+      <span class="shortcut-icon">🏷️</span><span>In tem điện thoại</span><b>35×22</b>
     </button>
     <button class="sidebar-shortcut" id="sddPriceAdminMenuOpen" data-go-tab="priceEditor" type="button">
       <span class="shortcut-icon">▦</span><span>Tùy chỉnh bảng giá</span><b>A4</b>
     </button>
     <button class="sidebar-shortcut" id="sddConfigTableOpen" data-go-tab="configTable" type="button">
-      <span class="shortcut-icon">▤</span><span>Bảng cấu hình</span><b>Mới</b>
+      <span class="shortcut-icon">▤</span><span>Bảng cấu hình</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="installment">
+      <span class="shortcut-icon">%</span><span>Trả góp</span>
+    </button>
+    <button type="button" class="sidebar-shortcut" data-go-tab="services">
+      <span class="shortcut-icon">⚙</span><span>Dịch vụ</span>
     </button>
   </div>
 
-  <div class="sidebar-section-title sidebar-ai-title">AI & TỐI ƯU</div>
+  <div class="sidebar-section-title sidebar-ai-title">AI &amp; MARKETING</div>
   <div class="sidebar-shortcuts">
+    <button type="button" class="sidebar-shortcut" data-go-tab="fbAutopost">
+      <span class="shortcut-icon">📣</span><span>Đăng bài Facebook</span><b>Mới</b>
+    </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="ai">
       <span class="shortcut-icon">✦</span><span>Đào tạo AI</span><b id="aiKnowledgeBadge" class="ai-knowledge-badge">0</b>
     </button>
@@ -9537,13 +9548,10 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <span class="shortcut-icon">▤</span><span>Nhật ký AI</span>
     </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="seo">
-      <span class="shortcut-icon">⌕</span><span>SEO & Google</span>
+      <span class="shortcut-icon">⌕</span><span>SEO &amp; Google</span>
     </button>
     <button type="button" class="sidebar-shortcut" data-go-tab="footer">
       <span class="shortcut-icon">▤</span><span>Quản lý Footer</span>
-    </button>
-    <button type="button" class="sidebar-shortcut" data-go-tab="fbAutopost">
-      <span class="shortcut-icon">📣</span><span>Đăng bài Facebook</span><b>Mới</b>
     </button>
   </div>
 
@@ -9557,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.9" title="Lịch sử cập nhật"><b>V136.9</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.11" title="Lịch sử cập nhật"><b>V136.11</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9615,7 +9623,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.9</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.11</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9625,7 +9633,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.9</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.11</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
