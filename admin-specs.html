@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.6";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.7";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9557,7 +9557,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.6" title="Lịch sử cập nhật"><b>V136.6</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.7" title="Lịch sử cập nhật"><b>V136.7</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9615,7 +9615,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.6</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.7</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.6</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.7</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28217,6 +28217,19 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #fbAutopostCard .fb-path-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}
 #fbAutopostCard .fb-drive-crumb{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
 #fbAutopostCard .fb-path-row input{flex:1;min-width:180px;font-weight:700!important;font-size:13px!important;background:#fff!important}
+#fbAutopostCard .fb-picker-wrap{position:relative;min-width:270px;flex:1 1 270px;max-width:390px}
+#fbAutopostCard .fb-picker-drop{
+  position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:40;
+  background:#fff;border:1px solid #cbd5e1;border-radius:12px;
+  box-shadow:0 14px 32px rgba(15,23,42,.14);max-height:320px;overflow-y:auto;
+}
+#fbAutopostCard .fb-picker-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 12px;border:0;border-bottom:1px solid #f1f5f9;background:#fff;
+  text-align:left;cursor:pointer;font-family:inherit;
+}
+#fbAutopostCard .fb-picker-item:hover{background:#fff7ed}
+#fbAutopostCard .fb-picker-item:last-child{border-bottom:0}
 #fbAutopostCard .fb-post-foot{
   margin-top:12px;padding-top:10px;border-top:1px solid #edf2f7;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
@@ -28277,7 +28290,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     queue: [],
     history: [],
     catalog: [], // live in-stock models from /api/products + /api/used-products
-    folderSearch: ""
+    folderSearch: "",
+    pickerSearch: "",
+    pickerOpen: false,
+    queueSearch: ""
   };
 
   function esc(v){
@@ -28304,7 +28320,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       .trim();
   }
   function safeFolderSegment(name){
-    return String(name || "May").replace(/[<>:"/\\|?*]+/g, " ").replace(/\.+$/g, "").replace(/\s+/g, " ").trim();
+    return String(name || "May")
+      .replace(/\s*\(Máy cũ\)\s*/gi, " ")
+      .replace(/[<>:"/\\|?*]+/g, " ")
+      .replace(/\.+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
   }
   const IS_MAC = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
   function driveBaseLabel(){
@@ -28622,23 +28643,46 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     render();
   }
 
+  function renderPickerResults(){
+    const q = fold(state.pickerSearch);
+    const matches = state.catalog
+      .filter(m => !q || fold(m.name + " " + m.brand).includes(q))
+      .slice(0, 25);
+    if (!matches.length) {
+      return `<div style="padding:12px;font-size:12.5px;color:#64748b;text-align:center">Không tìm thấy dòng máy nào khớp "${esc(state.pickerSearch)}"</div>`;
+    }
+    return matches.map(m => `
+      <button type="button" class="fb-picker-item" data-fb-pick-model="${esc(m.key)}">
+        <div style="min-width:0">
+          <div style="font-size:13px;font-weight:800;color:#0f2440">${esc(m.name)}</div>
+          <div style="font-size:11.5px;color:#64748b">📁 ${esc(defaultFolderFor(m))} · Còn ${m.stockQty}</div>
+        </div>
+        <span style="font-size:12px;font-weight:800;color:#f46109;white-space:nowrap">${esc(priceTextOf(m))} ＋</span>
+      </button>
+    `).join("");
+  }
+
   function renderQueueTab(){
     const today = todayIso();
     const todayItems = state.queue.filter(q => q.date === today);
     const otherItems = state.queue.filter(q => q.date !== today);
-    const ordered = [...todayItems, ...otherItems];
+    const qSearch = fold(state.queueSearch);
+    const ordered = [...todayItems, ...otherItems].filter(item =>
+      !qSearch || fold(item.modelName + " " + item.caption + " " + item.folderPath).includes(qSearch)
+    );
 
     return `
       <div class="fb-card">
         <div class="fb-bar">
-          <div class="fb-bar-group">
+          <div class="fb-bar-group" style="flex:1">
             <button type="button" class="fb-btn fb-btn-orange" id="fbAutoGenBtn" ${state.generatingAll ? "disabled" : ""}>
               ${state.generatingAll ? "⏳ AI đang chọn máy & viết bài..." : `⚡ Tự tạo lịch ${state.settings.postsPerDay || 3} bài hôm nay`}
             </button>
-            <select class="fb-select" id="fbAddSelect" style="max-width:260px">
-              <option value="">＋ Thêm máy còn hàng thủ công...</option>
-              ${state.catalog.map(m => `<option value="${esc(m.key)}">${esc(m.name)} (${esc(priceTextOf(m))} · Còn ${m.stockQty})</option>`).join("")}
-            </select>
+            <div class="fb-picker-wrap">
+              <input type="search" class="fb-input" id="fbPickerInput" value="${esc(state.pickerSearch)}" placeholder="🔍 Tìm máy còn hàng để thêm bài (VD: K90, Turbo 5, 17 Pro)..." style="width:100%" autocomplete="off">
+              <div class="fb-picker-drop" id="fbPickerDrop" ${state.pickerOpen ? "" : "hidden"}>${renderPickerResults()}</div>
+            </div>
+            <input type="search" class="fb-input" id="fbQueueSearch" value="${esc(state.queueSearch)}" placeholder="Lọc trong hàng đợi..." style="width:175px">
           </div>
           <div class="fb-bar-group">
             <button type="button" class="fb-btn fb-btn-navy" id="fbCopySkydiveBtn">🤖 Copy câu lệnh cho Skydive</button>
@@ -28927,6 +28971,14 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   }
 
   host.addEventListener("click", async e => {
+    const pickKey = e.target.closest("[data-fb-pick-model]")?.dataset.fbPickModel;
+    if (pickKey) {
+      state.pickerOpen = false;
+      state.pickerSearch = "";
+      addManualModel(pickKey);
+      return;
+    }
+
     const tab = e.target.closest("[data-fb-tab]")?.dataset.fbTab;
     if (tab) { state.tab = tab; render(); return; }
 
@@ -29099,15 +29151,36 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     }
   });
 
-  host.addEventListener("change", e => {
-    if (e.target.id === "fbAddSelect" && e.target.value) {
-      const key = e.target.value;
-      e.target.value = "";
-      addManualModel(key);
+  host.addEventListener("focusin", e => {
+    if (e.target.id === "fbPickerInput") {
+      state.pickerOpen = true;
+      const drop = host.querySelector("#fbPickerDrop");
+      if (drop) { drop.innerHTML = renderPickerResults(); drop.hidden = false; }
+    }
+  });
+  document.addEventListener("click", e => {
+    if (state.pickerOpen && !e.target.closest(".fb-picker-wrap")) {
+      state.pickerOpen = false;
+      const drop = host.querySelector("#fbPickerDrop");
+      if (drop) drop.hidden = true;
     }
   });
 
   host.addEventListener("input", e => {
+    if (e.target.id === "fbPickerInput") {
+      state.pickerSearch = e.target.value;
+      state.pickerOpen = true;
+      const drop = host.querySelector("#fbPickerDrop");
+      if (drop) { drop.innerHTML = renderPickerResults(); drop.hidden = false; }
+      return;
+    }
+    if (e.target.id === "fbQueueSearch") {
+      state.queueSearch = e.target.value;
+      render();
+      const inp = host.querySelector("#fbQueueSearch");
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      return;
+    }
     if (e.target.id === "fbFolderSearch") {
       state.folderSearch = e.target.value;
       render();
