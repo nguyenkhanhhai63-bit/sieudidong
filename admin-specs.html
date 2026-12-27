@@ -9270,7 +9270,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.4";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.5";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9557,7 +9557,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.4" title="Lịch sử cập nhật"><b>V136.4</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.5" title="Lịch sử cập nhật"><b>V136.5</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9615,7 +9615,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.4</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.5</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.4</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.5</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28214,8 +28214,9 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 
 #fbAutopostCard .fb-post-grid{display:grid;grid-template-columns:1fr;gap:10px}
 #fbAutopostCard .fb-field-lbl{font-size:12px;font-weight:800;color:#334155;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#fbAutopostCard .fb-path-row{display:flex;gap:8px;align-items:center}
-#fbAutopostCard .fb-path-row input{flex:1;font-family:Consolas,monospace!important;font-size:12.5px!important}
+#fbAutopostCard .fb-path-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}
+#fbAutopostCard .fb-drive-crumb{font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+#fbAutopostCard .fb-path-row input{flex:1;min-width:180px;font-weight:700!important;font-size:13px!important;background:#fff!important}
 #fbAutopostCard .fb-post-foot{
   margin-top:12px;padding-top:10px;border-top:1px solid #edf2f7;
   display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
@@ -28306,16 +28307,34 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     return String(name || "May").replace(/[<>:"/\\|?*]+/g, " ").replace(/\.+$/g, "").replace(/\s+/g, " ").trim();
   }
   const IS_MAC = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
-  function macFolderFor(winOrName, modelName){
-    const sub = safeFolderSegment(modelName || String(winOrName || "").split(/[\\/]/).pop() || "May");
-    const macRoot = String(state.settings.macRootFolder || "~/Library/CloudStorage/GoogleDrive/My Drive/SIÊU DI ĐỘNG/ẢNH SẢN PHẨM").replace(/\/+$/, "");
-    return `${macRoot}/${sub}`;
+  function driveBaseLabel(){
+    const raw = String(state.settings.rootFolder || "").trim();
+    const cleaned = raw
+      .replace(/^[a-zA-Z]:[\\/]+(My Drive|Drive của tôi)[\\/]+/i, "")
+      .replace(/^[a-zA-Z]:[\\/]+/i, "")
+      .replace(/^~\/Library\/CloudStorage\/[^/]+\/(My Drive|Drive của tôi)\//i, "")
+      .replace(/[\\/]+/g, " / ")
+      .replace(/^\s*\/\s*|\s*\/\s*$/g, "")
+      .trim();
+    return cleaned || "SIÊU DI ĐỘNG / ẢNH SẢN PHẨM";
+  }
+  function extractSubFolderName(folderPath, fallbackModelName){
+    const raw = String(folderPath || "").trim();
+    if (!raw) return safeFolderSegment(fallbackModelName || "May");
+    const last = raw.split(/[\\/]+/).filter(Boolean).pop();
+    return safeFolderSegment(last || fallbackModelName || "May");
+  }
+  function fullDriveLabel(subName){
+    return `${driveBaseLabel()} / ${safeFolderSegment(subName)}`;
+  }
+  function winFullPath(subName){
+    const base = driveBaseLabel().replace(/\s*\/\s*/g, "\\");
+    return `G:\\My Drive\\${base}\\${safeFolderSegment(subName)}`;
   }
   function defaultFolderFor(model){
     const override = state.settings.folderOverrides?.[model.key];
-    if (override) return override;
-    const root = String(state.settings.rootFolder || "G:\\My Drive\\SIÊU DI ĐỘNG\\ẢNH SẢN PHẨM").replace(/[\\/]+$/, "");
-    return `${root}\\${safeFolderSegment(model.name)}`;
+    if (override) return extractSubFolderName(override, model.name);
+    return safeFolderSegment(model.name);
   }
   function toast(msg, type="success"){
     if (typeof window.showToast === "function") { try { window.showToast(msg, type); return; } catch (_) {} }
@@ -28468,15 +28487,15 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const list = ready.length ? ready : state.queue.filter(q => q.status === "ready").slice(0, state.settings.postsPerDay || 3);
     const summary = list.length
       ? list.map((x, i) => {
-          const sub = safeFolderSegment(x.modelName);
-          return `${i + 1}. [${x.slot}] ${x.modelName} (${x.priceText})\n   - Thư mục ảnh (Google Drive chung): SIÊU DI ĐỘNG / ẢNH SẢN PHẨM / ${sub}\n   - Windows: ${x.folderPath}\n   - MacBook: ${macFolderFor(x.folderPath, x.modelName)}`;
+          const sub = extractSubFolderName(x.folderPath, x.modelName);
+          return `${i + 1}. [${x.slot}] ${x.modelName} (${x.priceText}) — Thư mục Google Drive: ${fullDriveLabel(sub)}`;
         }).join("\n")
       : "(Chưa có bài sẵn sàng — hãy bấm Tự tạo lịch hôm nay trong Admin trước)";
     return [
       `Vào trang quản trị https://sieudidong.vn/admin, mở mục "Đăng bài Facebook" ở thanh menu bên trái.`,
       `Lấy ${list.length || state.settings.postsPerDay || 3} bài đang ở trạng thái "Sẵn sàng đăng" trong Hàng đợi hôm nay (${today}):`,
       summary,
-      `Với từng bài: copy chính xác "Nội dung bài đăng (AI)" và lấy toàn bộ ảnh trong đúng thư mục máy tương ứng trên Google Drive (trên Windows mở đường dẫn G:\\My Drive\\..., trên MacBook mở trong Finder mục Google Drive > My Drive > SIÊU DI ĐỘNG > ẢNH SẢN PHẨM > <Tên máy>) để đăng lên Fanpage "${state.settings.pageName}".`,
+      `Với từng bài: copy chính xác "Nội dung bài đăng (AI)" và vào Google Drive mở đúng thư mục ảnh tương ứng (trên Windows nằm trong ổ Google Drive G:\\My Drive\\..., trên MacBook nằm trong mục Google Drive ở Finder) để lấy ảnh đăng lên Fanpage "${state.settings.pageName}".`,
       `Kiểm tra đúng tên máy, giá bán và hình ảnh trước khi bấm Đăng. Sau khi đăng thành công từng bài, quay lại trang admin bấm nút "Đánh dấu đã đăng" và dán link bài Facebook vừa đăng. Không đăng lại bài đã ở trạng thái "Đã đăng".`
     ].join("\n\n");
   }
@@ -28648,16 +28667,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                 <div class="fb-post-grid">
                   <div>
                     <div class="fb-field-lbl">
-                      <span>📁 Đường dẫn thư mục ảnh Google Drive (Windows &amp; MacBook)</span>
-                      <div style="display:flex;gap:6px">
-                        <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">🪟 Copy Win</button>
-                        <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-copy-mac="${esc(item.id)}">🍎 Copy Mac</button>
-                      </div>
+                      <span>📁 Thư mục ảnh trên Google Drive (dùng chung Windows &amp; MacBook)</span>
+                      <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên thư mục</button>
                     </div>
                     <div class="fb-path-row">
-                      <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(item.folderPath)}">
+                      <span class="fb-drive-crumb">Google Drive › ${esc(driveBaseLabel().replace(/\s*\/\s*/g, " › "))} ›</span>
+                      <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(extractSubFolderName(item.folderPath, item.modelName))}" placeholder="Tên thư mục ảnh của máy...">
                     </div>
-                    <div style="font-size:11.5px;color:#64748b;margin-top:4px;font-family:Consolas,monospace">🍎 MacBook: ${esc(macFolderFor(item.folderPath, item.modelName))}</div>
                   </div>
 
                   <div>
@@ -28707,21 +28723,22 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   function renderFoldersTab(){
     const q = fold(state.folderSearch);
     const rows = state.catalog.filter(m => !q || fold(m.name + " " + m.brand).includes(q));
+    const baseLabel = driveBaseLabel();
     return `
       <div class="fb-card">
         <div class="fb-bar">
           <div class="fb-bar-group" style="flex:1">
-            <span style="font-size:12.5px;font-weight:800;color:#334155">🪟 Gốc Windows:</span>
-            <input type="text" class="fb-input" id="fbRootFolderInput" value="${esc(state.settings.rootFolder)}" style="min-width:240px;flex:1;max-width:340px;font-family:Consolas,monospace!important">
-            <span style="font-size:12.5px;font-weight:800;color:#334155">🍎 Gốc MacBook:</span>
-            <input type="text" class="fb-input" id="fbMacRootFolderInput" value="${esc(state.settings.macRootFolder || "")}" style="min-width:240px;flex:1;max-width:360px;font-family:Consolas,monospace!important">
-            <button type="button" class="fb-btn fb-btn-orange" id="fbSaveRootBtn">💾 Lưu đường dẫn</button>
+            <span style="font-size:12.5px;font-weight:800;color:#334155">📁 Thư mục gốc trên Google Drive:</span>
+            <input type="text" class="fb-input" id="fbRootFolderInput" value="${esc(baseLabel)}" placeholder="SIÊU DI ĐỘNG / ẢNH SẢN PHẨM" style="min-width:250px;flex:1;max-width:380px;font-weight:700!important">
+            <button type="button" class="fb-btn fb-btn-orange" id="fbSaveRootBtn">💾 Lưu</button>
           </div>
           <div class="fb-bar-group">
             <input type="search" class="fb-input" id="fbFolderSearch" value="${esc(state.folderSearch)}" placeholder="Tìm dòng máy...">
-            <button type="button" class="fb-btn fb-btn-navy" id="fbCopyMkdirBtn">🪟 Lệnh tạo Win</button>
-            <button type="button" class="fb-btn" id="fbCopyMacMkdirBtn">🍎 Lệnh tạo Mac</button>
+            <button type="button" class="fb-btn fb-btn-navy" id="fbCopyMkdirBtn">⚡ Copy lệnh tạo thư mục</button>
           </div>
+        </div>
+        <div style="padding:10px 16px;background:#f8fafc;border-bottom:1px solid #edf2f7;font-size:12.5px;color:#475569">
+          💡 Chỉ cần bỏ ảnh vào đúng tên thư mục máy trong <b>Google Drive › ${esc(baseLabel.replace(/\s*\/\s*/g, " › "))}</b> — mở trên Windows, MacBook hay điện thoại đều giống nhau 100%.
         </div>
         <div style="overflow-x:auto">
           <table class="fb-table">
@@ -28730,24 +28747,27 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                 <th>Dòng máy đang còn hàng (${rows.length})</th>
                 <th>Giá bán</th>
                 <th style="text-align:right">Tồn</th>
-                <th>Đường dẫn thư mục ảnh trên Windows</th>
+                <th>Tên thư mục ảnh trong Google Drive</th>
                 <th style="text-align:right">Thao tác</th>
               </tr>
             </thead>
             <tbody>
               ${rows.map(m => {
-                const folder = defaultFolderFor(m);
+                const subName = defaultFolderFor(m);
                 return `
                   <tr>
                     <td><b>${esc(m.name)}</b></td>
                     <td style="color:#f46109;font-weight:700;white-space:nowrap">${esc(priceTextOf(m))}</td>
                     <td style="text-align:right;font-weight:800">${m.stockQty}</td>
                     <td>
-                      <input type="text" class="fb-input" data-fb-folder-override="${esc(m.key)}" value="${esc(folder)}" style="width:100%;min-width:300px;font-family:Consolas,monospace!important;font-size:12px!important">
+                      <div style="display:flex;align-items:center;gap:6px">
+                        <span style="font-size:12px;color:#64748b;white-space:nowrap">📁</span>
+                        <input type="text" class="fb-input" data-fb-folder-override="${esc(m.key)}" value="${esc(subName)}" style="width:100%;min-width:220px;font-weight:700!important">
+                      </div>
                     </td>
                     <td style="text-align:right;white-space:nowrap">
                       <button type="button" class="fb-btn" data-fb-save-folder="${esc(m.key)}">Lưu</button>
-                      <button type="button" class="fb-btn" data-fb-copy-folder="${esc(m.key)}">📋</button>
+                      <button type="button" class="fb-btn" data-fb-copy-folder="${esc(m.key)}" title="Copy vị trí thư mục">📋</button>
                     </td>
                   </tr>
                 `;
@@ -28916,14 +28936,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const copyPathId = e.target.closest("[data-fb-copy-path]")?.dataset.fbCopyPath;
     if (copyPathId) {
       const it = syncItemEditsFromDom(copyPathId);
-      if (it) copyText(it.folderPath, "✓ Đã copy đường dẫn Windows!");
-      return;
-    }
-
-    const copyMacId = e.target.closest("[data-fb-copy-mac]")?.dataset.fbCopyMac;
-    if (copyMacId) {
-      const it = syncItemEditsFromDom(copyMacId);
-      if (it) copyText(macFolderFor(it.folderPath, it.modelName), "✓ Đã copy đường dẫn MacBook!");
+      if (it) {
+        const sub = extractSubFolderName(it.folderPath, it.modelName);
+        copyText(fullDriveLabel(sub), `✓ Đã copy: ${fullDriveLabel(sub)}`);
+      }
       return;
     }
 
@@ -29007,37 +29023,32 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     // Folders tab
     if (e.target.id === "fbSaveRootBtn") {
       const root = host.querySelector("#fbRootFolderInput")?.value.trim();
-      const macRoot = host.querySelector("#fbMacRootFolderInput")?.value.trim();
       if (!root) return;
       try {
-        const res = await apiPost("save-settings", { settings: { rootFolder: root, ...(macRoot ? { macRootFolder: macRoot } : {}) } });
+        const res = await apiPost("save-settings", { settings: { rootFolder: root } });
         state.settings = res.settings || state.settings;
-        toast("✓ Đã lưu đường dẫn Windows & MacBook!");
+        toast("✓ Đã lưu thư mục gốc Google Drive!");
         render();
       } catch (err) { toast(err.message, "error"); }
       return;
     }
 
     if (e.target.id === "fbCopyMkdirBtn") {
-      const cmds = state.catalog.map(m => `New-Item -ItemType Directory -Force -Path "${defaultFolderFor(m)}" | Out-Null`);
-      copyText(cmds.join("\n"), `✓ Đã copy lệnh PowerShell Windows tạo ${cmds.length} thư mục!`);
-      return;
-    }
-
-    if (e.target.id === "fbCopyMacMkdirBtn") {
-      const cmds = state.catalog.map(m => `mkdir -p "${macFolderFor("", m.name)}"`);
-      copyText(cmds.join("\n"), `✓ Đã copy lệnh Terminal MacBook tạo ${cmds.length} thư mục!`);
+      const cmds = IS_MAC
+        ? state.catalog.map(m => `mkdir -p "$HOME/Library/CloudStorage/GoogleDrive/My Drive/${driveBaseLabel().replace(/\s*\/\s*/g, "/")}/${defaultFolderFor(m)}"`)
+        : state.catalog.map(m => `New-Item -ItemType Directory -Force -Path "${winFullPath(defaultFolderFor(m))}" | Out-Null`);
+      copyText(cmds.join("\n"), `✓ Đã copy lệnh tạo ${cmds.length} thư mục cho ${IS_MAC ? "MacBook" : "Windows"}!`);
       return;
     }
 
     const saveFolderKey = e.target.closest("[data-fb-save-folder]")?.dataset.fbSaveFolder;
     if (saveFolderKey) {
       const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(saveFolderKey)}"]`)?.value.trim();
-      const nextOverrides = { ...(state.settings.folderOverrides || {}), [saveFolderKey]: val };
+      const nextOverrides = { ...(state.settings.folderOverrides || {}), [saveFolderKey]: safeFolderSegment(val) };
       try {
         const res = await apiPost("save-settings", { settings: { folderOverrides: nextOverrides } });
         state.settings = res.settings || state.settings;
-        toast("✓ Đã lưu đường dẫn thư mục riêng!");
+        toast("✓ Đã lưu tên thư mục!");
       } catch (err) { toast(err.message, "error"); }
       return;
     }
@@ -29045,7 +29056,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const copyFolderKey = e.target.closest("[data-fb-copy-folder]")?.dataset.fbCopyFolder;
     if (copyFolderKey) {
       const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(copyFolderKey)}"]`)?.value.trim();
-      if (val) copyText(val, "✓ Đã copy đường dẫn thư mục!");
+      if (val) copyText(fullDriveLabel(val), `✓ Đã copy: ${fullDriveLabel(val)}`);
       return;
     }
 
