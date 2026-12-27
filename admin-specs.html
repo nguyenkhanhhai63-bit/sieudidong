@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V138.13";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V138.14";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V138.13" title="Lịch sử cập nhật"><b>V138.13</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V138.14" title="Lịch sử cập nhật"><b>V138.14</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.13</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.14</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.13</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.14</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28281,9 +28281,16 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #fbAutopostCard .fb-pill-draft{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
 #fbAutopostCard .fb-pill-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
 
-#fbAutopostCard .fb-studio-split{
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(460px,38%,620px);gap:18px;align-items:stretch;
+#fbAutopostCard .fb-studio-single{
+  display:flex;flex-direction:column;gap:12px;max-width:680px;margin:0 auto;
 }
+#fbAutopostCard .fb-mock-editor{
+  width:100%;border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:0 -6px 10px;
+  font-family:inherit;font-size:14.5px;line-height:1.5;color:#050505;background:transparent;
+  resize:none;overflow:hidden;outline:none;transition:border-color .15s,background .15s;
+}
+#fbAutopostCard .fb-mock-editor:hover{background:#f8fafc;border-color:#e2e8f0}
+#fbAutopostCard .fb-mock-editor:focus{background:#fff;border-color:#1877f2;box-shadow:0 0 0 3px rgba(24,119,242,.12)}
 @media(max-width:1100px){
   #fbAutopostCard .fb-studio-split{grid-template-columns:1fr}
 }
@@ -28979,39 +28986,22 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                   <span class="fb-pill ${stCls}">${stLabel}</span>
                 </div>
 
-                <div class="fb-studio-split">
-                  <div class="fb-post-grid">
-                    <div>
-                      <div class="fb-field-lbl">
-                        <span>📁 Thư mục ảnh trên Google Drive</span>
-                        <div style="display:flex;gap:6px;flex-wrap:wrap">
-                          <button type="button" class="fb-btn fb-btn-orange" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-refresh-drive="${esc(subFolder)}" data-fb-refresh-url="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}">✨ Làm mới ảnh</button>
-                          <a class="fb-btn fb-btn-fb" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important;display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}" target="_blank" rel="noopener">📂 Mở Drive</a>
-                          <button type="button" class="fb-btn" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên</button>
-                        </div>
-                      </div>
-                      <div class="fb-path-row">
-                        <span class="fb-drive-crumb">Drive › ${esc(driveBaseLabel().replace(/\s*\/\s*/g, " › "))} ›</span>
-                        <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(subFolder)}" placeholder="Tên thư mục ảnh của máy...">
-                      </div>
-                    </div>
-
-                    <div>
-                      <div class="fb-field-lbl">
-                        <span>✍️ Nội dung bài đăng Fanpage (AI soạn sẵn)</span>
-                        <div style="display:flex;gap:6px">
-                          <button type="button" class="fb-btn" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-regen="${esc(item.id)}">✨ AI viết lại</button>
-                          <button type="button" class="fb-btn" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-cap="${esc(item.id)}">📋 Copy bài</button>
-                        </div>
-                      </div>
-                      <textarea class="fb-textarea" rows="7" data-fb-cap="${esc(item.id)}">${esc(item.caption)}</textarea>
-                    </div>
+                <div class="fb-studio-single">
+                  <div class="fb-path-row">
+                    <span class="fb-drive-crumb">📁 Drive › ${esc(driveBaseLabel().replace(/\s*\/\s*/g, " › "))} ›</span>
+                    <input type="text" class="fb-input" data-fb-path="${esc(item.id)}" value="${esc(subFolder)}" placeholder="Tên thư mục ảnh của máy...">
+                    <a class="fb-btn fb-btn-fb" style="min-height:28px!important;padding:0 10px!important;font-size:11.5px!important;display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}" target="_blank" rel="noopener">📂 Mở Drive</a>
+                    <button type="button" class="fb-btn" style="min-height:28px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên</button>
                   </div>
 
-                  <aside class="fb-preview-card" aria-label="Xem trước bài đăng Facebook">
-                    <div class="fb-preview-lbl">
-                      <span>👁️ Xem trước trên Facebook</span>
-                      <span style="color:#1877f2">${((state.previewPhotosByPost[item.id] || state.previewPhotosByModel[item.modelKey] || []).length) ? `${(state.previewPhotosByPost[item.id] || state.previewPhotosByModel[item.modelKey]).length} ảnh · Fanpage` : "Fanpage"}</span>
+                  <aside class="fb-preview-card" aria-label="Xem trước & chỉnh sửa trực tiếp bài đăng Facebook">
+                    <div class="fb-preview-lbl" style="flex-wrap:wrap;gap:8px">
+                      <span>👁️ Xem trước &amp; Sửa trực tiếp trên Facebook <span style="color:#1877f2;margin-left:6px">${((state.previewPhotosByPost[item.id] || state.previewPhotosByModel[item.modelKey] || []).length) ? `· ${(state.previewPhotosByPost[item.id] || state.previewPhotosByModel[item.modelKey]).length} ảnh` : ""}</span></span>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button type="button" class="fb-btn fb-btn-orange" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-refresh-drive="${esc(subFolder)}" data-fb-refresh-url="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}">✨ Chọn/Làm mới ảnh</button>
+                        <button type="button" class="fb-btn" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-regen="${esc(item.id)}">✨ AI viết lại</button>
+                        <button type="button" class="fb-btn" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-cap="${esc(item.id)}">📋 Copy bài</button>
+                      </div>
                     </div>
                     <div class="fb-preview-mock">
                       <div class="fb-mock-head">
@@ -29021,7 +29011,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                           <div class="fb-mock-time">${esc(item.slot)} · Công khai 🌐</div>
                         </div>
                       </div>
-                      <div class="fb-mock-body" data-fb-preview="${esc(item.id)}">${formatPreviewHtml(item.caption)}</div>
+                      <textarea class="fb-mock-editor" rows="5" data-fb-cap="${esc(item.id)}" placeholder="Bấm trực tiếp vào đây để sửa nội dung bài viết Facebook...">${esc(item.caption)}</textarea>
                       ${renderMockCollage(item, subFolder)}
                       <div class="fb-mock-react">
                         <span>👍 Thích</span><span>💬 Bình luận</span><span>↗️ Chia sẻ</span>
@@ -29868,6 +29858,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 
       ${state.tab === "images" ? renderImagesTab() : state.tab === "queue" ? renderQueueTab() : renderSettingsTab()}
     `;
+    host.querySelectorAll(".fb-mock-editor").forEach(el => {
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    });
   }
 
   function syncItemEditsFromDom(id){
@@ -30406,8 +30400,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     if (capId) {
       const it = state.queue.find(x => x.id === capId);
       if (it) it.caption = e.target.value;
-      const pv = host.querySelector(`[data-fb-preview="${CSS.escape(capId)}"]`);
-      if (pv) pv.innerHTML = formatPreviewHtml(e.target.value);
+      e.target.style.height = "auto";
+      e.target.style.height = e.target.scrollHeight + "px";
       return;
     }
     if (e.target.id === "fbImgDriveSearch") {
