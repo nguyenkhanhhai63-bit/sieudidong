@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V138.2";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V138.3";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V138.2" title="Lịch sử cập nhật"><b>V138.2</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V138.3" title="Lịch sử cập nhật"><b>V138.3</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.2</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.3</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.2</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.3</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28442,6 +28442,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     imgStrength: "strong", // light | strong | ultra
     imgBadgeMode: "none", // none | shop | custom
     imgBadgeText: "Siêu Di Động · Sẵn hàng",
+    imgSourceModel: "",
+    imgLoadingDrive: false,
     imgItems: [] // { id, origName, imgEl, dataUrl, summary, seed }
   };
 
@@ -28913,7 +28915,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                     <div>
                       <div class="fb-field-lbl">
                         <span>📁 Thư mục ảnh trên Google Drive</span>
-                        <div style="display:flex;gap:6px">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap">
+                          <button type="button" class="fb-btn fb-btn-orange" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-refresh-drive="${esc(subFolder)}" data-fb-refresh-url="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}">✨ Làm mới ảnh</button>
                           <a class="fb-btn fb-btn-fb" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important;display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}" target="_blank" rel="noopener">📂 Mở Drive</a>
                           <button type="button" class="fb-btn" style="min-height:27px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên</button>
                         </div>
@@ -29050,6 +29053,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                       </div>
                     </td>
                     <td style="text-align:right;white-space:nowrap">
+                      <button type="button" class="fb-btn fb-btn-navy" data-fb-refresh-drive="${esc(subName)}" data-fb-refresh-url="${esc(driveOpenUrl(m.key, subName))}" title="Nạp ảnh từ Drive của máy này để làm mới chống trùng">✨ Làm mới ảnh</button>
                       <a class="fb-btn fb-btn-orange" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(m.key, subName))}" target="_blank" rel="noopener" title="Mở thẳng thư mục trên Google Drive để tải/sửa ảnh">📂 Mở Drive</a>
                       <button type="button" class="fb-btn" data-fb-set-link="${esc(m.key)}" title="Gắn link thư mục Google Drive riêng (tùy chọn)">🔗</button>
                       <button type="button" class="fb-btn" data-fb-save-folder="${esc(m.key)}">Lưu</button>
@@ -29267,6 +29271,59 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     });
   }
 
+  async function loadImagesFromDriveFolder(folderName, folderUrl){
+    if (!folderName && !folderUrl) { toast("Vui lòng chọn dòng máy cần lấy ảnh từ Drive!", "error"); return; }
+    state.tab = "images";
+    state.imgSourceModel = folderName || state.imgSourceModel;
+    state.imgLoadingDrive = true;
+    render();
+    try {
+      const res = await apiPost("drive-folder-images", { folderName, folderUrl });
+      const files = Array.isArray(res.files) ? res.files : [];
+      if (!files.length) {
+        toast(`Thư mục "${folderName}" trên Google Drive hiện chưa có ảnh nào!`, "info");
+        state.imgLoadingDrive = false;
+        render();
+        return;
+      }
+      state.imgItems = [];
+      let pending = files.length;
+      files.forEach((f, i) => {
+        const img = new Image();
+        img.onload = () => {
+          const item = {
+            id: `drv_${Date.now().toString(36)}_${i}_${Math.random().toString(36).slice(2, 5)}`,
+            origName: f.name || `drive-${i + 1}.jpg`,
+            imgEl: img,
+            dataUrl: "",
+            summary: "",
+            seed: Math.floor(Math.random() * 90000) + 100
+          };
+          processOneImage(item);
+          state.imgItems.push(item);
+          pending--;
+          if (pending <= 0) {
+            state.imgLoadingDrive = false;
+            toast(`✓ Đã nạp & làm mới chống trùng ${state.imgItems.length} ảnh từ Google Drive (${folderName})!`);
+            render();
+          }
+        };
+        img.onerror = () => {
+          pending--;
+          if (pending <= 0) {
+            state.imgLoadingDrive = false;
+            render();
+          }
+        };
+        img.src = `${API_URL}?fbOp=drive-image-proxy&id=${encodeURIComponent(f.id)}&_=${Date.now()}`;
+      });
+    } catch (err) {
+      state.imgLoadingDrive = false;
+      toast(err.message || "Không nạp được ảnh từ Google Drive.", "error");
+      render();
+    }
+  }
+
   function downloadDataUrl(dataUrl, filename){
     const a = document.createElement("a");
     a.href = dataUrl;
@@ -29277,8 +29334,22 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   }
 
   function renderImagesTab(){
+    const allFolderNames = [...new Set(state.catalog.map(m => defaultFolderFor(m)))].sort((a, b) => a.localeCompare(b, "vi"));
     return `
       <div class="fb-card">
+        <div class="fb-bar" style="background:#eef4ff;border-bottom-color:#dbeafe">
+          <div class="fb-bar-group" style="flex:1">
+            <span style="font-size:12.5px;font-weight:700;color:#0f2440">📂 Lấy ảnh trực tiếp từ kho Drive:</span>
+            <select class="fb-select" id="fbImgDriveSelect" style="min-width:230px;flex:1;max-width:340px">
+              <option value="">-- Chọn thư mục máy trên Google Drive --</option>
+              ${allFolderNames.map(fn => `<option value="${esc(fn)}" ${state.imgSourceModel === fn ? "selected" : ""}>${esc(fn)}</option>`).join("")}
+            </select>
+            <button type="button" class="fb-btn fb-btn-fb" id="fbImgFetchDriveBtn" ${state.imgLoadingDrive ? "disabled" : ""}>
+              ${state.imgLoadingDrive ? "⏳ Đang tải ảnh từ Drive..." : "🔄 Nạp & làm mới ảnh Drive"}
+            </button>
+          </div>
+          ${state.imgSourceModel ? `<span style="font-size:12px;color:#1d4ed8;font-weight:600">Đang chọn: ${esc(state.imgSourceModel)}</span>` : ""}
+        </div>
         <div class="fb-bar">
           <div class="fb-bar-group">
             <select class="fb-select" id="fbImgStrength">
@@ -29754,6 +29825,19 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       return;
     }
 
+    const refreshDriveFolder = e.target.closest("[data-fb-refresh-drive]")?.dataset.fbRefreshDrive;
+    if (refreshDriveFolder !== undefined) {
+      const url = e.target.closest("[data-fb-refresh-drive]")?.dataset.fbRefreshUrl || "";
+      loadImagesFromDriveFolder(refreshDriveFolder, url);
+      return;
+    }
+    if (e.target.id === "fbImgFetchDriveBtn") {
+      const sel = host.querySelector("#fbImgDriveSelect")?.value || state.imgSourceModel;
+      const matched = state.catalog.find(m => defaultFolderFor(m) === sel);
+      const url = matched ? driveOpenUrl(matched.key, sel) : "";
+      loadImagesFromDriveFolder(sel, url);
+      return;
+    }
     if (e.target.closest("#fbImgDropzone")) {
       host.querySelector("#fbImgFileInput")?.click();
       return;
