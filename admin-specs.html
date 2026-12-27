@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V138.9";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V138.10";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V138.9" title="Lịch sử cập nhật"><b>V138.9</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V138.10" title="Lịch sử cập nhật"><b>V138.10</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.9</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V138.10</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.9</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V138.10</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28399,9 +28399,22 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;
 }
 #fbAutopostCard .fb-img-card{
-  border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;background:#fff;
-  display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(15,23,42,.04);
+  border:2px solid #e2e8f0;border-radius:14px;overflow:hidden;background:#fff;
+  display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(15,23,42,.04);transition:all .15s;
 }
+#fbAutopostCard .fb-img-card.is-selected{
+  border-color:#f46109;box-shadow:0 6px 18px rgba(244,97,9,.16);
+}
+#fbAutopostCard .fb-img-card.is-unselected{opacity:.58}
+#fbAutopostCard .fb-img-card.is-unselected:hover{opacity:.88}
+#fbAutopostCard .fb-img-pick-wrap{position:relative;cursor:pointer}
+#fbAutopostCard .fb-img-check{
+  position:absolute;top:9px;left:9px;z-index:2;
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+#fbAutopostCard .fb-img-card.is-selected .fb-img-check{background:#f46109;color:#fff}
+#fbAutopostCard .fb-img-card.is-unselected .fb-img-check{background:rgba(255,255,255,.94);color:#334155;border:1px solid #cbd5e1}
 #fbAutopostCard .fb-img-preview{
   width:100%;aspect-ratio:4/5;object-fit:contain;background:#f1f5f9;display:block;
 }
@@ -29305,7 +29318,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             imgEl: img,
             dataUrl: "",
             summary: "",
-            seed: Math.floor(Math.random() * 90000) + 100
+            seed: Math.floor(Math.random() * 90000) + 100,
+            selected: true
           };
           processOneImage(item);
           state.imgItems.push(item);
@@ -29347,7 +29361,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             imgEl: img,
             dataUrl: "",
             summary: "",
-            seed: Math.floor(Math.random() * 90000) + 100
+            seed: Math.floor(Math.random() * 90000) + 100,
+            selected: i < 4
           };
           processOneImage(item);
           state.imgItems.push(item);
@@ -29386,9 +29401,14 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       toast(`Không tìm thấy máy "${selName}" đang còn hàng trong kho.`, "error");
       return;
     }
-    if (alsoDownload && state.imgItems.length) {
+    const selectedImgs = state.imgItems.filter(x => x.selected !== false);
+    if (state.imgItems.length && !selectedImgs.length) {
+      toast("Anh hãy bấm chọn ít nhất 1 ảnh muốn đăng nhé!", "error");
+      return;
+    }
+    if (alsoDownload && selectedImgs.length) {
       const stamp = Date.now().toString(36).slice(-5);
-      state.imgItems.forEach((it, i) => {
+      selectedImgs.forEach((it, i) => {
         setTimeout(() => downloadDataUrl(it.dataUrl, `sdd-moi-${stamp}-${String(i + 1).padStart(2, "0")}.jpg`), i * 180);
       });
     }
@@ -29418,7 +29438,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     };
 
     // Save refreshed images in memory so Facebook Preview immediately displays the exact chosen photos!
-    const chosenUrls = state.imgItems.map(x => x.dataUrl).filter(Boolean);
+    const chosenUrls = selectedImgs.map(x => x.dataUrl).filter(Boolean);
     if (chosenUrls.length) {
       state.previewPhotosByPost[draft.id] = chosenUrls;
       state.previewPhotosByModel[matched.key] = chosenUrls;
@@ -29520,14 +29540,25 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           </div>
           <div class="fb-bar-group">
             ${state.imgItems.length ? `
-              <button type="button" class="fb-btn fb-btn-orange" id="fbImgDownloadAndPost">🚀 Tải ảnh &amp; Viết Content AI →</button>
-              <button type="button" class="fb-btn fb-btn-green" id="fbImgCreatePostOnly">✍️ Lên bài &amp; Viết Content AI →</button>
+              <button type="button" class="fb-btn fb-btn-orange" id="fbImgDownloadAndPost">🚀 Tải ${state.imgItems.filter(x => x.selected !== false).length} ảnh &amp; Viết Content AI →</button>
+              <button type="button" class="fb-btn fb-btn-green" id="fbImgCreatePostOnly">✍️ Lên bài với ${state.imgItems.filter(x => x.selected !== false).length} ảnh →</button>
               <button type="button" class="fb-btn fb-btn-navy" id="fbImgRerollAll">🎲 Đổi góc mới</button>
-              <button type="button" class="fb-btn" id="fbImgDownloadAll">⬇️ Chỉ tải ảnh (${state.imgItems.length})</button>
+              <button type="button" class="fb-btn" id="fbImgDownloadAll">⬇️ Chỉ tải ảnh (${state.imgItems.filter(x => x.selected !== false).length})</button>
               <button type="button" class="fb-btn fb-btn-danger" id="fbImgClearAll">🗑️ Xóa hết</button>
             ` : ""}
           </div>
         </div>
+
+        ${state.imgItems.length ? `
+          <div class="fb-bar" style="background:#fff;padding:10px 16px">
+            <span style="font-size:12.5px;font-weight:700;color:#0f2440">☑️ Đã chọn <span style="color:#f46109">${state.imgItems.filter(x => x.selected !== false).length} / ${state.imgItems.length}</span> ảnh <span style="font-weight:500;color:#64748b">(Bấm trực tiếp vào ảnh để chọn hoặc bỏ chọn)</span></span>
+            <div class="fb-bar-group">
+              <button type="button" class="fb-btn" style="min-height:28px!important;padding:0 10px!important;font-size:11.5px!important" id="fbImgSelectTop4">☑️ Chọn 4 ảnh đầu</button>
+              <button type="button" class="fb-btn" style="min-height:28px!important;padding:0 10px!important;font-size:11.5px!important" id="fbImgSelectAll">✓ Chọn tất cả</button>
+              <button type="button" class="fb-btn" style="min-height:28px!important;padding:0 10px!important;font-size:11.5px!important" id="fbImgSelectNone">✕ Bỏ chọn hết</button>
+            </div>
+          </div>
+        ` : ""}
 
         <div class="fb-dropzone" id="fbImgDropzone">
           <input type="file" id="fbImgFileInput" accept="image/*" multiple hidden>
@@ -29538,9 +29569,14 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 
         ${state.imgItems.length ? `
           <div class="fb-img-grid">
-            ${state.imgItems.map((it, idx) => `
-              <div class="fb-img-card">
-                <img class="fb-img-preview" src="${it.dataUrl}" alt="">
+            ${state.imgItems.map((it, idx) => {
+              const isSel = it.selected !== false;
+              return `
+              <div class="fb-img-card ${isSel ? "is-selected" : "is-unselected"}">
+                <div class="fb-img-pick-wrap" data-fb-img-toggle="${esc(it.id)}" title="Bấm để chọn / bỏ chọn ảnh này">
+                  <span class="fb-img-check">${isSel ? "✓ Đã chọn" : "○ Chọn ảnh"}</span>
+                  <img class="fb-img-preview" src="${it.dataUrl}" alt="">
+                </div>
                 <div class="fb-img-body">
                   <div style="font-size:12.5px;font-weight:700;color:#0f2440;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(it.origName)}">#${idx + 1} · ${esc(it.origName)}</div>
                   <div class="fb-img-meta">${esc(it.summary)}</div>
@@ -29550,7 +29586,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                   </div>
                 </div>
               </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
         ` : ""}
       </div>
@@ -30052,12 +30089,35 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       render();
       return;
     }
+    if (e.target.id === "fbImgSelectTop4") {
+      state.imgItems.forEach((it, idx) => { it.selected = idx < 4; });
+      render();
+      return;
+    }
+    if (e.target.id === "fbImgSelectAll") {
+      state.imgItems.forEach(it => { it.selected = true; });
+      render();
+      return;
+    }
+    if (e.target.id === "fbImgSelectNone") {
+      state.imgItems.forEach(it => { it.selected = false; });
+      render();
+      return;
+    }
+    const toggleImgId = e.target.closest("[data-fb-img-toggle]")?.dataset.fbImgToggle;
+    if (toggleImgId) {
+      const it = state.imgItems.find(x => x.id === toggleImgId);
+      if (it) { it.selected = it.selected === false; render(); }
+      return;
+    }
     if (e.target.id === "fbImgDownloadAll") {
+      const selectedImgs = state.imgItems.filter(x => x.selected !== false);
+      if (!selectedImgs.length) { toast("Anh hãy chọn ít nhất 1 ảnh muốn tải về nhé!", "error"); return; }
       const stamp = Date.now().toString(36).slice(-5);
-      state.imgItems.forEach((it, i) => {
+      selectedImgs.forEach((it, i) => {
         setTimeout(() => downloadDataUrl(it.dataUrl, `sdd-moi-${stamp}-${String(i + 1).padStart(2, "0")}.jpg`), i * 180);
       });
-      toast(`✓ Đang tải về ${state.imgItems.length} ảnh mới (đã xóa EXIF & đổi tên file)!`);
+      toast(`✓ Đang tải về ${selectedImgs.length} ảnh đã chọn (đã xóa EXIF & đổi tên file)!`);
       return;
     }
     if (e.target.id === "fbImgClearAll") {
