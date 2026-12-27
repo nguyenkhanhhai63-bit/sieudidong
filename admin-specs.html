@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V136.13";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V136.14";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V136.13" title="Lịch sử cập nhật"><b>V136.13</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V136.14" title="Lịch sử cập nhật"><b>V136.14</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-26">26/12/2026</time>
         <p><b>V136</b> Ra mắt module Đăng bài Facebook (Auto Post cho Skydive &amp; Fanpage): tự chọn 3 máy còn hàng/ngày (chống trùng 7 ngày), AI viết nhiều phiên bản content kèm giá thật, ánh xạ sẵn đường dẫn thư mục ảnh từng máy trên máy tính, xuất lệnh tạo thư mục nhanh, copy lệnh cố định cho Skydive và lưu lịch sử bài đăng.</p>
@@ -9623,7 +9623,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.13</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V136.14</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9633,7 +9633,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.13</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V136.14</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28294,6 +28294,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       stylePrompt: "",
       hashtags: "#SieuDiDong",
       folderOverrides: {},
+      folderLinks: {},
+      driveRootUrl: "",
       fbPageId: "",
       fbAccessToken: ""
     },
@@ -28366,6 +28368,18 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     const override = state.settings.folderOverrides?.[model.key];
     if (override) return extractSubFolderName(override, model.name);
     return safeFolderSegment(model.name);
+  }
+  function driveOpenUrl(modelKey, folderName){
+    const direct = state.settings.folderLinks?.[modelKey];
+    if (direct && /^https?:\/\//i.test(direct)) return direct;
+    const cleanName = extractSubFolderName(folderName, "");
+    const q = cleanName ? `type:folder "${cleanName}"` : `type:folder "ẢNH SẢN PHẨM"`;
+    return `https://drive.google.com/drive/search?q=${encodeURIComponent(q)}`;
+  }
+  function driveRootOpenUrl(){
+    const direct = state.settings.driveRootUrl;
+    if (direct && /^https?:\/\//i.test(direct)) return direct;
+    return `https://drive.google.com/drive/search?q=${encodeURIComponent('type:folder "ẢNH SẢN PHẨM"')}`;
   }
   function toast(msg, type="success"){
     if (typeof window.showToast === "function") { try { window.showToast(msg, type); return; } catch (_) {} }
@@ -28735,7 +28749,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                   <div>
                     <div class="fb-field-lbl">
                       <span>📁 Thư mục ảnh trên Google Drive (dùng chung Windows &amp; MacBook)</span>
-                      <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên thư mục</button>
+                      <div style="display:flex;gap:6px">
+                        <a class="fb-btn fb-btn-navy" style="min-height:26px!important;padding:0 10px!important;font-size:11.5px!important;display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(item.modelKey, item.folderPath || item.modelName))}" target="_blank" rel="noopener">📂 Mở Drive</a>
+                        <button type="button" class="fb-btn" style="min-height:26px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-copy-path="${esc(item.id)}">📋 Copy tên thư mục</button>
+                      </div>
                     </div>
                     <div class="fb-path-row">
                       <span class="fb-drive-crumb">Google Drive › ${esc(driveBaseLabel().replace(/\s*\/\s*/g, " › "))} ›</span>
@@ -28801,6 +28818,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           </div>
           <div class="fb-bar-group">
             <input type="search" class="fb-input" id="fbFolderSearch" value="${esc(state.folderSearch)}" placeholder="Tìm dòng máy...">
+            <a class="fb-btn fb-btn-green" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveRootOpenUrl())}" target="_blank" rel="noopener">📂 Mở Google Drive gốc</a>
             <button type="button" class="fb-btn fb-btn-navy" id="fbCopyMkdirBtn">⚡ Copy lệnh tạo thư mục</button>
           </div>
         </div>
@@ -28833,6 +28851,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
                       </div>
                     </td>
                     <td style="text-align:right;white-space:nowrap">
+                      <a class="fb-btn fb-btn-orange" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(driveOpenUrl(m.key, subName))}" target="_blank" rel="noopener" title="Mở thẳng thư mục trên Google Drive để tải/sửa ảnh">📂 Mở Drive</a>
+                      <button type="button" class="fb-btn" data-fb-set-link="${esc(m.key)}" title="Gắn link thư mục Google Drive riêng (tùy chọn)">🔗</button>
                       <button type="button" class="fb-btn" data-fb-save-folder="${esc(m.key)}">Lưu</button>
                       <button type="button" class="fb-btn" data-fb-copy-folder="${esc(m.key)}" title="Copy vị trí thư mục">📋</button>
                     </td>
@@ -29142,6 +29162,24 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     if (copyFolderKey) {
       const val = host.querySelector(`[data-fb-folder-override="${CSS.escape(copyFolderKey)}"]`)?.value.trim();
       if (val) copyText(fullDriveLabel(val), `✓ Đã copy: ${fullDriveLabel(val)}`);
+      return;
+    }
+
+    const setLinkKey = e.target.closest("[data-fb-set-link]")?.dataset.fbSetLink;
+    if (setLinkKey) {
+      const cur = state.settings.folderLinks?.[setLinkKey] || "";
+      const next = window.prompt("Dán link trực tiếp thư mục Google Drive của máy này (để trống để tự tìm theo tên thư mục):", cur);
+      if (next === null) return;
+      const trimmed = next.trim();
+      const nextLinks = { ...(state.settings.folderLinks || {}) };
+      if (trimmed && /^https?:\/\//i.test(trimmed)) nextLinks[setLinkKey] = trimmed;
+      else delete nextLinks[setLinkKey];
+      try {
+        const res = await apiPost("save-settings", { settings: { folderLinks: nextLinks } });
+        state.settings = res.settings || state.settings;
+        toast(trimmed ? "✓ Đã gắn link Google Drive trực tiếp!" : "✓ Đã chuyển về chế độ tự mở theo tên thư mục.");
+        render();
+      } catch (err) { toast(err.message, "error"); }
       return;
     }
 
