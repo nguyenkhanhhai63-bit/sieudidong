@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V139.21";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V139.22";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V139.21" title="Lịch sử cập nhật"><b>V139.21</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V139.22" title="Lịch sử cập nhật"><b>V139.22</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V139.21</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V139.22</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V139.21</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V139.22</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28536,18 +28536,25 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 }
 @media(max-width:680px){
   #fbAutopostCard .fb-hero{padding:13px 14px;border-radius:14px;gap:10px}
-  #fbAutopostCard .fb-hero-title{font-size:15.5px}
+  #fbAutopostCard .fb-hero-title{font-size:15px}
   #fbAutopostCard .fb-hero-sub{font-size:11.5px}
-  #fbAutopostCard .fb-hero-ico{width:40px;height:40px;border-radius:11px}
+  #fbAutopostCard .fb-hero-ico{width:38px;height:38px;border-radius:10px}
+  #fbAutopostCard .fb-hero-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+  #fbAutopostCard .fb-hero-actions .fb-btn{width:100%;padding:0 8px!important;font-size:12px!important}
   #fbAutopostCard .fb-kpis{gap:8px;margin-bottom:10px}
   #fbAutopostCard .fb-kpi{padding:10px 11px;border-radius:12px;gap:9px}
   #fbAutopostCard .fb-kpi-ico{width:34px;height:34px;border-radius:9px}
+  #fbAutopostCard .fb-kpi-lbl{font-size:10.5px}
   #fbAutopostCard .fb-kpi-val{font-size:18px}
+  #fbAutopostCard .fb-kpi-sub{font-size:11px}
   #fbAutopostCard .fb-verify-banner{padding:10px 12px;border-radius:12px;gap:8px}
-  #fbAutopostCard .fb-tabs{padding:4px;gap:4px;border-radius:12px}
-  #fbAutopostCard .fb-tab-btn{flex:1 1 120px;min-height:36px!important;padding:0 10px!important;font-size:12.5px!important}
+  #fbAutopostCard .fb-verify-banner > button{width:100%}
+  #fbAutopostCard .fb-tabs{padding:4px;gap:4px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr}
+  #fbAutopostCard .fb-tab-btn{min-height:36px!important;padding:0 8px!important;font-size:12px!important;white-space:nowrap}
   #fbAutopostCard .fb-card{border-radius:12px}
   #fbAutopostCard .fb-bar{padding:10px;gap:8px}
+  #fbAutopostCard .fb-bar > .fb-bar-group:last-child{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+  #fbAutopostCard .fb-bar > .fb-bar-group:last-child .fb-btn{width:100%}
   #fbAutopostCard .fb-picker-wrap{min-width:0;width:100%;max-width:100%;flex:1 1 100%}
   #fbAutopostCard #fbQueueSearch{width:100%!important}
   #fbAutopostCard .fb-queue-list{padding:8px 6px;gap:10px}
@@ -28961,11 +28968,12 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       return `
         <div class="fb-verify-banner is-warn">
           <div style="min-width:0;flex:1">
-            <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700">
-              ${ICO.alert} <span>Cảnh báo: Còn ${unposted.length}/${state.queue.length} bài CHƯA THẤY trên Fanpage${timeLbl}</span>
+            <div style="display:flex;align-items:flex-start;gap:7px;font-size:13px;font-weight:700;line-height:1.4">
+              <span style="display:inline-flex;flex:none;margin-top:2px">${ICO.alert}</span>
+              <span>Cảnh báo: Còn ${unposted.length}/${state.queue.length} bài CHƯA THẤY trên Fanpage${timeLbl}</span>
             </div>
             <div class="fb-verify-chips">
-              ${unposted.map(u => `<button type="button" class="fb-verify-chip" data-fb-scroll-post="${esc(u.id)}" title="Bấm để nhảy xuống bài này">⚠️ ${esc(u.modelName)} (${esc(u.slot)} · ${esc(u.date)})</button>`).join("")}
+              ${unposted.map(u => `<button type="button" class="fb-verify-chip" data-fb-scroll-post="${esc(u.id)}" title="Bấm để nhảy xuống bài này">${esc(u.modelName)} · ${esc(u.slot)}</button>`).join("")}
             </div>
           </div>
           <button type="button" class="fb-btn fb-btn-fb" id="fbVerifyBannerBtn">${ICO.sync} Quét lại Fanpage</button>
@@ -29426,8 +29434,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             <input type="search" class="fb-input" id="fbQueueSearch" value="${esc(state.queueSearch)}" placeholder="Lọc trong hàng đợi..." style="width:185px">
           </div>
           <div class="fb-bar-group">
-            <button type="button" class="fb-btn fb-btn-fb" id="fbVerifyAllBtn" title="Quét Fanpage Facebook để kiểm tra nhân viên đã đăng các bài hôm nay chưa">${ICO.eye} Kiểm tra Fanpage</button>
-            <button type="button" class="fb-btn" id="fbCleanupRedisBtn" title="Giải phóng bộ nhớ đệm Redis khi báo lỗi OOM">${ICO.broom} Dọn RAM Redis</button>
+            <button type="button" class="fb-btn" id="fbCleanupRedisBtn" title="Giải phóng bộ nhớ đệm Redis khi báo lỗi OOM">${ICO.broom} Dọn RAM</button>
             <button type="button" class="fb-btn" id="fbRefreshBtn">${ICO.sync} Đồng bộ kho</button>
           </div>
         </div>
@@ -30276,17 +30283,17 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           </div>
           <div>
             <div class="fb-hero-title">
-              <span>Social Studio · ${esc(state.settings.pageName || "Siêu Di Động")}</span>
-              <span class="fb-hero-live">● Sẵn sàng cho Skydive</span>
+              <span>Siêu Di Động · Fanpage Studio</span>
+              <span class="fb-hero-live">● Tự động</span>
             </div>
-            <div class="fb-hero-sub">Tự chọn ${state.settings.postsPerDay || 3} máy còn hàng ngẫu nhiên mỗi ngày · Chống trùng ${state.settings.cooldownDays} ngày · Đồng bộ thư mục ảnh Google Drive</div>
+            <div class="fb-hero-sub">${state.settings.postsPerDay || 4} bài/ngày · Chống trùng ${state.settings.cooldownDays} ngày · Kiểm tra Fanpage tự động</div>
           </div>
         </div>
         <div class="fb-hero-actions">
           <button type="button" class="fb-btn fb-btn-orange" id="fbAutoGenBtn" ${state.generatingAll ? "disabled" : ""}>
-            ${state.generatingAll ? "⏳ AI đang chọn máy & viết bài..." : `${ICO.bolt} Tự tạo lịch ${state.settings.postsPerDay || 3} bài hôm nay`}
+            ${state.generatingAll ? "⏳ Đang tạo bài..." : `${ICO.bolt} Tạo lịch ${state.settings.postsPerDay || 4} bài`}
           </button>
-          <button type="button" class="fb-btn" id="fbCopySkydiveBtn" style="background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important">${ICO.bot} Copy lệnh Skydive</button>
+          <button type="button" class="fb-btn" id="fbCopySkydiveBtn" style="background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.28)!important;color:#fff!important">${ICO.bot} Lệnh Skydive</button>
         </div>
       </div>
 
@@ -30294,34 +30301,34 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         <div class="fb-kpi">
           <div class="fb-kpi-ico" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#1d4ed8">${ICO.calendar}</div>
           <div class="fb-kpi-body">
-            <div class="fb-kpi-lbl">Bài hôm nay (${today})</div>
+            <div class="fb-kpi-lbl">Bài hôm nay</div>
             <div class="fb-kpi-val">${todayPosted} / ${targetGoal}</div>
-            <div class="fb-kpi-sub">${todayReady} bài chờ đăng · ${todayPosted} đã đăng</div>
+            <div class="fb-kpi-sub">${todayPosted} đã đăng · ${todayReady} chờ</div>
             <div class="fb-kpi-prog"><i style="width:${pct}%"></i></div>
           </div>
         </div>
         <div class="fb-kpi">
           <div class="fb-kpi-ico" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:#047857">${ICO.phone}</div>
           <div class="fb-kpi-body">
-            <div class="fb-kpi-lbl">Máy đang còn hàng</div>
+            <div class="fb-kpi-lbl">Máy còn hàng</div>
             <div class="fb-kpi-val" style="color:#047857">${state.catalog.length}</div>
-            <div class="fb-kpi-sub">Tự động ẩn 100% máy hết hàng</div>
+            <div class="fb-kpi-sub">Ẩn máy hết hàng</div>
           </div>
         </div>
         <div class="fb-kpi">
           <div class="fb-kpi-ico" style="background:linear-gradient(135deg,#fff7ed,#fed7aa);color:#f46109">${ICO.shield}</div>
           <div class="fb-kpi-body">
-            <div class="fb-kpi-lbl">Chống trùng ${state.settings.cooldownDays} ngày</div>
+            <div class="fb-kpi-lbl">Chống trùng</div>
             <div class="fb-kpi-val" style="color:#f46109">${recentCount}</div>
-            <div class="fb-kpi-sub">Dòng máy vừa đăng gần đây</div>
+            <div class="fb-kpi-sub">Trong ${state.settings.cooldownDays} ngày</div>
           </div>
         </div>
         <div class="fb-kpi">
           <div class="fb-kpi-ico" style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);color:#6d28d9">${ICO.megaphone}</div>
           <div class="fb-kpi-body">
-            <div class="fb-kpi-lbl">Lịch sử Fanpage</div>
+            <div class="fb-kpi-lbl">Đã đăng Page</div>
             <div class="fb-kpi-val" style="color:#6d28d9">${state.history.length}</div>
-            <div class="fb-kpi-sub">Bài đã đăng thành công</div>
+            <div class="fb-kpi-sub">Tổng lịch sử</div>
           </div>
         </div>
       </div>
@@ -30329,7 +30336,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       ${renderVerifyBanner()}
 
       <div class="fb-tabs">
-        <button type="button" class="fb-tab-btn ${state.tab !== "settings" ? "active" : ""}" data-fb-tab="queue">${ICO.edit} Tạo bài &amp; Xem trước Facebook (${state.queue.length})</button>
+        <button type="button" class="fb-tab-btn ${state.tab !== "settings" ? "active" : ""}" data-fb-tab="queue">${ICO.edit} Tạo &amp; Xem bài (${state.queue.length})</button>
         <button type="button" class="fb-tab-btn ${state.tab === "settings" ? "active" : ""}" data-fb-tab="settings">${ICO.settings} Cài đặt &amp; Lịch sử (${state.history.length})</button>
       </div>
 
