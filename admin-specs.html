@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V139.8";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V139.9";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V139.8" title="Lịch sử cập nhật"><b>V139.8</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V139.9" title="Lịch sử cập nhật"><b>V139.9</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V139.8</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V139.9</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V139.8</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V139.9</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28313,6 +28313,20 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #fbAutopostCard .fb-pill-draft{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1}
 #fbAutopostCard .fb-pill-error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
 
+#fbAutopostCard .fb-verify-banner{
+  margin-bottom:14px;padding:12px 16px;border-radius:14px;border:1px solid #cbd5e1;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+#fbAutopostCard .fb-verify-banner.is-warn{background:#fff5f5;border-color:#fca5a5;color:#991b1b}
+#fbAutopostCard .fb-verify-banner.is-ok{background:#ecfdf5;border-color:#86efac;color:#065f46}
+#fbAutopostCard .fb-verify-banner.is-loading{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
+#fbAutopostCard .fb-verify-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+#fbAutopostCard .fb-verify-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
+  background:#fff;border:1px solid #fecaca;color:#b91c1c;font-size:12px;font-weight:700;cursor:pointer;
+}
+#fbAutopostCard .fb-verify-chip:hover{background:#fee2e2}
 #fbAutopostCard .fb-studio-single{
   display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto;
 }
@@ -28591,7 +28605,10 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     postPhotoPool: {}, // Per-post inline photo pool { [postId]: [...] }
     postPhotoLoading: {},
     postStrength: {},
-    postLogoOn: {}
+    postLogoOn: {},
+    verifyingFanpage: false,
+    lastVerifyAt: "",
+    lastVerifyError: ""
   };
 
   function esc(v){
@@ -28809,12 +28826,90 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           })
           .catch(() => {});
       }
+      // Auto-verify Fanpage posts in background right on page open
+      if (state.settings.fbVerifyConfigured && state.queue.length) {
+        runFanpageVerify(true);
+      }
     } catch (err) {
       toast("Không tải được dữ liệu Đăng bài Facebook: " + (err?.message || err), "error");
     } finally {
       state.loading = false;
       render();
     }
+  }
+
+  async function runFanpageVerify(silent){
+    if (state.verifyingFanpage) return;
+    state.verifyingFanpage = true;
+    state.lastVerifyError = "";
+    render();
+    try {
+      const res = await apiPost("verify-fanpage", {});
+      state.queue = res.queue || state.queue;
+      state.history = res.history || state.history;
+      const now = new Date();
+      state.lastVerifyAt = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      if (!silent) {
+        if (res.missingCount > 0) {
+          toast(`Đã kiểm tra ${res.checked} bài: ${res.foundCount} đã đăng, còn ${res.missingCount} bài CHƯA THẤY trên Fanpage!`, "error");
+        } else {
+          toast(`✓ Đã xác nhận đủ ${res.foundCount}/${res.checked} bài đã lên Fanpage!`);
+        }
+      }
+    } catch (err) {
+      state.lastVerifyError = err.message || "Không kiểm tra được Fanpage.";
+      if (!silent) toast(state.lastVerifyError, "error");
+    } finally {
+      state.verifyingFanpage = false;
+      render();
+    }
+  }
+
+  function renderVerifyBanner(){
+    if (!state.settings.fbVerifyConfigured || !state.queue.length) return "";
+    if (state.verifyingFanpage) {
+      return `
+        <div class="fb-verify-banner is-loading">
+          <div style="display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700">
+            ${ICO.sync} <span>Đang tự động quét Fanpage Siêu Di Động để kiểm tra nhân viên đã đăng bài chưa...</span>
+          </div>
+        </div>
+      `;
+    }
+    if (state.lastVerifyError) {
+      return `
+        <div class="fb-verify-banner is-warn">
+          <div style="font-size:13px;font-weight:700">${ICO.alert} Lỗi kiểm tra Fanpage: ${esc(state.lastVerifyError)}</div>
+          <button type="button" class="fb-btn" id="fbVerifyBannerBtn">${ICO.sync} Thử lại</button>
+        </div>
+      `;
+    }
+    const unposted = state.queue.filter(q => q.status !== "posted");
+    const postedCnt = state.queue.length - unposted.length;
+    const timeLbl = state.lastVerifyAt ? ` · Tự động quét lúc ${state.lastVerifyAt}` : "";
+    if (unposted.length > 0) {
+      return `
+        <div class="fb-verify-banner is-warn">
+          <div style="min-width:0;flex:1">
+            <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700">
+              ${ICO.alert} <span>Cảnh báo: Còn ${unposted.length}/${state.queue.length} bài CHƯA THẤY trên Fanpage${timeLbl}</span>
+            </div>
+            <div class="fb-verify-chips">
+              ${unposted.map(u => `<button type="button" class="fb-verify-chip" data-fb-scroll-post="${esc(u.id)}" title="Bấm để nhảy xuống bài này">⚠️ ${esc(u.modelName)} (${esc(u.slot)} · ${esc(u.date)})</button>`).join("")}
+            </div>
+          </div>
+          <button type="button" class="fb-btn fb-btn-fb" id="fbVerifyBannerBtn">${ICO.sync} Quét lại Fanpage</button>
+        </div>
+      `;
+    }
+    return `
+      <div class="fb-verify-banner is-ok">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700">
+          ${ICO.check} <span>Đầy đủ! Đã xác nhận ${postedCnt}/${state.queue.length} bài đã đăng thành công trên Fanpage Siêu Di Động${timeLbl}</span>
+        </div>
+        <button type="button" class="fb-btn" id="fbVerifyBannerBtn">${ICO.sync} Quét lại</button>
+      </div>
+    `;
   }
 
   function recentPostedKeys(){
@@ -30142,6 +30237,8 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
         </div>
       </div>
 
+      ${renderVerifyBanner()}
+
       <div class="fb-tabs">
         <button type="button" class="fb-tab-btn ${state.tab !== "settings" ? "active" : ""}" data-fb-tab="queue">${ICO.edit} Tạo bài &amp; Xem trước Facebook (${state.queue.length})</button>
         <button type="button" class="fb-tab-btn ${state.tab === "settings" ? "active" : ""}" data-fb-tab="settings">${ICO.settings} Cài đặt &amp; Lịch sử (${state.history.length})</button>
@@ -30180,24 +30277,15 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     if (tab) { state.tab = tab; render(); return; }
 
     if (e.target.id === "fbAutoGenBtn") { state.tab = "queue"; autoBuildDailyQueue(); return; }
-    if (e.target.id === "fbVerifyAllBtn" || e.target.closest("#fbVerifyAllBtn")) {
-      const btn = host.querySelector("#fbVerifyAllBtn");
-      const oldHtml = btn ? btn.innerHTML : "";
-      if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang quét Fanpage..."; }
-      try {
-        const res = await apiPost("verify-fanpage", {});
-        state.queue = res.queue || state.queue;
-        state.history = res.history || state.history;
-        if (res.missingCount > 0) {
-          toast(`Đã kiểm tra ${res.checked} bài: ${res.foundCount} bài đã đăng, còn ${res.missingCount} bài CHƯA THẤY trên Fanpage!`, "error");
-        } else {
-          toast(`✓ Tuyệt vời! Đã xác nhận đủ ${res.foundCount}/${res.checked} bài đã lên Fanpage!`);
-        }
-        render();
-      } catch (err) {
-        toast(err.message || "Không kiểm tra được Fanpage.", "error");
-        if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; }
-      }
+    if (e.target.id === "fbVerifyAllBtn" || e.target.closest("#fbVerifyAllBtn") || e.target.id === "fbVerifyBannerBtn" || e.target.closest("#fbVerifyBannerBtn")) {
+      runFanpageVerify(false);
+      return;
+    }
+    const scrollPostId = e.target.closest("[data-fb-scroll-post]")?.dataset.fbScrollPost;
+    if (scrollPostId) {
+      if (state.tab !== "queue") { state.tab = "queue"; render(); }
+      const el = host.querySelector(`[data-fb-post-id="${CSS.escape(scrollPostId)}"]`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     const verifyOneBtn = e.target.closest("[data-fb-verify-one]");
