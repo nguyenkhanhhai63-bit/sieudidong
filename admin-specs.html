@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V139.23";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V139.25";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V139.23" title="Lịch sử cập nhật"><b>V139.23</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V139.25" title="Lịch sử cập nhật"><b>V139.25</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-27">27/12/2026</time>
         <p><b>V138</b> Bổ sung công cụ ✨ Làm mới ảnh (Chống trùng Facebook) ngay trong Đăng bài Facebook: kéo thả nhiều ảnh cũ cùng lúc để tự động đổi nhẹ góc xoay (±1,5°–2,5°), cắt khung tỷ lệ 4:5/1:1, tinh chỉnh ánh sáng/màu sắc, xóa sạch EXIF &amp; đổi tên file mới (không lật ngược chữ/logo) để tái đăng Facebook không bị bóp tương tác.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V139.23</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V139.25</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V139.23</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V139.25</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -27056,7 +27056,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     fbGlobe: svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>', 12),
     fbLike: svg('<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>', 16),
     fbComment: svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 16),
-    fbShare: svg('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>', 16)
+    fbShare: svg('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>', 16),
+    tag: svg('<path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l7.58-7.58a1 1 0 0 0 0-1.42L12 2Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/>', 14),
+    camera: svg('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>', 14),
+    rotate: svg('<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>', 14),
+    grid: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>', 14),
+    upload: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>', 14),
+    download: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 14)
   };
 
   const STARTERS = [
@@ -28342,14 +28348,18 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.45px;min-width:56px;
 }
 #fbAutopostCard .fb-seg-tones{
-  display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:9px;background:#f1f5f9;border:1px solid #e2e8f0;
+  display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:#f1f5f9;border:1px solid #e2e8f0;
 }
 #fbAutopostCard .fb-tone-chip{
-  min-height:26px!important;padding:0 10px!important;border-radius:7px!important;
-  font-size:12px!important;font-weight:600!important;border:0!important;
-  background:transparent!important;color:#334155!important;cursor:pointer!important;transition:all .13s!important;
+  min-height:28px!important;padding:0 10px!important;border-radius:7px!important;
+  font-size:12px!important;font-weight:600!important;border:0!important;box-shadow:none!important;
+  background:transparent!important;color:#475569!important;cursor:pointer!important;transition:all .14s!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
 }
-#fbAutopostCard .fb-tone-chip:hover{background:#fff!important;color:#1877f2!important;box-shadow:0 1px 4px rgba(15,23,42,.08)!important}
+#fbAutopostCard .fb-tone-chip:hover{background:#fff!important;color:#1877f2!important;box-shadow:0 1px 4px rgba(15,23,42,.10)!important}
+#fbAutopostCard .fb-logo-toggle.is-on{
+  background:#fff7ed!important;border-color:#fdba74!important;color:#c2410c!important;
+}
 #fbAutopostCard .fb-tray-strip{
   display:flex;gap:8px;overflow-x:auto;padding:8px 2px 2px;margin-top:8px;border-top:1px dashed #e2e8f0;
 }
@@ -28616,7 +28626,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     fbGlobe: svg('<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>', 12),
     fbLike: svg('<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>', 16),
     fbComment: svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', 16),
-    fbShare: svg('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>', 16)
+    fbShare: svg('<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>', 16),
+    tag: svg('<path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l7.58-7.58a1 1 0 0 0 0-1.42L12 2Z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/>', 14),
+    camera: svg('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>', 14),
+    rotate: svg('<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>', 14),
+    grid: svg('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>', 14),
+    upload: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>', 14),
+    download: svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 14)
   };
 
   const state = {
@@ -29300,33 +29316,33 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
       <div class="fb-tray">
         <div class="fb-tray-row">
           <div class="fb-seg-tones">
-            <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="1" title="AI viết lại ngẫu nhiên">✨ Ngẫu nhiên</button>
-            <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="3" title="AI viết lại nhấn giá tốt">💰 Giá tốt</button>
-            <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="5" title="AI viết lại khen thiết kế & camera">🔥 Thiết kế &amp; Cam</button>
+            <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="1" title="AI viết lại ngẫu nhiên">${ICO.sparkles} Ngẫu nhiên</button>
+            <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="3" title="AI viết lại nhấn giá tốt">${ICO.tag} Giá tốt</button>
+            <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="5" title="AI viết lại khen thiết kế & camera">${ICO.camera} Thiết kế &amp; Cam</button>
           </div>
           <div class="fb-tray-actions" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <button type="button" class="fb-btn fb-btn-orange" style="min-height:31px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-load-drive="${esc(item.id)}" data-fb-folder="${esc(subFolder)}" data-fb-url="${esc(driveUrl)}" ${loading ? "disabled" : ""}>
+            <button type="button" class="fb-btn" style="min-height:32px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-load-drive="${esc(item.id)}" data-fb-folder="${esc(subFolder)}" data-fb-url="${esc(driveUrl)}" ${loading ? "disabled" : ""}>
               ${ICO.sync} ${loading ? "Đang nạp..." : (pool.length ? "Tải lại Drive" : "Nạp ảnh Drive")}
             </button>
             <input type="file" id="fbPostFile_${esc(item.id)}" data-fb-post-file="${esc(item.id)}" accept="image/*" multiple hidden>
-            <button type="button" class="fb-btn" style="min-height:31px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-upload="${esc(item.id)}">${ICO.folder} Thêm từ máy</button>
-            <button type="button" class="fb-btn fb-btn-fb fb-copy-main" style="min-height:31px!important;padding:0 12px!important;font-size:12px!important" data-fb-copy-cap="${esc(item.id)}">${ICO.copy} Copy text</button>
+            <button type="button" class="fb-btn" style="min-height:32px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-upload="${esc(item.id)}">${ICO.upload} Thêm từ máy</button>
+            <button type="button" class="fb-btn fb-btn-fb fb-copy-main" style="min-height:32px!important;padding:0 13px!important;font-size:12px!important" data-fb-copy-cap="${esc(item.id)}">${ICO.copy} Copy text</button>
           </div>
         </div>
 
         ${pool.length ? `
           <div class="fb-tray-row">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <button type="button" class="fb-btn fb-btn-navy" style="min-height:29px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-post-reroll="${esc(item.id)}">${ICO.sparkles} Đổi góc</button>
-              <button type="button" class="fb-btn" style="min-height:29px!important;padding:0 9px!important;font-size:11.5px!important" data-fb-post-top4="${esc(item.id)}">4 ảnh đầu</button>
-              <select class="fb-select" data-fb-post-strength="${esc(item.id)}" style="min-height:29px!important;padding:0 8px!important;font-size:11.5px!important">
+              <button type="button" class="fb-btn" style="min-height:30px!important;padding:0 10px!important;font-size:12px!important" data-fb-post-reroll="${esc(item.id)}">${ICO.rotate} Đổi góc</button>
+              <button type="button" class="fb-btn" style="min-height:30px!important;padding:0 10px!important;font-size:12px!important" data-fb-post-top4="${esc(item.id)}">${ICO.grid} 4 ảnh đầu</button>
+              <select class="fb-select" data-fb-post-strength="${esc(item.id)}" style="min-height:30px!important;padding:0 8px!important;font-size:12px!important">
                 <option value="light" ${str === "light" ? "selected" : ""}>Chống trùng: Nhẹ</option>
                 <option value="strong" ${str === "strong" ? "selected" : ""}>Chống trùng: Mạnh</option>
                 <option value="ultra" ${str === "ultra" ? "selected" : ""}>Chống trùng: Cực mạnh</option>
               </select>
-              <button type="button" class="fb-btn ${logoOn ? "fb-btn-orange" : ""}" style="min-height:29px!important;padding:0 10px!important;font-size:11.5px!important" data-fb-post-logo="${esc(item.id)}">${logoOn ? "✓ Logo S" : "Logo S: Tắt"}</button>
+              <button type="button" class="fb-btn fb-logo-toggle ${logoOn ? "is-on" : ""}" style="min-height:30px!important;padding:0 10px!important;font-size:12px!important" data-fb-post-logo="${esc(item.id)}">${ICO.check} ${logoOn ? "Logo S: Bật" : "Logo S: Tắt"}</button>
             </div>
-            <button type="button" class="fb-btn fb-btn-green" style="min-height:29px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-dl="${esc(item.id)}" title="Ảnh đã tự động đổi góc chống trùng, xóa EXIF & giữ nguyên độ nét">⬇️ Tải ${pickedCnt} ảnh</button>
+            <button type="button" class="fb-btn fb-btn-green" style="min-height:30px!important;padding:0 12px!important;font-size:12px!important" data-fb-post-dl="${esc(item.id)}" title="Ảnh đã tự động đổi góc chống trùng, xóa EXIF & giữ nguyên độ nét">${ICO.download} Tải ${pickedCnt} ảnh</button>
           </div>
         ` : ""}
         ${pool.length ? `
@@ -29512,14 +29528,6 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
               <div style="font-size:13px;max-width:540px;margin:0 auto 14px">Bấm <b>"⚡ Tự tạo lịch ${state.settings.postsPerDay || 3} bài hôm nay"</b> ở khung trên cùng để AI tự chọn 3 máy còn hàng ngẫu nhiên, viết content chuẩn shop và gắn thư mục Google Drive ngay!</div>
             </div>
           `}
-        </div>
-
-        <div class="fb-skydive-box">
-          <div>
-            <strong>🤖 Câu lệnh cố định cho Skydive</strong>
-            <small>Chỉ cần duyệt nhanh 3 bài &amp; xem trước bên phải, sau đó bấm Copy lệnh dán cho Skydive để nó mở đúng link trang này, lấy đúng content + ảnh trên Google Drive và đăng lên Fanpage.</small>
-          </div>
-          <button type="button" class="fb-btn fb-btn-orange" id="fbCopySkydiveBtn2">📋 Copy lệnh Skydive</button>
         </div>
       </div>
     `;
