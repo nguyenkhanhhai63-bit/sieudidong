@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V140.4";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V140.5";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V140.4" title="Lịch sử cập nhật"><b>V140.4</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V140.5" title="Lịch sử cập nhật"><b>V140.5</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-30">30/12/2026</time>
         <p><b>V140.0</b> Ra mắt Trung tâm Cảnh báo Vận hành ngay trên trang chủ Tổng quan: tự động quét và cảnh báo tức thì bài đăng Fanpage bị trễ giờ chưa lên, máy cũ thiếu ảnh thật, sản phẩm còn hàng thiếu ảnh/giá bán, máy chưa có ốp lưng đi kèm và máy tồn kho còn 1 chiếc — bấm 1 chạm nhảy thẳng tới trang xử lý.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V140.4</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V140.5</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V140.4</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V140.5</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -28378,6 +28378,74 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   font-size:10px;font-weight:700;background:rgba(15,23,42,.72);color:#fff;
 }
 #fbAutopostCard .fb-tray-item.is-picked .fb-tray-badge{background:#f46109}
+@keyframes fbProgSpin{to{transform:rotate(360deg)}}
+@keyframes fbProgShine{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}
+#fbAutopostCard .fb-btn.is-loading svg{animation:fbProgSpin .85s linear infinite}
+#fbAutopostCard .fb-load-prog{
+  position:relative;overflow:hidden;border-radius:10px;padding:10px 12px;
+  background:linear-gradient(135deg,#f8fbff 0%,#eef5ff 100%);
+  border:1px solid #bfdbfe;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 8px rgba(24,119,242,.08);
+  transition:border-color .25s ease,background .25s ease,opacity .25s ease;
+}
+#fbAutopostCard .fb-load-prog.is-done{
+  background:linear-gradient(135deg,#f0fdf4 0%,#ecfdf5 100%);
+  border-color:#86efac;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(16,185,129,.1);
+}
+#fbAutopostCard .fb-load-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;flex-wrap:wrap;
+}
+#fbAutopostCard .fb-load-left{
+  display:flex;align-items:center;gap:8px;min-width:0;flex:1;
+}
+#fbAutopostCard .fb-load-spin{
+  width:16px;height:16px;border-radius:50%;flex:none;
+  border:2.2px solid #cbd5e1;border-top-color:#1877f2;border-right-color:#f46109;
+  animation:fbProgSpin .72s linear infinite;
+}
+#fbAutopostCard .fb-load-prog.is-done .fb-load-spin{
+  animation:none;border:0;background:#10b981;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;
+}
+#fbAutopostCard .fb-load-stage{
+  font-size:12.5px;font-weight:700;color:#0f2440;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#fbAutopostCard .fb-load-file{
+  font-size:11px;font-weight:600;color:#475569;background:rgba(255,255,255,.85);
+  border:1px solid #dbe5f1;border-radius:999px;padding:1px 8px;max-width:170px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;
+}
+#fbAutopostCard .fb-load-right{
+  display:flex;align-items:center;gap:8px;flex:none;
+}
+#fbAutopostCard .fb-load-count{
+  font-size:11.5px;font-weight:600;color:#64748b;font-variant-numeric:tabular-nums;
+}
+#fbAutopostCard .fb-load-pct{
+  font-size:13.5px;font-weight:900;color:#1877f2;min-width:38px;text-align:right;
+  font-variant-numeric:tabular-nums;letter-spacing:-.2px;
+}
+#fbAutopostCard .fb-load-prog.is-done .fb-load-pct{color:#059669}
+#fbAutopostCard .fb-load-track{
+  position:relative;height:8px;border-radius:999px;background:#dce6f4;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.08);
+}
+#fbAutopostCard .fb-load-fill{
+  position:relative;height:100%;border-radius:999px;width:0%;
+  background:linear-gradient(90deg,#1877f2 0%,#3b82f6 55%,#f46109 100%);
+  box-shadow:0 0 10px rgba(24,119,242,.35);
+  transition:width .28s cubic-bezier(.22,1,.36,1),background .25s ease;
+  overflow:hidden;
+}
+#fbAutopostCard .fb-load-fill::after{
+  content:"";position:absolute;inset:0;width:45%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  animation:fbProgShine 1.15s ease-in-out infinite;
+}
+#fbAutopostCard .fb-load-prog.is-done .fb-load-fill{
+  background:linear-gradient(90deg,#059669 0%,#10b981 100%);
+  box-shadow:0 0 10px rgba(16,185,129,.35);
+}
+#fbAutopostCard .fb-load-prog.is-done .fb-load-fill::after{animation:none;opacity:0}
 #fbAutopostCard .fb-tone-chip{
   min-height:24px!important;padding:0 9px!important;border-radius:999px!important;
   font-size:11px!important;font-weight:600!important;border:1px solid #d5e0ec!important;
@@ -28682,6 +28750,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     previewPhotosByModel: {}, // { [modelKey]: [dataUrl, ...] }
     postPhotoPool: {}, // Per-post inline photo pool { [postId]: [...] }
     postPhotoLoading: {},
+    postPhotoProgress: {}, // { [postId]: { active, done, mode, percent, loaded, total, stage, fileName } }
     postStrength: {},
     postLogoOn: {},
     verifyingFanpage: false,
@@ -29207,21 +29276,153 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     syncPostPhotoPoolToPreview(postId);
   }
 
+  const postProgTimers = {};
+
+  function updatePostProgressDom(postId){
+    const p = state.postPhotoProgress[postId];
+    if (!p) return;
+    const pct = Math.max(0, Math.min(100, Math.round(Number(p.percent || 0))));
+    const box = card.querySelector(`[data-fb-prog="${CSS.escape(postId)}"]`);
+    if (box) {
+      box.classList.toggle("is-done", !!p.done);
+      const spinEl = box.querySelector(".fb-load-spin");
+      if (spinEl) spinEl.textContent = p.done ? "✓" : "";
+      const stageEl = box.querySelector(".fb-load-stage");
+      if (stageEl) stageEl.textContent = p.stage || "";
+      const fileEl = box.querySelector(".fb-load-file");
+      if (fileEl) {
+        if (p.fileName) { fileEl.textContent = p.fileName; fileEl.hidden = false; }
+        else { fileEl.hidden = true; }
+      }
+      const cntEl = box.querySelector(".fb-load-count");
+      if (cntEl) cntEl.textContent = p.total ? `${p.loaded || 0}/${p.total} ảnh` : "";
+      const pctEl = box.querySelector(".fb-load-pct");
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      const fillEl = box.querySelector(".fb-load-fill");
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+    const driveBtn = card.querySelector(`[data-fb-post-load-drive="${CSS.escape(postId)}"]`);
+    if (driveBtn && p.mode === "drive" && p.active) {
+      driveBtn.classList.add("is-loading");
+      driveBtn.innerHTML = `${ICO.sync} Đang nạp ${pct}%`;
+    }
+    const upBtn = card.querySelector(`[data-fb-post-upload="${CSS.escape(postId)}"]`);
+    if (upBtn && p.mode === "local" && p.active) {
+      upBtn.classList.add("is-loading");
+      upBtn.innerHTML = `${ICO.sync} Đang nạp ${pct}%`;
+    }
+  }
+
+  function clearPostProgTimers(postId){
+    if (postProgTimers[postId]?.tick) clearInterval(postProgTimers[postId].tick);
+    if (postProgTimers[postId]?.hide) clearTimeout(postProgTimers[postId].hide);
+    delete postProgTimers[postId];
+  }
+
+  function finishPostPhotoProgress(postId, doneStage, totalCount, mode){
+    clearPostProgTimers(postId);
+    state.postPhotoProgress[postId] = {
+      active: false,
+      done: true,
+      mode: mode || "drive",
+      percent: 100,
+      loaded: totalCount,
+      total: totalCount,
+      stage: doneStage,
+      fileName: ""
+    };
+    render();
+    postProgTimers[postId] = {
+      hide: setTimeout(() => {
+        if (state.postPhotoProgress[postId]?.done) {
+          delete state.postPhotoProgress[postId];
+          const box = card.querySelector(`[data-fb-prog="${CSS.escape(postId)}"]`);
+          if (box) {
+            box.style.opacity = "0";
+            setTimeout(() => { if (box.parentNode) box.remove(); }, 240);
+          }
+        }
+      }, 1400)
+    };
+  }
+
   async function loadPostDrivePhotos(postId, folderName, folderUrl, silent){
     if (!postId) return;
+    clearPostProgTimers(postId);
     state.postPhotoLoading[postId] = true;
+    state.postPhotoProgress[postId] = {
+      active: true,
+      done: false,
+      mode: "drive",
+      percent: 6,
+      loaded: 0,
+      total: 0,
+      stage: `Đang kết nối Google Drive · quét thư mục "${folderName}"...`,
+      fileName: ""
+    };
     if (!silent) render();
+    else updatePostProgressDom(postId);
+
+    // Smooth incremental progress while waiting for Drive directory scan
+    postProgTimers[postId] = {
+      tick: setInterval(() => {
+        const cur = state.postPhotoProgress[postId];
+        if (!cur || !cur.active || cur.total > 0) {
+          if (postProgTimers[postId]?.tick) clearInterval(postProgTimers[postId].tick);
+          return;
+        }
+        if (cur.percent < 18) {
+          cur.percent = Math.min(18, cur.percent + 2);
+          updatePostProgressDom(postId);
+        }
+      }, 220)
+    };
+
     try {
       const res = await apiPost("drive-folder-images", { folderName, folderUrl });
+      if (postProgTimers[postId]?.tick) clearInterval(postProgTimers[postId].tick);
       const files = Array.isArray(res.files) ? res.files : [];
       if (!files.length) {
+        clearPostProgTimers(postId);
         state.postPhotoLoading[postId] = false;
+        delete state.postPhotoProgress[postId];
         if (!silent) toast(`Thư mục "${folderName}" trên Google Drive chưa có ảnh nào.`, "info");
         render();
         return;
       }
+
+      const total = files.length;
+      let done = 0;
+      state.postPhotoProgress[postId] = {
+        active: true,
+        done: false,
+        mode: "drive",
+        percent: 22,
+        loaded: 0,
+        total,
+        stage: `Đang tải & xử lý chống trùng ảnh từ Drive...`,
+        fileName: files[0]?.name || ""
+      };
+      updatePostProgressDom(postId);
+
       const nextPool = [];
-      let pending = files.length;
+      let pending = total;
+      const onStep = (fname) => {
+        done++;
+        const pct = Math.min(98, Math.round(22 + (done / total) * 76));
+        const cur = state.postPhotoProgress[postId];
+        if (cur) {
+          cur.loaded = done;
+          cur.total = total;
+          cur.percent = pct;
+          cur.fileName = fname || "";
+          cur.stage = done < total
+            ? `Đang tải & xử lý chống trùng ảnh từ Drive...`
+            : `Đang hoàn thiện thư viện xem trước...`;
+          updatePostProgressDom(postId);
+        }
+      };
+
       files.forEach((f, idx) => {
         const im = new Image();
         im.onload = () => {
@@ -29238,6 +29439,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           };
           processPostPhotoItem(postId, item);
           nextPool.push(item);
+          onStep(item.origName);
           pending--;
           if (pending <= 0) {
             nextPool.sort((a, b) => a.idxOrigin - b.idxOrigin);
@@ -29246,23 +29448,26 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             state.postPhotoLoading[postId] = false;
             syncPostPhotoPoolToPreview(postId);
             if (!silent) toast(`✓ Đã nạp ${nextPool.length} ảnh từ Drive — hãy bấm chọn những ảnh muốn đăng!`);
-            render();
+            finishPostPhotoProgress(postId, `Hoàn tất nạp ${nextPool.length} ảnh chất lượng gốc từ Drive`, nextPool.length, "drive");
           }
         };
         im.onerror = () => {
+          onStep(f.name || "");
           pending--;
           if (pending <= 0) {
             nextPool.sort((a, b) => a.idxOrigin - b.idxOrigin);
             state.postPhotoPool[postId] = nextPool;
             state.postPhotoLoading[postId] = false;
             syncPostPhotoPoolToPreview(postId);
-            render();
+            finishPostPhotoProgress(postId, `Đã nạp ${nextPool.length}/${total} ảnh từ Drive`, nextPool.length, "drive");
           }
         };
         im.src = `${API_URL}?fbOp=drive-image-proxy&id=${encodeURIComponent(f.id)}&_=${Date.now()}`;
       });
     } catch (err) {
+      clearPostProgTimers(postId);
       state.postPhotoLoading[postId] = false;
+      delete state.postPhotoProgress[postId];
       if (!silent) toast(err.message || "Không nạp được ảnh Drive.", "error");
       render();
     }
@@ -29271,8 +29476,45 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   function addLocalFilesToPost(postId, fileList){
     const files = [...(fileList || [])].filter(f => f && f.type && f.type.startsWith("image/")).slice(0, 20);
     if (!files.length) return;
+    clearPostProgTimers(postId);
     if (!state.postPhotoPool[postId]) state.postPhotoPool[postId] = [];
-    let pending = files.length;
+    const total = files.length;
+    let done = 0;
+    let added = 0;
+    state.postPhotoLoading[postId] = true;
+    state.postPhotoProgress[postId] = {
+      active: true,
+      done: false,
+      mode: "local",
+      percent: 10,
+      loaded: 0,
+      total,
+      stage: "Đang nạp & xử lý chống trùng ảnh từ máy...",
+      fileName: files[0]?.name || ""
+    };
+    render();
+
+    let pending = total;
+    const finishOne = (fname) => {
+      done++;
+      pending--;
+      const pct = Math.min(98, Math.round(10 + (done / total) * 88));
+      const cur = state.postPhotoProgress[postId];
+      if (cur) {
+        cur.loaded = done;
+        cur.total = total;
+        cur.percent = pct;
+        cur.fileName = fname || "";
+        updatePostProgressDom(postId);
+      }
+      if (pending <= 0) {
+        state.postPhotoLoading[postId] = false;
+        syncPostPhotoPoolToPreview(postId);
+        toast(`✓ Đã thêm & làm mới ${added} ảnh vào bài xem trước!`);
+        finishPostPhotoProgress(postId, `Hoàn tất nạp & làm mới ${added} ảnh từ máy`, added, "local");
+      }
+    };
+
     files.forEach((file, i) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -29292,15 +29534,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           };
           processPostPhotoItem(postId, item);
           pool.push(item);
-          pending--;
-          if (pending <= 0) {
-            syncPostPhotoPoolToPreview(postId);
-            toast(`✓ Đã thêm & làm mới ${files.length} ảnh vào bài xem trước!`);
-            render();
-          }
+          added++;
+          finishOne(item.origName);
         };
+        im.onerror = () => finishOne(file.name);
         im.src = reader.result;
       };
+      reader.onerror = () => finishOne(file.name);
       reader.readAsDataURL(file);
     });
   }
@@ -29308,10 +29548,14 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
   function renderPostPhotoTray(item, subFolder){
     const pool = state.postPhotoPool[item.id] || [];
     const loading = !!state.postPhotoLoading[item.id];
+    const prog = state.postPhotoProgress[item.id] || null;
+    const progPct = prog ? Math.max(0, Math.min(100, Math.round(Number(prog.percent || 0)))) : 0;
     const str = state.postStrength[item.id] || "strong";
     const logoOn = state.postLogoOn[item.id] !== false;
     const pickedCnt = pool.filter(x => x.selected !== false).length;
     const driveUrl = driveOpenUrl(item.modelKey, item.folderPath || item.modelName);
+    const isDriveBusy = loading && (!prog || prog.mode === "drive");
+    const isLocalBusy = loading && prog && prog.mode === "local";
 
     return `
       <div class="fb-tray">
@@ -29322,14 +29566,33 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             <button type="button" class="fb-tone-chip" data-fb-regen="${esc(item.id)}" data-fb-seed-jump="5" title="AI viết lại khen thiết kế & camera">${ICO.camera} Thiết kế &amp; Cam</button>
           </div>
           <div class="fb-tray-actions" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <button type="button" class="fb-btn" style="min-height:32px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-load-drive="${esc(item.id)}" data-fb-folder="${esc(subFolder)}" data-fb-url="${esc(driveUrl)}" ${loading ? "disabled" : ""}>
-              ${ICO.sync} ${loading ? "Đang nạp..." : (pool.length ? "Tải lại Drive" : "Nạp ảnh Drive")}
+            <button type="button" class="fb-btn ${isDriveBusy ? "is-loading" : ""}" style="min-height:32px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-load-drive="${esc(item.id)}" data-fb-folder="${esc(subFolder)}" data-fb-url="${esc(driveUrl)}" ${loading ? "disabled" : ""}>
+              ${ICO.sync} ${isDriveBusy ? `Đang nạp ${progPct}%` : (pool.length ? "Tải lại Drive" : "Nạp ảnh Drive")}
             </button>
             <input type="file" id="fbPostFile_${esc(item.id)}" data-fb-post-file="${esc(item.id)}" accept="image/*" multiple hidden>
-            <button type="button" class="fb-btn" style="min-height:32px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-upload="${esc(item.id)}">${ICO.upload} Thêm từ máy</button>
+            <button type="button" class="fb-btn ${isLocalBusy ? "is-loading" : ""}" style="min-height:32px!important;padding:0 11px!important;font-size:12px!important" data-fb-post-upload="${esc(item.id)}" ${loading ? "disabled" : ""}>${isLocalBusy ? `${ICO.sync} Đang nạp ${progPct}%` : `${ICO.upload} Thêm từ máy`}</button>
             <button type="button" class="fb-btn fb-btn-fb fb-copy-main" style="min-height:32px!important;padding:0 13px!important;font-size:12px!important" data-fb-copy-cap="${esc(item.id)}">${ICO.copy} Copy text</button>
           </div>
         </div>
+
+        ${prog && (prog.active || prog.done) ? `
+          <div class="fb-load-prog ${prog.done ? "is-done" : ""}" data-fb-prog="${esc(item.id)}">
+            <div class="fb-load-top">
+              <div class="fb-load-left">
+                <span class="fb-load-spin">${prog.done ? "✓" : ""}</span>
+                <span class="fb-load-stage">${esc(prog.stage || "Đang nạp ảnh...")}</span>
+                <span class="fb-load-file" ${prog.fileName ? "" : "hidden"}>${esc(prog.fileName || "")}</span>
+              </div>
+              <div class="fb-load-right">
+                <span class="fb-load-count">${prog.total ? `${prog.loaded || 0}/${prog.total} ảnh` : ""}</span>
+                <span class="fb-load-pct">${progPct}%</span>
+              </div>
+            </div>
+            <div class="fb-load-track">
+              <div class="fb-load-fill" style="width:${progPct}%"></div>
+            </div>
+          </div>
+        ` : ""}
 
         ${pool.length ? `
           <div class="fb-tray-row">
