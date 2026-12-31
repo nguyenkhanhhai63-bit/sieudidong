@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V140.2";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V140.3";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V140.2" title="Lịch sử cập nhật"><b>V140.2</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V140.3" title="Lịch sử cập nhật"><b>V140.3</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-30">30/12/2026</time>
         <p><b>V140.0</b> Ra mắt Trung tâm Cảnh báo Vận hành ngay trên trang chủ Tổng quan: tự động quét và cảnh báo tức thì bài đăng Fanpage bị trễ giờ chưa lên, máy cũ thiếu ảnh thật, sản phẩm còn hàng thiếu ảnh/giá bán, máy chưa có ốp lưng đi kèm và máy tồn kho còn 1 chiếc — bấm 1 chạm nhảy thẳng tới trang xử lý.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V140.2</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V140.3</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V140.2</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V140.3</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -31260,10 +31260,13 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
     renderAlerts();
     try {
       const now = vnNowParts();
-      const [fbRes, usedRes, prodRes] = await Promise.all([
+      const [fbRes, usedRes, prodRes, accSheetRes, accSetRes, accImgRes] = await Promise.all([
         fetch("/api/admin/ai-knowledge?fbOp=state", { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
         fetch("/api/used-products", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-        fetch("/api/products", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+        fetch("/api/products", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch("/api/accessory-sheet", { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch("/api/admin/accessory-settings", { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+        fetch("/api/admin/accessory-images", { credentials: "same-origin", cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
       ]);
 
       const found = [];
@@ -31398,25 +31401,79 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
           });
         }
 
-        if (phonesInStock.length && accTexts.length) {
-          const accBlob = accTexts.join(" | ");
-          const missingCases = [];
-          for (const ph of phonesInStock) {
-            const k = fold(ph.name);
-            const core = k.replace(/^(xiaomi|redmi|oppo|vivo|honor|oneplus|iqoo|realme|samsung|apple|iphone|poco)\s+/i, "").trim();
-            if (core.length >= 3 && !accBlob.includes(core)) {
-              missingCases.push(ph.name);
+        // 4. Real Accessories audit (Google Sheet + manual accessories)
+        const sheetImgs = accImgRes?.images || {};
+        const sheetAcc = Array.isArray(accSheetRes?.items)
+          ? accSheetRes.items.map(x => ({ ...x, source: "sheet", image: sheetImgs[x.id] || x.image || "" }))
+          : [];
+        const manualAccRaw = accSetRes?.settings?.products || accSetRes?.products || [];
+        const manualAcc = Array.isArray(manualAccRaw) ? manualAccRaw : [];
+        const allAcc = [...sheetAcc, ...manualAcc];
+
+        if (allAcc.length) {
+          const accMissingImgOrPrice = [];
+          const accOutOfStock = [];
+          const realCaseTexts = [...accTexts];
+
+          for (const a of allAcc) {
+            if (a.visible === false) continue;
+            const st = Math.max(0, Number(a.stock || 0));
+            const pr = Math.max(0, Number(a.price || 0));
+            const nm = String(a.name || "Phụ kiện").trim();
+            if (st <= 0) {
+              accOutOfStock.push(nm);
+            } else {
+              if (!a.image || pr <= 0) {
+                accMissingImgOrPrice.push(`${nm}${!a.image ? " (thiếu ảnh)" : ""}${pr <= 0 ? " (giá = 0)" : ""}`);
+              }
+              if (/op|case|bao da/i.test(fold(nm + " " + (a.category || "")))) {
+                realCaseTexts.push(fold(nm));
+              }
             }
           }
-          if (missingCases.length > 0) {
+
+          if (accMissingImgOrPrice.length > 0) {
             found.push({
-              level: "warn",
-              icon: ICONS.shield,
-              title: `${missingCases.length} dòng máy đang còn hàng chưa thấy ốp lưng đi kèm`,
-              detail: `VD: ${missingCases.slice(0, 4).join(", ")}${missingCases.length > 4 ? "..." : ""} — có thể cân nhắc nhập thêm ốp lưng.`,
+              level: "danger",
+              icon: ICONS.img,
+              title: `Lỗi phụ kiện: ${accMissingImgOrPrice.length} phụ kiện còn hàng bị thiếu ảnh hoặc chưa có giá`,
+              detail: `Gồm: ${accMissingImgOrPrice.slice(0, 3).join(", ")}${accMissingImgOrPrice.length > 3 ? ` và ${accMissingImgOrPrice.length - 3} phụ kiện khác` : ""}.`,
+              tab: "accessories",
+              cta: "Sửa phụ kiện"
+            });
+          }
+
+          if (accOutOfStock.length > 0) {
+            found.push({
+              level: "danger",
+              icon: ICONS.box,
+              title: `Phụ kiện hết hàng: ${accOutOfStock.length} phụ kiện đang hiện nhưng tồn kho = 0`,
+              detail: `Gồm: ${accOutOfStock.slice(0, 4).join(", ")}${accOutOfStock.length > 4 ? ` và ${accOutOfStock.length - 4} phụ kiện khác` : ""}.`,
               tab: "accessories",
               cta: "Xem Phụ kiện"
             });
+          }
+
+          if (phonesInStock.length && realCaseTexts.length) {
+            const accBlob = realCaseTexts.join(" | ");
+            const missingCases = [];
+            for (const ph of phonesInStock) {
+              const k = fold(ph.name);
+              const core = k.replace(/^(xiaomi|redmi|oppo|vivo|honor|oneplus|iqoo|realme|samsung|apple|iphone|poco)\s+/i, "").trim();
+              if (core.length >= 3 && !accBlob.includes(core)) {
+                missingCases.push(ph.name);
+              }
+            }
+            if (missingCases.length > 0) {
+              found.push({
+                level: "warn",
+                icon: ICONS.shield,
+                title: `${missingCases.length} dòng máy đang còn hàng chưa có ốp lưng đi kèm`,
+                detail: `VD: ${missingCases.slice(0, 4).join(", ")}${missingCases.length > 4 ? "..." : ""} — nên kiểm tra nhập thêm ốp lưng.`,
+                tab: "accessories",
+                cta: "Xem Phụ kiện"
+              });
+            }
           }
         }
       }
