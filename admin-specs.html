@@ -9274,7 +9274,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
  #loginCard .login-mobile-brand strong{color:white;font-size:18px}
  #loginCard .login-form-panel{padding:24px 20px;background:linear-gradient(#112741 92px,#fff 92px)}
  #loginCard .login-kicker{display:none}
- #loginCard .login-mobile-brand:after{content:"V140.6";margin-left:auto;font-size:12px;color:#c4d9f2}
+ #loginCard .login-mobile-brand:after{content:"V140.7";margin-left:auto;font-size:12px;color:#c4d9f2}
  #loginCard .login-form-head p{margin-bottom:20px}
 }
 @media(prefers-reduced-motion:reduce){#loginCard,#loginCard *,#authLoading *,#authLoading *::after{animation:none!important}}
@@ -9565,7 +9565,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Thu gọn menu">☰</button>
     <div>
       <div class="admin-heading-row"><h1 id="adminPageTitle">Tổng quan</h1><details id="releaseInfo">
-      <summary aria-label="Lịch sử cập nhật V140.6" title="Lịch sử cập nhật"><b>V140.6</b><span aria-hidden="true">⌄</span></summary>
+      <summary aria-label="Lịch sử cập nhật V140.7" title="Lịch sử cập nhật"><b>V140.7</b><span aria-hidden="true">⌄</span></summary>
       <!-- Mỗi bản cập nhật thêm một mục ở đầu và chỉ giữ 5 phiên bản gần nhất. -->
       <div class="release-popover"><strong>Cập nhật gần đây</strong> <time datetime="2026-12-30">30/12/2026</time>
         <p><b>V140.0</b> Ra mắt Trung tâm Cảnh báo Vận hành ngay trên trang chủ Tổng quan: tự động quét và cảnh báo tức thì bài đăng Fanpage bị trễ giờ chưa lên, máy cũ thiếu ảnh thật, sản phẩm còn hàng thiếu ảnh/giá bán, máy chưa có ốp lưng đi kèm và máy tồn kho còn 1 chiếc — bấm 1 chạm nhảy thẳng tới trang xử lý.</p>
@@ -9625,7 +9625,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
       <g stroke="url(#copper46)" opacity=".44"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
       <g class="live46" stroke="#ffb55f" stroke-width="2" stroke-dasharray="32 618"><use href="#wires46"/><use href="#wires46" transform="translate(1200) scale(-1 1)"/></g>
      </svg><img fetchpriority="high" src="/assets/logo-square.jpg" alt=""></div>
-     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V140.6</b></div>
+     <div class="title46">SIÊU DI ĐỘNG</div><div class="sub46">QUẢN TRỊ HỆ THỐNG <b>V140.7</b></div>
      <div class="line46" aria-hidden="true"></div>
      <div id="authLoadingHint">Đang xác thực phiên đăng nhập…</div>
     </div>
@@ -9635,7 +9635,7 @@ body:not(.authenticated):not(.auth-pending) main.wrap{
     <div class="login-brand-panel">
       <div class="login-brand-mark">
         <img src="/assets/logo-square.jpg" alt="Siêu Di Động">
-        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V140.6</span></div>
+        <div><strong>SIÊU DI ĐỘNG</strong><span>Quản trị hệ thống · V140.7</span></div>
       </div>
       <div class="core96" aria-hidden="true">
 <svg viewBox="0 0 500 290" fill="none">
@@ -31371,17 +31371,20 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #sddHealthAlertBar .sh-card.has-warn .sh-title{color:#991b1b}
 #sddHealthAlertBar .sh-card.all-ok .sh-head{background:transparent;border-bottom:0}
 #sddHealthAlertBar .sh-title{
-  display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#0f2440;
+  display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#0f2440;flex-wrap:wrap;
 }
 #sddHealthAlertBar .sh-badge{
-  display:inline-flex;align-items:center;justify-content:center;padding:2px 9px;border-radius:999px;
-  font-size:11.5px;font-weight:700;background:#dc2626;color:#fff;
-  box-shadow:0 2px 6px rgba(220,38,38,.35);
+  display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:#dc2626;color:#fff;white-space:nowrap;flex:none;
+  box-shadow:0 2px 6px rgba(220,38,38,.3);
 }
-#sddHealthAlertBar .sh-head-acts{display:flex;align-items:center;gap:7px}
+#sddHealthAlertBar .sh-time{
+  font-size:11.5px;font-weight:500;color:#64748b;white-space:nowrap;
+}
+#sddHealthAlertBar .sh-head-acts{display:flex;align-items:center;gap:7px;flex:none}
 #sddHealthAlertBar .sh-btn{
-  min-height:30px;padding:0 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;
-  color:#1e293b;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;
+  min-height:32px;padding:0 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;
+  color:#1e293b;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
 }
 #sddHealthAlertBar .sh-btn:hover{background:#f1f5f9}
 #sddHealthAlertBar .sh-list{display:flex;flex-direction:column}
@@ -31400,16 +31403,55 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
 #sddHealthAlertBar .sh-row-title{font-size:13px;font-weight:700;color:#0f2440;line-height:1.35}
 #sddHealthAlertBar .sh-row-sub{font-size:12px;color:#64748b;margin-top:2px;line-height:1.4;word-break:break-word}
 #sddHealthAlertBar .sh-go{
-  min-height:30px;padding:0 12px;border-radius:8px;border:1px solid #d5e0ec;background:#fff;
+  min-height:32px;padding:0 13px;border-radius:9px;border:1px solid #d5e0ec;background:#fff;
   color:#0f2440;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s;
 }
 #sddHealthAlertBar .sh-go:hover{background:#0f2440;color:#fff;border-color:#0f2440}
-#sddHealthAlertBar .sh-go.is-danger{background:#dc2626;color:#fff;border-color:#dc2626}
+#sddHealthAlertBar .sh-go.is-danger{background:#dc2626;color:#fff;border-color:#dc2626;box-shadow:0 2px 8px rgba(220,38,38,.22)}
 #sddHealthAlertBar .sh-go.is-danger:hover{background:#b91c1c}
 @media(max-width:680px){
-  #sddHealthAlertBar .sh-head{padding:10px 12px}
-  #sddHealthAlertBar .sh-row{padding:10px 12px;gap:8px}
-  #sddHealthAlertBar .sh-go{width:100%;justify-content:center}
+  /* Fix mobile overview command bar: period tabs grid & shortcut buttons */
+  #analyticsCard.analytics-v130 .an130-ops{
+    display:grid!important;grid-template-columns:minmax(0,1fr) 40px!important;gap:7px!important;align-items:stretch!important;
+  }
+  #analyticsCard.analytics-v130 #opsPins{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;
+  }
+  #analyticsCard.analytics-v130 .an130-ops #opsPins button{
+    padding:0 9px!important;min-height:36px!important;font-size:12px!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  #analyticsCard.analytics-v130 .an130-ops #opsEdit{
+    width:40px!important;min-width:40px!important;padding:0!important;justify-content:center!important;
+  }
+  #analyticsCard.analytics-v130 .an130-period{
+    display:grid!important;grid-template-columns:minmax(0,1fr) 40px!important;gap:6px!important;align-items:stretch!important;width:100%!important;
+  }
+  #analyticsCard.analytics-v130 #analyticsPeriodTabs.period-tabs{
+    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;
+    padding:4px!important;overflow:visible!important;width:100%!important;min-width:0!important;border-radius:11px!important;
+  }
+  #analyticsCard.analytics-v130 #analyticsPeriodTabs .period-tab{
+    width:100%!important;min-width:0!important;height:31px!important;min-height:31px!important;
+    padding:0 4px!important;font-size:11.5px!important;border-radius:8px!important;
+    white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  }
+  #analyticsCard.analytics-v130 #refreshAnalytics{
+    width:40px!important;min-width:40px!important;height:auto!important;min-height:36px!important;
+    padding:0!important;justify-content:center!important;border-radius:11px!important;
+  }
+  #analyticsCard.analytics-v130 #refreshAnalytics span{display:none!important}
+  /* Polish mobile alert center */
+  #sddHealthAlertBar .sh-card{border-radius:14px}
+  #sddHealthAlertBar .sh-head{padding:11px 12px;gap:9px;flex-direction:column;align-items:stretch}
+  #sddHealthAlertBar .sh-title{gap:6px;font-size:13px;line-height:1.3}
+  #sddHealthAlertBar .sh-badge{font-size:11px;padding:2px 9px}
+  #sddHealthAlertBar .sh-head-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+  #sddHealthAlertBar .sh-btn{width:100%;min-height:33px;font-size:12px}
+  #sddHealthAlertBar .sh-row{padding:11px 12px;gap:9px;flex-direction:column;align-items:stretch}
+  #sddHealthAlertBar .sh-go{width:100%;min-height:34px;font-size:12px;border-radius:8px}
 }
 </style>
 
@@ -31490,7 +31532,7 @@ document.querySelector('[data-ai-v408-panel="config"] .training-presets').addEve
             <span style="color:${hasDanger ? "#dc2626" : "#ea580c"};display:inline-flex">${ICONS.alert}</span>
             <span>Cảnh báo vận hành hôm nay</span>
             <span class="sh-badge">${alerts.length} vấn đề</span>
-            ${checkedAt ? `<span style="font-size:11.5px;font-weight:500;color:#64748b">· quét lúc ${checkedAt}</span>` : ""}
+            ${checkedAt ? `<span class="sh-time">· quét lúc ${checkedAt}</span>` : ""}
           </div>
           <div class="sh-head-acts">
             <button type="button" class="sh-btn" id="shRefreshBtn" ${loading ? "disabled" : ""}>${ICONS.sync} ${loading ? "Đang quét..." : "Quét lại"}</button>
